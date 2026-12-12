@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 15:20 — développeur — A11
+- Fait : moteur de leçon. Logique pure `src/core/lesson.ts` (exercices planifiés, Vérifier/Continuer, `mastery` mis à jour avec les confusions, erreurs reposées en fin de leçon au plus 2 fois, progression, étoiles sur le premier essai, phrases de Nour) + 21 tests (284 au total). Écran `src/app/lecon/[id].tsx` (remplace le provisoire d'A10) et composants `src/components/lesson/` : consigne dite et rejouable, cartes, bandeau menthe/abricot avec la bonne lettre nommée, Nour qui réagit, vibration selon le réglage, « On s'arrête ? » avant de quitter, écran de fin avec étoiles. Maîtrise sauvegardée après chaque réponse, `recordLesson` à la fin : le chemin avance au retour. 5 phrases ajoutées, `RECORDING-LIST.md` régénéré, section A11 dans `A-VALIDER.md`. Parcours complet vérifié dans Chromium sans erreur console.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/9 (base `task/A10-path-screen` : fusionner #8 d'abord, puis passer la base de #9 sur `main`)
+- Décisions : Petits = un seul toucher pour répondre (pas de « Vérifier »), Grands = toucher puis « Vérifier » + consigne écrite ; `trace` et `assemble` sautés tant qu'A14/A40 ne sont pas faits (`SUPPORTED_KINDS`) ; relance de la consigne après 12 s sans action ; phrase `lesson.soon` (écran provisoire) supprimée.
+- Reste / problèmes : A12 enrichit l'affichage de chaque type d'exercice (aujourd'hui générique) ; A20 l'écran de fin (objectif, série) ; `voiceRate` pas encore appliqué ; niveau Grands pas réglable avant A30.
+- Question pour Mehdi : voir `docs/A-VALIDER.md`, section A11 (un seul toucher pour les Petits, erreurs reposées, calcul des étoiles, relances).
+
 ## 2026-12-12 13:20 — développeur — A10
 - Fait : l'accueil est le chemin des leçons. Logique pure `src/core/path.ts` (`buildPath`, zigzag, statut des unités, icônes, phrases de Nour) testée (15 tests, 263 au total) ; écran `src/app/index.tsx` : leçon courante qui respire avec Nour à côté, défilement automatique, bulle « Commencer » / « Refaire », leçon fermée = « Pas encore ! » + retour à la leçon courante, bandeaux d'unité qui disent leurs lettres, parties 3–9 fermées ; barre du haut (Nour selon la série, objectif du jour, haut-parleur). `DatabaseProvider` monté, `ensureActiveProfile()` (profil « Mon enfant », Petits, au premier lancement). Écran provisoire `src/app/lecon/[id].tsx`. Phrases `path.*` + `RECORDING-LIST.md` régénéré, section A10 dans `A-VALIDER.md`. Export web et parcours vérifiés dans Chromium sans erreur console.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/8
