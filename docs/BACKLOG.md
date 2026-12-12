@@ -12,6 +12,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A03 | Interface `Voice` (expo-speech en V1, enregistrements plus tard) + file d'attente sans chevauchement ; `docs/RECORDING-LIST.md` | A00 | REVIEW (PR #2) |
 | A04 | Base locale expo-sqlite versionnée : profils enfants, état `Learner` par enfant, leçons terminées, séries, objectifs, réglages ; tests | A00 | REVIEW |
 | A05 | Curriculum en données (`src/core/curriculum.ts`) : sections 1 à 9, unités, leçons, compétences visées, exercices ; sections 1–2 détaillées, 3–9 en squelette ; tout marqué `à valider` ; tests de cohérence | A00 | TODO |
+| A06 | Correctif : le nom français de `haa` dans `src/core/letters.ts` contient un « а » cyrillique (« Hа ») → « Ha » ; ajouter un test qui n'autorise que des lettres latines dans `nameFr` | A00 | TODO |
 
 ## Moteur de leçon
 
