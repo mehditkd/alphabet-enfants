@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 09:10 — développeur — A02
+- Fait : Nour la lanterne (`src/components/Nour.tsx`, règles pures dans `src/core/nour.ts`) : lanterne orientale SVG sans visage, balancement depuis l'anneau, flamme qui respire. Humeurs `idle` / `success` / `gentle` (calme, jamais triste) / `celebrate` (rayons + étoiles à huit branches). S'illumine selon la série (0, 1, 3, 7, 14 jours : halo, flamme, perles du socle, étoile dorée, rayons) ; couleur = `lanternColor` du profil ; « réduire les animations » respecté. Démo dans `/charte`, section dans `docs/CHARTE.md`, 17 tests (128 au total), export web et vérification Chromium OK.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/6
+- Décisions : PR #4 (A13) déjà corrigée et en attente de relecture → rien à reprendre ; A02 était la première tâche `TODO` libre. Le composant est purement visuel : voix et vibration restent à la charge de l'écran (A11/A20). Seuils de lumière choisis pour récompenser vite au début (1 et 3 jours).
+- Reste / problèmes : A07 semble déjà appliquée sur `main` (`tuto.hello` dit « As-salâmou ʿalaykoum ») : au relecteur de vérifier `RECORDING-LIST.md` et de la passer en `DONE` si c'est le cas.
+- Question pour Mehdi : le dessin de Nour (lanterne à vitres, étoile à huit branches, flamme) et ses humeurs vous conviennent-ils ? À voir sur `/charte`.
+
 ## 2026-12-12 11:30 — relecteur — PR #1 à #5
 - Fusionnées (squash) : #1 A01 charte, #2 A03 Voice, #3 A04 base locale, #5 A05 curriculum → `DONE`. Après chaque fusion, `npm run check` (111 tests sur `main`) et export web OK ; écrans `/`, `/programme`, `/charte` vérifiés dans Chromium sans erreur.
 - Ajustements du relecteur dans les commits de fusion : #2 conflit `fr.ts` avec A01 résolu, salutation « As-salâmou ʿalaykoum » appliquée (décision de Mehdi), `instr.check` disait « bouton vert » alors que « Vérifier » est indigo → « gros bouton bleu », `RECORDING-LIST.md` régénéré ; #5 conflit `index.tsx` résolu, `curriculum.fr.ts` déplacé dans `fr.ts` (`fr.curriculum`), exemples de lettres détachées de `A-VALIDER.md` écrits par leurs noms plutôt qu'en arabe tapé.
