@@ -19,16 +19,18 @@ import {
   touch,
 } from '../components';
 import { getLesson, getUnit } from '../core/curriculum';
-import { ensureActiveProfile, getDailyStatus, lessonStars, loadLearner, type DailyStatus, type Profile } from '../core/db/repo';
+import { ensureActiveProfile, getDailyStatus, getSettings, lessonStars, loadLearner, type DailyStatus, type Profile } from '../core/db/repo';
 import { getLetter } from '../core/letters';
 import { buildPath, greeting, isPlayable, type LessonRow, type PathView, type SectionRow, type UnitRow } from '../core/path';
+import { speechMultiplier } from '../core/parents';
 import { dayKey } from '../core/streak';
 import { fr } from '../i18n/fr';
 import { useDb } from '../storage/database';
-import { letterName, phrase, useSpeaking, voice } from '../voice';
+import { letterName, phrase, speechBackend, useSpeaking, voice } from '../voice';
 
 // The child's home screen (A10): the lesson path. No menu (SPEC §1): one thing to do — touch
-// the lesson that shines. Everything for adults is behind a long press at the very bottom.
+// the lesson that shines. Everything for adults is behind a long press at the very bottom,
+// then the parental gate (A30, src/app/parents/).
 
 const p = fr.path;
 const NODE = touch.big; // 80 dp: big enough for Petits
@@ -47,6 +49,8 @@ function usePathData() {
       (async () => {
         const now = Date.now();
         const profile = await ensureActiveProfile(db, p.defaultChildName, now);
+        // Voice speed chosen in the parent area (A30), applied to the synthetic voice.
+        speechBackend.rate = speechMultiplier((await getSettings(db)).voiceRate);
         const [learner, stars, daily] = await Promise.all([
           loadLearner(db, profile.id),
           lessonStars(db, profile.id),
@@ -175,7 +179,6 @@ export default function PathScreen() {
   const { width, height } = useWindowDimensions();
   const scrollRef = useRef<ScrollViewInstance>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [parentsOpen, setParentsOpen] = useState(false);
   const scrolledFor = useRef<string | undefined>(undefined);
   const swing = Math.min(SWING, (Math.min(width, 640) - NODE) / 2 - 70);
 
@@ -243,6 +246,8 @@ export default function PathScreen() {
     <View style={[styles.root, { paddingTop: insets.top }]}>
       <TopBar data={data} speaking={speaking} onSpeaker={sayGreeting} />
       <ScrollView
+        // A new child (switched in the parent area, A30) gets a fresh path, scrolled to their lesson.
+        key={data.profile.id}
         ref={scrollRef}
         accessibilityLabel={p.a11yTitle}
         contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.xxl }]}
@@ -264,8 +269,10 @@ export default function PathScreen() {
                 isCurrent
                   ? (e) => {
                       currentY.current = e.nativeEvent.layout.y;
-                      if (scrolledFor.current !== row.lessonId) {
-                        scrolledFor.current = row.lessonId;
+                      // Per child too: after a parent switches child (A30), scroll to that child's lesson.
+                      const key = `${data.profile.id}:${row.lessonId}`;
+                      if (scrolledFor.current !== key) {
+                        scrolledFor.current = key;
                         requestAnimationFrame(() => scrollToCurrent(false));
                       }
                     }
@@ -310,19 +317,16 @@ export default function PathScreen() {
             accessibilityHint={p.parentsHint}
             delayLongPress={1200}
             onPress={() => voice.say(phrase('path.parents'))}
-            onLongPress={() => setParentsOpen((o) => !o)}
+            onLongPress={() => {
+              voice.stop();
+              router.push('/parents');
+            }}
             style={styles.parentsPill}
           >
             <AppText variant="caption" color={colors.inkSoft}>
               {p.parents}
             </AppText>
           </Pressable>
-          {parentsOpen && (
-            <View style={styles.parentLinks}>
-              <BigButton label={fr.curriculum.review.link} variant="secondary" onPress={() => router.push('/programme')} />
-              <BigButton label={fr.home.charter} variant="secondary" onPress={() => router.push('/charte')} />
-            </View>
-          )}
         </View>
       </ScrollView>
     </View>
@@ -393,5 +397,4 @@ const styles = StyleSheet.create({
     minHeight: 44, justifyContent: 'center', paddingHorizontal: space.l, borderRadius: radius.round,
     borderWidth: 1, borderColor: colors.border,
   },
-  parentLinks: { alignSelf: 'stretch', gap: space.m },
 });

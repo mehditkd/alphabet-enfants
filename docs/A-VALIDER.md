@@ -52,3 +52,15 @@ Où regarder : sur le chemin, toucher la leçon qui brille puis « Commencer ».
 - [ ] **Relances** : si l'enfant ne fait rien pendant 12 secondes, Nour répète la consigne ; après une réponse, au bout de 9 secondes elle rappelle « Appuie sur le bouton pour continuer ».
 - [ ] **Nouvelles phrases** (`docs/RECORDING-LIST.md`) : « Voici les formes de la lettre… », « Cette forme, c'est quelle lettre ? Touche-la. », « On revoit celles d'avant. Tu vas y arriver ! », « Tu veux t'arrêter ? Tu pourras continuer plus tard. », « Trois étoiles, c'est parfait ! ».
 - [ ] **Tracé et assemblage** pas encore dans les leçons (ils arrivent avec A14 et A40) : les leçons sont donc un peu plus courtes pour l'instant.
+
+## L'espace parents (A30)
+
+Où regarder : en bas du chemin, appui long (1 s) sur « Parents ».
+
+- [ ] **Porte parentale** : une multiplication écrite en lettres (« Combien font sept fois huit ? », facteurs 3 à 9), réponse en chiffres sur un pavé. Mauvaise réponse → nouvelle question ; 3 erreurs de suite → pavé bloqué 30 s. Une fois ouverte, la porte reste ouverte 5 minutes (le temps de passer d'un écran parent à l'autre). Assez difficile pour un enfant de 8–10 ans qui connaît ses tables ?
+- [ ] **Qui joue** : le parent choisit l'enfant qui joue (« Faire jouer ») ; un nouveau profil devient l'enfant qui joue. L'enfant ne change jamais de profil lui-même (pas de menu pour lui).
+- [ ] **Niveaux** décrits aux parents : « Petits · 4 à 6 ans — 2 à 3 choix, tout à l'oral, un seul toucher pour répondre » ; « Grands · 6 à 10 ans — 3 à 4 choix, consignes écrites, bouton Vérifier ».
+- [ ] **Pause de la série** : aujourd'hui et demain seulement, depuis la fiche de l'enfant (« Un jour de pause ne casse pas la série »). Faut-il pouvoir choisir plusieurs jours (vacances) ?
+- [ ] **Rappel quotidien** (notification locale, pour le parent) : « Alif — C'est un bon moment pour une petite leçon avec Yasmine et Nour. » Heure réglable par pas de 15 min (18 h par défaut), sans son. D'accord avec le texte ?
+- [ ] **Vitesse de la voix** : Lente / Normale / Rapide, appliquée à la voix de synthèse seulement (les enregistrements de Mehdi gardent leur vitesse).
+- [ ] **Supprimer un profil** : définitif, après confirmation ; impossible de supprimer le dernier enfant.
