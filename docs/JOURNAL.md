@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 19:15 — Mehdi (via Claude) — retours après son premier test de l'aperçu
+- **Trop de voix** : la voix qui commente tout le dérange, et la synthèse sonne trop robotique. Faire comme Duolingo : la voix dit **seulement le contenu arabe** (lettre, syllabe, mot) ; les consignes sont visuelles (icône, main animée) avec un bouton haut-parleur pour les réécouter. Pour les Petits, une consigne orale **courte et seulement la première fois** qu'un type d'exercice apparaît. Plus de « Bravo / Super » parlés à chaque réponse.
+- **Retour des réponses** : remplacer la voix par un **son court** pour une bonne réponse et un autre pour une erreur, avec l'animation de Nour et une vibration légère. Le type de son est en attente du choix de Mehdi (contrainte du manhaj : pas de musique ni de cloche).
+- **Voix plus agréable** : choisir la meilleure voix disponible sur l'appareil (voix « améliorée »), débit plus lent ; à terme remplacée par les enregistrements de Mehdi (`docs/RECORDING-LIST.md`), lus avec expo-audio **même en mode silencieux** ; la synthèse ne sert que si un fichier manque.
+- Tâche A08 ajoutée au backlog, prioritaire.
+
 ## 2026-12-12 15:20 — développeur — A11
 - Fait : moteur de leçon. Logique pure `src/core/lesson.ts` (exercices planifiés, Vérifier/Continuer, `mastery` mis à jour avec les confusions, erreurs reposées en fin de leçon au plus 2 fois, progression, étoiles sur le premier essai, phrases de Nour) + 21 tests (284 au total). Écran `src/app/lecon/[id].tsx` (remplace le provisoire d'A10) et composants `src/components/lesson/` : consigne dite et rejouable, cartes, bandeau menthe/abricot avec la bonne lettre nommée, Nour qui réagit, vibration selon le réglage, « On s'arrête ? » avant de quitter, écran de fin avec étoiles. Maîtrise sauvegardée après chaque réponse, `recordLesson` à la fin : le chemin avance au retour. 5 phrases ajoutées, `RECORDING-LIST.md` régénéré, section A11 dans `A-VALIDER.md`. Parcours complet vérifié dans Chromium sans erreur console.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/9 (base `task/A10-path-screen` : fusionner #8 d'abord, puis passer la base de #9 sur `main`)

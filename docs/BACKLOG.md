@@ -14,6 +14,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A05 | Curriculum en données (`src/core/curriculum.ts`) : sections 1 à 9, unités, leçons, compétences visées, exercices ; sections 1–2 détaillées, 3–9 en squelette ; tout marqué `à valider` ; tests de cohérence | A00 | DONE |
 | A06 | Correctif : le nom français de `haa` dans `src/core/letters.ts` contient un « а » cyrillique (« Hа ») → « Ha » ; ajouter un test qui n'autorise que des lettres latines dans `nameFr` | A00 | DONE (PR #7) |
 | A07 | Correctif (décision de Mehdi du 2026-12-12) : Nour salue par « As-salâmou ʿalaykoum » au lieu de « Bonjour » dans `src/i18n/fr.ts` (`tuto.hello`), puis régénérer `docs/RECORDING-LIST.md` (`UPDATE_RECORDINGS=1 npx vitest run tests/voice.test.ts`) | A03 | DONE (appliquée à la fusion de la PR #2) |
+| A08 | **Prioritaire — retours de Mehdi** (voir journal 19:15) : voix réduite au contenu arabe ; consignes visuelles + consigne orale courte la 1re fois seulement (Petits) ; plus de félicitations parlées ; sons courts bonne/mauvaise réponse (fichiers dans `assets/sounds/`, type choisi par Mehdi, sans musique ni cloche) + Nour + vibration ; meilleure voix disponible ; lecteur de fichiers audio (expo-audio, mode silencieux) prioritaire sur la synthèse | A00 | TODO |
 
 ## Moteur de leçon
 
