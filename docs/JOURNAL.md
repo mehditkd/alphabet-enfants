@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 15:30 — relecteur — PR #4, #6, #7
+- Fusionnées (squash), de la plus ancienne à la plus récente : #4 A13 modèles de tracé (corrections faites : DATA-SOURCES, test d'empreinte, cache), #6 A02 Nour la lanterne, #7 A06 noms de lettres → `DONE`. Avant chaque fusion, `main` fusionné dans la branche, `npm ci`, `npm run check` et export web OK ; sur `main` final : 246 tests, export web OK, `/`, `/charte`, `/programme` vérifiés dans Chromium sans erreur. Aucun fichier protégé touché, aucun texte coranique, Nour sans visage, aucun son.
+- Ajustements du relecteur : #4 points de contrôle des tracés ajoutés dans `docs/A-VALIDER.md` ; #7 conflit `A-VALIDER.md` résolu (sections A13 et A06 gardées) et `docs/strokes-isolated.png` régénérée avec les nouveaux noms (Ḥa / Ha).
+- Refusées : aucune.
+- Reste / problèmes : suivis non bloquants d'A02 pour A11/A20 — sur `/charte`, boutons − / + qui débordent de la carte à 420 px ; `spin` animé en `idle` même sans rayons ; `MOOD_MOTION.hops` inutilisé. Tolérance de `scoreTrace()` à régler en A14. Le proxy refuse toujours la suppression des branches fusionnées (`task/A13-…`, `task/A02-…`, `task/A06-…`). A10, A11 et A13b sont maintenant débloquées.
+- Question pour Mehdi : supprimer les branches fusionnées sur GitHub ; regarder Nour sur `/charte` ; cocher dans `docs/A-VALIDER.md` les tracés (A13) et l'écriture Ḥa / Ha (A06).
+
 ## 2026-12-12 10:55 — développeur — A06
 - Fait : nom de ه (`haa`) « Hа » (а cyrillique) → « Ha » ; ح (`ha`), qui s'appelait aussi « Ha », devient « Ḥa » pour que l'enfant ne voie jamais deux lettres du même nom. Test : `nameFr` uniquement en lettres latines (+ ʿ), NFC, 28 noms distincts. `docs/CURRICULUM.md` régénéré, point ajouté dans `docs/A-VALIDER.md`. 112 tests, export web et accueil vérifié dans Chromium.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/7
