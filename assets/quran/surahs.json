@@ -1,0 +1,914 @@
+[
+ {
+  "number": 1,
+  "nameAr": "الفَاتِحة",
+  "nameEn": "Al-Fātiḥah",
+  "ayahCount": 7,
+  "startPage": 1,
+  "firstVerseId": 1
+ },
+ {
+  "number": 2,
+  "nameAr": "البَقَرَة",
+  "nameEn": "Al-Baqarah",
+  "ayahCount": 286,
+  "startPage": 2,
+  "firstVerseId": 8
+ },
+ {
+  "number": 3,
+  "nameAr": "آل عِمران",
+  "nameEn": "Āl-‘Imrān",
+  "ayahCount": 200,
+  "startPage": 50,
+  "firstVerseId": 294
+ },
+ {
+  "number": 4,
+  "nameAr": "النِّسَاء",
+  "nameEn": "An-Nisā’",
+  "ayahCount": 176,
+  "startPage": 77,
+  "firstVerseId": 494
+ },
+ {
+  "number": 5,
+  "nameAr": "المَائدة",
+  "nameEn": "Al-Mā’idah",
+  "ayahCount": 120,
+  "startPage": 106,
+  "firstVerseId": 670
+ },
+ {
+  "number": 6,
+  "nameAr": "الأنعَام",
+  "nameEn": "Al-An‘ām",
+  "ayahCount": 165,
+  "startPage": 128,
+  "firstVerseId": 790
+ },
+ {
+  "number": 7,
+  "nameAr": "الأعرَاف",
+  "nameEn": "Al-A‘rāf",
+  "ayahCount": 206,
+  "startPage": 151,
+  "firstVerseId": 955
+ },
+ {
+  "number": 8,
+  "nameAr": "الأنفَال",
+  "nameEn": "Al-Anfāl",
+  "ayahCount": 75,
+  "startPage": 177,
+  "firstVerseId": 1161
+ },
+ {
+  "number": 9,
+  "nameAr": "التوبَة",
+  "nameEn": "At-Taubah",
+  "ayahCount": 129,
+  "startPage": 187,
+  "firstVerseId": 1236
+ },
+ {
+  "number": 10,
+  "nameAr": "يُونس",
+  "nameEn": "Yūnus",
+  "ayahCount": 109,
+  "startPage": 208,
+  "firstVerseId": 1365
+ },
+ {
+  "number": 11,
+  "nameAr": "هُود",
+  "nameEn": "Hūd",
+  "ayahCount": 123,
+  "startPage": 221,
+  "firstVerseId": 1474
+ },
+ {
+  "number": 12,
+  "nameAr": "يُوسُف",
+  "nameEn": "Yūsuf",
+  "ayahCount": 111,
+  "startPage": 235,
+  "firstVerseId": 1597
+ },
+ {
+  "number": 13,
+  "nameAr": "الرَّعد",
+  "nameEn": "Ar-Ra‘d",
+  "ayahCount": 43,
+  "startPage": 249,
+  "firstVerseId": 1708
+ },
+ {
+  "number": 14,
+  "nameAr": "إبراهِيم",
+  "nameEn": "Ibrāhīm",
+  "ayahCount": 52,
+  "startPage": 255,
+  "firstVerseId": 1751
+ },
+ {
+  "number": 15,
+  "nameAr": "الحِجر",
+  "nameEn": "Al-Ḥijr",
+  "ayahCount": 99,
+  "startPage": 262,
+  "firstVerseId": 1803
+ },
+ {
+  "number": 16,
+  "nameAr": "النَّحل",
+  "nameEn": "An-Naḥl",
+  "ayahCount": 128,
+  "startPage": 267,
+  "firstVerseId": 1902
+ },
+ {
+  "number": 17,
+  "nameAr": "الإسرَاء",
+  "nameEn": "Al-Isrā’",
+  "ayahCount": 111,
+  "startPage": 282,
+  "firstVerseId": 2030
+ },
+ {
+  "number": 18,
+  "nameAr": "الكَهف",
+  "nameEn": "Al-Kahf",
+  "ayahCount": 110,
+  "startPage": 293,
+  "firstVerseId": 2141
+ },
+ {
+  "number": 19,
+  "nameAr": "مَريَم",
+  "nameEn": "Maryam",
+  "ayahCount": 98,
+  "startPage": 305,
+  "firstVerseId": 2251
+ },
+ {
+  "number": 20,
+  "nameAr": "طه",
+  "nameEn": "Ṭā-Hā",
+  "ayahCount": 135,
+  "startPage": 312,
+  "firstVerseId": 2349
+ },
+ {
+  "number": 21,
+  "nameAr": "الأنبيَاء",
+  "nameEn": "Al-Anbiyā’",
+  "ayahCount": 112,
+  "startPage": 322,
+  "firstVerseId": 2484
+ },
+ {
+  "number": 22,
+  "nameAr": "الحج",
+  "nameEn": "Al-Ḥajj",
+  "ayahCount": 78,
+  "startPage": 332,
+  "firstVerseId": 2596
+ },
+ {
+  "number": 23,
+  "nameAr": "المؤمنُون",
+  "nameEn": "Al-Mu’minūn",
+  "ayahCount": 118,
+  "startPage": 342,
+  "firstVerseId": 2674
+ },
+ {
+  "number": 24,
+  "nameAr": "النور",
+  "nameEn": "An-Nūr",
+  "ayahCount": 64,
+  "startPage": 350,
+  "firstVerseId": 2792
+ },
+ {
+  "number": 25,
+  "nameAr": "الفُرقَان",
+  "nameEn": "Al-Furqān",
+  "ayahCount": 77,
+  "startPage": 359,
+  "firstVerseId": 2856
+ },
+ {
+  "number": 26,
+  "nameAr": "الشعراء",
+  "nameEn": "Ash-Shu‘arā’",
+  "ayahCount": 227,
+  "startPage": 367,
+  "firstVerseId": 2933
+ },
+ {
+  "number": 27,
+  "nameAr": "النَّمل",
+  "nameEn": "An-Naml",
+  "ayahCount": 93,
+  "startPage": 377,
+  "firstVerseId": 3160
+ },
+ {
+  "number": 28,
+  "nameAr": "القَصَص",
+  "nameEn": "Al-Qaṣaṣ",
+  "ayahCount": 88,
+  "startPage": 385,
+  "firstVerseId": 3253
+ },
+ {
+  "number": 29,
+  "nameAr": "العَنكبُوت",
+  "nameEn": "Al-‘Ankabūt",
+  "ayahCount": 69,
+  "startPage": 396,
+  "firstVerseId": 3341
+ },
+ {
+  "number": 30,
+  "nameAr": "الرُّوم",
+  "nameEn": "Ar-Rūm",
+  "ayahCount": 60,
+  "startPage": 404,
+  "firstVerseId": 3410
+ },
+ {
+  "number": 31,
+  "nameAr": "لُقمَان",
+  "nameEn": "Luqmān",
+  "ayahCount": 34,
+  "startPage": 411,
+  "firstVerseId": 3470
+ },
+ {
+  "number": 32,
+  "nameAr": "السَّجدة",
+  "nameEn": "As-Sajdah",
+  "ayahCount": 30,
+  "startPage": 415,
+  "firstVerseId": 3504
+ },
+ {
+  "number": 33,
+  "nameAr": "الأحزَاب",
+  "nameEn": "Al-Aḥzāb",
+  "ayahCount": 73,
+  "startPage": 418,
+  "firstVerseId": 3534
+ },
+ {
+  "number": 34,
+  "nameAr": "سَبإ",
+  "nameEn": "Saba’",
+  "ayahCount": 54,
+  "startPage": 428,
+  "firstVerseId": 3607
+ },
+ {
+  "number": 35,
+  "nameAr": "فَاطِر",
+  "nameEn": "Fāṭir",
+  "ayahCount": 45,
+  "startPage": 434,
+  "firstVerseId": 3661
+ },
+ {
+  "number": 36,
+  "nameAr": "يسٓ",
+  "nameEn": "Yā-Sīn",
+  "ayahCount": 83,
+  "startPage": 440,
+  "firstVerseId": 3706
+ },
+ {
+  "number": 37,
+  "nameAr": "الصَّافَات",
+  "nameEn": "Aṣ-Ṣāffāt",
+  "ayahCount": 182,
+  "startPage": 446,
+  "firstVerseId": 3789
+ },
+ {
+  "number": 38,
+  "nameAr": "صٓ",
+  "nameEn": "Ṣād",
+  "ayahCount": 88,
+  "startPage": 453,
+  "firstVerseId": 3971
+ },
+ {
+  "number": 39,
+  "nameAr": "الزُّمَر",
+  "nameEn": "Az-Zumar",
+  "ayahCount": 75,
+  "startPage": 458,
+  "firstVerseId": 4059
+ },
+ {
+  "number": 40,
+  "nameAr": "غَافِر",
+  "nameEn": "Ghāfir",
+  "ayahCount": 85,
+  "startPage": 467,
+  "firstVerseId": 4134
+ },
+ {
+  "number": 41,
+  "nameAr": "فُصِّلَت",
+  "nameEn": "Fuṣṣilat",
+  "ayahCount": 54,
+  "startPage": 477,
+  "firstVerseId": 4219
+ },
+ {
+  "number": 42,
+  "nameAr": "الشُّوري",
+  "nameEn": "Ash-Shūra",
+  "ayahCount": 53,
+  "startPage": 483,
+  "firstVerseId": 4273
+ },
+ {
+  "number": 43,
+  "nameAr": "الزُّخرُف",
+  "nameEn": "Az-Zukhruf",
+  "ayahCount": 89,
+  "startPage": 489,
+  "firstVerseId": 4326
+ },
+ {
+  "number": 44,
+  "nameAr": "الدُّخان",
+  "nameEn": "Ad-Dukhān",
+  "ayahCount": 59,
+  "startPage": 496,
+  "firstVerseId": 4415
+ },
+ {
+  "number": 45,
+  "nameAr": "الجاثِية",
+  "nameEn": "Al-Jāthiyah",
+  "ayahCount": 37,
+  "startPage": 499,
+  "firstVerseId": 4474
+ },
+ {
+  "number": 46,
+  "nameAr": "الأحقَاف",
+  "nameEn": "Al-Aḥqāf",
+  "ayahCount": 35,
+  "startPage": 502,
+  "firstVerseId": 4511
+ },
+ {
+  "number": 47,
+  "nameAr": "مُحمد",
+  "nameEn": "Muḥammad",
+  "ayahCount": 38,
+  "startPage": 507,
+  "firstVerseId": 4546
+ },
+ {
+  "number": 48,
+  "nameAr": "الفَتح",
+  "nameEn": "Al-Fatḥ",
+  "ayahCount": 29,
+  "startPage": 511,
+  "firstVerseId": 4584
+ },
+ {
+  "number": 49,
+  "nameAr": "الحُجُرَات",
+  "nameEn": "Al-Ḥujurāt",
+  "ayahCount": 18,
+  "startPage": 515,
+  "firstVerseId": 4613
+ },
+ {
+  "number": 50,
+  "nameAr": "قٓ",
+  "nameEn": "Qāf",
+  "ayahCount": 45,
+  "startPage": 518,
+  "firstVerseId": 4631
+ },
+ {
+  "number": 51,
+  "nameAr": "الذَّاريَات",
+  "nameEn": "Adh-Dhāriyāt",
+  "ayahCount": 60,
+  "startPage": 520,
+  "firstVerseId": 4676
+ },
+ {
+  "number": 52,
+  "nameAr": "الطُّور",
+  "nameEn": "Aṭ-Ṭūr",
+  "ayahCount": 49,
+  "startPage": 523,
+  "firstVerseId": 4736
+ },
+ {
+  "number": 53,
+  "nameAr": "النَّجم",
+  "nameEn": "An-Najm",
+  "ayahCount": 62,
+  "startPage": 526,
+  "firstVerseId": 4785
+ },
+ {
+  "number": 54,
+  "nameAr": "القَمَر",
+  "nameEn": "Al-Qamar",
+  "ayahCount": 55,
+  "startPage": 528,
+  "firstVerseId": 4847
+ },
+ {
+  "number": 55,
+  "nameAr": "الرَّحمٰن",
+  "nameEn": "Ar-Raḥmān",
+  "ayahCount": 78,
+  "startPage": 531,
+  "firstVerseId": 4902
+ },
+ {
+  "number": 56,
+  "nameAr": "الوَاقِعة",
+  "nameEn": "Al-Wāqi‘ah",
+  "ayahCount": 96,
+  "startPage": 534,
+  "firstVerseId": 4980
+ },
+ {
+  "number": 57,
+  "nameAr": "الحدِيد",
+  "nameEn": "Al-Ḥadīd",
+  "ayahCount": 29,
+  "startPage": 537,
+  "firstVerseId": 5076
+ },
+ {
+  "number": 58,
+  "nameAr": "المُجَادلة",
+  "nameEn": "Al-Mujādilah",
+  "ayahCount": 22,
+  "startPage": 542,
+  "firstVerseId": 5105
+ },
+ {
+  "number": 59,
+  "nameAr": "الحَشر",
+  "nameEn": "Al-Ḥashr",
+  "ayahCount": 24,
+  "startPage": 545,
+  "firstVerseId": 5127
+ },
+ {
+  "number": 60,
+  "nameAr": "المُمتَحنَة",
+  "nameEn": "Al-Mumtaḥanah",
+  "ayahCount": 13,
+  "startPage": 549,
+  "firstVerseId": 5151
+ },
+ {
+  "number": 61,
+  "nameAr": "الصَّف",
+  "nameEn": "Aṣ-Ṣaff",
+  "ayahCount": 14,
+  "startPage": 551,
+  "firstVerseId": 5164
+ },
+ {
+  "number": 62,
+  "nameAr": "الجُمعَة",
+  "nameEn": "Al-Jumu‘ah",
+  "ayahCount": 11,
+  "startPage": 553,
+  "firstVerseId": 5178
+ },
+ {
+  "number": 63,
+  "nameAr": "المُنَافِقُونَ",
+  "nameEn": "Al-Munāfiqūn",
+  "ayahCount": 11,
+  "startPage": 554,
+  "firstVerseId": 5189
+ },
+ {
+  "number": 64,
+  "nameAr": "التغَابُن",
+  "nameEn": "At-Taghābun",
+  "ayahCount": 18,
+  "startPage": 556,
+  "firstVerseId": 5200
+ },
+ {
+  "number": 65,
+  "nameAr": "الطَّلَاق",
+  "nameEn": "Aṭ-Ṭalāq",
+  "ayahCount": 12,
+  "startPage": 558,
+  "firstVerseId": 5218
+ },
+ {
+  "number": 66,
+  "nameAr": "التَّحرِيم",
+  "nameEn": "At-Taḥrīm",
+  "ayahCount": 12,
+  "startPage": 560,
+  "firstVerseId": 5230
+ },
+ {
+  "number": 67,
+  "nameAr": "المُلك",
+  "nameEn": "Al-Mulk",
+  "ayahCount": 30,
+  "startPage": 562,
+  "firstVerseId": 5242
+ },
+ {
+  "number": 68,
+  "nameAr": "القَلَم",
+  "nameEn": "Al-Qalam",
+  "ayahCount": 52,
+  "startPage": 564,
+  "firstVerseId": 5272
+ },
+ {
+  "number": 69,
+  "nameAr": "الحَاقة",
+  "nameEn": "Al-Ḥāqqah",
+  "ayahCount": 52,
+  "startPage": 566,
+  "firstVerseId": 5324
+ },
+ {
+  "number": 70,
+  "nameAr": "المَعَارج",
+  "nameEn": "Al-Ma‘ārij",
+  "ayahCount": 44,
+  "startPage": 568,
+  "firstVerseId": 5376
+ },
+ {
+  "number": 71,
+  "nameAr": "نُوح",
+  "nameEn": "Nūḥ",
+  "ayahCount": 28,
+  "startPage": 570,
+  "firstVerseId": 5420
+ },
+ {
+  "number": 72,
+  "nameAr": "الجِن",
+  "nameEn": "Al-Jinn",
+  "ayahCount": 28,
+  "startPage": 572,
+  "firstVerseId": 5448
+ },
+ {
+  "number": 73,
+  "nameAr": "المُزمل",
+  "nameEn": "Al-Muzzammil",
+  "ayahCount": 20,
+  "startPage": 574,
+  "firstVerseId": 5476
+ },
+ {
+  "number": 74,
+  "nameAr": "المُدثر",
+  "nameEn": "Al-Muddaththir",
+  "ayahCount": 56,
+  "startPage": 575,
+  "firstVerseId": 5496
+ },
+ {
+  "number": 75,
+  "nameAr": "القِيَامة",
+  "nameEn": "Al-Qiyāmah",
+  "ayahCount": 40,
+  "startPage": 577,
+  "firstVerseId": 5552
+ },
+ {
+  "number": 76,
+  "nameAr": "الإنسَان",
+  "nameEn": "Al-Insān",
+  "ayahCount": 31,
+  "startPage": 578,
+  "firstVerseId": 5592
+ },
+ {
+  "number": 77,
+  "nameAr": "المُرسَلات",
+  "nameEn": "Al-Mursalāt",
+  "ayahCount": 50,
+  "startPage": 580,
+  "firstVerseId": 5623
+ },
+ {
+  "number": 78,
+  "nameAr": "النَّبَإ",
+  "nameEn": "An-Naba’",
+  "ayahCount": 40,
+  "startPage": 582,
+  "firstVerseId": 5673
+ },
+ {
+  "number": 79,
+  "nameAr": "النَّازعَات",
+  "nameEn": "An-Nāzi‘āt",
+  "ayahCount": 46,
+  "startPage": 583,
+  "firstVerseId": 5713
+ },
+ {
+  "number": 80,
+  "nameAr": "عَبَسَ",
+  "nameEn": "‘Abasa",
+  "ayahCount": 42,
+  "startPage": 585,
+  "firstVerseId": 5759
+ },
+ {
+  "number": 81,
+  "nameAr": "التَّكوير",
+  "nameEn": "At-Takwīr",
+  "ayahCount": 29,
+  "startPage": 586,
+  "firstVerseId": 5801
+ },
+ {
+  "number": 82,
+  "nameAr": "الانفِطَار",
+  "nameEn": "Al-Infiṭār",
+  "ayahCount": 19,
+  "startPage": 587,
+  "firstVerseId": 5830
+ },
+ {
+  "number": 83,
+  "nameAr": "المُطَففين",
+  "nameEn": "Al-Muṭaffifīn",
+  "ayahCount": 36,
+  "startPage": 587,
+  "firstVerseId": 5849
+ },
+ {
+  "number": 84,
+  "nameAr": "الانشِقَاق",
+  "nameEn": "Al-Inshiqāq",
+  "ayahCount": 25,
+  "startPage": 589,
+  "firstVerseId": 5885
+ },
+ {
+  "number": 85,
+  "nameAr": "البُرُوج",
+  "nameEn": "Al-Burūj",
+  "ayahCount": 22,
+  "startPage": 590,
+  "firstVerseId": 5910
+ },
+ {
+  "number": 86,
+  "nameAr": "الطَّارق",
+  "nameEn": "Aṭ-Ṭāriq",
+  "ayahCount": 17,
+  "startPage": 591,
+  "firstVerseId": 5932
+ },
+ {
+  "number": 87,
+  "nameAr": "الأعلى",
+  "nameEn": "Al-A‘lā",
+  "ayahCount": 19,
+  "startPage": 591,
+  "firstVerseId": 5949
+ },
+ {
+  "number": 88,
+  "nameAr": "الغَاشِية",
+  "nameEn": "Al-Ghāshiyah",
+  "ayahCount": 26,
+  "startPage": 592,
+  "firstVerseId": 5968
+ },
+ {
+  "number": 89,
+  "nameAr": "الفَجر",
+  "nameEn": "Al-Fajr",
+  "ayahCount": 30,
+  "startPage": 593,
+  "firstVerseId": 5994
+ },
+ {
+  "number": 90,
+  "nameAr": "البَلَد",
+  "nameEn": "Al-Balad",
+  "ayahCount": 20,
+  "startPage": 594,
+  "firstVerseId": 6024
+ },
+ {
+  "number": 91,
+  "nameAr": "الشَّمس",
+  "nameEn": "Ash-Shams",
+  "ayahCount": 15,
+  "startPage": 595,
+  "firstVerseId": 6044
+ },
+ {
+  "number": 92,
+  "nameAr": "اللَّيل",
+  "nameEn": "Al-Lail",
+  "ayahCount": 21,
+  "startPage": 595,
+  "firstVerseId": 6059
+ },
+ {
+  "number": 93,
+  "nameAr": "الضُّحى",
+  "nameEn": "Aḍ-Ḍuḥā",
+  "ayahCount": 11,
+  "startPage": 596,
+  "firstVerseId": 6080
+ },
+ {
+  "number": 94,
+  "nameAr": "الشَّرح",
+  "nameEn": "Ash-Sharḥ",
+  "ayahCount": 8,
+  "startPage": 596,
+  "firstVerseId": 6091
+ },
+ {
+  "number": 95,
+  "nameAr": "التِّين",
+  "nameEn": "At-Tīn",
+  "ayahCount": 8,
+  "startPage": 597,
+  "firstVerseId": 6099
+ },
+ {
+  "number": 96,
+  "nameAr": "العَلَق",
+  "nameEn": "Al-‘Alaq",
+  "ayahCount": 19,
+  "startPage": 597,
+  "firstVerseId": 6107
+ },
+ {
+  "number": 97,
+  "nameAr": "القَدر",
+  "nameEn": "Al-Qadr",
+  "ayahCount": 5,
+  "startPage": 598,
+  "firstVerseId": 6126
+ },
+ {
+  "number": 98,
+  "nameAr": "البَينَة",
+  "nameEn": "Al-Bayyinah",
+  "ayahCount": 8,
+  "startPage": 598,
+  "firstVerseId": 6131
+ },
+ {
+  "number": 99,
+  "nameAr": "الزَّلزَلة",
+  "nameEn": "Az-Zalzalah",
+  "ayahCount": 8,
+  "startPage": 599,
+  "firstVerseId": 6139
+ },
+ {
+  "number": 100,
+  "nameAr": "العَاديَات",
+  "nameEn": "Al-‘Ādiyāt",
+  "ayahCount": 11,
+  "startPage": 599,
+  "firstVerseId": 6147
+ },
+ {
+  "number": 101,
+  "nameAr": "القَارعَة",
+  "nameEn": "Al-Qāri‘ah",
+  "ayahCount": 11,
+  "startPage": 600,
+  "firstVerseId": 6158
+ },
+ {
+  "number": 102,
+  "nameAr": "التَّكاثُر",
+  "nameEn": "At-Takāthur",
+  "ayahCount": 8,
+  "startPage": 600,
+  "firstVerseId": 6169
+ },
+ {
+  "number": 103,
+  "nameAr": "العَصر",
+  "nameEn": "Al-‘Aṣr",
+  "ayahCount": 3,
+  "startPage": 601,
+  "firstVerseId": 6177
+ },
+ {
+  "number": 104,
+  "nameAr": "الهُمَزة",
+  "nameEn": "Al-Humazah",
+  "ayahCount": 9,
+  "startPage": 601,
+  "firstVerseId": 6180
+ },
+ {
+  "number": 105,
+  "nameAr": "الفِيل",
+  "nameEn": "Al-Fīl",
+  "ayahCount": 5,
+  "startPage": 601,
+  "firstVerseId": 6189
+ },
+ {
+  "number": 106,
+  "nameAr": "قُرَيش",
+  "nameEn": "Quraish",
+  "ayahCount": 4,
+  "startPage": 602,
+  "firstVerseId": 6194
+ },
+ {
+  "number": 107,
+  "nameAr": "المَاعُون",
+  "nameEn": "Al-Mā‘ūn",
+  "ayahCount": 7,
+  "startPage": 602,
+  "firstVerseId": 6198
+ },
+ {
+  "number": 108,
+  "nameAr": "الكَوثر",
+  "nameEn": "Al-Kauthar",
+  "ayahCount": 3,
+  "startPage": 602,
+  "firstVerseId": 6205
+ },
+ {
+  "number": 109,
+  "nameAr": "الكافِرون",
+  "nameEn": "Al-Kāfirūn",
+  "ayahCount": 6,
+  "startPage": 603,
+  "firstVerseId": 6208
+ },
+ {
+  "number": 110,
+  "nameAr": "النَّصر",
+  "nameEn": "An-Naṣr",
+  "ayahCount": 3,
+  "startPage": 603,
+  "firstVerseId": 6214
+ },
+ {
+  "number": 111,
+  "nameAr": "المَسَد",
+  "nameEn": "Al-Masad",
+  "ayahCount": 5,
+  "startPage": 603,
+  "firstVerseId": 6217
+ },
+ {
+  "number": 112,
+  "nameAr": "الإخلَاص",
+  "nameEn": "Al-Ikhlāṣ",
+  "ayahCount": 4,
+  "startPage": 604,
+  "firstVerseId": 6222
+ },
+ {
+  "number": 113,
+  "nameAr": "الفَلَق",
+  "nameEn": "Al-Falaq",
+  "ayahCount": 5,
+  "startPage": 604,
+  "firstVerseId": 6226
+ },
+ {
+  "number": 114,
+  "nameAr": "النَّاس",
+  "nameEn": "An-Nās",
+  "ayahCount": 6,
+  "startPage": 604,
+  "firstVerseId": 6231
+ }
+]

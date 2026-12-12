@@ -1,0 +1,58 @@
+# Backlog V1
+
+Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DONE`. La passer en `DOING (agent, date)` dans un commit sur `main` avant de commencer. Une tâche = une branche `task/<id>-<slug>` = une pull request. Statuts : `TODO` · `DOING` · `REVIEW` · `DONE` · `BLOCKED`. Une tâche trop grosse se découpe ici en sous-tâches.
+
+## Socle
+
+| ID | Tâche | Dépend de | Statut |
+|---|---|---|---|
+| A00 | Projet Expo, 28 lettres (`letters.ts`), maîtrise adaptative (`mastery.ts`), reconnaissance du tracé (`trace.ts`), texte coranique officiel + test d'intégrité | — | DONE |
+| A01 | Charte visuelle : couleurs, typographies (latine enfantine + arabe très lisible type Naskh, licence libre), composants de base (gros bouton, carte-réponse, barre de progression, bouton haut-parleur), tout en `src/components/`, sans musique ni être vivant | A00 | TODO |
+| A02 | Nour la lanterne (SVG animé, sans visage) : états repos / réussite / erreur douce / célébration / s'illumine selon la série | A01 | TODO |
+| A03 | Interface `Voice` (expo-speech en V1, enregistrements plus tard) + file d'attente sans chevauchement ; `docs/RECORDING-LIST.md` | A00 | TODO |
+| A04 | Base locale expo-sqlite versionnée : profils enfants, état `Learner` par enfant, leçons terminées, séries, objectifs, réglages ; tests | A00 | TODO |
+| A05 | Curriculum en données (`src/core/curriculum.ts`) : sections 1 à 9, unités, leçons, compétences visées, exercices ; sections 1–2 détaillées, 3–9 en squelette ; tout marqué `à valider` ; tests de cohérence | A00 | TODO |
+
+## Moteur de leçon
+
+| ID | Tâche | Dépend de | Statut |
+|---|---|---|---|
+| A10 | Écran chemin (carte en zigzag, unités, verrous, prochaine leçon qui pulse) branché sur le curriculum et la maîtrise | A01, A04, A05 | TODO |
+| A11 | Moteur de leçon : enchaînement d'exercices, barre de progression, bouton Vérifier/Continuer, retour immédiat (voix, vibration, Nour), erreurs reposées en fin de leçon, enregistrement dans `mastery` | A02, A03, A04, A05 | TODO |
+| A12 | Exercices de reconnaissance : découvrir une lettre ; écouter et toucher ; trouver par les points ; associer les formes ; paire lettre/son | A11 | TODO |
+| A13 | Modèles de tracé (`assets/strokes/`) des 28 lettres en forme isolée : traits ordonnés et orientés, outil de visualisation pour les vérifier, tests ; puis les formes attachées (sous-tâches) | A00 | TODO |
+| A14 | Exercice de tracé au doigt (svg + gestes) branché sur `trace.ts` : guide en pointillés, flèche de départ animée, conseil précis, 3 essais puis démonstration | A11, A13 | TODO |
+| A15 | Leçon de révision du jour générée par `pickPractice` + entrelacement des confusions | A12 | TODO |
+| A16 | Première leçon = tutoriel avec main animée | A12 | TODO |
+
+## Motivation
+
+| ID | Tâche | Dépend de | Statut |
+|---|---|---|---|
+| A20 | Objectif du jour, série avec pause, écran de fin de leçon (étoiles, Nour, voix) | A11 | TODO |
+| A21 | Collection de motifs géométriques et lanternes, « maison des lettres » à décorer | A20 | TODO |
+| A22 | Célébrations de fin d'unité et de section | A20 | TODO |
+
+## Parents
+
+| ID | Tâche | Dépend de | Statut |
+|---|---|---|---|
+| A30 | Porte parentale + espace parent : profils, niveau Petits/Grands, objectif, rappel (notification locale) | A04 | TODO |
+| A31 | Progrès et rapport hebdomadaire (lettres maîtrisées, confusions, conseil) | A30, A15 | TODO |
+| A32 | Écran crédits et sources des données | A30 | TODO |
+
+## Lecture et Coran
+
+| ID | Tâche | Dépend de | Statut |
+|---|---|---|---|
+| A40 | Sections 2–8 : exercices de formes attachées, syllabes, voyelles, tanwin, madd, soukoun, chadda (sous-tâches par section) | A12, A05 | TODO |
+| A41 | Section 9 : lire Al-Fatiha et les courtes sourates depuis les données officielles, avec audio d'un récitateur verset par verset (source et licence documentées) | A40 | TODO |
+
+## Finitions
+
+| ID | Tâche | Dépend de | Statut |
+|---|---|---|---|
+| A50 | Icône, écran de démarrage, nom de l'app (3 propositions pour Mehdi) | A02 | TODO |
+| A51 | Accessibilité, performance, test de chaque écran « sans adulte » (checklist dans le journal) | A14, A20 | TODO |
+| A52 | Configuration EAS et conformité Kids/Familles (sans build payant sans accord de Mehdi) | A50 | TODO |
+| A53 | Recette complète V1 | toutes | TODO |

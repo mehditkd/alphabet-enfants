@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "alphabet-enfants",
+    "name": "Alif",
     "slug": "alphabet-enfants",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -20,6 +20,16 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-audio",
+      "expo-sqlite"
+    ],
+    "scheme": "alif",
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }
