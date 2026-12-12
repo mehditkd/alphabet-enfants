@@ -19,3 +19,11 @@ Copiées sans modification depuis les paquets npm `@expo-google-fonts/andika@0.4
   - `assets/fonts/NotoNaskhArabic_400Regular.ttf` SHA-256 `706b4580c025f6c75ec1c06013e17f00a23ec1780091b77a5a5b339469bda94d`
   - `assets/fonts/NotoNaskhArabic_700Bold.ttf` SHA-256 `35418f91100645a36e4d72d75866b61c5da14dc5ebbade64db434d2c9e76234c`
 - Empreintes vérifiées par `tests/theme.test.ts`.
+
+## Modèles de tracé (A13, 2026-12-12)
+- `assets/strokes/isolated.json` : traits des 28 lettres en forme isolée (ordre, sens, points), SHA-256 `9d8371e2350679777c22ca07ecc84a7325835a9c70b1f886ffa8ff0b30f0067e`.
+- Origine : coordonnées produites par l'équipe. Méthode : chaque lettre de Noto Naskh Arabic a été dessinée en image (Pillow), réduite à son squelette (scikit-image `skeletonize`) ; pour chaque trait, l'équipe a choisi à la main les points de passage, l'ordre et le sens d'écriture, puis le tracé suit le squelette entre ces points (plus court chemin) et est simplifié (Douglas-Peucker) ; les points sont les centres des points de la lettre. Résultat vérifié visuellement avec `scripts/preview-strokes.mjs`.
+- Licence : données propres au projet. Compatible avec l'OFL 1.1 de Noto Naskh Arabic : le fichier ne contient ni contours ni glyphes de la police, seulement une ligne médiane simplifiée (quelques dizaines de points par lettre) de la forme des lettres, qui n'est pas protégée en elle-même ; la police n'est ni modifiée ni redistribuée par ce fichier.
+- `docs/strokes-isolated.png` : capture générée par `scripts/preview-strokes.mjs` (modèles par-dessus le rendu de la police Noto Naskh Arabic, OFL 1.1, rendu d'image autorisé par la licence).
+- Statut : **à valider** (ordre et sens des traits) par Mehdi.
+- Empreinte vérifiée par `tests/strokes.test.ts`.
