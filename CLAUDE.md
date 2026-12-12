@@ -18,7 +18,7 @@ Lis dans cet ordre avant de faire quoi que ce soit :
 5. **Ne rien casser** : pas de suppression de fonctionnalité existante, pas de réécriture massive non demandée par la tâche.
 6. **Pas de dépense** : pas de build EAS, pas de service payant, pas de clé d'API, pas de publication sur les stores. Si une tâche l'exige → `BLOCKED` + question pour Mehdi dans le journal.
 7. **Dépendances** : `EXPO_OFFLINE=1 npx expo install <paquet>` (pas `npm install` pour les paquets Expo/React Native). Préférer les modules inclus dans Expo Go.
-8. Interface en **français**, via les fichiers de traduction (après T01). Code, noms et commentaires en anglais.
+8. Interface en **français**, tous les textes et consignes regroupés dans `src/i18n/fr.ts` (pour pouvoir ajouter d'autres langues plus tard). Code, noms et commentaires en anglais.
 9. En cas de doute sur une question religieuse ou de contenu : ne pas trancher, noter la question pour Mehdi dans le journal.
 10. **Manhaj salafi** : aucune musique, aucun son décoratif, aucune image d'être vivant ni visage (même sur un objet). Mascotte : Nour, une lanterne sans visage.
 11. **Enfants** : aucune publicité, aucun traceur, aucune donnée envoyée sur internet. Chaque écran doit être compréhensible par un enfant de 4 ans sans adulte : une action par écran, consigne dite à voix haute, grosses cibles, retour immédiat et bienveillant.
