@@ -25,7 +25,8 @@
       "expo-router",
       "expo-font",
       "expo-audio",
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-asset"
     ],
     "scheme": "alif",
     "experiments": {

@@ -6,7 +6,9 @@ import type { PlayCallbacks, Utterance, VoiceBackend } from '../core/voice';
 import { recordingFor } from './recordings';
 
 export class RecordedBackend implements VoiceBackend {
-  private player: AudioPlayer | null = null;
+  /** One player per recording: replacing the source of a single player is unreliable (web kept the first sound). */
+  private players = new Map<number, AudioPlayer>();
+  private playing: AudioPlayer | null = null;
   private current: 'audio' | 'fallback' | null = null;
 
   constructor(private fallback: VoiceBackend) {
@@ -30,9 +32,12 @@ export class RecordedBackend implements VoiceBackend {
     };
     let sub: { remove(): void } | undefined;
     try {
-      if (!this.player) this.player = createAudioPlayer(source);
-      else this.player.replace(source);
-      const p = this.player;
+      let p = this.players.get(source);
+      if (!p) {
+        p = createAudioPlayer(source);
+        this.players.set(source, p);
+      }
+      this.playing = p;
       sub = p.addListener('playbackStatusUpdate', (s) => {
         if (s.didJustFinish) end();
       });
@@ -45,9 +50,9 @@ export class RecordedBackend implements VoiceBackend {
 
   async stop(): Promise<void> {
     if (this.current === 'fallback') await this.fallback.stop();
-    else if (this.player) {
+    else if (this.playing) {
       try {
-        this.player.pause();
+        this.playing.pause();
       } catch {}
     }
     this.current = null;

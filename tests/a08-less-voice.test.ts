@@ -76,3 +76,18 @@ describe('A08 — less voice', () => {
     }
   });
 });
+
+import { planLesson } from '../src/core/curriculum';
+
+describe('A08 — listening answers vary (Mehdi: « il redit alif »)', () => {
+  it('in the very first lesson, not every « which letter? » answer is alif', () => {
+    for (const level of ['petits', 'grands'] as const) {
+      const plan = planLesson(getLesson('s1-learn-alif'), level, seededRandom(3));
+      const listening = plan.filter((e) => e.kind === 'sound-pair' || e.kind === 'listen-tap');
+      expect(listening.length).toBeGreaterThan(1);
+      expect(new Set(listening.map((e) => e.target)).size).toBeGreaterThan(1);
+      for (const e of listening) expect(e.choices).toContain(e.target);
+      expect(listening[0].target).toBe('alif');
+    }
+  });
+});
