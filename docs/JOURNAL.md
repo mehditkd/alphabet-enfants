@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 13:20 — développeur — A10
+- Fait : l'accueil est le chemin des leçons. Logique pure `src/core/path.ts` (`buildPath`, zigzag, statut des unités, icônes, phrases de Nour) testée (15 tests, 263 au total) ; écran `src/app/index.tsx` : leçon courante qui respire avec Nour à côté, défilement automatique, bulle « Commencer » / « Refaire », leçon fermée = « Pas encore ! » + retour à la leçon courante, bandeaux d'unité qui disent leurs lettres, parties 3–9 fermées ; barre du haut (Nour selon la série, objectif du jour, haut-parleur). `DatabaseProvider` monté, `ensureActiveProfile()` (profil « Mon enfant », Petits, au premier lancement). Écran provisoire `src/app/lecon/[id].tsx`. Phrases `path.*` + `RECORDING-LIST.md` régénéré, section A10 dans `A-VALIDER.md`. Export web et parcours vérifiés dans Chromium sans erreur console.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/8
+- Décisions : l'ancienne grille de lettres de l'accueil (marquée « provisoire, remplacée par T10 ») est remplacée ; « Programme » et « Charte » passent derrière un appui long sur « Parents » en bas du chemin (pas de menu pour l'enfant, en attendant A30) ; le chiffre de la série n'est pas affiché à 0 ; couleur `teal` ajoutée pour alterner les unités.
+- Reste / problèmes : A11 doit remplacer `src/app/lecon/[id].tsx` (route `/lecon/[id]`) et enregistrer la leçon (`recordLesson` + `saveLearner`) : le chemin se recharge tout seul au retour (useFocusEffect). États « terminé + étoiles » et « reprise » pas encore visibles à l'écran sans A11 (testés en logique).
+- Question pour Mehdi : voir `docs/A-VALIDER.md`, section A10 (phrases de Nour, reprise d'une unité non maîtrisée, profil créé automatiquement).
+
 ## 2026-12-12 15:30 — relecteur — PR #4, #6, #7
 - Fusionnées (squash), de la plus ancienne à la plus récente : #4 A13 modèles de tracé (corrections faites : DATA-SOURCES, test d'empreinte, cache), #6 A02 Nour la lanterne, #7 A06 noms de lettres → `DONE`. Avant chaque fusion, `main` fusionné dans la branche, `npm ci`, `npm run check` et export web OK ; sur `main` final : 246 tests, export web OK, `/`, `/charte`, `/programme` vérifiés dans Chromium sans erreur. Aucun fichier protégé touché, aucun texte coranique, Nour sans visage, aucun son.
 - Ajustements du relecteur : #4 points de contrôle des tracés ajoutés dans `docs/A-VALIDER.md` ; #7 conflit `A-VALIDER.md` résolu (sections A13 et A06 gardées) et `docs/strokes-isolated.png` régénérée avec les nouveaux noms (Ḥa / Ha).
