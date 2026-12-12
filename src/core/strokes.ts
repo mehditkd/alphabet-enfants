@@ -42,8 +42,16 @@ export function templateNote(letterId: string, form: Template['form'] = 'isolate
   return FILES[form]?.letters[letterId]?.note;
 }
 
+type Frame = { top: number; height: number; maxWidth: number };
+const frames: Partial<Record<Template['form'], Frame>> = {};
+
 // Extent of all the templates of a form, so every letter is scaled by the same factor.
-function frameOf(form: Template['form']) {
+// Computed once per form (the exercise calls fitTemplate on every render).
+function frameOf(form: Template['form']): Frame {
+  return (frames[form] ??= computeFrame(form));
+}
+
+function computeFrame(form: Template['form']): Frame {
   const pts = Object.values(FILES[form]?.letters ?? {}).flatMap((l) => l.strokes.flat());
   const ys = pts.map((p) => p[1]);
   let maxWidth = 0;

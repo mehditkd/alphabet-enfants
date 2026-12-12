@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { LETTERS } from '../src/core/letters';
 import { fitTemplate, getTemplate, isDot, lettersWithTemplate, strokeLength } from '../src/core/strokes';
@@ -25,7 +27,16 @@ function childDrawing(t: Template, seed: number, wobble = 0.02): Stroke[] {
   ] as Point));
 }
 
+// Changing a template means updating docs/DATA-SOURCES.md (origin, checksum) on purpose.
+const ISOLATED_SHA256 = '9d8371e2350679777c22ca07ecc84a7325835a9c70b1f886ffa8ff0b30f0067e';
+
 describe('isolated tracing templates', () => {
+  it('match the checksum documented in docs/DATA-SOURCES.md', () => {
+    const sha = createHash('sha256').update(readFileSync('assets/strokes/isolated.json')).digest('hex');
+    expect(sha).toBe(ISOLATED_SHA256);
+    expect(readFileSync('docs/DATA-SOURCES.md', 'utf8')).toContain(ISOLATED_SHA256);
+  });
+
   it('exist for the 28 letters', () => {
     expect(lettersWithTemplate('isolated')).toEqual(ids);
   });
