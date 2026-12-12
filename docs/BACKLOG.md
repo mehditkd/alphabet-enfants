@@ -7,7 +7,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | ID | Tâche | Dépend de | Statut |
 |---|---|---|---|
 | A00 | Projet Expo, 28 lettres (`letters.ts`), maîtrise adaptative (`mastery.ts`), reconnaissance du tracé (`trace.ts`), texte coranique officiel + test d'intégrité | — | DONE |
-| A01 | Charte visuelle : couleurs, typographies (latine enfantine + arabe très lisible type Naskh, licence libre), composants de base (gros bouton, carte-réponse, barre de progression, bouton haut-parleur), tout en `src/components/`, sans musique ni être vivant | A00 | TODO |
+| A01 | Charte visuelle : couleurs, typographies (latine enfantine + arabe très lisible type Naskh, licence libre), composants de base (gros bouton, carte-réponse, barre de progression, bouton haut-parleur), tout en `src/components/`, sans musique ni être vivant | A00 | DOING (dev, 2026-12-12) |
 | A02 | Nour la lanterne (SVG animé, sans visage) : états repos / réussite / erreur douce / célébration / s'illumine selon la série | A01 | TODO |
 | A03 | Interface `Voice` (expo-speech en V1, enregistrements plus tard) + file d'attente sans chevauchement ; `docs/RECORDING-LIST.md` | A00 | TODO |
 | A04 | Base locale expo-sqlite versionnée : profils enfants, état `Learner` par enfant, leçons terminées, séries, objectifs, réglages ; tests | A00 | TODO |
