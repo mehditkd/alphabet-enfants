@@ -10,6 +10,7 @@ Ambiance : une soirée chaleureuse éclairée par une lanterne (Nour). Décor un
 | Action | indigo `#3A3EB0` | « Vérifier », haut-parleur, carte choisie |
 | Récompense | or lanterne `#F4B12E` | Nour, étoiles, collection, série |
 | Juste | menthe `#1F8353` | bonne réponse, « Continuer » |
+| Unités du chemin (A09a) | indigo `#3A3EB0`, canard `#1D6E7A`, prune `#8A3C8F`, argile `#B5482A`, océan `#1F64A6`, à tour de rôle | bandeau et leçons de chaque unité (texte blanc) |
 | Pas encore | abricot doux `#E8954A` | réponse choisie mais fausse — **jamais de rouge, jamais de croix** ; la bonne réponse est alors montrée calmement |
 
 Les contrastes (WCAG) de chaque paire texte/fond utilisée sont vérifiés par `tests/theme.test.ts`.
@@ -25,6 +26,7 @@ Les contrastes (WCAG) de chaque paire texte/fond utilisée sont vérifiés par `
 - `ProgressBar` : barre de leçon animée, verte ou dorée (série).
 - `SpeakerButton` : bouton rond « réécouter la consigne », ondes animées pendant la parole, halo qui invite à toucher.
 - `AppText`, `ArabicText`, `Icon` (haut-parleur, coche, étoile à 8 branches, cadenas, flèche, point), `Screen`, vibrations légères (`haptics.ts`).
+- Chemin (A09a) : `PathNode` (leçon ronde épaisse qui s'enfonce, reflet, anneau de progression de l'unité et étiquette « Commencer » qui rebondit sur la leçon à faire), `UnitBanner` (bandeau d'unité coloré à motif d'étoiles, lettres de l'unité, barre de progression), `PathDecor` (motifs géométriques dans les virages du chemin : étoile à 8 branches, arc, rosace à 12 branches, carreau). Nour vole d'une leçon à la suivante quand l'enfant avance.
 - Toutes les animations respectent le réglage « réduire les animations » du téléphone.
 
 Démonstration jouable : écran `/charte` (lien en bas de l'accueil provisoire).
