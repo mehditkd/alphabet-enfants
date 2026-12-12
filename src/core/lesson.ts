@@ -257,6 +257,44 @@ export function instructionFor(step: Step): Utterance[] {
   }
 }
 
+// --- A08: less voice (Mehdi's feedback, « comme Duolingo ») ---------------------------------
+// The voice says the Arabic content (letter, sound). French instructions are spoken only to
+// Petits (who cannot read), and only the first few times they meet an exercise kind; Grands
+// read them. The speaker button always replays the full instruction.
+
+/** How many lessons a Petit hears the spoken instruction of a new exercise kind. */
+export const SPOKEN_INSTRUCTION_TIMES = 2;
+
+/** The Arabic part of an instruction: what the child must hear to answer. */
+export function contentFor(step: Step): Utterance[] {
+  return instructionFor(step).filter((u) => u.lang === 'ar');
+}
+
+/**
+ * What is said automatically when an exercise appears. `heardCount` = in how many earlier
+ * lessons this child already heard the instruction of this exercise kind.
+ */
+export function autoPrompt(step: Step, level: Level, heardCount: number): Utterance[] {
+  const spoken = level === 'petits' && heardCount < SPOKEN_INSTRUCTION_TIMES;
+  return spoken ? instructionFor(step) : contentFor(step);
+}
+
+export type AnswerSound = 'correct' | 'wrong' | 'streak';
+
+/** The sound after an answer: a bigger one every STREAK_CHEER right answers in a row. */
+export function answerSound(run: LessonRun): AnswerSound | undefined {
+  if (run.phase !== 'feedback') return undefined;
+  if (!run.lastCorrect) return 'wrong';
+  return run.correctStreak > 0 && run.correctStreak % STREAK_CHEER === 0 ? 'streak' : 'correct';
+}
+
+/** After a mistake, only the right answer is said (in Arabic), never a comment. */
+export function afterAnswerSpeech(run: LessonRun): Utterance[] {
+  const step = currentStep(run);
+  if (!step || run.phase !== 'feedback' || run.lastCorrect) return [];
+  return [answerSpeech(step)];
+}
+
 /** What the right answer sounds like (said after a mistake, and when a card is touched). */
 export function answerSpeech(step: Step, letterId = step.target): Utterance {
   return step.kind === 'sound-pair' ? letterSound(letterId) : letterName(letterId);

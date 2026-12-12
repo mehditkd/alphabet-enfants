@@ -21,7 +21,7 @@ import {
 import { getLesson, getUnit } from '../core/curriculum';
 import { ensureActiveProfile, getDailyStatus, lessonStars, loadLearner, type DailyStatus, type Profile } from '../core/db/repo';
 import { getLetter } from '../core/letters';
-import { buildPath, greeting, isPlayable, nodeSpeech, type LessonRow, type PathView, type SectionRow, type UnitRow } from '../core/path';
+import { buildPath, greeting, isPlayable, type LessonRow, type PathView, type SectionRow, type UnitRow } from '../core/path';
 import { dayKey } from '../core/streak';
 import { fr } from '../i18n/fr';
 import { useDb } from '../storage/database';
@@ -186,26 +186,17 @@ export default function PathScreen() {
     if (view) voice.say(phrase(greeting(view)));
   }, [view]);
 
-  // Greets the child each time the path comes back (after a lesson, at launch); silence on leave.
+  // A08 (« comme Duolingo »): no automatic greeting; the path stays quiet. Silence on leave.
   useFocusEffect(
     useCallback(() => {
       setSelected(null);
-      if (!view) return;
-      const id = setTimeout(sayGreeting, 450);
-      return () => {
-        clearTimeout(id);
-        voice.stop();
-      };
-    }, [view, sayGreeting]),
+      return () => void voice.stop();
+    }, []),
   );
 
+  // Touching a lesson only says its Arabic content (the letter), never a French comment.
   const sayNode = useCallback((row: LessonRow) => {
-    const id = nodeSpeech(row);
-    if ((id === 'path.new_letter' || id === 'path.forms') && row.glyph.kind === 'letter') {
-      voice.say([phrase(id), letterName(row.glyph.letterId), phrase('path.start')]);
-    } else {
-      voice.say(phrase(id));
-    }
+    if (row.glyph.kind === 'letter') voice.say(letterName(row.glyph.letterId));
   }, []);
 
   const currentY = useRef(0);
@@ -219,7 +210,6 @@ export default function PathScreen() {
       if (!isPlayable(row.status)) {
         gentleHaptic();
         setSelected(null);
-        voice.say(phrase('path.locked'));
         scrollToCurrent(true);
         return;
       }
@@ -233,7 +223,6 @@ export default function PathScreen() {
   const onUnit = useCallback((row: UnitRow) => {
     if (row.status === 'locked') {
       gentleHaptic();
-      voice.say(phrase('path.locked'));
       return;
     }
     if (row.sectionId === 1 && row.letters.length <= 5) voice.say(row.letters.map(letterName));

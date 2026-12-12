@@ -29,16 +29,19 @@ import {
   getDailyStatus,
   getSettings,
   loadLearner,
+  markInstructionsHeard,
   recordLesson,
   saveLearner,
   type Profile,
 } from '../../core/db/repo';
 import {
+  afterAnswerSpeech,
   answer,
+  answerSound,
+  autoPrompt,
   check,
   checksOnTouch,
   currentStep,
-  endSpeech,
   feedbackSpeech,
   hasChoices,
   instructionFor,
@@ -59,19 +62,18 @@ import { fr } from '../../i18n/fr';
 import type { SqlDb } from '../../core/db/schema';
 import { useDb } from '../../storage/database';
 import { phrase, useSpeaking, voice } from '../../voice';
+import { playSound, prepareSounds, setSoundsEnabled } from '../../sound';
 
 // The lesson screen (A11): one exercise at a time, progress bar on top, one big button at the
-// bottom. Petits answer with a single touch; Grands touch a card then "Vérifier". After each
-// answer: voice, light vibration, Nour, and the right answer shown calmly if needed. Mistakes
-// come back at the end. All the rules live in src/core/lesson.ts (tested).
+// bottom. Petits answer with a single touch; Grands touch a card then "Vérifier".
+// A08 (Mehdi, « comme Duolingo »): the voice only says the Arabic content; French instructions
+// are spoken to Petits only the first times they meet an exercise kind (speaker button to
+// replay). Each answer gets a short non-musical sound, a light vibration and Nour — no spoken
+// praise. After a mistake, only the right answer is said, in Arabic. Rules: src/core/lesson.ts.
 
 const t = fr.lessonScreen;
-/** Replay the instruction once if the child does nothing for this long. */
-const IDLE_REPLAY_MS = 12_000;
-/** Remind to press "Continuer" once after this long. */
-const IDLE_CONTINUE_MS = 9_000;
 
-type Ctx = { profile: Profile; streak: number; haptics: boolean };
+type Ctx = { profile: Profile; streak: number; haptics: boolean; spoken: Record<string, number> };
 
 function useLessonData(lesson: Lesson | undefined) {
   const db = useDb();
@@ -88,8 +90,15 @@ function useLessonData(lesson: Lesson | undefined) {
         getDailyStatus(db, profile.id, dayKey(now)),
       ]);
       if (!alive) return;
+      setSoundsEnabled(settings.sounds);
+      prepareSounds();
       setState({
-        ctx: { profile, streak: daily.streak.current, haptics: settings.haptics },
+        ctx: {
+          profile,
+          streak: daily.streak.current,
+          haptics: settings.haptics,
+          spoken: settings.spokenInstructions,
+        },
         run: startLesson(lesson, profile.level, learner, now),
       });
     })().catch((e) => console.warn('lesson: load failed', e));
@@ -114,6 +123,13 @@ function useSaver(db: SqlDb, childId: string | undefined) {
     },
     [db, childId],
   );
+}
+
+/** The short word written in the result banner (praise or calm correction), never spoken. */
+function feedbackText_(run: LessonRun, last: { current: string | undefined }): string {
+  const said = feedbackSpeech(run, Math.random, last.current);
+  if (run.lastCorrect) last.current = said[0]?.id;
+  return said[0]?.text ?? '';
 }
 
 export default function LessonScreen() {
@@ -146,25 +162,36 @@ export default function LessonScreen() {
 
   // --- Voice ------------------------------------------------------------------------------
 
-  const sayInstruction = useCallback(
-    (r: LessonRun, intro: Utterance[] = []) => {
-      const s = currentStep(r);
-      if (!s) return;
-      const pre = isFirstRetry(r) ? [phrase('lesson.retry')] : [];
-      voice.say([...intro, ...pre, ...instructionFor(s)]).then((done) => done && setHeard(true));
-    },
-    [],
-  );
+  /** Speaker button: the full instruction, in French and Arabic. */
+  const sayInstruction = useCallback((r: LessonRun) => {
+    const s = currentStep(r);
+    if (!s) return;
+    voice.say(instructionFor(s)).then((done) => done && setHeard(true));
+  }, []);
 
-  // A new exercise appears: say its instruction (with a welcome for the very first one).
+  // Exercise kinds whose French instruction was spoken in this lesson (saved at the end).
+  const spokenKinds = useRef<Set<string>>(new Set());
+
+  // A new exercise appears: say what must be heard (Arabic), plus the French instruction for
+  // Petits the first times. The tutorial lesson opens with Nour's greeting.
   const stepKey = step?.key;
   const firstSaid = useRef(false);
   useEffect(() => {
-    if (!run || !stepKey || run.phase !== 'answer') return;
+    if (!run || !stepKey || run.phase !== 'answer' || !ctx) return;
+    const s = currentStep(run)!;
     setHeard(false);
-    const intro = firstSaid.current ? [] : [phrase(lesson?.tutorial ? 'tuto.hello' : 'lesson.start')];
+    const heardBefore = ctx.spoken[`${ctx.profile.id}:${s.kind}`] ?? 0;
+    const said = autoPrompt(s, level, heardBefore);
+    if (said.some((u) => u.lang === 'fr')) spokenKinds.current.add(s.kind);
+    const intro: Utterance[] = !firstSaid.current && lesson?.tutorial ? [phrase('tuto.hello')] : [];
+    const retry: Utterance[] = isFirstRetry(run) && level === 'petits' ? [phrase('lesson.retry')] : [];
     firstSaid.current = true;
-    const handle = setTimeout(() => sayInstruction(run, intro), 250);
+    const items = [...intro, ...retry, ...said];
+    if (items.length === 0) {
+      setHeard(true);
+      return;
+    }
+    const handle = setTimeout(() => voice.say(items).then((done) => done && setHeard(true)), 250);
     return () => clearTimeout(handle);
     // Only when the exercise changes (not on every answer).
   }, [stepKey]);
@@ -172,34 +199,20 @@ export default function LessonScreen() {
   // Silence when leaving the screen.
   useEffect(() => () => void voice.stop(), []);
 
-  // A child who does nothing hears the instruction again (once), or the "continue" reminder.
-  const phase = run?.phase;
-  useEffect(() => {
-    if (!run || quitting || phase === 'done' || speaking) return;
-    const s = currentStep(run);
-    if (!s) return;
-    const waitingAnswer = phase === 'answer' && hasChoices(s) && run.selected === undefined;
-    const ms = waitingAnswer ? IDLE_REPLAY_MS : IDLE_CONTINUE_MS;
-    const handle = setTimeout(() => {
-      if (waitingAnswer) sayInstruction(run);
-      else voice.say(phrase(phase === 'answer' && hasChoices(s) ? 'instr.check' : 'instr.continue'));
-    }, ms);
-    return () => clearTimeout(handle);
-    // Re-armed after each action; `speaking` going false after the reminder re-arms it once more,
-    // which is fine: a reminder every ~10 s at most, and only while the child is idle.
-  }, [run, phase, quitting, speaking, sayInstruction]);
-
   // --- Actions ----------------------------------------------------------------------------
 
   const afterCheck = useCallback(
     (checked: LessonRun) => {
       if (checked.phase !== 'feedback') return;
       const s = currentStep(checked)!;
-      const said = feedbackSpeech(checked, Math.random, lastPraise.current);
-      if (checked.lastCorrect) lastPraise.current = said[0]?.id;
-      setFeedbackText(said[0]?.text ?? '');
+      // Written in the result banner only (never spoken).
+      setFeedbackText(feedbackText_(checked, lastPraise));
+      const sound = answerSound(checked);
+      if (sound) playSound(sound);
       if (ctx?.haptics) (checked.lastCorrect ? successHaptic : gentleHaptic)();
-      voice.say(said);
+      const said = afterAnswerSpeech(checked);
+      if (said.length) setTimeout(() => voice.say(said), 350);
+      else voice.stop();
       save((d, child) => saveLearner(d, child, checked.learner, s.skills));
     },
     [ctx?.haptics, save],
@@ -232,10 +245,13 @@ export default function LessonScreen() {
       const now = Date.now();
       const r = result(done, now);
       setFinal(r);
-      voice.say(endSpeech(r.stars));
+      voice.stop();
+      playSound('complete');
+      const kinds = [...spokenKinds.current];
       save(async (d, child) => {
         await saveLearner(d, child, done.learner, r.skills);
         await recordLesson(d, child, r, now);
+        await markInstructionsHeard(d, child, kinds);
       });
     },
     [save],
@@ -257,7 +273,7 @@ export default function LessonScreen() {
   const askQuit = useCallback(() => {
     tapHaptic();
     setQuitting(true);
-    voice.say(phrase('lesson.quit_ask'));
+    voice.stop();
   }, []);
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
@@ -390,10 +406,7 @@ export default function LessonScreen() {
       {quitting && (
         <QuitSheet
           color={ctx.profile.lanternColor}
-          onStay={() => {
-            setQuitting(false);
-            sayInstruction(run);
-          }}
+          onStay={() => setQuitting(false)}
           onQuit={quit}
         />
       )}
