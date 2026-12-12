@@ -34,3 +34,8 @@ Copiées sans modification depuis les paquets npm `@expo-google-fonts/andika@0.4
 - `assets/sounds/wrong.wav` (pas encore, 180 ms) SHA-256 `3d44b69b15126932eb3b75ca976cf24009974926975711b187ecd9a05cb648c2`
 - `assets/sounds/complete.wav` (fin de leçon, 950 ms) SHA-256 `1f3327b697b615c0bd8a7647635a7dc106250775f089d5887c3684e7467de450`
 - `assets/sounds/streak.wav` (série de bonnes réponses, 350 ms) SHA-256 `1fb38cd4d68609d12dee63e7ac7bbc2e63e230f604cad679aeb0cfe81466bdc6`
+
+## Voix enregistrées (A08)
+- `assets/voice/ar/<lettre>.mp3` : les 28 sons des lettres avec fatha (أَ بَ تَ …), **voix de Mehdi**, enregistrés le 2026-12-12 sur iPhone (Dictaphone). Propriété du projet.
+- Traitement : découpage automatique sur les silences, fondu 15 ms, filtre passe-haut 80 Hz, normalisation EBU R128 (−16 LUFS), MP3 96 kb/s mono. Associés aux ids `ar.syl.<lettre>.fatha` dans `src/voice/recordings.ts`.
+- **À vérifier par Mehdi** : écouter chaque lettre dans l'app (découpage automatique, l'ordre suppose la liste 1 à 28 lue dans l'ordre). Les noms des lettres (`ar.name.*`) ne sont pas encore enregistrés : l'app joue le son de la lettre à la place.

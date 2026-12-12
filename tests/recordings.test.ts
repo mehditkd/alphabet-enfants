@@ -1,0 +1,23 @@
+import { describe, expect, it } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import { LETTERS } from '../src/core/letters';
+import { letterSound } from '../src/core/phrases';
+
+// src/voice/recordings.ts uses require() on mp3 files, so it is checked as text here.
+const src = readFileSync('src/voice/recordings.ts', 'utf8');
+const entries = [...src.matchAll(/'([\w.]+)': require\('\.\.\/\.\.\/(assets\/voice\/[\w/]+\.mp3)'\)/g)];
+
+describe('recordings', () => {
+  it('every listed recording exists and is documented', () => {
+    const sources = readFileSync('docs/DATA-SOURCES.md', 'utf8');
+    expect(entries.length).toBeGreaterThan(0);
+    for (const [, , file] of entries) {
+      expect(existsSync(file)).toBe(true);
+    }
+    expect(sources).toContain('assets/voice/ar/');
+  });
+  it('the 28 letter sounds are recorded with the ids used by the app', () => {
+    const ids = new Set(entries.map((e) => e[1]));
+    for (const l of LETTERS) expect(ids.has(letterSound(l.id).id)).toBe(true);
+  });
+});
