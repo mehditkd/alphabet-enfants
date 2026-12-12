@@ -9,6 +9,16 @@ describe('letters', () => {
     expect(new Set(LETTERS.map((l) => l.id)).size).toBe(28);
     expect(new Set(LETTERS.map((l) => l.char)).size).toBe(28);
   });
+  it('has French names written only with Latin letters, all different', () => {
+    // Latin letters (incl. accented ones such as Ṭ or Ḥ) and the ʿ of ʿAyn only:
+    // catches look-alike characters from other scripts (e.g. Cyrillic "а").
+    for (const l of LETTERS) {
+      expect(l.nameFr, l.id).toMatch(/^[\p{Script=Latin}\u02BF]+$/u);
+      expect(l.nameFr.normalize('NFC'), l.id).toBe(l.nameFr);
+    }
+    // Two letters must never be shown to the child with the same name.
+    expect(new Set(LETTERS.map((l) => l.nameFr)).size).toBe(28);
+  });
   it('builds joined forms, and the 6 non-joining letters stay open on the left', () => {
     expect(form(getLetter('ba'), 'initial')).toBe('بـ');
     expect(form(getLetter('ba'), 'medial')).toBe('ـبـ');

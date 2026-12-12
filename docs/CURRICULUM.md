@@ -37,13 +37,13 @@ Verrou : recognize, sound des lettres ت ث
 - **Révision** `s1-u2-review` — P 7 · G 7
   Trouver par les points ت ; Son → lettre ث ; Trouver par les points ب ; Son → lettre ت ; Tracer ث ; Trouver par les points ث ; Son → lettre ب
 
-### s1-u3 — Jim · Ha · Kha — ج ح خ
+### s1-u3 — Jim · Ḥa · Kha — ج ح خ
 
 Verrou : recognize, sound des lettres ج ح خ
 
 - **Découvre Jim** `s1-learn-jim` — P 6 · G 9
   Découvrir ج ; Écouter et toucher ج ; Son → lettre ج ; Tracer ج ; Écouter et toucher ج ; Son → lettre ج ; Écouter et toucher ث *(G)* ; Tracer ج *(G)* ; Écouter et toucher ج *(G)*
-- **Découvre Ha** `s1-learn-ha` — P 6 · G 9
+- **Découvre Ḥa** `s1-learn-ha` — P 6 · G 9
   Découvrir ح ; Écouter et toucher ح ; Son → lettre ح ; Tracer ح ; Trouver par les points ح ; Son → lettre ح ; Écouter et toucher ج *(G)* ; Tracer ح *(G)* ; Trouver par les points ح *(G)*
 - **Découvre Kha** `s1-learn-kha` — P 6 · G 9
   Découvrir خ ; Écouter et toucher خ ; Son → lettre خ ; Tracer خ ; Trouver par les points خ ; Son → lettre خ ; Écouter et toucher ح *(G)* ; Tracer خ *(G)* ; Trouver par les points خ *(G)*
@@ -120,7 +120,7 @@ Verrou : recognize, sound des lettres ف ق ك ل
 - **Révision** `s1-u7-review` — P 8 · G 9
   Trouver par les points ف ; Son → lettre ق ; Écouter et toucher ك ; Son → lettre ل ; Tracer ل ; Son → lettre ف ; Trouver par les points ق ; Son → lettre ك ; Écouter et toucher ل *(G)*
 
-### s1-u8 — Mim · Nun · Hа · Waw · Ya — م ن ه و ي
+### s1-u8 — Mim · Nun · Ha · Waw · Ya — م ن ه و ي
 
 Verrou : recognize, sound des lettres م ن ه و ي
 
@@ -128,7 +128,7 @@ Verrou : recognize, sound des lettres م ن ه و ي
   Découvrir م ; Écouter et toucher م ; Son → lettre م ; Tracer م ; Écouter et toucher م ; Son → lettre م ; Écouter et toucher ل *(G)* ; Tracer م *(G)* ; Écouter et toucher م *(G)*
 - **Découvre Nun** `s1-learn-nun` — P 6 · G 9
   Découvrir ن ; Écouter et toucher ن ; Son → lettre ن ; Tracer ن ; Trouver par les points ن ; Son → lettre ن ; Écouter et toucher م *(G)* ; Tracer ن *(G)* ; Trouver par les points ن *(G)*
-- **Découvre Hа** `s1-learn-haa` — P 6 · G 9
+- **Découvre Ha** `s1-learn-haa` — P 6 · G 9
   Découvrir ه ; Écouter et toucher ه ; Son → lettre ه ; Tracer ه ; Écouter et toucher ه ; Son → lettre ه ; Écouter et toucher ن *(G)* ; Tracer ه *(G)* ; Écouter et toucher ه *(G)*
 - **Découvre Waw** `s1-learn-waw` — P 6 · G 9
   Découvrir و ; Écouter et toucher و ; Son → lettre و ; Tracer و ; Écouter et toucher و ; Son → lettre و ; Écouter et toucher ه *(G)* ; Tracer و *(G)* ; Écouter et toucher و *(G)*
@@ -145,7 +145,7 @@ Verrou : recognize des lettres ب ت ث ن ي ج ح خ د ذ ر ز س ش ص ض �
 
 - **Ne pas confondre : Ba, Ta, Tha, Nun, Ya** `s1-family-ba` — P 8 · G 12
   Trouver par les points ب ; Son → lettre ت ; Écouter et toucher ث ; Trouver par les points ن ; Son → lettre ي ; Son → lettre ب ; Écouter et toucher ت ; Trouver par les points ث ; Son → lettre ن *(G)* ; Écouter et toucher ي *(G)* ; Écouter et toucher ب *(G)* ; Trouver par les points ت *(G)*
-- **Ne pas confondre : Jim, Ha, Kha** `s1-family-jim` — P 8 · G 9
+- **Ne pas confondre : Jim, Ḥa, Kha** `s1-family-jim` — P 8 · G 9
   Trouver par les points ج ; Son → lettre ح ; Écouter et toucher خ ; Son → lettre ج ; Écouter et toucher ح ; Trouver par les points خ ; Écouter et toucher ج ; Trouver par les points ح ; Son → lettre خ *(G)*
 - **Ne pas confondre : Dal, Dhal, Ra, Zay** `s1-family-dal` — P 8 · G 12
   Trouver par les points د ; Son → lettre ذ ; Écouter et toucher ر ; Trouver par les points ز ; Son → lettre د ; Écouter et toucher ذ ; Trouver par les points ر ; Son → lettre ز ; Écouter et toucher د *(G)* ; Trouver par les points ذ *(G)* ; Son → lettre ر *(G)* ; Écouter et toucher ز *(G)*
@@ -177,13 +177,13 @@ Verrou : forms des lettres ب ت ث ن ي
 - **Entraînement** `s2-u1-practice` — P 8 · G 12
   Forme attachée → lettre ب (début) ; Forme attachée → lettre ت (milieu) ; Forme attachée → lettre ث (fin) ; Forme attachée → lettre ن (début) ; Forme attachée → lettre ي (milieu) ; Forme attachée → lettre ب (milieu) ; Forme attachée → lettre ت (fin) ; Forme attachée → lettre ث (début) ; Forme attachée → lettre ن (milieu) *(G)* ; Forme attachée → lettre ي (fin) *(G)* ; Forme attachée → lettre ب (fin) *(G)* ; Forme attachée → lettre ت (début) *(G)*
 
-### s2-u2 — Jim · Ha · Kha — ج ح خ
+### s2-u2 — Jim · Ḥa · Kha — ج ح خ
 
 Verrou : forms des lettres ج ح خ
 
 - **Les formes de Jim** `s2-forms-jim` — P 6 · G 9
   Voir les 4 formes ج ; Forme attachée → lettre ج (début) ; Forme attachée → lettre ج (fin) ; Forme attachée → lettre ج (milieu) ; Forme attachée → lettre ج (début) ; Forme attachée → lettre ج (fin) ; Forme attachée → lettre ج (milieu) *(G)* ; Forme attachée → lettre ج (début) *(G)* ; Forme attachée → lettre ج (fin) *(G)*
-- **Les formes de Ha** `s2-forms-ha` — P 6 · G 9
+- **Les formes de Ḥa** `s2-forms-ha` — P 6 · G 9
   Voir les 4 formes ح ; Forme attachée → lettre ح (début) ; Forme attachée → lettre ح (fin) ; Forme attachée → lettre ح (milieu) ; Forme attachée → lettre ح (début) ; Forme attachée → lettre ح (fin) ; Forme attachée → lettre ح (milieu) *(G)* ; Forme attachée → lettre ح (début) *(G)* ; Forme attachée → lettre ح (fin) *(G)*
 - **Les formes de Kha** `s2-forms-kha` — P 6 · G 9
   Voir les 4 formes خ ; Forme attachée → lettre خ (début) ; Forme attachée → lettre خ (fin) ; Forme attachée → lettre خ (milieu) ; Forme attachée → lettre خ (début) ; Forme attachée → lettre خ (fin) ; Forme attachée → lettre خ (milieu) *(G)* ; Forme attachée → lettre خ (début) *(G)* ; Forme attachée → lettre خ (fin) *(G)*
@@ -235,13 +235,13 @@ Verrou : forms des lettres ف ق ك ل
 - **Entraînement** `s2-u5-practice` — P 8 · G 12
   Forme attachée → lettre ف (début) ; Forme attachée → lettre ق (milieu) ; Forme attachée → lettre ك (fin) ; Forme attachée → lettre ل (début) ; Forme attachée → lettre ف (milieu) ; Forme attachée → lettre ق (fin) ; Forme attachée → lettre ك (début) ; Forme attachée → lettre ل (milieu) ; Forme attachée → lettre ف (fin) *(G)* ; Forme attachée → lettre ق (début) *(G)* ; Forme attachée → lettre ك (milieu) *(G)* ; Forme attachée → lettre ل (fin) *(G)*
 
-### s2-u6 — Mim · Hа — م ه
+### s2-u6 — Mim · Ha — م ه
 
 Verrou : forms des lettres م ه
 
 - **Les formes de Mim** `s2-forms-mim` — P 6 · G 9
   Voir les 4 formes م ; Forme attachée → lettre م (début) ; Forme attachée → lettre م (fin) ; Forme attachée → lettre م (milieu) ; Forme attachée → lettre م (début) ; Forme attachée → lettre م (fin) ; Forme attachée → lettre م (milieu) *(G)* ; Forme attachée → lettre م (début) *(G)* ; Forme attachée → lettre م (fin) *(G)*
-- **Les formes de Hа** `s2-forms-haa` — P 6 · G 9
+- **Les formes de Ha** `s2-forms-haa` — P 6 · G 9
   Voir les 4 formes ه ; Forme attachée → lettre ه (début) ; Forme attachée → lettre ه (fin) ; Forme attachée → lettre ه (milieu) ; Forme attachée → lettre ه (début) ; Forme attachée → lettre ه (fin) ; Forme attachée → lettre ه (milieu) *(G)* ; Forme attachée → lettre ه (début) *(G)* ; Forme attachée → lettre ه (fin) *(G)*
 - **Entraînement** `s2-u6-practice` — P 6 · G 6
   Forme attachée → lettre م (début) ; Forme attachée → lettre ه (milieu) ; Forme attachée → lettre م (milieu) ; Forme attachée → lettre ه (fin) ; Forme attachée → lettre م (fin) ; Forme attachée → lettre ه (début)

@@ -14,3 +14,9 @@ Où regarder : sur le téléphone, écran d'accueil → « Programme (à valider
 - [ ] **Section 3** (lettres détachées) : 14 débuts de sourates, du plus simple (Alif Lâm Mîm) au plus long (Kâf Hâ Yâ ʿAyn Sâd). Texte lu depuis les données officielles.
 - [ ] **Sections 4 à 8** : une unité par règle (fatha, kasra, damma, puis mélange ; tanwin ×3 ; madd alif/ya/waw ; soukoun ; chadda). À détailler en A40.
 - [ ] **Section 9** : Al-Fâtiha, puis les sourates 114 à 101 dans cet ordre (en remontant depuis la fin du Coran, ordre habituel d’apprentissage). D'accord sur l'ordre et le point d'arrêt de la V1 ?
+
+## Noms des lettres (A06)
+
+Où regarder : écran d'accueil (grille des lettres) ou `docs/CURRICULUM.md`.
+
+- [ ] **ح et ه** : jusqu'ici, les deux lettres auraient été affichées « Ha ». Pour que l'enfant ne voie jamais deux lettres du même nom, ه s'écrit **Ha** et ح s'écrit **Ḥa** (avec un point dessous, comme Ṭa et Ẓa pour ط et ظ). Préférez-vous une autre écriture (par exemple « Hâ » pour ه, ou des points aussi sur Ṣad / Ḍad pour être cohérent) ?
