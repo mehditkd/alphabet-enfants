@@ -1,45 +1,405 @@
-import { router } from 'expo-router';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
-import { BigButton, colors, fonts } from '../components';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useRef, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import {
+  AppText,
+  ArabicText,
+  BigButton,
+  colors,
+  gentleHaptic,
+  Icon,
+  Nour,
+  pathTint,
+  PathNode,
+  radius,
+  space,
+  SpeakerButton,
+  tapHaptic,
+  touch,
+} from '../components';
+import { getLesson, getUnit } from '../core/curriculum';
+import { ensureActiveProfile, getDailyStatus, lessonStars, loadLearner, type DailyStatus, type Profile } from '../core/db/repo';
+import { getLetter } from '../core/letters';
+import { buildPath, greeting, isPlayable, nodeSpeech, type LessonRow, type PathView, type SectionRow, type UnitRow } from '../core/path';
+import { dayKey } from '../core/streak';
 import { fr } from '../i18n/fr';
-import { LETTERS } from '../core/letters';
-import { letterName, voice } from '../voice';
+import { useDb } from '../storage/database';
+import { letterName, phrase, useSpeaking, voice } from '../voice';
 
-// Starting point only: the lesson path (T10) replaces this screen.
-export default function Home() {
+// The child's home screen (A10): the lesson path. No menu (SPEC §1): one thing to do — touch
+// the lesson that shines. Everything for adults is behind a long press at the very bottom.
+
+const p = fr.path;
+const NODE = touch.big; // 80 dp: big enough for Petits
+/** Maximum horizontal swing of the zigzag (dp). */
+const SWING = 92;
+
+type Data = { profile: Profile; view: PathView; daily: DailyStatus };
+
+/** Loads the active child's progress each time the path comes back on screen. */
+function usePathData() {
+  const db = useDb();
+  const [data, setData] = useState<Data | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      let alive = true;
+      (async () => {
+        const now = Date.now();
+        const profile = await ensureActiveProfile(db, p.defaultChildName, now);
+        const [learner, stars, daily] = await Promise.all([
+          loadLearner(db, profile.id),
+          lessonStars(db, profile.id),
+          getDailyStatus(db, profile.id, dayKey(now)),
+        ]);
+        if (alive) setData({ profile, view: buildPath(stars, learner), daily });
+      })().catch((e) => console.warn('path: load failed', e));
+      return () => {
+        alive = false;
+      };
+    }, [db]),
+  );
+  return data;
+}
+
+function SectionBanner({ row }: { row: SectionRow }) {
+  const s = fr.curriculum.sections[row.sectionId];
+  const closed = !row.playable;
   return (
-    <View style={styles.root}>
-      <Text style={styles.title}>Alif</Text>
-      <FlatList
-        data={LETTERS}
-        numColumns={4}
-        keyExtractor={(l) => l.id}
-        contentContainerStyle={{ gap: 12, padding: 16 }}
-        columnWrapperStyle={{ gap: 12 }}
-        renderItem={({ item }) => (
-          <Pressable
-            style={styles.tile}
-            accessibilityLabel={item.nameFr}
-            onPress={() => voice.say(letterName(item.id))}
-          >
-            <Text style={styles.letter}>{item.char}</Text>
-            <Text style={styles.name}>{item.nameFr}</Text>
-          </Pressable>
-        )}
-      />
-      <View style={styles.footer}>
-        <BigButton label={fr.home.charter} variant="secondary" onPress={() => router.push('/charte')} />
-        <BigButton label={fr.curriculum.review.link} variant="secondary" onPress={() => router.push('/programme')} />
+    <View
+      style={[styles.section, closed && styles.sectionClosed]}
+      accessibilityRole="header"
+      accessibilityLabel={`${p.section(row.sectionId)} : ${s.title}${closed ? `, ${p.soon}` : ''}`}
+    >
+      <View style={styles.sectionLine} />
+      <View style={[styles.sectionPill, closed && styles.sectionPillClosed]}>
+        {closed && <Icon name="lock" size={16} color={colors.disabledInk} />}
+        <AppText variant="caption" bold color={closed ? colors.disabledInk : colors.goldInk}>
+          {p.section(row.sectionId)} · {s.title}
+        </AppText>
       </View>
+      <View style={styles.sectionLine} />
+    </View>
+  );
+}
+
+function UnitBanner({ row, title, onPress }: { row: UnitRow; title: string; onPress: () => void }) {
+  const locked = row.status === 'locked';
+  const t = pathTint(row.tint);
+  const showLetters = row.sectionId === 1 && row.letters.length <= 5;
+  const state = locked ? p.unitLocked : row.status === 'done' ? p.unitDone : p.unitProgress(row.done, row.total);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${title}, ${state}`}
+      onPressIn={tapHaptic}
+      onPress={onPress}
+      style={[styles.unit, { backgroundColor: locked ? colors.surfaceSunk : t.face, borderColor: locked ? colors.border : t.edge }]}
+    >
+      <View style={{ flex: 1, gap: 2 }}>
+        <AppText variant="body" bold color={locked ? colors.disabledInk : colors.onColor} numberOfLines={2}>
+          {title}
+        </AppText>
+        {!locked && (
+          <AppText variant="caption" color={colors.onColor} style={{ opacity: 0.9 }}>
+            {row.status === 'done' ? '' : p.unitProgress(row.done, row.total)}
+          </AppText>
+        )}
+      </View>
+      {showLetters && (
+        <ArabicText size={34} color={locked ? colors.disabledInk : colors.onColor} style={styles.unitLetters}>
+          {row.letters.map((id) => getLetter(id).char).join(' ')}
+        </ArabicText>
+      )}
+      {row.status === 'done' && (
+        <View style={styles.unitBadge}>
+          <Icon name="check" size={22} color={colors.success} />
+        </View>
+      )}
+      {locked && <Icon name="lock" size={22} color={colors.disabledInk} />}
+    </Pressable>
+  );
+}
+
+/** Bubble under the touched lesson: what it is, and the big button to start. */
+function StartBubble({ row, speaking, onReplay, onStart }: { row: LessonRow; speaking: boolean; onReplay: () => void; onStart: () => void }) {
+  const lesson = getLesson(row.lessonId);
+  const done = row.status === 'done';
+  const t = pathTint(row.tint);
+  return (
+    <View style={[styles.bubble, { borderColor: done ? colors.goldDark : t.face }]}>
+      <View style={[styles.bubbleTip, { borderBottomColor: done ? colors.goldDark : t.face }]} />
+      <View style={styles.bubbleHead}>
+        <SpeakerButton size={56} speaking={speaking} onPress={onReplay} />
+        <AppText variant="title" style={{ flex: 1 }} numberOfLines={2}>
+          {lesson.title}
+        </AppText>
+      </View>
+      <BigButton
+        size="big"
+        variant={done ? 'gold' : 'primary'}
+        label={done ? p.replay : p.start}
+        icon={<Icon name="arrow" size={26} color={done ? colors.goldInk : colors.onColor} />}
+        onPress={onStart}
+      />
+    </View>
+  );
+}
+
+function TopBar({ data, speaking, onSpeaker }: { data: Data; speaking: boolean; onSpeaker: () => void }) {
+  const { goal, streak } = data.daily;
+  return (
+    <View style={styles.top}>
+      <View style={styles.topStreak} accessible accessibilityLabel={p.streak(streak.current)}>
+        <Nour size={58} streak={streak.current} color={data.profile.lanternColor} />
+        {streak.current > 0 && (
+          <AppText variant="title" color={colors.goldDark}>
+            {streak.current}
+          </AppText>
+        )}
+      </View>
+      <View style={styles.goal} accessible accessibilityLabel={p.goal(goal.done, goal.goal)}>
+        {Array.from({ length: goal.goal }, (_, i) => (
+          <View key={i} style={[styles.goalDot, i < goal.done && styles.goalDotOn]}>
+            {i < goal.done && <Icon name="star" size={22} color={colors.goldInk} />}
+          </View>
+        ))}
+      </View>
+      <SpeakerButton size={60} speaking={speaking} invite={false} onPress={onSpeaker} />
+    </View>
+  );
+}
+
+export default function PathScreen() {
+  const data = usePathData();
+  const speaking = useSpeaking();
+  const insets = useSafeAreaInsets();
+  const { width, height } = useWindowDimensions();
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [parentsOpen, setParentsOpen] = useState(false);
+  const scrolledFor = useRef<string | undefined>(undefined);
+  const swing = Math.min(SWING, (Math.min(width, 640) - NODE) / 2 - 70);
+
+  const view = data?.view;
+  const sayGreeting = useCallback(() => {
+    if (view) voice.say(phrase(greeting(view)));
+  }, [view]);
+
+  // Greets the child each time the path comes back (after a lesson, at launch); silence on leave.
+  useFocusEffect(
+    useCallback(() => {
+      setSelected(null);
+      if (!view) return;
+      const id = setTimeout(sayGreeting, 450);
+      return () => {
+        clearTimeout(id);
+        voice.stop();
+      };
+    }, [view, sayGreeting]),
+  );
+
+  const sayNode = useCallback((row: LessonRow) => {
+    const id = nodeSpeech(row);
+    if ((id === 'path.new_letter' || id === 'path.forms') && row.glyph.kind === 'letter') {
+      voice.say([phrase(id), letterName(row.glyph.letterId), phrase('path.start')]);
+    } else {
+      voice.say(phrase(id));
+    }
+  }, []);
+
+  const currentY = useRef(0);
+  const scrollToCurrent = useCallback(
+    (animated: boolean) => scrollRef.current?.scrollTo({ y: Math.max(0, currentY.current - height * 0.35), animated }),
+    [height],
+  );
+
+  const onNode = useCallback(
+    (row: LessonRow) => {
+      if (!isPlayable(row.status)) {
+        gentleHaptic();
+        setSelected(null);
+        voice.say(phrase('path.locked'));
+        scrollToCurrent(true);
+        return;
+      }
+      tapHaptic();
+      setSelected((s) => (s === row.lessonId ? null : row.lessonId));
+      sayNode(row);
+    },
+    [sayNode, scrollToCurrent],
+  );
+
+  const onUnit = useCallback((row: UnitRow) => {
+    if (row.status === 'locked') {
+      gentleHaptic();
+      voice.say(phrase('path.locked'));
+      return;
+    }
+    if (row.sectionId === 1 && row.letters.length <= 5) voice.say(row.letters.map(letterName));
+  }, []);
+
+  const start = useCallback((lessonId: string) => {
+    voice.stop();
+    router.push({ pathname: '/lecon/[id]', params: { id: lessonId } });
+  }, []);
+
+  if (!data || !view) {
+    return (
+      <View style={[styles.root, styles.loading]} accessibilityLabel={p.loading}>
+        <Nour size={140} />
+      </View>
+    );
+  }
+
+  return (
+    <View style={[styles.root, { paddingTop: insets.top }]}>
+      <TopBar data={data} speaking={speaking} onSpeaker={sayGreeting} />
+      <ScrollView
+        ref={scrollRef}
+        accessibilityLabel={p.a11yTitle}
+        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.xxl }]}
+      >
+        {view.rows.map((row) => {
+          if (row.type === 'section') return <SectionBanner key={row.key} row={row} />;
+          if (row.type === 'unit') {
+            return <UnitBanner key={row.key} row={row} title={getUnit(row.unitId).title} onPress={() => onUnit(row)} />;
+          }
+          const lesson = getLesson(row.lessonId);
+          const x = row.offset * swing;
+          const isCurrent = row.status === 'current';
+          const nourLeft = row.offset > 0;
+          return (
+            <View
+              key={row.key}
+              style={styles.nodeRow}
+              onLayout={
+                isCurrent
+                  ? (e) => {
+                      currentY.current = e.nativeEvent.layout.y;
+                      if (scrolledFor.current !== row.lessonId) {
+                        scrolledFor.current = row.lessonId;
+                        requestAnimationFrame(() => scrollToCurrent(false));
+                      }
+                    }
+                  : undefined
+              }
+            >
+              <View style={{ transform: [{ translateX: x }], alignItems: 'center' }}>
+                <PathNode
+                  status={row.status}
+                  glyph={row.glyph}
+                  stars={row.stars}
+                  tint={row.tint}
+                  selected={selected === row.lessonId}
+                  accessibilityLabel={p.lessonLabel(lesson.title, p.status[row.status], row.stars)}
+                  onPress={() => onNode(row)}
+                />
+                {isCurrent && (
+                  <View
+                    pointerEvents="none"
+                    style={[styles.nourBeside, nourLeft ? { right: NODE + 24 } : { left: NODE + 24 }]}
+                  >
+                    <Nour size={84} streak={data.daily.streak.current} color={data.profile.lanternColor} />
+                  </View>
+                )}
+              </View>
+              {selected === row.lessonId && (
+                <StartBubble
+                  row={row}
+                  speaking={speaking}
+                  onReplay={() => sayNode(row)}
+                  onStart={() => start(row.lessonId)}
+                />
+              )}
+            </View>
+          );
+        })}
+
+        <View style={styles.parents}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={p.parents}
+            accessibilityHint={p.parentsHint}
+            delayLongPress={1200}
+            onPress={() => voice.say(phrase('path.parents'))}
+            onLongPress={() => setParentsOpen((o) => !o)}
+            style={styles.parentsPill}
+          >
+            <AppText variant="caption" color={colors.inkSoft}>
+              {p.parents}
+            </AppText>
+          </Pressable>
+          {parentsOpen && (
+            <View style={styles.parentLinks}>
+              <BigButton label={fr.curriculum.review.link} variant="secondary" onPress={() => router.push('/programme')} />
+              <BigButton label={fr.home.charter} variant="secondary" onPress={() => router.push('/charte')} />
+            </View>
+          )}
+        </View>
+      </ScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.background, paddingTop: 60 },
-  title: { fontSize: 34, fontFamily: fonts.latinBold, color: colors.primary, textAlign: 'center' },
-  tile: { flex: 1, aspectRatio: 1, borderRadius: 20, backgroundColor: '#fffaf0', borderWidth: 3, borderColor: '#eadfc6', alignItems: 'center', justifyContent: 'center' },
-  letter: { fontSize: 40, lineHeight: 64, fontFamily: fonts.arabic, color: colors.ink },
-  name: { fontSize: 13, fontFamily: fonts.latin, color: colors.inkSoft },
-  footer: { padding: 16, paddingBottom: 32, gap: 12 },
+  root: { flex: 1, backgroundColor: colors.background },
+  loading: { alignItems: 'center', justifyContent: 'center' },
+  top: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: space.m,
+    paddingVertical: space.xs,
+    borderBottomWidth: 2,
+    borderBottomColor: colors.border,
+    backgroundColor: colors.background,
+    width: '100%',
+    maxWidth: 640,
+    alignSelf: 'center',
+  },
+  topStreak: { flexDirection: 'row', alignItems: 'center', gap: 2, minWidth: 96 },
+  goal: { flexDirection: 'row', gap: space.s },
+  goalDot: {
+    width: 36, height: 36, borderRadius: radius.round, backgroundColor: colors.surfaceSunk,
+    borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center',
+  },
+  goalDotOn: { backgroundColor: colors.gold, borderColor: colors.goldDark },
+  content: { paddingHorizontal: space.m, paddingTop: space.m, width: '100%', maxWidth: 640, alignSelf: 'center' },
+  section: { flexDirection: 'row', alignItems: 'center', gap: space.s, marginTop: space.l, marginBottom: space.m },
+  sectionClosed: { marginTop: space.s, marginBottom: space.xs },
+  sectionLine: { flex: 1, height: 2, backgroundColor: colors.border },
+  sectionPill: {
+    flexDirection: 'row', alignItems: 'center', gap: space.xs, flexShrink: 1,
+    backgroundColor: colors.goldSoft, borderRadius: radius.round, paddingHorizontal: space.m, paddingVertical: space.xs,
+  },
+  sectionPillClosed: { backgroundColor: colors.surfaceSunk },
+  unit: {
+    flexDirection: 'row', alignItems: 'center', gap: space.m,
+    borderRadius: radius.m, borderWidth: 2, borderBottomWidth: 6,
+    paddingHorizontal: space.m, paddingVertical: space.s + 2, marginTop: space.m, marginBottom: space.m, minHeight: touch.min,
+  },
+  unitLetters: { writingDirection: 'rtl', lineHeight: 52 },
+  unitBadge: {
+    width: 34, height: 34, borderRadius: radius.round, backgroundColor: colors.surface,
+    alignItems: 'center', justifyContent: 'center',
+  },
+  nodeRow: { alignItems: 'center', marginVertical: space.xs },
+  nourBeside: { position: 'absolute', top: -2 },
+  bubble: {
+    alignSelf: 'stretch', marginTop: space.m, marginBottom: space.s, padding: space.m, gap: space.m,
+    backgroundColor: colors.surface, borderRadius: radius.l, borderWidth: 3,
+  },
+  bubbleTip: {
+    position: 'absolute', top: -14, alignSelf: 'center', width: 0, height: 0,
+    borderLeftWidth: 12, borderRightWidth: 12, borderBottomWidth: 12,
+    borderLeftColor: 'transparent', borderRightColor: 'transparent',
+  },
+  bubbleHead: { flexDirection: 'row', alignItems: 'center', gap: space.m },
+  parents: { marginTop: space.xxl, alignItems: 'center', gap: space.m },
+  parentsPill: {
+    minHeight: 44, justifyContent: 'center', paddingHorizontal: space.l, borderRadius: radius.round,
+    borderWidth: 1, borderColor: colors.border,
+  },
+  parentLinks: { alignSelf: 'stretch', gap: space.m },
 });

@@ -3,7 +3,7 @@ import { colors } from './theme';
 
 // Simple geometric icons drawn in SVG: no living being, no face (SPEC, manhaj rule).
 
-export type IconName = 'speaker' | 'check' | 'star' | 'lock' | 'arrow' | 'dot';
+export type IconName = 'speaker' | 'check' | 'star' | 'lock' | 'arrow' | 'dot' | 'review' | 'assemble';
 
 type Props = {
   name: IconName;
@@ -54,6 +54,26 @@ export function Icon({ name, size = 28, color = colors.ink, waves = 2 }: Props) 
       return (
         <Svg {...common}>
           <Path d="M19 12H6M11 6.5L5.5 12l5.5 5.5" fill="none" stroke={color} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" />
+        </Svg>
+      );
+    case 'review':
+      // Two arrows chasing each other in a circle: « again ».
+      return (
+        <Svg {...common}>
+          <Path d="M5 11a7 7 0 0 1 12.2-4.6" fill="none" stroke={color} strokeWidth={2.6} strokeLinecap="round" />
+          <Path d="M19 13a7 7 0 0 1-12.2 4.6" fill="none" stroke={color} strokeWidth={2.6} strokeLinecap="round" />
+          <Path d="M18.6 2.8v4.6h-4.6z" fill={color} stroke={color} strokeWidth={1.4} strokeLinejoin="round" />
+          <Path d="M5.4 21.2v-4.6h4.6z" fill={color} stroke={color} strokeWidth={1.4} strokeLinejoin="round" />
+        </Svg>
+      );
+    case 'assemble':
+      // Three blocks side by side, joined by a line: letters put together.
+      return (
+        <Svg {...common}>
+          <Path d="M3 15h18" fill="none" stroke={color} strokeWidth={2.4} strokeLinecap="round" />
+          <Rect x={2.5} y={7} width={5.5} height={6} rx={1.5} fill={color} />
+          <Rect x={9.25} y={7} width={5.5} height={6} rx={1.5} fill={color} />
+          <Rect x={16} y={7} width={5.5} height={6} rx={1.5} fill={color} />
         </Svg>
       );
     case 'dot':

@@ -315,3 +315,21 @@ export async function setSetting<K extends keyof Settings>(db: SqlDb, key: K, va
     [key, JSON.stringify(value)],
   );
 }
+
+// ---------- Active child ----------
+
+/**
+ * The child using the app. On first launch (no profile yet) a default « Petits » profile is
+ * created so a child can start right away; the parent renames or configures it later (A30).
+ * If the active child was deleted or archived, falls back to the first remaining profile.
+ */
+export async function ensureActiveProfile(db: SqlDb, defaultName: string, now: number): Promise<Profile> {
+  const activeId = await getSetting(db, 'activeChildId');
+  if (activeId) {
+    const p = await getProfile(db, activeId);
+    if (p && !p.archived) return p;
+  }
+  const first = (await listProfiles(db))[0] ?? (await createProfile(db, { name: defaultName, level: 'petits' }, now));
+  await setSetting(db, 'activeChildId', first.id);
+  return first;
+}
