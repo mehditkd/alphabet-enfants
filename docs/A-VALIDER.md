@@ -1,0 +1,16 @@
+# Points à valider par Mehdi
+
+Décision du 2026-12-12 : Mehdi valide lui-même la pédagogie dans un premier temps. Chaque tâche ajoute ici ses points, avec une vérification simple à faire sur téléphone. Cocher `[x]` une fois validé (ou noter la correction voulue dans le journal).
+
+## Programme (A05)
+
+Où regarder : sur le téléphone, écran d'accueil → « Voir le programme (à valider) » (touchez une leçon pour voir ses exercices et les choix proposés, Petits ou Grands). Version texte complète : `docs/CURRICULUM.md`.
+
+- [ ] **Ordre des lettres** de la section 1 : ordre alphabétique de la Qaida, par paquets de 2 à 5 lettres : ا ب · ت ث · ج ح خ · د ذ ر ز · س ش ص ض · ط ظ ع غ · ف ق ك ل · م ن ه و ي.
+- [ ] **Révision des lettres qui se ressemblent** en fin de section 1 : ب ت ث ن ي · ج ح خ · د ذ ر ز · س ش ص ض · ط ظ ع غ · ف ق و م (ce dernier groupe « boucles » est une proposition).
+- [ ] **Verrou des unités** : on passe à l'unité suivante quand l'enfant reconnaît et associe le son de chaque lettre de l'unité. Le **tracé est travaillé mais ne bloque pas** (la motricité fine varie beaucoup entre 4 et 6 ans). D'accord ?
+- [ ] **Longueur des leçons** : Petits 6 à 8 exercices (≈ 3 min), Grands 7 à 12 (≈ 5 min) ; choix de réponse : Petits 2 puis 3, Grands 3 puis 4.
+- [ ] **Section 2** : formes début/milieu/fin pour les lettres qui s'attachent, seulement la forme finale pour ا د ذ ر ز و ; puis 3 leçons « J'assemble » avec des combinaisons de 2–3 lettres sans voyelles (dont quelques mots simples). Faut-il plutôt suivre exactement les combinaisons de la page 2 de la Qaida Nourania ?
+- [ ] **Section 3** (lettres détachées) : 14 débuts de sourates, du plus simple (ا ل م) au plus long (ك ه ي ع ص). Texte lu depuis les données officielles.
+- [ ] **Sections 4 à 8** : une unité par règle (fatha, kasra, damma, puis mélange ; tanwin ×3 ; madd alif/ya/waw ; soukoun ; chadda). À détailler en A40.
+- [ ] **Section 9** : Al-Fâtiha, puis les sourates 114 à 101 dans cet ordre (en remontant depuis la fin du Coran, ordre habituel d’apprentissage). D'accord sur l'ordre et le point d'arrêt de la V1 ?

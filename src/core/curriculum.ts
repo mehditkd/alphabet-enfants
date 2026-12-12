@@ -1,0 +1,487 @@
+// The curriculum as data: sections → units → lessons → exercises, following the order of the
+// Qaida Nourania (docs/SPEC.md). Sections 1–2 are detailed, 3–9 are a skeleton (units only).
+//
+// EVERYTHING HERE IS PEDAGOGICAL CONTENT « À VALIDER » (order, grouping, gates, exercise mix)
+// until Mehdi validates it: see docs/CURRICULUM.md (generated) and docs/A-VALIDER.md.
+//
+// Lesson and unit ids are stored in the child's progress (lessons_done): never rename one.
+// No Arabic text is written here: letters come from letters.ts, Quranic text from quran.ts
+// (verse references only).
+//
+// Pure TypeScript, no React Native.
+
+import { curriculumFr as t } from '../i18n/curriculum.fr';
+import { LETTERS, confusables, getLetter, type Position } from './letters';
+import { isMastered, topConfusions, type Learner } from './mastery';
+
+export type Level = 'petits' | 'grands';
+export type SkillKind = 'recognize' | 'sound' | 'forms' | 'trace';
+/** "<letterId>:<kind>" (see mastery.ts), or "rule:<name>" for reading rules (sections 4–8). */
+export type SkillId = string;
+
+export const PEDAGOGY_STATUS = 'à valider' as const;
+
+export const skillId = (letterId: string, kind: SkillKind): SkillId => `${letterId}:${kind}`;
+
+export type ExerciseKind =
+  | 'discover' // see the letter big, hear its name and sound (no answer to give)
+  | 'listen-tap' // hear the letter's name, touch it among the choices
+  | 'find-by-dots' // same as listen-tap, but every choice has the same base shape
+  | 'sound-pair' // hear the letter's sound (with fatha), touch the matching letter
+  | 'trace' // trace the letter with a finger (isolated form)
+  | 'discover-forms' // see the 4 forms of a letter side by side, hear its name
+  | 'match-forms' // see one joined form, touch the isolated letter it belongs to
+  | 'assemble'; // put the letters of a short combination in order (right to left)
+
+/** Exercises without answer choices. */
+const NO_CHOICES: ReadonlySet<ExerciseKind> = new Set(['discover', 'trace', 'discover-forms', 'assemble']);
+
+export type ExerciseSpec = {
+  kind: ExerciseKind;
+  target: string; // letter id
+  skills: readonly SkillId[]; // updated in mastery.ts when the child answers (empty for discover*)
+  position?: Exclude<Position, 'isolated'>; // match-forms: which joined form is shown
+  letters?: readonly string[]; // assemble: letter ids in reading order (right to left)
+  grandsOnly?: boolean; // skipped for Petits (shorter lessons)
+};
+
+export type LessonKind = 'learn' | 'practice' | 'review';
+
+export type Lesson = {
+  id: string;
+  unitId: string;
+  kind: LessonKind;
+  title: string;
+  newLetters: readonly string[]; // letters introduced by this lesson (section 1)
+  known: readonly string[]; // letters the child has met when starting this lesson (incl. new ones)
+  exercises: readonly ExerciseSpec[];
+  tutorial?: boolean; // first lesson of the app: the animated hand shows each gesture (A16)
+};
+
+export type VerseRef = { surah: number; ayah: number };
+
+export type Unit = {
+  id: string;
+  sectionId: number;
+  title: string;
+  letters: readonly string[];
+  lessons: readonly Lesson[];
+  /** Skills that must be mastered (p ≥ 0.9) to unlock the next unit. */
+  gate: readonly SkillId[];
+  /** Section 3: opening verses made of these letters (text read from quran.ts, never written here). */
+  muqattaat?: readonly { ref: VerseRef; letters: readonly string[] }[];
+  /** Section 9: surah to read. */
+  surah?: number;
+  /** Sections 4–8: reading rules taught (skill ids "rule:…"). */
+  rules?: readonly SkillId[];
+};
+
+export type Section = {
+  id: number;
+  title: string;
+  goal: string;
+  detail: 'detailed' | 'skeleton';
+  pedagogy: typeof PEDAGOGY_STATUS;
+  units: readonly Unit[];
+};
+
+// ---------------------------------------------------------------------------------------------
+// Section 1 — the letters alone, in alphabetical (Qaida) order, which keeps families together.
+
+const S1_UNITS: readonly (readonly string[])[] = [
+  ['alif', 'ba'],
+  ['ta', 'tha'],
+  ['jim', 'ha', 'kha'],
+  ['dal', 'dhal', 'ra', 'zay'],
+  ['sin', 'shin', 'sad', 'dad'],
+  ['taa', 'zaa', 'ayn', 'ghayn'],
+  ['fa', 'qaf', 'kaf', 'lam'],
+  ['mim', 'nun', 'haa', 'waw', 'ya'],
+];
+
+/** Look-alike letter groups worked together once each letter was seen alone (interleaving). */
+const LOOKALIKE_GROUPS: readonly (readonly string[])[] = [
+  ['ba', 'ta', 'tha', 'nun', 'ya'],
+  ['jim', 'ha', 'kha'],
+  ['dal', 'dhal', 'ra', 'zay'],
+  ['sin', 'shin', 'sad', 'dad'],
+  ['taa', 'zaa', 'ayn', 'ghayn'],
+  ['fa', 'qaf', 'waw', 'mim'],
+];
+
+const ALL_IDS = LETTERS.map((l) => l.id);
+const PETITS_MAX = 8;
+const GRANDS_MAX = 12;
+
+const ex = (kind: ExerciseKind, target: string, skills: SkillId[], extra: Partial<ExerciseSpec> = {}): ExerciseSpec =>
+  ({ kind, target, skills, ...extra });
+const recog = (id: string, kind: ExerciseKind = 'listen-tap') => ex(kind, id, [skillId(id, 'recognize')]);
+const sound = (id: string) => ex('sound-pair', id, [skillId(id, 'sound')]);
+const trace = (id: string) => ex('trace', id, [skillId(id, 'trace')]);
+const grands = (e: ExerciseSpec): ExerciseSpec => ({ ...e, grandsOnly: true });
+
+/** Known look-alikes of a letter (same base shape), the ones we can interleave with. */
+function knownConfusables(id: string, known: readonly string[]): string[] {
+  return confusables(id).map((l) => l.id).filter((x) => known.includes(x));
+}
+
+/** Round-robin over per-letter exercise lists, so each letter comes back spaced out. */
+function interleave(lists: ExerciseSpec[][]): ExerciseSpec[] {
+  const out: ExerciseSpec[] = [];
+  for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (i < l.length) out.push(l[i]);
+  return out;
+}
+
+/** Rotates each letter's list by its index, so the first round mixes exercise kinds. */
+function staggered(lists: ExerciseSpec[][]): ExerciseSpec[] {
+  return interleave(lists.map((l, i) => [...l.slice(i % l.length), ...l.slice(0, i % l.length)]));
+}
+
+/** First PETITS_MAX exercises for everyone, the next ones for Grands only, never more than GRANDS_MAX. */
+function capByLevel(list: ExerciseSpec[]): ExerciseSpec[] {
+  return list.slice(0, GRANDS_MAX).map((e, i) => (i < PETITS_MAX ? e : grands(e)));
+}
+
+function learnLetterExercises(id: string, known: readonly string[], previous: string | undefined): ExerciseSpec[] {
+  const lookalikes = knownConfusables(id, known).length > 0;
+  return [
+    ex('discover', id, []),
+    recog(id),
+    sound(id),
+    trace(id),
+    lookalikes ? recog(id, 'find-by-dots') : recog(id),
+    sound(id),
+    grands(previous ? recog(previous) : sound(id)),
+    grands(trace(id)),
+    grands(lookalikes ? recog(id, 'find-by-dots') : recog(id)),
+  ];
+}
+
+function practiceExercises(ids: readonly string[], known: readonly string[]): ExerciseSpec[] {
+  return capByLevel(staggered(ids.map((id) => [
+    recog(id),
+    sound(id),
+    knownConfusables(id, known).length ? recog(id, 'find-by-dots') : recog(id),
+    trace(id),
+  ])));
+}
+
+/** Unit letters mixed with their already-known look-alikes from earlier units. */
+function reviewExercises(ids: readonly string[], known: readonly string[]): ExerciseSpec[] {
+  const older = [...new Set(ids.flatMap((id) => knownConfusables(id, known)))].filter((x) => !ids.includes(x));
+  const lists = ids.map((id) => [
+    knownConfusables(id, known).length ? recog(id, 'find-by-dots') : recog(id),
+    sound(id),
+  ]);
+  for (const id of older) lists.push([recog(id, 'find-by-dots'), sound(id)]);
+  const list = staggered(lists);
+  // One tracing in the middle, so that Petits get it too.
+  list.splice(Math.min(4, list.length), 0, trace(ids[ids.length - 1]));
+  return capByLevel(list);
+}
+
+function familyReviewExercises(group: readonly string[]): ExerciseSpec[] {
+  return capByLevel(staggered(group.map((id) => [
+    knownConfusables(id, group).length ? recog(id, 'find-by-dots') : recog(id),
+    sound(id),
+    recog(id),
+  ])));
+}
+
+function lesson(
+  unitId: string, id: string, kind: LessonKind, title: string,
+  newLetters: readonly string[], known: readonly string[], exercises: ExerciseSpec[],
+): Lesson {
+  return { id, unitId, kind, title, newLetters, known: [...known], exercises };
+}
+
+function buildSection1(): Section {
+  const known: string[] = [];
+  const units: Unit[] = S1_UNITS.map((ids, u) => {
+    const unitId = `s1-u${u + 1}`;
+    const lessons: Lesson[] = [];
+    ids.forEach((id, i) => {
+      known.push(id);
+      const previous = i > 0 ? ids[i - 1] : known.length > 1 ? known[known.length - 2] : undefined;
+      const l = lesson(unitId, `s1-learn-${id}`, 'learn', t.lessons.learn(getLetter(id).nameFr),
+        [id], known, learnLetterExercises(id, known, previous));
+      if (known.length === 1) l.tutorial = true;
+      lessons.push(l);
+    });
+    lessons.push(lesson(unitId, `${unitId}-practice`, 'practice', t.lessons.practice, [], known, practiceExercises(ids, known)));
+    if (u > 0) lessons.push(lesson(unitId, `${unitId}-review`, 'review', t.lessons.review, [], known, reviewExercises(ids, known)));
+    return {
+      id: unitId, sectionId: 1, title: t.lettersTitle(ids.map((x) => getLetter(x).nameFr)), letters: ids, lessons,
+      // Tracing is practised but does not block progress (fine motor skills vary a lot at 4–6).
+      gate: ids.flatMap((x) => [skillId(x, 'recognize'), skillId(x, 'sound')]),
+    };
+  });
+  const famId = `s1-u${S1_UNITS.length + 1}`;
+  units.push({
+    id: famId, sectionId: 1, title: t.units.familyReview, letters: [...new Set(LOOKALIKE_GROUPS.flat())],
+    lessons: LOOKALIKE_GROUPS.map((g) => lesson(famId, `s1-family-${g[0]}`, 'review',
+      t.lessons.familyReview(g.map((x) => getLetter(x).nameFr)), [], ALL_IDS, familyReviewExercises(g))),
+    gate: LOOKALIKE_GROUPS.flat().map((x) => skillId(x, 'recognize')),
+  });
+  return { id: 1, ...t.sections[1], detail: 'detailed', pedagogy: PEDAGOGY_STATUS, units };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Section 2 — joined letters. Every letter is known from section 1, so all can be choices.
+
+const S2_JOINING: readonly (readonly string[])[] = [
+  ['ba', 'ta', 'tha', 'nun', 'ya'],
+  ['jim', 'ha', 'kha'],
+  ['sin', 'shin', 'sad', 'dad'],
+  ['taa', 'zaa', 'ayn', 'ghayn'],
+  ['fa', 'qaf', 'kaf', 'lam'],
+  ['mim', 'haa'],
+];
+const S2_NON_JOINING = ['alif', 'dal', 'dhal', 'ra', 'zay', 'waw'];
+
+/** Short letter combinations to assemble (letter ids, reading order). No vowels: section 2. */
+const S2_COMBOS: readonly (readonly (readonly string[])[])[] = [
+  [['ba', 'alif'], ['ta', 'ba'], ['jim', 'dal'], ['sin', 'ra']],
+  [['mim', 'nun'], ['fa', 'ya'], ['kaf', 'ta'], ['ayn', 'ba']],
+  [['ba', 'alif', 'ba'], ['nun', 'waw', 'ra'], ['qaf', 'lam', 'mim'], ['ba', 'ya', 'ta']],
+];
+
+const forms = (id: string) => skillId(id, 'forms');
+const match = (id: string, position: Exclude<Position, 'isolated'>) => ex('match-forms', id, [forms(id)], { position });
+
+function formsLessonExercises(id: string): ExerciseSpec[] {
+  const joins = getLetter(id).joinsNext;
+  if (!joins) {
+    // Only two shapes: alone (also at the start) and attached at the end.
+    return [
+      ex('discover-forms', id, []),
+      match(id, 'final'), recog(id), match(id, 'final'), sound(id), match(id, 'final'),
+      grands(recog(id, 'find-by-dots')), grands(match(id, 'final')),
+    ].map((e) => (e.kind === 'find-by-dots' && confusables(id).length === 0 ? { ...e, kind: 'listen-tap' as const } : e));
+  }
+  return [
+    ex('discover-forms', id, []),
+    match(id, 'initial'), match(id, 'final'), match(id, 'medial'),
+    match(id, 'initial'), match(id, 'final'),
+    grands(match(id, 'medial')), grands(match(id, 'initial')), grands(match(id, 'final')),
+  ];
+}
+
+function buildSection2(): Section {
+  const units: Unit[] = [];
+  const groups = [...S2_JOINING, S2_NON_JOINING];
+  groups.forEach((ids, u) => {
+    const unitId = `s2-u${u + 1}`;
+    const lessons = ids.map((id) => lesson(unitId, `s2-forms-${id}`, 'learn', t.lessons.forms(getLetter(id).nameFr),
+      [], ALL_IDS, formsLessonExercises(id)));
+    const pos: Exclude<Position, 'isolated'>[] = ['initial', 'medial', 'final'];
+    lessons.push(lesson(unitId, `${unitId}-practice`, 'practice', t.lessons.practice, [], ALL_IDS, capByLevel(interleave(
+      ids.map((id, i) => getLetter(id).joinsNext
+        ? [match(id, pos[i % 3]), match(id, pos[(i + 1) % 3]), match(id, pos[(i + 2) % 3])]
+        : [match(id, 'final'), recog(id)]),
+    ))));
+    units.push({
+      id: unitId, sectionId: 2,
+      title: u === groups.length - 1 ? t.units.nonJoining : t.lettersTitle(ids.map((x) => getLetter(x).nameFr)),
+      letters: ids, lessons, gate: ids.map(forms),
+    });
+  });
+  const asmId = `s2-u${groups.length + 1}`;
+  units.push({
+    id: asmId, sectionId: 2, title: t.units.assemble, letters: [...new Set(S2_COMBOS.flat(2))],
+    lessons: S2_COMBOS.map((combos, i) => lesson(asmId, `s2-assemble-${i + 1}`, 'practice', t.lessons.assemble(i + 1),
+      [], ALL_IDS, capByLevel(interleave(combos.map((c) => [
+        ex('assemble', c[0], [...new Set(c)].map(forms), { letters: c }),
+        ...c.filter((id) => getLetter(id).joinsNext).slice(0, 1).map((id) => match(id, 'initial')),
+      ]))))),
+    gate: [],
+  });
+  return { id: 2, ...t.sections[2], detail: 'detailed', pedagogy: PEDAGOGY_STATUS, units };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Sections 3–9 — skeleton: units, goals and references only. Lessons come with A40/A41.
+
+function skeletonUnit(sectionId: number, n: number, title: string, extra: Partial<Unit> = {}): Unit {
+  return { id: `s${sectionId}-u${n}`, sectionId, title, letters: [], lessons: [], gate: [], ...extra };
+}
+
+const m = (surah: number, ayah: number, letters: string[]) => ({ ref: { surah, ayah }, letters });
+
+function skeleton(id: number, units: Unit[]): Section {
+  return { id, ...t.sections[id], detail: 'skeleton', pedagogy: PEDAGOGY_STATUS, units };
+}
+
+/** Juz ʿAmma order used for reading, after Al-Fatiha: from the shortest surahs at the end. */
+export const READING_SURAHS: readonly number[] = [1, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104, 103, 102, 101];
+
+function buildSkeletons(): Section[] {
+  const rules = (sectionId: number, defs: [string, string[]][]) =>
+    defs.map(([title, r], i) => skeletonUnit(sectionId, i + 1, title, { rules: r.map((x) => `rule:${x}`) }));
+  const u = t.units;
+  return [
+    skeleton(3, [
+      skeletonUnit(3, 1, u.muqattaat1, { muqattaat: [m(2, 1, ['alif', 'lam', 'mim']), m(10, 1, ['alif', 'lam', 'ra']), m(7, 1, ['alif', 'lam', 'mim', 'sad']), m(13, 1, ['alif', 'lam', 'mim', 'ra'])] }),
+      skeletonUnit(3, 2, u.muqattaat2, { muqattaat: [m(20, 1, ['taa', 'haa']), m(27, 1, ['taa', 'sin']), m(26, 1, ['taa', 'sin', 'mim']), m(36, 1, ['ya', 'sin'])] }),
+      skeletonUnit(3, 3, u.muqattaat3, { muqattaat: [m(38, 1, ['sad']), m(50, 1, ['qaf']), m(68, 1, ['nun']), m(40, 1, ['ha', 'mim']), m(42, 2, ['ayn', 'sin', 'qaf']), m(19, 1, ['kaf', 'haa', 'ya', 'ayn', 'sad'])] }),
+    ]),
+    skeleton(4, rules(4, [[u.fatha, ['fatha']], [u.kasra, ['kasra']], [u.damma, ['damma']], [u.shortMix, ['fatha', 'kasra', 'damma']]])),
+    skeleton(5, rules(5, [[u.fathatan, ['fathatan']], [u.kasratan, ['kasratan']], [u.dammatan, ['dammatan']]])),
+    skeleton(6, rules(6, [[u.maddAlif, ['madd-alif']], [u.maddYa, ['madd-ya']], [u.maddWaw, ['madd-waw']]])),
+    skeleton(7, rules(7, [[u.sukun, ['sukun']], [u.sukunMix, ['sukun', 'fatha', 'kasra', 'damma']]])),
+    skeleton(8, rules(8, [[u.shadda, ['shadda']], [u.shaddaMix, ['shadda', 'sukun']]])),
+    skeleton(9, READING_SURAHS.map((s, i) => skeletonUnit(9, i + 1, t.surahUnit(s), { surah: s }))),
+  ];
+}
+
+export const CURRICULUM: readonly Section[] = [buildSection1(), buildSection2(), ...buildSkeletons()];
+
+// ---------------------------------------------------------------------------------------------
+// Queries
+
+export function allUnits(c: readonly Section[] = CURRICULUM): Unit[] {
+  return c.flatMap((s) => s.units);
+}
+
+export function allLessons(c: readonly Section[] = CURRICULUM): Lesson[] {
+  return allUnits(c).flatMap((u) => u.lessons);
+}
+
+export function getLesson(id: string, c: readonly Section[] = CURRICULUM): Lesson {
+  const l = allLessons(c).find((x) => x.id === id);
+  if (!l) throw new RangeError(`Unknown lesson ${id}`);
+  return l;
+}
+
+export function getUnit(id: string, c: readonly Section[] = CURRICULUM): Unit {
+  const u = allUnits(c).find((x) => x.id === id);
+  if (!u) throw new RangeError(`Unknown unit ${id}`);
+  return u;
+}
+
+/** Exercises of a lesson for a level (Petits skip the `grandsOnly` ones). */
+export function exercisesFor(lesson: Lesson, level: Level): ExerciseSpec[] {
+  return lesson.exercises.filter((e) => level === 'grands' || !e.grandsOnly);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Path: which lessons are done, current, available or locked (mastery before progression).
+
+export type LessonStatus = 'done' | 'current' | 'available' | 'locked';
+
+export type PathState = {
+  status: Map<string, LessonStatus>;
+  /** The lesson the path points to (pulses). Undefined when everything playable is done. */
+  current?: string;
+  /** True when `current` is a replay: all lessons of a unit are done but its gate is not mastered yet. */
+  replay: boolean;
+};
+
+export function isGateMastered(unit: Unit, learner: Learner): boolean {
+  return unit.gate.every((s) => isMastered(learner, s));
+}
+
+/**
+ * A unit unlocks when every lesson of the previous playable unit is done AND its gate skills
+ * are mastered. Inside a unlocked unit, lessons open one after the other. Done lessons can
+ * always be replayed. Skeleton units (no lessons) are skipped.
+ */
+export function pathState(done: ReadonlySet<string>, learner: Learner, c: readonly Section[] = CURRICULUM): PathState {
+  const status = new Map<string, LessonStatus>();
+  let unlocked = true;
+  let current: string | undefined;
+  let replay = false;
+  let blocker: Unit | undefined;
+  for (const unit of allUnits(c).filter((x) => x.lessons.length > 0)) {
+    let previousDone = true;
+    for (const l of unit.lessons) {
+      const s: LessonStatus = done.has(l.id) ? 'done' : unlocked && previousDone ? 'available' : 'locked';
+      status.set(l.id, s);
+      if (s === 'available' && current === undefined) current = l.id;
+      previousDone = s === 'done';
+    }
+    const complete = unit.lessons.every((l) => done.has(l.id));
+    if (unlocked && complete && !isGateMastered(unit, learner)) blocker = unit;
+    unlocked = unlocked && complete && isGateMastered(unit, learner);
+  }
+  if (current === undefined && blocker) {
+    // Practise again the last lesson of the unit whose skills are not mastered yet.
+    current = blocker.lessons[blocker.lessons.length - 1].id;
+    replay = true;
+  }
+  if (current !== undefined) status.set(current, 'current');
+  return { status, current, replay };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Concrete exercises: answer choices for a level, look-alikes and the child's confusions first.
+
+export type ExercisePlan = ExerciseSpec & {
+  id: string; // "<lessonId>.<index>"
+  choices: readonly string[]; // letter ids, target included, shuffled (empty when no choice)
+};
+
+/** Number of answer choices: Petits 2–3, Grands 3–4 (fewer while few letters are known). */
+export function choiceCount(level: Level, knownCount: number): number {
+  const early = knownCount < 4;
+  return level === 'petits' ? (early ? 2 : 3) : early ? 3 : 4;
+}
+
+/** Deterministic random generator (mulberry32), for tests and reproducible lessons. */
+export function seededRandom(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let x = Math.imul(a ^ (a >>> 15), 1 | a);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffle<T>(xs: readonly T[], rnd: () => number): T[] {
+  const a = [...xs];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/**
+ * Distractors for a target, in priority order:
+ * 1. letters the child already confused with the target (known ones),
+ * 2. known look-alikes (interleaving, only once both were seen),
+ * 3. other known letters,
+ * 4. while few letters are known: unknown letters of a different shape (never an unseen look-alike).
+ * `find-by-dots` only uses known look-alikes.
+ */
+export function pickDistractors(
+  spec: ExerciseSpec, known: readonly string[], n: number, rnd: () => number, learner?: Learner,
+): string[] {
+  const target = spec.target;
+  const family = new Set(confusables(target).map((l) => l.id));
+  const confused = learner ? topConfusions(learner, target, n).filter((x) => known.includes(x)) : [];
+  const lookalikes = shuffle(known.filter((x) => family.has(x)), rnd);
+  if (spec.kind === 'find-by-dots') {
+    return [...new Set([...confused.filter((x) => family.has(x)), ...lookalikes])].slice(0, n);
+  }
+  const others = shuffle(known.filter((x) => x !== target && !family.has(x)), rnd);
+  const unseen = shuffle(ALL_IDS.filter((x) => !known.includes(x) && !family.has(x) && x !== target), rnd);
+  return [...new Set([...confused, ...lookalikes, ...others, ...unseen])].filter((x) => x !== target).slice(0, n);
+}
+
+/** Builds the exercises of a lesson for a child: level filter, choices, stable ids. */
+export function planLesson(lesson: Lesson, level: Level, rnd: () => number = Math.random, learner?: Learner): ExercisePlan[] {
+  const n = choiceCount(level, lesson.known.length);
+  return exercisesFor(lesson, level).map((spec, i) => {
+    const id = `${lesson.id}.${i}`;
+    if (NO_CHOICES.has(spec.kind)) return { ...spec, id, choices: [] };
+    const distractors = pickDistractors(spec, lesson.known, n - 1, rnd, learner);
+    return { ...spec, id, choices: shuffle([spec.target, ...distractors], rnd) };
+  });
+}
+
+/** Every skill a lesson can update (for pickPractice candidates, reports…). */
+export function lessonSkills(lesson: Lesson): SkillId[] {
+  return [...new Set(lesson.exercises.flatMap((e) => e.skills))];
+}

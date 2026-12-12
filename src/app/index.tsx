@@ -1,6 +1,8 @@
 import * as Speech from 'expo-speech';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Link } from 'expo-router';
 import { LETTERS } from '../core/letters';
+import { curriculumFr } from '../i18n/curriculum.fr';
 
 // Starting point only: the lesson path (T10) replaces this screen.
 export default function Home() {
@@ -24,6 +26,7 @@ export default function Home() {
           </Pressable>
         )}
       />
+      <Link href="/programme" style={styles.link}>{curriculumFr.review.link}</Link>
     </View>
   );
 }
@@ -34,4 +37,5 @@ const styles = StyleSheet.create({
   tile: { flex: 1, aspectRatio: 1, borderRadius: 20, backgroundColor: '#fffaf0', borderWidth: 3, borderColor: '#eadfc6', alignItems: 'center', justifyContent: 'center' },
   letter: { fontSize: 40, color: '#22234f' },
   name: { fontSize: 12, color: '#6b6a8c' },
+  link: { fontSize: 15, color: '#2f3290', textAlign: 'center', padding: 16, textDecorationLine: 'underline' },
 });
