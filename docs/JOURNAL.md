@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 05:15 — développeur — A13
+- Fait : modèles de tracé des 28 lettres isolées (`assets/strokes/isolated.json`), corps puis points, de droite à gauche, calés sur le squelette de Noto Naskh Arabic ; `src/core/strokes.ts` (`getTemplate`, `fitTemplate` à échelle et ligne de base communes) ; outil `scripts/preview-strokes.mjs` + capture `docs/strokes-isolated.png` pour l'enseignant ; 98 tests (dessins d'enfant acceptés, sens inversé et mauvais ordre détectés, chaque dessin plus proche de sa propre lettre).
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/4
+- Décisions : lancement manuel avec la consigne « prendre A01 » — A01 était déjà en revue (PR #1), j'ai donc pris la première tâche libre ; A05 laissée de côté car un autre développeur y travaille (selon la note du lancement, même si le backlog ne la marquait pas). Formes attachées découpées en sous-tâche A13b.
+- Reste / problèmes : `scoreTrace()` sature à 0,12 de tolérance, donc د ر ل ou ح ع se valent si on dessine sans guide : à régler dans A14. Le script de visualisation a besoin de la police de A01 (`assets/fonts/`) pour le fond.
+- Question pour Mehdi : faire valider par l'enseignant l'ordre et le sens des traits (capture `docs/strokes-isolated.png`), surtout ه, ك, ح/ج/خ et ص/ض.
+
 ## 2026-12-12 05:10 — développeur — A04
 - Fait : base SQLite locale versionnée (`src/core/db/schema.ts`, migrations par `PRAGMA user_version` en transaction) ; `src/core/db/repo.ts` : profils (niveau, objectif 1–3, couleur de lanterne), `Learner` par enfant, leçons terminées et étoiles, pauses, statut du jour, réglages validés ; `src/core/streak.ts` (série en jours locaux, pauses qui ne cassent rien) ; `<DatabaseProvider>` + `useDb()` ; `metro.config.js` pour expo-sqlite web ; `docs/DATA-MODEL.md`. Tests avec le vrai SQL via `node:sqlite` ; vérifié aussi avec expo-sqlite web dans Chromium.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/3
