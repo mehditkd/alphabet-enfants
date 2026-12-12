@@ -2,6 +2,11 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 20:25 — Claude (en direct avec Mehdi) — A08
+- Fait : voix réduite au contenu arabe ; consignes françaises dites aux Petits seulement les 2 premières leçons par type d'exercice ; plus de félicitations parlées ni de rappels vocaux ; sons de réponse non musicaux (`scripts/make-sounds.py`, `src/sound/`) joués même en mode silencieux ; chemin silencieux. 288 tests.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/10 (base `task/A11-lesson-engine`)
+- Relecteur : fusionner #8, puis #9, puis #10 (changer sa base sur `main` avant). Ne pas confier A08 à un développeur, elle est faite.
+
 ## 2026-12-12 19:15 — Mehdi (via Claude) — retours après son premier test de l'aperçu
 - **Trop de voix** : la voix qui commente tout le dérange, et la synthèse sonne trop robotique. Faire comme Duolingo : la voix dit **seulement le contenu arabe** (lettre, syllabe, mot) ; les consignes sont visuelles (icône, main animée) avec un bouton haut-parleur pour les réécouter. Pour les Petits, une consigne orale **courte et seulement la première fois** qu'un type d'exercice apparaît. Plus de « Bravo / Super » parlés à chaque réponse.
 - **Retour des réponses** : remplacer la voix par un **son court** pour une bonne réponse et un autre pour une erreur, avec l'animation de Nour et une vibration légère. **Choix de Mehdi (19:20) : sons non musicaux** — par ex. petit « pop » doux ou claquement de bois pour une bonne réponse, « tok » sourd et doux pour une erreur ; **aucune note, mélodie, carillon ni cloche**. Les générer soi-même par script reproductible (`scripts/make-sounds.*`, bruit filtré et enveloppes courtes, < 300 ms, volume modéré), licence : création originale du projet, notée dans `docs/DATA-SOURCES.md`. Le son d'erreur doit rester doux, jamais punitif.
