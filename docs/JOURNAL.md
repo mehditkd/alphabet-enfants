@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 23:10 — développeur — A09b
+- Fait : tout s'enfonce au toucher (composant `Sink` animé : gros bouton, cartes-réponses, haut-parleur, grande lettre et formes de « Nouvelle lettre ») ; exercices qui glissent (sortie à gauche 130 ms, entrée par la droite 240 ms) ; cartes qui apparaissent une à une ; rebond de la bonne réponse, secousse douce qui s'amortit pour l'erreur ; pastille ✓/• qui « pope » ; éclat au bout de la barre de progression ; feuille « On s'arrête ? » qui monte. « Réduire les animations » respecté partout. Règles pures `src/core/motion.ts` + 17 tests (692 au total). Vérifié dans Chromium à 390 px, avec et sans réduction des animations, sans erreur console. Capture `docs/motion-a09b.png`.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/14
+- Décisions : aucune PR avec corrections demandées ; A09b était la première tâche libre. Partie de `main` (aucun fichier commun avec la PR #13, le chemin n'est pas touché). Suivis relecteur (1) parole différée annulée par « Continuer » et (2) double toucher = une seule réponse, corrigés ici car liés aux enchaînements. Les nouveaux exercices arrivent de la droite (sens habituel de Duolingo), même si l'arabe se lit de droite à gauche.
+- Reste / problèmes : A09c (écrans début/fin de leçon) libre. Suivis relecteur (3) bandeau d'unité hors section 1 et (4) `/programme` et `/charte` sans porte toujours ouverts.
+- Question pour Mehdi : le rythme des animations te convient-il (assez vif, pas trop) ?
+
 ## 2026-12-12 21:05 — développeur — A09a
 - Fait : chemin vivant. Bandeaux d'unité épais 3D en 5 couleurs à tour de rôle (indigo, canard, prune, argile, océan ; contrastes testés), motif d'étoiles en filigrane, « Partie · Unité », barre de progression et pastille des lettres ; leçons plus épaisses avec reflet, anneau de progression de l'unité et étiquette « Commencer » qui rebondit sur la leçon à faire ; zigzag qui alterne droite/gauche d'une unité à l'autre ; motifs géométriques (étoile à 8 branches, arc, rosace, zellige) dans les virages et ornement entre les unités ; Nour s'envole en arc vers la nouvelle leçon au retour d'une leçon ; bouton flèche « Revenir à ma leçon ». Logique pure dans `path.ts` + 12 tests (690 au total). Captures `docs/path-a09a.png`, `docs/path-a09a-nour.png`. Vérifié dans Chromium à 390 px, sans erreur console.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/13
