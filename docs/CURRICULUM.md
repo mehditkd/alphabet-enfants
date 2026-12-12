@@ -1,0 +1,442 @@
+# Programme (curriculum) — à valider
+
+Fichier généré depuis `src/core/curriculum.ts` : ne pas modifier à la main
+(`UPDATE_CURRICULUM=1 npx vitest run tests/curriculum.test.ts`).
+
+Tout ce programme est **à valider par Mehdi** : ordre des lettres et des unités, regroupements,
+exercices, et compétences à maîtriser pour débloquer l’unité suivante.
+
+Légende : *P* = nombre d’exercices pour les Petits, *G* = pour les Grands.
+Une unité se débloque quand toutes ses leçons sont finies **et** que ses compétences « verrou » sont maîtrisées (probabilité ≥ 0,9).
+
+## Section 1 — Les lettres seules (détaillée, à valider)
+
+Reconnaître, nommer et tracer les 28 lettres, famille par famille.
+
+### s1-u1 — Alif · Ba — ا ب
+
+Verrou : recognize, sound des lettres ا ب
+
+- **Découvre Alif** `s1-learn-alif` — P 6 · G 9 — tutoriel
+  Découvrir ا ; Écouter et toucher ا ; Son → lettre ا ; Tracer ا ; Écouter et toucher ا ; Son → lettre ا ; Son → lettre ا *(G)* ; Tracer ا *(G)* ; Écouter et toucher ا *(G)*
+- **Découvre Ba** `s1-learn-ba` — P 6 · G 9
+  Découvrir ب ; Écouter et toucher ب ; Son → lettre ب ; Tracer ب ; Écouter et toucher ب ; Son → lettre ب ; Écouter et toucher ا *(G)* ; Tracer ب *(G)* ; Écouter et toucher ب *(G)*
+- **Entraînement** `s1-u1-practice` — P 8 · G 8
+  Écouter et toucher ا ; Son → lettre ب ; Son → lettre ا ; Écouter et toucher ب ; Écouter et toucher ا ; Tracer ب ; Tracer ا ; Écouter et toucher ب
+
+### s1-u2 — Ta · Tha — ت ث
+
+Verrou : recognize, sound des lettres ت ث
+
+- **Découvre Ta** `s1-learn-ta` — P 6 · G 9
+  Découvrir ت ; Écouter et toucher ت ; Son → lettre ت ; Tracer ت ; Trouver par les points ت ; Son → lettre ت ; Écouter et toucher ب *(G)* ; Tracer ت *(G)* ; Trouver par les points ت *(G)*
+- **Découvre Tha** `s1-learn-tha` — P 6 · G 9
+  Découvrir ث ; Écouter et toucher ث ; Son → lettre ث ; Tracer ث ; Trouver par les points ث ; Son → lettre ث ; Écouter et toucher ت *(G)* ; Tracer ث *(G)* ; Trouver par les points ث *(G)*
+- **Entraînement** `s1-u2-practice` — P 8 · G 8
+  Écouter et toucher ت ; Son → lettre ث ; Son → lettre ت ; Trouver par les points ث ; Trouver par les points ت ; Tracer ث ; Tracer ت ; Écouter et toucher ث
+- **Révision** `s1-u2-review` — P 7 · G 7
+  Trouver par les points ت ; Son → lettre ث ; Trouver par les points ب ; Son → lettre ت ; Tracer ث ; Trouver par les points ث ; Son → lettre ب
+
+### s1-u3 — Jim · Ha · Kha — ج ح خ
+
+Verrou : recognize, sound des lettres ج ح خ
+
+- **Découvre Jim** `s1-learn-jim` — P 6 · G 9
+  Découvrir ج ; Écouter et toucher ج ; Son → lettre ج ; Tracer ج ; Écouter et toucher ج ; Son → lettre ج ; Écouter et toucher ث *(G)* ; Tracer ج *(G)* ; Écouter et toucher ج *(G)*
+- **Découvre Ha** `s1-learn-ha` — P 6 · G 9
+  Découvrir ح ; Écouter et toucher ح ; Son → lettre ح ; Tracer ح ; Trouver par les points ح ; Son → lettre ح ; Écouter et toucher ج *(G)* ; Tracer ح *(G)* ; Trouver par les points ح *(G)*
+- **Découvre Kha** `s1-learn-kha` — P 6 · G 9
+  Découvrir خ ; Écouter et toucher خ ; Son → lettre خ ; Tracer خ ; Trouver par les points خ ; Son → lettre خ ; Écouter et toucher ح *(G)* ; Tracer خ *(G)* ; Trouver par les points خ *(G)*
+- **Entraînement** `s1-u3-practice` — P 8 · G 12
+  Écouter et toucher ج ; Son → lettre ح ; Trouver par les points خ ; Son → lettre ج ; Trouver par les points ح ; Tracer خ ; Trouver par les points ج ; Tracer ح ; Écouter et toucher خ *(G)* ; Tracer ج *(G)* ; Écouter et toucher ح *(G)* ; Son → lettre خ *(G)*
+- **Révision** `s1-u3-review` — P 7 · G 7
+  Trouver par les points ج ; Son → lettre ح ; Trouver par les points خ ; Son → lettre ج ; Tracer خ ; Trouver par les points ح ; Son → lettre خ
+
+### s1-u4 — Dal · Dhal · Ra · Zay — د ذ ر ز
+
+Verrou : recognize, sound des lettres د ذ ر ز
+
+- **Découvre Dal** `s1-learn-dal` — P 6 · G 9
+  Découvrir د ; Écouter et toucher د ; Son → lettre د ; Tracer د ; Écouter et toucher د ; Son → lettre د ; Écouter et toucher خ *(G)* ; Tracer د *(G)* ; Écouter et toucher د *(G)*
+- **Découvre Dhal** `s1-learn-dhal` — P 6 · G 9
+  Découvrir ذ ; Écouter et toucher ذ ; Son → lettre ذ ; Tracer ذ ; Trouver par les points ذ ; Son → lettre ذ ; Écouter et toucher د *(G)* ; Tracer ذ *(G)* ; Trouver par les points ذ *(G)*
+- **Découvre Ra** `s1-learn-ra` — P 6 · G 9
+  Découvrir ر ; Écouter et toucher ر ; Son → lettre ر ; Tracer ر ; Écouter et toucher ر ; Son → lettre ر ; Écouter et toucher ذ *(G)* ; Tracer ر *(G)* ; Écouter et toucher ر *(G)*
+- **Découvre Zay** `s1-learn-zay` — P 6 · G 9
+  Découvrir ز ; Écouter et toucher ز ; Son → lettre ز ; Tracer ز ; Trouver par les points ز ; Son → lettre ز ; Écouter et toucher ر *(G)* ; Tracer ز *(G)* ; Trouver par les points ز *(G)*
+- **Entraînement** `s1-u4-practice` — P 8 · G 12
+  Écouter et toucher د ; Son → lettre ذ ; Trouver par les points ر ; Tracer ز ; Son → lettre د ; Trouver par les points ذ ; Tracer ر ; Écouter et toucher ز ; Trouver par les points د *(G)* ; Tracer ذ *(G)* ; Écouter et toucher ر *(G)* ; Son → lettre ز *(G)*
+- **Révision** `s1-u4-review` — P 8 · G 9
+  Trouver par les points د ; Son → lettre ذ ; Trouver par les points ر ; Son → lettre ز ; Tracer ز ; Son → lettre د ; Trouver par les points ذ ; Son → lettre ر ; Trouver par les points ز *(G)*
+
+### s1-u5 — Sin · Shin · Sad · Dad — س ش ص ض
+
+Verrou : recognize, sound des lettres س ش ص ض
+
+- **Découvre Sin** `s1-learn-sin` — P 6 · G 9
+  Découvrir س ; Écouter et toucher س ; Son → lettre س ; Tracer س ; Écouter et toucher س ; Son → lettre س ; Écouter et toucher ز *(G)* ; Tracer س *(G)* ; Écouter et toucher س *(G)*
+- **Découvre Shin** `s1-learn-shin` — P 6 · G 9
+  Découvrir ش ; Écouter et toucher ش ; Son → lettre ش ; Tracer ش ; Trouver par les points ش ; Son → lettre ش ; Écouter et toucher س *(G)* ; Tracer ش *(G)* ; Trouver par les points ش *(G)*
+- **Découvre Sad** `s1-learn-sad` — P 6 · G 9
+  Découvrir ص ; Écouter et toucher ص ; Son → lettre ص ; Tracer ص ; Écouter et toucher ص ; Son → lettre ص ; Écouter et toucher ش *(G)* ; Tracer ص *(G)* ; Écouter et toucher ص *(G)*
+- **Découvre Dad** `s1-learn-dad` — P 6 · G 9
+  Découvrir ض ; Écouter et toucher ض ; Son → lettre ض ; Tracer ض ; Trouver par les points ض ; Son → lettre ض ; Écouter et toucher ص *(G)* ; Tracer ض *(G)* ; Trouver par les points ض *(G)*
+- **Entraînement** `s1-u5-practice` — P 8 · G 12
+  Écouter et toucher س ; Son → lettre ش ; Trouver par les points ص ; Tracer ض ; Son → lettre س ; Trouver par les points ش ; Tracer ص ; Écouter et toucher ض ; Trouver par les points س *(G)* ; Tracer ش *(G)* ; Écouter et toucher ص *(G)* ; Son → lettre ض *(G)*
+- **Révision** `s1-u5-review` — P 8 · G 9
+  Trouver par les points س ; Son → lettre ش ; Trouver par les points ص ; Son → lettre ض ; Tracer ض ; Son → lettre س ; Trouver par les points ش ; Son → lettre ص ; Trouver par les points ض *(G)*
+
+### s1-u6 — Ṭa · Ẓa · ʿAyn · Ghayn — ط ظ ع غ
+
+Verrou : recognize, sound des lettres ط ظ ع غ
+
+- **Découvre Ṭa** `s1-learn-taa` — P 6 · G 9
+  Découvrir ط ; Écouter et toucher ط ; Son → lettre ط ; Tracer ط ; Écouter et toucher ط ; Son → lettre ط ; Écouter et toucher ض *(G)* ; Tracer ط *(G)* ; Écouter et toucher ط *(G)*
+- **Découvre Ẓa** `s1-learn-zaa` — P 6 · G 9
+  Découvrir ظ ; Écouter et toucher ظ ; Son → lettre ظ ; Tracer ظ ; Trouver par les points ظ ; Son → lettre ظ ; Écouter et toucher ط *(G)* ; Tracer ظ *(G)* ; Trouver par les points ظ *(G)*
+- **Découvre ʿAyn** `s1-learn-ayn` — P 6 · G 9
+  Découvrir ع ; Écouter et toucher ع ; Son → lettre ع ; Tracer ع ; Écouter et toucher ع ; Son → lettre ع ; Écouter et toucher ظ *(G)* ; Tracer ع *(G)* ; Écouter et toucher ع *(G)*
+- **Découvre Ghayn** `s1-learn-ghayn` — P 6 · G 9
+  Découvrir غ ; Écouter et toucher غ ; Son → lettre غ ; Tracer غ ; Trouver par les points غ ; Son → lettre غ ; Écouter et toucher ع *(G)* ; Tracer غ *(G)* ; Trouver par les points غ *(G)*
+- **Entraînement** `s1-u6-practice` — P 8 · G 12
+  Écouter et toucher ط ; Son → lettre ظ ; Trouver par les points ع ; Tracer غ ; Son → lettre ط ; Trouver par les points ظ ; Tracer ع ; Écouter et toucher غ ; Trouver par les points ط *(G)* ; Tracer ظ *(G)* ; Écouter et toucher ع *(G)* ; Son → lettre غ *(G)*
+- **Révision** `s1-u6-review` — P 8 · G 9
+  Trouver par les points ط ; Son → lettre ظ ; Trouver par les points ع ; Son → lettre غ ; Tracer غ ; Son → lettre ط ; Trouver par les points ظ ; Son → lettre ع ; Trouver par les points غ *(G)*
+
+### s1-u7 — Fa · Qaf · Kaf · Lam — ف ق ك ل
+
+Verrou : recognize, sound des lettres ف ق ك ل
+
+- **Découvre Fa** `s1-learn-fa` — P 6 · G 9
+  Découvrir ف ; Écouter et toucher ف ; Son → lettre ف ; Tracer ف ; Écouter et toucher ف ; Son → lettre ف ; Écouter et toucher غ *(G)* ; Tracer ف *(G)* ; Écouter et toucher ف *(G)*
+- **Découvre Qaf** `s1-learn-qaf` — P 6 · G 9
+  Découvrir ق ; Écouter et toucher ق ; Son → lettre ق ; Tracer ق ; Trouver par les points ق ; Son → lettre ق ; Écouter et toucher ف *(G)* ; Tracer ق *(G)* ; Trouver par les points ق *(G)*
+- **Découvre Kaf** `s1-learn-kaf` — P 6 · G 9
+  Découvrir ك ; Écouter et toucher ك ; Son → lettre ك ; Tracer ك ; Écouter et toucher ك ; Son → lettre ك ; Écouter et toucher ق *(G)* ; Tracer ك *(G)* ; Écouter et toucher ك *(G)*
+- **Découvre Lam** `s1-learn-lam` — P 6 · G 9
+  Découvrir ل ; Écouter et toucher ل ; Son → lettre ل ; Tracer ل ; Écouter et toucher ل ; Son → lettre ل ; Écouter et toucher ك *(G)* ; Tracer ل *(G)* ; Écouter et toucher ل *(G)*
+- **Entraînement** `s1-u7-practice` — P 8 · G 12
+  Écouter et toucher ف ; Son → lettre ق ; Écouter et toucher ك ; Tracer ل ; Son → lettre ف ; Trouver par les points ق ; Tracer ك ; Écouter et toucher ل ; Trouver par les points ف *(G)* ; Tracer ق *(G)* ; Écouter et toucher ك *(G)* ; Son → lettre ل *(G)*
+- **Révision** `s1-u7-review` — P 8 · G 9
+  Trouver par les points ف ; Son → lettre ق ; Écouter et toucher ك ; Son → lettre ل ; Tracer ل ; Son → lettre ف ; Trouver par les points ق ; Son → lettre ك ; Écouter et toucher ل *(G)*
+
+### s1-u8 — Mim · Nun · Hа · Waw · Ya — م ن ه و ي
+
+Verrou : recognize, sound des lettres م ن ه و ي
+
+- **Découvre Mim** `s1-learn-mim` — P 6 · G 9
+  Découvrir م ; Écouter et toucher م ; Son → lettre م ; Tracer م ; Écouter et toucher م ; Son → lettre م ; Écouter et toucher ل *(G)* ; Tracer م *(G)* ; Écouter et toucher م *(G)*
+- **Découvre Nun** `s1-learn-nun` — P 6 · G 9
+  Découvrir ن ; Écouter et toucher ن ; Son → lettre ن ; Tracer ن ; Trouver par les points ن ; Son → lettre ن ; Écouter et toucher م *(G)* ; Tracer ن *(G)* ; Trouver par les points ن *(G)*
+- **Découvre Hа** `s1-learn-haa` — P 6 · G 9
+  Découvrir ه ; Écouter et toucher ه ; Son → lettre ه ; Tracer ه ; Écouter et toucher ه ; Son → lettre ه ; Écouter et toucher ن *(G)* ; Tracer ه *(G)* ; Écouter et toucher ه *(G)*
+- **Découvre Waw** `s1-learn-waw` — P 6 · G 9
+  Découvrir و ; Écouter et toucher و ; Son → lettre و ; Tracer و ; Écouter et toucher و ; Son → lettre و ; Écouter et toucher ه *(G)* ; Tracer و *(G)* ; Écouter et toucher و *(G)*
+- **Découvre Ya** `s1-learn-ya` — P 6 · G 9
+  Découvrir ي ; Écouter et toucher ي ; Son → lettre ي ; Tracer ي ; Trouver par les points ي ; Son → lettre ي ; Écouter et toucher و *(G)* ; Tracer ي *(G)* ; Trouver par les points ي *(G)*
+- **Entraînement** `s1-u8-practice` — P 8 · G 12
+  Écouter et toucher م ; Son → lettre ن ; Écouter et toucher ه ; Tracer و ; Écouter et toucher ي ; Son → lettre م ; Trouver par les points ن ; Tracer ه ; Écouter et toucher و *(G)* ; Son → lettre ي *(G)* ; Écouter et toucher م *(G)* ; Tracer ن *(G)*
+- **Révision** `s1-u8-review` — P 8 · G 12
+  Écouter et toucher م ; Son → lettre ن ; Écouter et toucher ه ; Son → lettre و ; Tracer ي ; Trouver par les points ي ; Son → lettre ب ; Trouver par les points ت ; Son → lettre ث *(G)* ; Son → lettre م *(G)* ; Trouver par les points ن *(G)* ; Son → lettre ه *(G)*
+
+### s1-u9 — Les lettres qui se ressemblent — ب ت ث ن ي ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق و م
+
+Verrou : recognize des lettres ب ت ث ن ي ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق و م
+
+- **Ne pas confondre : Ba, Ta, Tha, Nun, Ya** `s1-family-ba` — P 8 · G 12
+  Trouver par les points ب ; Son → lettre ت ; Écouter et toucher ث ; Trouver par les points ن ; Son → lettre ي ; Son → lettre ب ; Écouter et toucher ت ; Trouver par les points ث ; Son → lettre ن *(G)* ; Écouter et toucher ي *(G)* ; Écouter et toucher ب *(G)* ; Trouver par les points ت *(G)*
+- **Ne pas confondre : Jim, Ha, Kha** `s1-family-jim` — P 8 · G 9
+  Trouver par les points ج ; Son → lettre ح ; Écouter et toucher خ ; Son → lettre ج ; Écouter et toucher ح ; Trouver par les points خ ; Écouter et toucher ج ; Trouver par les points ح ; Son → lettre خ *(G)*
+- **Ne pas confondre : Dal, Dhal, Ra, Zay** `s1-family-dal` — P 8 · G 12
+  Trouver par les points د ; Son → lettre ذ ; Écouter et toucher ر ; Trouver par les points ز ; Son → lettre د ; Écouter et toucher ذ ; Trouver par les points ر ; Son → lettre ز ; Écouter et toucher د *(G)* ; Trouver par les points ذ *(G)* ; Son → lettre ر *(G)* ; Écouter et toucher ز *(G)*
+- **Ne pas confondre : Sin, Shin, Sad, Dad** `s1-family-sin` — P 8 · G 12
+  Trouver par les points س ; Son → lettre ش ; Écouter et toucher ص ; Trouver par les points ض ; Son → lettre س ; Écouter et toucher ش ; Trouver par les points ص ; Son → lettre ض ; Écouter et toucher س *(G)* ; Trouver par les points ش *(G)* ; Son → lettre ص *(G)* ; Écouter et toucher ض *(G)*
+- **Ne pas confondre : Ṭa, Ẓa, ʿAyn, Ghayn** `s1-family-taa` — P 8 · G 12
+  Trouver par les points ط ; Son → lettre ظ ; Écouter et toucher ع ; Trouver par les points غ ; Son → lettre ط ; Écouter et toucher ظ ; Trouver par les points ع ; Son → lettre غ ; Écouter et toucher ط *(G)* ; Trouver par les points ظ *(G)* ; Son → lettre ع *(G)* ; Écouter et toucher غ *(G)*
+- **Ne pas confondre : Fa, Qaf, Waw, Mim** `s1-family-fa` — P 8 · G 12
+  Trouver par les points ف ; Son → lettre ق ; Écouter et toucher و ; Écouter et toucher م ; Son → lettre ف ; Écouter et toucher ق ; Écouter et toucher و ; Son → lettre م ; Écouter et toucher ف *(G)* ; Trouver par les points ق *(G)* ; Son → lettre و *(G)* ; Écouter et toucher م *(G)*
+
+## Section 2 — Les lettres attachées (détaillée, à valider)
+
+Reconnaître chaque lettre au début, au milieu et à la fin d’un mot ; savoir quelles lettres ne s’attachent pas.
+
+### s2-u1 — Ba · Ta · Tha · Nun · Ya — ب ت ث ن ي
+
+Verrou : forms des lettres ب ت ث ن ي
+
+- **Les formes de Ba** `s2-forms-ba` — P 6 · G 9
+  Voir les 4 formes ب ; Forme attachée → lettre ب (début) ; Forme attachée → lettre ب (fin) ; Forme attachée → lettre ب (milieu) ; Forme attachée → lettre ب (début) ; Forme attachée → lettre ب (fin) ; Forme attachée → lettre ب (milieu) *(G)* ; Forme attachée → lettre ب (début) *(G)* ; Forme attachée → lettre ب (fin) *(G)*
+- **Les formes de Ta** `s2-forms-ta` — P 6 · G 9
+  Voir les 4 formes ت ; Forme attachée → lettre ت (début) ; Forme attachée → lettre ت (fin) ; Forme attachée → lettre ت (milieu) ; Forme attachée → lettre ت (début) ; Forme attachée → lettre ت (fin) ; Forme attachée → lettre ت (milieu) *(G)* ; Forme attachée → lettre ت (début) *(G)* ; Forme attachée → lettre ت (fin) *(G)*
+- **Les formes de Tha** `s2-forms-tha` — P 6 · G 9
+  Voir les 4 formes ث ; Forme attachée → lettre ث (début) ; Forme attachée → lettre ث (fin) ; Forme attachée → lettre ث (milieu) ; Forme attachée → lettre ث (début) ; Forme attachée → lettre ث (fin) ; Forme attachée → lettre ث (milieu) *(G)* ; Forme attachée → lettre ث (début) *(G)* ; Forme attachée → lettre ث (fin) *(G)*
+- **Les formes de Nun** `s2-forms-nun` — P 6 · G 9
+  Voir les 4 formes ن ; Forme attachée → lettre ن (début) ; Forme attachée → lettre ن (fin) ; Forme attachée → lettre ن (milieu) ; Forme attachée → lettre ن (début) ; Forme attachée → lettre ن (fin) ; Forme attachée → lettre ن (milieu) *(G)* ; Forme attachée → lettre ن (début) *(G)* ; Forme attachée → lettre ن (fin) *(G)*
+- **Les formes de Ya** `s2-forms-ya` — P 6 · G 9
+  Voir les 4 formes ي ; Forme attachée → lettre ي (début) ; Forme attachée → lettre ي (fin) ; Forme attachée → lettre ي (milieu) ; Forme attachée → lettre ي (début) ; Forme attachée → lettre ي (fin) ; Forme attachée → lettre ي (milieu) *(G)* ; Forme attachée → lettre ي (début) *(G)* ; Forme attachée → lettre ي (fin) *(G)*
+- **Entraînement** `s2-u1-practice` — P 8 · G 12
+  Forme attachée → lettre ب (début) ; Forme attachée → lettre ت (milieu) ; Forme attachée → lettre ث (fin) ; Forme attachée → lettre ن (début) ; Forme attachée → lettre ي (milieu) ; Forme attachée → lettre ب (milieu) ; Forme attachée → lettre ت (fin) ; Forme attachée → lettre ث (début) ; Forme attachée → lettre ن (milieu) *(G)* ; Forme attachée → lettre ي (fin) *(G)* ; Forme attachée → lettre ب (fin) *(G)* ; Forme attachée → lettre ت (début) *(G)*
+
+### s2-u2 — Jim · Ha · Kha — ج ح خ
+
+Verrou : forms des lettres ج ح خ
+
+- **Les formes de Jim** `s2-forms-jim` — P 6 · G 9
+  Voir les 4 formes ج ; Forme attachée → lettre ج (début) ; Forme attachée → lettre ج (fin) ; Forme attachée → lettre ج (milieu) ; Forme attachée → lettre ج (début) ; Forme attachée → lettre ج (fin) ; Forme attachée → lettre ج (milieu) *(G)* ; Forme attachée → lettre ج (début) *(G)* ; Forme attachée → lettre ج (fin) *(G)*
+- **Les formes de Ha** `s2-forms-ha` — P 6 · G 9
+  Voir les 4 formes ح ; Forme attachée → lettre ح (début) ; Forme attachée → lettre ح (fin) ; Forme attachée → lettre ح (milieu) ; Forme attachée → lettre ح (début) ; Forme attachée → lettre ح (fin) ; Forme attachée → lettre ح (milieu) *(G)* ; Forme attachée → lettre ح (début) *(G)* ; Forme attachée → lettre ح (fin) *(G)*
+- **Les formes de Kha** `s2-forms-kha` — P 6 · G 9
+  Voir les 4 formes خ ; Forme attachée → lettre خ (début) ; Forme attachée → lettre خ (fin) ; Forme attachée → lettre خ (milieu) ; Forme attachée → lettre خ (début) ; Forme attachée → lettre خ (fin) ; Forme attachée → lettre خ (milieu) *(G)* ; Forme attachée → lettre خ (début) *(G)* ; Forme attachée → lettre خ (fin) *(G)*
+- **Entraînement** `s2-u2-practice` — P 8 · G 9
+  Forme attachée → lettre ج (début) ; Forme attachée → lettre ح (milieu) ; Forme attachée → lettre خ (fin) ; Forme attachée → lettre ج (milieu) ; Forme attachée → lettre ح (fin) ; Forme attachée → lettre خ (début) ; Forme attachée → lettre ج (fin) ; Forme attachée → lettre ح (début) ; Forme attachée → lettre خ (milieu) *(G)*
+
+### s2-u3 — Sin · Shin · Sad · Dad — س ش ص ض
+
+Verrou : forms des lettres س ش ص ض
+
+- **Les formes de Sin** `s2-forms-sin` — P 6 · G 9
+  Voir les 4 formes س ; Forme attachée → lettre س (début) ; Forme attachée → lettre س (fin) ; Forme attachée → lettre س (milieu) ; Forme attachée → lettre س (début) ; Forme attachée → lettre س (fin) ; Forme attachée → lettre س (milieu) *(G)* ; Forme attachée → lettre س (début) *(G)* ; Forme attachée → lettre س (fin) *(G)*
+- **Les formes de Shin** `s2-forms-shin` — P 6 · G 9
+  Voir les 4 formes ش ; Forme attachée → lettre ش (début) ; Forme attachée → lettre ش (fin) ; Forme attachée → lettre ش (milieu) ; Forme attachée → lettre ش (début) ; Forme attachée → lettre ش (fin) ; Forme attachée → lettre ش (milieu) *(G)* ; Forme attachée → lettre ش (début) *(G)* ; Forme attachée → lettre ش (fin) *(G)*
+- **Les formes de Sad** `s2-forms-sad` — P 6 · G 9
+  Voir les 4 formes ص ; Forme attachée → lettre ص (début) ; Forme attachée → lettre ص (fin) ; Forme attachée → lettre ص (milieu) ; Forme attachée → lettre ص (début) ; Forme attachée → lettre ص (fin) ; Forme attachée → lettre ص (milieu) *(G)* ; Forme attachée → lettre ص (début) *(G)* ; Forme attachée → lettre ص (fin) *(G)*
+- **Les formes de Dad** `s2-forms-dad` — P 6 · G 9
+  Voir les 4 formes ض ; Forme attachée → lettre ض (début) ; Forme attachée → lettre ض (fin) ; Forme attachée → lettre ض (milieu) ; Forme attachée → lettre ض (début) ; Forme attachée → lettre ض (fin) ; Forme attachée → lettre ض (milieu) *(G)* ; Forme attachée → lettre ض (début) *(G)* ; Forme attachée → lettre ض (fin) *(G)*
+- **Entraînement** `s2-u3-practice` — P 8 · G 12
+  Forme attachée → lettre س (début) ; Forme attachée → lettre ش (milieu) ; Forme attachée → lettre ص (fin) ; Forme attachée → lettre ض (début) ; Forme attachée → lettre س (milieu) ; Forme attachée → lettre ش (fin) ; Forme attachée → lettre ص (début) ; Forme attachée → lettre ض (milieu) ; Forme attachée → lettre س (fin) *(G)* ; Forme attachée → lettre ش (début) *(G)* ; Forme attachée → lettre ص (milieu) *(G)* ; Forme attachée → lettre ض (fin) *(G)*
+
+### s2-u4 — Ṭa · Ẓa · ʿAyn · Ghayn — ط ظ ع غ
+
+Verrou : forms des lettres ط ظ ع غ
+
+- **Les formes de Ṭa** `s2-forms-taa` — P 6 · G 9
+  Voir les 4 formes ط ; Forme attachée → lettre ط (début) ; Forme attachée → lettre ط (fin) ; Forme attachée → lettre ط (milieu) ; Forme attachée → lettre ط (début) ; Forme attachée → lettre ط (fin) ; Forme attachée → lettre ط (milieu) *(G)* ; Forme attachée → lettre ط (début) *(G)* ; Forme attachée → lettre ط (fin) *(G)*
+- **Les formes de Ẓa** `s2-forms-zaa` — P 6 · G 9
+  Voir les 4 formes ظ ; Forme attachée → lettre ظ (début) ; Forme attachée → lettre ظ (fin) ; Forme attachée → lettre ظ (milieu) ; Forme attachée → lettre ظ (début) ; Forme attachée → lettre ظ (fin) ; Forme attachée → lettre ظ (milieu) *(G)* ; Forme attachée → lettre ظ (début) *(G)* ; Forme attachée → lettre ظ (fin) *(G)*
+- **Les formes de ʿAyn** `s2-forms-ayn` — P 6 · G 9
+  Voir les 4 formes ع ; Forme attachée → lettre ع (début) ; Forme attachée → lettre ع (fin) ; Forme attachée → lettre ع (milieu) ; Forme attachée → lettre ع (début) ; Forme attachée → lettre ع (fin) ; Forme attachée → lettre ع (milieu) *(G)* ; Forme attachée → lettre ع (début) *(G)* ; Forme attachée → lettre ع (fin) *(G)*
+- **Les formes de Ghayn** `s2-forms-ghayn` — P 6 · G 9
+  Voir les 4 formes غ ; Forme attachée → lettre غ (début) ; Forme attachée → lettre غ (fin) ; Forme attachée → lettre غ (milieu) ; Forme attachée → lettre غ (début) ; Forme attachée → lettre غ (fin) ; Forme attachée → lettre غ (milieu) *(G)* ; Forme attachée → lettre غ (début) *(G)* ; Forme attachée → lettre غ (fin) *(G)*
+- **Entraînement** `s2-u4-practice` — P 8 · G 12
+  Forme attachée → lettre ط (début) ; Forme attachée → lettre ظ (milieu) ; Forme attachée → lettre ع (fin) ; Forme attachée → lettre غ (début) ; Forme attachée → lettre ط (milieu) ; Forme attachée → lettre ظ (fin) ; Forme attachée → lettre ع (début) ; Forme attachée → lettre غ (milieu) ; Forme attachée → lettre ط (fin) *(G)* ; Forme attachée → lettre ظ (début) *(G)* ; Forme attachée → lettre ع (milieu) *(G)* ; Forme attachée → lettre غ (fin) *(G)*
+
+### s2-u5 — Fa · Qaf · Kaf · Lam — ف ق ك ل
+
+Verrou : forms des lettres ف ق ك ل
+
+- **Les formes de Fa** `s2-forms-fa` — P 6 · G 9
+  Voir les 4 formes ف ; Forme attachée → lettre ف (début) ; Forme attachée → lettre ف (fin) ; Forme attachée → lettre ف (milieu) ; Forme attachée → lettre ف (début) ; Forme attachée → lettre ف (fin) ; Forme attachée → lettre ف (milieu) *(G)* ; Forme attachée → lettre ف (début) *(G)* ; Forme attachée → lettre ف (fin) *(G)*
+- **Les formes de Qaf** `s2-forms-qaf` — P 6 · G 9
+  Voir les 4 formes ق ; Forme attachée → lettre ق (début) ; Forme attachée → lettre ق (fin) ; Forme attachée → lettre ق (milieu) ; Forme attachée → lettre ق (début) ; Forme attachée → lettre ق (fin) ; Forme attachée → lettre ق (milieu) *(G)* ; Forme attachée → lettre ق (début) *(G)* ; Forme attachée → lettre ق (fin) *(G)*
+- **Les formes de Kaf** `s2-forms-kaf` — P 6 · G 9
+  Voir les 4 formes ك ; Forme attachée → lettre ك (début) ; Forme attachée → lettre ك (fin) ; Forme attachée → lettre ك (milieu) ; Forme attachée → lettre ك (début) ; Forme attachée → lettre ك (fin) ; Forme attachée → lettre ك (milieu) *(G)* ; Forme attachée → lettre ك (début) *(G)* ; Forme attachée → lettre ك (fin) *(G)*
+- **Les formes de Lam** `s2-forms-lam` — P 6 · G 9
+  Voir les 4 formes ل ; Forme attachée → lettre ل (début) ; Forme attachée → lettre ل (fin) ; Forme attachée → lettre ل (milieu) ; Forme attachée → lettre ل (début) ; Forme attachée → lettre ل (fin) ; Forme attachée → lettre ل (milieu) *(G)* ; Forme attachée → lettre ل (début) *(G)* ; Forme attachée → lettre ل (fin) *(G)*
+- **Entraînement** `s2-u5-practice` — P 8 · G 12
+  Forme attachée → lettre ف (début) ; Forme attachée → lettre ق (milieu) ; Forme attachée → lettre ك (fin) ; Forme attachée → lettre ل (début) ; Forme attachée → lettre ف (milieu) ; Forme attachée → lettre ق (fin) ; Forme attachée → lettre ك (début) ; Forme attachée → lettre ل (milieu) ; Forme attachée → lettre ف (fin) *(G)* ; Forme attachée → lettre ق (début) *(G)* ; Forme attachée → lettre ك (milieu) *(G)* ; Forme attachée → lettre ل (fin) *(G)*
+
+### s2-u6 — Mim · Hа — م ه
+
+Verrou : forms des lettres م ه
+
+- **Les formes de Mim** `s2-forms-mim` — P 6 · G 9
+  Voir les 4 formes م ; Forme attachée → lettre م (début) ; Forme attachée → lettre م (fin) ; Forme attachée → lettre م (milieu) ; Forme attachée → lettre م (début) ; Forme attachée → lettre م (fin) ; Forme attachée → lettre م (milieu) *(G)* ; Forme attachée → lettre م (début) *(G)* ; Forme attachée → lettre م (fin) *(G)*
+- **Les formes de Hа** `s2-forms-haa` — P 6 · G 9
+  Voir les 4 formes ه ; Forme attachée → lettre ه (début) ; Forme attachée → lettre ه (fin) ; Forme attachée → lettre ه (milieu) ; Forme attachée → lettre ه (début) ; Forme attachée → lettre ه (fin) ; Forme attachée → lettre ه (milieu) *(G)* ; Forme attachée → lettre ه (début) *(G)* ; Forme attachée → lettre ه (fin) *(G)*
+- **Entraînement** `s2-u6-practice` — P 6 · G 6
+  Forme attachée → lettre م (début) ; Forme attachée → lettre ه (milieu) ; Forme attachée → lettre م (milieu) ; Forme attachée → lettre ه (fin) ; Forme attachée → lettre م (fin) ; Forme attachée → lettre ه (début)
+
+### s2-u7 — Les lettres qui ne s’attachent pas — ا د ذ ر ز و
+
+Verrou : forms des lettres ا د ذ ر ز و
+
+- **Les formes de Alif** `s2-forms-alif` — P 6 · G 8
+  Voir les 4 formes ا ; Forme attachée → lettre ا (fin) ; Écouter et toucher ا ; Forme attachée → lettre ا (fin) ; Son → lettre ا ; Forme attachée → lettre ا (fin) ; Écouter et toucher ا *(G)* ; Forme attachée → lettre ا (fin) *(G)*
+- **Les formes de Dal** `s2-forms-dal` — P 6 · G 8
+  Voir les 4 formes د ; Forme attachée → lettre د (fin) ; Écouter et toucher د ; Forme attachée → lettre د (fin) ; Son → lettre د ; Forme attachée → lettre د (fin) ; Trouver par les points د *(G)* ; Forme attachée → lettre د (fin) *(G)*
+- **Les formes de Dhal** `s2-forms-dhal` — P 6 · G 8
+  Voir les 4 formes ذ ; Forme attachée → lettre ذ (fin) ; Écouter et toucher ذ ; Forme attachée → lettre ذ (fin) ; Son → lettre ذ ; Forme attachée → lettre ذ (fin) ; Trouver par les points ذ *(G)* ; Forme attachée → lettre ذ (fin) *(G)*
+- **Les formes de Ra** `s2-forms-ra` — P 6 · G 8
+  Voir les 4 formes ر ; Forme attachée → lettre ر (fin) ; Écouter et toucher ر ; Forme attachée → lettre ر (fin) ; Son → lettre ر ; Forme attachée → lettre ر (fin) ; Trouver par les points ر *(G)* ; Forme attachée → lettre ر (fin) *(G)*
+- **Les formes de Zay** `s2-forms-zay` — P 6 · G 8
+  Voir les 4 formes ز ; Forme attachée → lettre ز (fin) ; Écouter et toucher ز ; Forme attachée → lettre ز (fin) ; Son → lettre ز ; Forme attachée → lettre ز (fin) ; Trouver par les points ز *(G)* ; Forme attachée → lettre ز (fin) *(G)*
+- **Les formes de Waw** `s2-forms-waw` — P 6 · G 8
+  Voir les 4 formes و ; Forme attachée → lettre و (fin) ; Écouter et toucher و ; Forme attachée → lettre و (fin) ; Son → lettre و ; Forme attachée → lettre و (fin) ; Écouter et toucher و *(G)* ; Forme attachée → lettre و (fin) *(G)*
+- **Entraînement** `s2-u7-practice` — P 8 · G 12
+  Forme attachée → lettre ا (fin) ; Forme attachée → lettre د (fin) ; Forme attachée → lettre ذ (fin) ; Forme attachée → lettre ر (fin) ; Forme attachée → lettre ز (fin) ; Forme attachée → lettre و (fin) ; Écouter et toucher ا ; Écouter et toucher د ; Écouter et toucher ذ *(G)* ; Écouter et toucher ر *(G)* ; Écouter et toucher ز *(G)* ; Écouter et toucher و *(G)*
+
+### s2-u8 — J’assemble les lettres — ب ا ت ج د س ر م ن ف ي ك ع و ق ل
+
+- **J’assemble 1** `s2-assemble-1` — P 8 · G 8
+  Assembler ب ا ; Assembler ت ب ; Assembler ج د ; Assembler س ر ; Forme attachée → lettre ب (début) ; Forme attachée → lettre ت (début) ; Forme attachée → lettre ج (début) ; Forme attachée → lettre س (début)
+- **J’assemble 2** `s2-assemble-2` — P 8 · G 8
+  Assembler م ن ; Assembler ف ي ; Assembler ك ت ; Assembler ع ب ; Forme attachée → lettre م (début) ; Forme attachée → lettre ف (début) ; Forme attachée → lettre ك (début) ; Forme attachée → lettre ع (début)
+- **J’assemble 3** `s2-assemble-3` — P 8 · G 8
+  Assembler ب ا ب ; Assembler ن و ر ; Assembler ق ل م ; Assembler ب ي ت ; Forme attachée → lettre ب (début) ; Forme attachée → lettre ن (début) ; Forme attachée → lettre ق (début) ; Forme attachée → lettre ب (début)
+
+## Section 3 — Les lettres détachées (squelette, à valider)
+
+Lire les lettres détachées qui ouvrent certaines sourates (comme Alif Lâm Mîm).
+
+### s3-u1 — Alif Lâm Mîm et Alif Lâm Râ
+
+- Sourate 2 (Al-Baqarah), verset 1 : ا ل م
+- Sourate 10 (Yūnus), verset 1 : ا ل ر
+- Sourate 7 (Al-A‘rāf), verset 1 : ا ل م ص
+- Sourate 13 (Ar-Ra‘d), verset 1 : ا ل م ر
+
+### s3-u2 — Tâ Hâ, Tâ Sîn, Yâ Sîn
+
+- Sourate 20 (Ṭā-Hā), verset 1 : ط ه
+- Sourate 27 (An-Naml), verset 1 : ط س
+- Sourate 26 (Ash-Shu‘arā’), verset 1 : ط س م
+- Sourate 36 (Yā-Sīn), verset 1 : ي س
+
+### s3-u3 — Les autres lettres détachées
+
+- Sourate 38 (Ṣād), verset 1 : ص
+- Sourate 50 (Qāf), verset 1 : ق
+- Sourate 68 (Al-Qalam), verset 1 : ن
+- Sourate 40 (Ghāfir), verset 1 : ح م
+- Sourate 42 (Ash-Shūra), verset 2 : ع س ق
+- Sourate 19 (Maryam), verset 1 : ك ه ي ع ص
+
+## Section 4 — Les voyelles courtes (squelette, à valider)
+
+Lire une lettre avec fatha, kasra ou damma.
+
+### s4-u1 — La fatha (a)
+
+- Règles : rule:fatha
+
+### s4-u2 — La kasra (i)
+
+- Règles : rule:kasra
+
+### s4-u3 — La damma (ou)
+
+- Règles : rule:damma
+
+### s4-u4 — Les trois voyelles ensemble
+
+- Règles : rule:fatha, rule:kasra, rule:damma
+
+## Section 5 — Le tanwin (squelette, à valider)
+
+Lire les doubles voyelles : -an, -in, -oun.
+
+### s5-u1 — Tanwin fath (an)
+
+- Règles : rule:fathatan
+
+### s5-u2 — Tanwin kasr (in)
+
+- Règles : rule:kasratan
+
+### s5-u3 — Tanwin damm (oun)
+
+- Règles : rule:dammatan
+
+## Section 6 — Les voyelles longues (squelette, à valider)
+
+Allonger le son avec alif, waw et ya (madd).
+
+### s6-u1 — Le son long avec alif
+
+- Règles : rule:madd-alif
+
+### s6-u2 — Le son long avec ya
+
+- Règles : rule:madd-ya
+
+### s6-u3 — Le son long avec waw
+
+- Règles : rule:madd-waw
+
+## Section 7 — Le soukoun (squelette, à valider)
+
+Lire des syllabes fermées.
+
+### s7-u1 — Le soukoun
+
+- Règles : rule:sukun
+
+### s7-u2 — Syllabes fermées
+
+- Règles : rule:sukun, rule:fatha, rule:kasra, rule:damma
+
+## Section 8 — La chadda (squelette, à valider)
+
+Lire une lettre doublée.
+
+### s8-u1 — La chadda
+
+- Règles : rule:shadda
+
+### s8-u2 — Chadda et voyelles
+
+- Règles : rule:shadda, rule:sukun
+
+## Section 9 — Lire le Coran (squelette, à valider)
+
+Lire Al-Fâtiha puis les courtes sourates du juz ʿAmma, verset par verset, avec un récitateur.
+
+### s9-u1 — Sourate 1
+
+- Sourate 1 (Al-Fātiḥah), 7 versets
+
+### s9-u2 — Sourate 114
+
+- Sourate 114 (An-Nās), 6 versets
+
+### s9-u3 — Sourate 113
+
+- Sourate 113 (Al-Falaq), 5 versets
+
+### s9-u4 — Sourate 112
+
+- Sourate 112 (Al-Ikhlāṣ), 4 versets
+
+### s9-u5 — Sourate 111
+
+- Sourate 111 (Al-Masad), 5 versets
+
+### s9-u6 — Sourate 110
+
+- Sourate 110 (An-Naṣr), 3 versets
+
+### s9-u7 — Sourate 109
+
+- Sourate 109 (Al-Kāfirūn), 6 versets
+
+### s9-u8 — Sourate 108
+
+- Sourate 108 (Al-Kauthar), 3 versets
+
+### s9-u9 — Sourate 107
+
+- Sourate 107 (Al-Mā‘ūn), 7 versets
+
+### s9-u10 — Sourate 106
+
+- Sourate 106 (Quraish), 4 versets
+
+### s9-u11 — Sourate 105
+
+- Sourate 105 (Al-Fīl), 5 versets
+
+### s9-u12 — Sourate 104
+
+- Sourate 104 (Al-Humazah), 9 versets
+
+### s9-u13 — Sourate 103
+
+- Sourate 103 (Al-‘Aṣr), 3 versets
+
+### s9-u14 — Sourate 102
+
+- Sourate 102 (At-Takāthur), 8 versets
+
+### s9-u15 — Sourate 101
+
+- Sourate 101 (Al-Qāri‘ah), 11 versets
