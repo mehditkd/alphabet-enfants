@@ -14,7 +14,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A05 | Curriculum en données (`src/core/curriculum.ts`) : sections 1 à 9, unités, leçons, compétences visées, exercices ; sections 1–2 détaillées, 3–9 en squelette ; tout marqué `à valider` ; tests de cohérence | A00 | DONE |
 | A06 | Correctif : le nom français de `haa` dans `src/core/letters.ts` contient un « а » cyrillique (« Hа ») → « Ha » ; ajouter un test qui n'autorise que des lettres latines dans `nameFr` | A00 | DONE (PR #7) |
 | A07 | Correctif (décision de Mehdi du 2026-12-12) : Nour salue par « As-salâmou ʿalaykoum » au lieu de « Bonjour » dans `src/i18n/fr.ts` (`tuto.hello`), puis régénérer `docs/RECORDING-LIST.md` (`UPDATE_RECORDINGS=1 npx vitest run tests/voice.test.ts`) | A03 | DONE (appliquée à la fusion de la PR #2) |
-| A08 | **Prioritaire — retours de Mehdi** (voir journal 19:15) : voix réduite au contenu arabe ; consignes visuelles + consigne orale courte la 1re fois seulement (Petits) ; plus de félicitations parlées ; sons courts bonne/mauvaise réponse (fichiers dans `assets/sounds/`, type choisi par Mehdi, sans musique ni cloche) + Nour + vibration ; meilleure voix disponible ; lecteur de fichiers audio (expo-audio, mode silencieux) prioritaire sur la synthèse | A00 | REVIEW (PR #10, base PR #9) |
+| A08 | **Prioritaire — retours de Mehdi** (voir journal 19:15) : voix réduite au contenu arabe ; consignes visuelles + consigne orale courte la 1re fois seulement (Petits) ; plus de félicitations parlées ; sons courts bonne/mauvaise réponse (fichiers dans `assets/sounds/`, type choisi par Mehdi, sans musique ni cloche) + Nour + vibration ; meilleure voix disponible ; lecteur de fichiers audio (expo-audio, mode silencieux) prioritaire sur la synthèse | A00 | DONE (PR #10) |
 | A09a | **Prioritaire — « trop fade », s'inspirer beaucoup de Duolingo** (Mehdi, 12/12 21:15), découpée par le chef de projet le 12/12 : **chemin vivant** — nœuds 3D épais avec anneau de progression, bannières d'unité colorées et variées, décor géométrique entre les unités, Nour qui suit l'enfant. Partir de la PR #10 (en-têtes, bulle de Nour, combo, tuiles déjà faits). Aucune musique ni être vivant. Vérifier sur téléphone 390 px | A08 | TODO |
 | A09b | **Prioritaire — Duolingo, suite** : boutons et cartes qui s'enfoncent au toucher ; transitions rapides entre exercices (glissé) ; petites animations partout (apparition des cartes, rebond de la bonne réponse, secousse douce de l'erreur), « réduire les animations » respecté. Vérifier sur téléphone 390 px | A08 | TODO |
 | A09c | **Prioritaire — Duolingo, suite** : écran de début de leçon ; écran de fin qui compte les points (tuiles qui s'animent). A20 garde l'objectif du jour et la série. Vérifier sur téléphone 390 px | A08 | TODO |
@@ -24,11 +24,11 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 
 | ID | Tâche | Dépend de | Statut |
 |---|---|---|---|
-| A10 | Écran chemin (carte en zigzag, unités, verrous, prochaine leçon qui pulse) branché sur le curriculum et la maîtrise | A01, A04, A05 | REVIEW (PR #8) |
-| A11 | Moteur de leçon : enchaînement d'exercices, barre de progression, bouton Vérifier/Continuer, retour immédiat (voix, vibration, Nour), erreurs reposées en fin de leçon, enregistrement dans `mastery` | A02, A03, A04, A05 | REVIEW (PR #9) |
+| A10 | Écran chemin (carte en zigzag, unités, verrous, prochaine leçon qui pulse) branché sur le curriculum et la maîtrise | A01, A04, A05 | DONE (PR #8) |
+| A11 | Moteur de leçon : enchaînement d'exercices, barre de progression, bouton Vérifier/Continuer, retour immédiat (voix, vibration, Nour), erreurs reposées en fin de leçon, enregistrement dans `mastery` | A02, A03, A04, A05 | DONE (PR #9) |
 | A12 | Exercices de reconnaissance : découvrir une lettre ; écouter et toucher ; trouver par les points ; associer les formes ; paire lettre/son | A11 | TODO |
 | A13 | Modèles de tracé (`assets/strokes/`) des 28 lettres en forme isolée : traits ordonnés et orientés, outil de visualisation pour les vérifier, tests ; puis les formes attachées (sous-tâches) | A00 | DONE (PR #4) |
-| A13b | Modèles de tracé des formes attachées (début, milieu, fin) des 28 lettres, même méthode que A13 (squelette de Noto Naskh, outil `scripts/preview-strokes.mjs`), tests | A13 | REVIEW (PR #11) |
+| A13b | Modèles de tracé des formes attachées (début, milieu, fin) des 28 lettres, même méthode que A13 (squelette de Noto Naskh, outil `scripts/preview-strokes.mjs`), tests | A13 | DONE (PR #11) |
 | A14 | Exercice de tracé au doigt (svg + gestes) branché sur `trace.ts` : guide en pointillés, flèche de départ animée, conseil précis, 3 essais puis démonstration | A11, A13 | TODO |
 | A15 | Leçon de révision du jour générée par `pickPractice` + entrelacement des confusions | A12 | TODO |
 | A16 | Première leçon = tutoriel avec main animée | A12 | TODO |
@@ -45,7 +45,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 
 | ID | Tâche | Dépend de | Statut |
 |---|---|---|---|
-| A30 | Porte parentale + espace parent : profils, niveau Petits/Grands, objectif, rappel (notification locale) | A04 | REVIEW (PR #12, base PR #10) |
+| A30 | Porte parentale + espace parent : profils, niveau Petits/Grands, objectif, rappel (notification locale) | A04 | DONE (PR #12) |
 | A31 | Progrès et rapport hebdomadaire (lettres maîtrisées, confusions, conseil) | A30, A15 | TODO |
 | A32 | Écran crédits et sources des données | A30 | TODO |
 

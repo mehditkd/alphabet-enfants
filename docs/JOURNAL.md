@@ -2,6 +2,15 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 23:45 — relecteur — PR #8, #9, #10, #12, #11
+- Fusionnées (squash), dans l'ordre de la pile : #8 A10 chemin, #9 A11 moteur de leçon, #10 A08 moins de voix + sons non musicaux + voix de Mehdi, #12 A30 espace parents, puis #11 A13b tracés des formes attachées → `DONE`. Chaque branche : `npm ci`, `npm run check`, export web OK. `main` final : 675 tests, export web OK, chemin, 1re leçon et porte parentale vérifiés dans Chromium à 390 px sans erreur.
+- Contrôles : aucun fichier protégé touché, aucun texte coranique tapé ; sons = bruit filtré sans note ni cloche (`make-sounds.py`), sons et voix de Mehdi documentés dans `DATA-SOURCES.md` ; notification du rappel locale uniquement (pas de jeton push, aucun réseau) ; Nour sans visage.
+- Ajustements du relecteur : après chaque fusion squash, `main` fusionné dans la branche suivante (conflits d'ajout avec la version écrasée de la PR précédente : version de la branche gardée, `main` n'avait changé que la doc) ; #11 : conflit `DATA-SOURCES.md` résolu en gardant les sections A13b et A08.
+- Refusées : aucune.
+- Suivis non bloquants (pour A09b / A17) : (1) A08 : la bonne réponse dite 350 ms après une erreur (`setTimeout` dans `afterCheck`) n'est pas annulée par « Continuer » et peut couper la consigne suivante ; (2) A11 : double toucher très rapide d'un Petit = `answer()` deux fois (son et sauvegarde en double) ; (3) A10 : toucher un bandeau d'unité hors section 1 ne fait rien ; (4) A30 : `/programme` et `/charte` restent ouvertes par lien direct sans porte.
+- Reste / problèmes : le proxy refuse toujours la suppression des branches fusionnées (`task/A10-…`, `task/A11-…`, `task/A08-…`, `task/A30-…`, `task/A13b-…`). A09a/b/c, A12, A17, A31 (après A15) et A32 sont débloquées.
+- Question pour Mehdi : quand aucune autre lettre connue n'est sur les cartes, une question d'écoute sur deux demande une lettre **pas encore apprise** (trouvée par élimination) et enregistre sa maîtrise : est-ce voulu ? Supprimer les branches fusionnées sur GitHub.
+
 ## 2026-12-12 19:20 — développeur — A30
 - Fait : espace parents. Porte parentale (multiplication écrite en lettres, pavé, 30 s d'attente après 3 erreurs, ouverte 5 min) ; `/parents` : enfants (série, leçons du jour), « Faire jouer », ajout, réglages sons / vibrations / vitesse de la voix (enfin appliquée à la synthèse), rappel quotidien, liens Programme et Charte ; `/parents/enfant/[id]` : prénom, niveau, objectif, couleur de lanterne, pause aujourd'hui/demain, suppression (jamais le dernier enfant). Rappel = notification locale `expo-notifications` (import à la demande, sans push). Logique pure `parentGate.ts`, `reminder.ts`, `parents.ts` + 17 tests (305 au total). Export web et Android OK, parcours vérifié dans Chromium à 390 px sans erreur.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/12 (base `task/A08-less-voice-answer-sounds` : fusionner #8 → #9 → #10, puis passer la base de #12 sur `main`)
