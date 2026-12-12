@@ -28,6 +28,16 @@ Copiées sans modification depuis les paquets npm `@expo-google-fonts/andika@0.4
 - Statut : **à valider** (ordre et sens des traits) par Mehdi.
 - Empreinte vérifiée par `tests/strokes.test.ts`.
 
+## Modèles de tracé des formes attachées (A13b, 2026-12-12)
+- `assets/strokes/initial.json` (22 lettres) SHA-256 `23d70a1048b7dd99995797d304c0167e2cf134bdd3ba35b3a10bf5254a3541ea`
+- `assets/strokes/medial.json` (22 lettres) SHA-256 `cd71dc8c9d031b7301fdccc7ab5d333856fa134c1fdf2ea383f3ae86cf702921`
+- `assets/strokes/final.json` (28 lettres) SHA-256 `4d57180753f7ee66649b254430bb9aab25eb7f4ba78b07a4b587ac3a4a81aa4a`
+- Origine : coordonnées produites par l'équipe, **reproductibles** avec `python3 scripts/make-joined-strokes.py` (Pillow avec libraqm, numpy, scipy, scikit-image, networkx). Même méthode qu'A13 : chaque forme attachée de Noto Naskh Arabic (choisie par le moteur de mise en forme grâce au caractère de liaison invisible ZWJ) est dessinée en image, réduite à son squelette ; l'équipe a fixé à la main, dans le script, les points de passage qui donnent l'ordre et le sens de chaque trait ; le tracé suit le squelette entre ces points et est simplifié (Douglas-Peucker) ; les points sont les centres des points de la lettre.
+- Licence : données propres au projet, même raisonnement qu'A13 (aucun contour ni glyphe de la police, seulement une ligne médiane simplifiée ; police OFL 1.1 ni modifiée ni redistribuée par ces fichiers).
+- `docs/strokes-initial.png`, `docs/strokes-medial.png`, `docs/strokes-final.png` : captures générées par `scripts/preview-strokes.mjs` (modèles par-dessus le rendu de Noto Naskh Arabic, OFL 1.1).
+- Statut : **à valider** (ordre et sens des traits) par Mehdi, voir `docs/A-VALIDER.md` section A13b.
+- Empreintes vérifiées par `tests/strokes-joined.test.ts`.
+
 ## Sons de réponse (A08)
 - Création originale du projet, générée par `scripts/make-sounds.py` (bruit filtré à enveloppe courte, graine fixe, résultat identique à chaque exécution). **Aucune note, mélodie, carillon ni cloche** (choix de Mehdi, manhaj). Licence : propriété du projet.
 - `assets/sounds/correct.wav` (bonne réponse, 240 ms) SHA-256 `8e89e7bfb4f746afe4f8c2aa0eb2da2c8811e7625afcdb3befee6f2ec7435946`

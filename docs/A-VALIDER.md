@@ -28,6 +28,19 @@ Points les plus discutables (le modèle fait ainsi : est-ce juste ?) :
 - [ ] **ص ض** : départ à la jonction à gauche de la boucle, la boucle, puis la queue vers la gauche.
 - [ ] **ط ظ** : le corps (boucle) d'abord, puis le trait vertical de haut en bas, puis le point de ظ.
 
+## Modèles de tracé des formes attachées (A13b)
+
+Où regarder : `docs/strokes-initial.png`, `docs/strokes-medial.png`, `docs/strokes-final.png` (même lecture que pour A13 : numéro = ordre, rond blanc = départ, flèche = arrivée). Version interactive : `node scripts/preview-strokes.mjs initial` (ou `medial`, `final`). Les lettres ا د ذ ر ز و n'ont que la forme finale (elles ne s'attachent jamais à la lettre suivante).
+
+- [ ] **Règle générale du début et de la fin** : forme du début = on commence comme la lettre seule et on finit sur l'attache à gauche ; formes du milieu et de la fin = on **part de l'attache à droite** (là où arrive le stylo depuis la lettre précédente).
+- [ ] **On monte puis on redescend sans lever le doigt** sur un même trait quand on le rencontre en chemin : la dent de ـبـ ـب, la hampe de ـلـ ـل ـك, le haut de ـد ـر. D'accord, ou préférez-vous qu'on lève le doigt ?
+- [ ] **ـا (alif final)** : tracé **de bas en haut** (on arrive par la droite et on monte), alors que l'alif seul se trace de haut en bas.
+- [ ] **Boucles du milieu et de la fin** (ـفـ ـف ـق ـصـ ـص ـطـ ـط ـمـ ـم ـو) : on arrive par la droite, on longe le bas de la boucle vers la gauche, on monte, on passe par le haut vers la droite, on redescend, puis on repasse sous la boucle avant de continuer.
+- [ ] **ـعـ ـع** : la tête en montant par la droite et en redescendant par la gauche (sens inverse des aiguilles d'une montre). **عـ** : la tête de droite à gauche, la petite lèvre vers la droite, puis retour vers l'attache.
+- [ ] **ـجـ ـج** : on arrive par la droite, on va jusqu'au bout du chapeau et on revient, puis la descente.
+- [ ] **كـ** : un seul trait depuis le haut. **ـكـ** : deux traits, la base d'abord (de droite à gauche), puis le trait du haut. **ـك** : comme ـل, puis le petit signe en dernier.
+- [ ] **ه attaché** (هـ ـهـ ـه) : modèles les moins sûrs, à regarder en priorité.
+
 ## Noms des lettres (A06)
 
 Où regarder : `/programme` (appui long sur « Parents » en bas du chemin) ou `docs/CURRICULUM.md`.
