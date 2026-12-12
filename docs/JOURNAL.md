@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 11:30 — relecteur — PR #1 à #5
+- Fusionnées (squash) : #1 A01 charte, #2 A03 Voice, #3 A04 base locale, #5 A05 curriculum → `DONE`. Après chaque fusion, `npm run check` (111 tests sur `main`) et export web OK ; écrans `/`, `/programme`, `/charte` vérifiés dans Chromium sans erreur.
+- Ajustements du relecteur dans les commits de fusion : #2 conflit `fr.ts` avec A01 résolu, salutation « As-salâmou ʿalaykoum » appliquée (décision de Mehdi), `instr.check` disait « bouton vert » alors que « Vérifier » est indigo → « gros bouton bleu », `RECORDING-LIST.md` régénéré ; #5 conflit `index.tsx` résolu, `curriculum.fr.ts` déplacé dans `fr.ts` (`fr.curriculum`), exemples de lettres détachées de `A-VALIDER.md` écrits par leurs noms plutôt qu'en arabe tapé.
+- Corrections demandées : #4 A13 (modèles de tracé, travail soigné) — `assets/strokes/isolated.json` et `docs/strokes-isolated.png` absents de `docs/DATA-SOURCES.md` (origine, licence, empreinte + test d'empreinte). Non bloquant : mettre en cache `frameOf()`, ajouter les points tracés dans `A-VALIDER.md`. Reste en `REVIEW`. (GitHub refuse REQUEST_CHANGES sur une PR du même compte : relecture postée en COMMENT.)
+- Reste / problèmes : le proxy refuse la suppression des branches fusionnées (`task/A01-…`, `task/A03-…`, `task/A04-…`, `task/A05-…`) : à supprimer à la main. Suivis : `/charte` appelle encore `expo-speech` directement (passer par `voice`) ; monter `DatabaseProvider` (A10/A11) ; après A06, régénérer `docs/CURRICULUM.md` ; brancher les réglages `voiceRate`/`haptics`.
+- Question pour Mehdi : supprimer les 4 branches fusionnées sur GitHub ; cocher `docs/A-VALIDER.md` (programme A05).
+
 ## 2026-12-12 08:25 — développeur — A13 (corrections)
 - Fait : suite à la relecture de la PR #4, section « Modèles de tracé » dans `docs/DATA-SOURCES.md` (méthode, licence, empreinte, capture), test de l'empreinte, cadre de `fitTemplate()` mis en cache. `main` fusionné dans la branche, 177 tests et export web OK.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/4

@@ -7,11 +7,11 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | ID | Tâche | Dépend de | Statut |
 |---|---|---|---|
 | A00 | Projet Expo, 28 lettres (`letters.ts`), maîtrise adaptative (`mastery.ts`), reconnaissance du tracé (`trace.ts`), texte coranique officiel + test d'intégrité | — | DONE |
-| A01 | Charte visuelle : couleurs, typographies (latine enfantine + arabe très lisible type Naskh, licence libre), composants de base (gros bouton, carte-réponse, barre de progression, bouton haut-parleur), tout en `src/components/`, sans musique ni être vivant | A00 | REVIEW |
+| A01 | Charte visuelle : couleurs, typographies (latine enfantine + arabe très lisible type Naskh, licence libre), composants de base (gros bouton, carte-réponse, barre de progression, bouton haut-parleur), tout en `src/components/`, sans musique ni être vivant | A00 | DONE |
 | A02 | Nour la lanterne (SVG animé, sans visage) : états repos / réussite / erreur douce / célébration / s'illumine selon la série | A01 | TODO |
-| A03 | Interface `Voice` (expo-speech en V1, enregistrements plus tard) + file d'attente sans chevauchement ; `docs/RECORDING-LIST.md` | A00 | REVIEW (PR #2) |
-| A04 | Base locale expo-sqlite versionnée : profils enfants, état `Learner` par enfant, leçons terminées, séries, objectifs, réglages ; tests | A00 | REVIEW |
-| A05 | Curriculum en données (`src/core/curriculum.ts`) : sections 1 à 9, unités, leçons, compétences visées, exercices ; sections 1–2 détaillées, 3–9 en squelette ; tout marqué `à valider` ; tests de cohérence | A00 | REVIEW (PR #5) |
+| A03 | Interface `Voice` (expo-speech en V1, enregistrements plus tard) + file d'attente sans chevauchement ; `docs/RECORDING-LIST.md` | A00 | DONE |
+| A04 | Base locale expo-sqlite versionnée : profils enfants, état `Learner` par enfant, leçons terminées, séries, objectifs, réglages ; tests | A00 | DONE |
+| A05 | Curriculum en données (`src/core/curriculum.ts`) : sections 1 à 9, unités, leçons, compétences visées, exercices ; sections 1–2 détaillées, 3–9 en squelette ; tout marqué `à valider` ; tests de cohérence | A00 | DONE |
 | A06 | Correctif : le nom français de `haa` dans `src/core/letters.ts` contient un « а » cyrillique (« Hа ») → « Ha » ; ajouter un test qui n'autorise que des lettres latines dans `nameFr` | A00 | TODO |
 | A07 | Correctif (décision de Mehdi du 2026-12-12) : Nour salue par « As-salâmou ʿalaykoum » au lieu de « Bonjour » dans `src/i18n/fr.ts` (`tuto.hello`), puis régénérer `docs/RECORDING-LIST.md` (`UPDATE_RECORDINGS=1 npx vitest run tests/voice.test.ts`) | A03 | TODO |
 
@@ -22,7 +22,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A10 | Écran chemin (carte en zigzag, unités, verrous, prochaine leçon qui pulse) branché sur le curriculum et la maîtrise | A01, A04, A05 | TODO |
 | A11 | Moteur de leçon : enchaînement d'exercices, barre de progression, bouton Vérifier/Continuer, retour immédiat (voix, vibration, Nour), erreurs reposées en fin de leçon, enregistrement dans `mastery` | A02, A03, A04, A05 | TODO |
 | A12 | Exercices de reconnaissance : découvrir une lettre ; écouter et toucher ; trouver par les points ; associer les formes ; paire lettre/son | A11 | TODO |
-| A13 | Modèles de tracé (`assets/strokes/`) des 28 lettres en forme isolée : traits ordonnés et orientés, outil de visualisation pour les vérifier, tests ; puis les formes attachées (sous-tâches) | A00 | REVIEW (PR #4) |
+| A13 | Modèles de tracé (`assets/strokes/`) des 28 lettres en forme isolée : traits ordonnés et orientés, outil de visualisation pour les vérifier, tests ; puis les formes attachées (sous-tâches) | A00 | REVIEW (PR #4, corrections demandées) |
 | A13b | Modèles de tracé des formes attachées (début, milieu, fin) des 28 lettres, même méthode que A13 (squelette de Noto Naskh, outil `scripts/preview-strokes.mjs`), tests | A13 | TODO |
 | A14 | Exercice de tracé au doigt (svg + gestes) branché sur `trace.ts` : guide en pointillés, flèche de départ animée, conseil précis, 3 essais puis démonstration | A11, A13 | TODO |
 | A15 | Leçon de révision du jour générée par `pickPractice` + entrelacement des confusions | A12 | TODO |
