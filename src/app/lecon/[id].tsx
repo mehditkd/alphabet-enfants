@@ -1,0 +1,436 @@
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { BackHandler, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import {
+  AppText,
+  BigButton,
+  colors,
+  gentleHaptic,
+  Icon,
+  Nour,
+  ProgressBar,
+  radius,
+  Screen,
+  space,
+  successHaptic,
+  tapHaptic,
+  touch,
+  type AnswerState,
+} from '../../components';
+import { ChoiceCards } from '../../components/lesson/ChoiceCards';
+import { ComboBadge } from '../../components/lesson/ComboBadge';
+import { ExerciseHeading, ExercisePrompt } from '../../components/lesson/ExercisePrompt';
+import { FeedbackBar } from '../../components/lesson/FeedbackBar';
+import { LessonEnd } from '../../components/lesson/LessonEnd';
+import { QuitSheet } from '../../components/lesson/QuitSheet';
+import { allLessons, type Lesson } from '../../core/curriculum';
+import {
+  ensureActiveProfile,
+  getDailyStatus,
+  getSettings,
+  loadLearner,
+  markInstructionsHeard,
+  recordLesson,
+  saveLearner,
+  type Profile,
+} from '../../core/db/repo';
+import {
+  afterAnswerSpeech,
+  answer,
+  answerSound,
+  autoPrompt,
+  check,
+  checksOnTouch,
+  currentStep,
+  feedbackSpeech,
+  hasChoices,
+  instructionFor,
+  isFirstRetry,
+  next,
+  progress,
+  result,
+  select,
+  startLesson,
+  STREAK_CHEER,
+  type LessonRun,
+  type RunResult,
+} from '../../core/lesson';
+import { letterName, letterSound } from '../../core/phrases';
+import { dayKey } from '../../core/streak';
+import type { Utterance } from '../../core/voice';
+import { fr } from '../../i18n/fr';
+import type { SqlDb } from '../../core/db/schema';
+import { useDb } from '../../storage/database';
+import { phrase, useSpeaking, voice } from '../../voice';
+import { playSound, prepareSounds, setSoundsEnabled } from '../../sound';
+
+// The lesson screen (A11): one exercise at a time, progress bar on top, one big button at the
+// bottom. Petits answer with a single touch; Grands touch a card then "Vérifier".
+// A08 (Mehdi, « comme Duolingo »): the voice only says the Arabic content; French instructions
+// are spoken to Petits only the first times they meet an exercise kind (speaker button to
+// replay). Each answer gets a short non-musical sound, a light vibration and Nour — no spoken
+// praise. After a mistake, only the right answer is said, in Arabic. Rules: src/core/lesson.ts.
+
+const t = fr.lessonScreen;
+
+type Ctx = { profile: Profile; streak: number; haptics: boolean; spoken: Record<string, number> };
+
+function useLessonData(lesson: Lesson | undefined) {
+  const db = useDb();
+  const [state, setState] = useState<{ ctx: Ctx; run: LessonRun } | null>(null);
+  useEffect(() => {
+    if (!lesson) return;
+    let alive = true;
+    (async () => {
+      const now = Date.now();
+      const profile = await ensureActiveProfile(db, fr.path.defaultChildName, now);
+      const [learner, settings, daily] = await Promise.all([
+        loadLearner(db, profile.id),
+        getSettings(db),
+        getDailyStatus(db, profile.id, dayKey(now)),
+      ]);
+      if (!alive) return;
+      setSoundsEnabled(settings.sounds);
+      prepareSounds();
+      setState({
+        ctx: {
+          profile,
+          streak: daily.streak.current,
+          haptics: settings.haptics,
+          spoken: settings.spokenInstructions,
+        },
+        run: startLesson(lesson, profile.level, learner, now),
+      });
+    })().catch((e) => console.warn('lesson: load failed', e));
+    return () => {
+      alive = false;
+    };
+  }, [db, lesson]);
+  return state;
+}
+
+/** Writes progress one save after the other (never two transactions at once). */
+function useSaver(db: SqlDb, childId: string | undefined) {
+  const chain = useRef<Promise<void>>(Promise.resolve());
+  return useCallback(
+    (job: (db: SqlDb, childId: string) => Promise<unknown>) => {
+      if (!childId) return chain.current;
+      chain.current = chain.current
+        .then(() => job(db, childId))
+        .then(() => undefined)
+        .catch((e) => console.warn('lesson: save failed', e));
+      return chain.current;
+    },
+    [db, childId],
+  );
+}
+
+/** The short word written in the result banner (praise or calm correction), never spoken. */
+function feedbackText_(run: LessonRun, last: { current: string | undefined }): string {
+  const said = feedbackSpeech(run, Math.random, last.current);
+  if (run.lastCorrect) last.current = said[0]?.id;
+  return said[0]?.text ?? '';
+}
+
+export default function LessonScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const lesson = useMemo(() => allLessons().find((l) => l.id === id), [id]);
+  const data = useLessonData(lesson);
+  const db = useDb();
+  const speaking = useSpeaking();
+  const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
+  const compact = height < 720;
+
+  const [run, setRun] = useState<LessonRun | null>(null);
+  const [heard, setHeard] = useState(false);
+  const [quitting, setQuitting] = useState(false);
+  const [feedbackText, setFeedbackText] = useState('');
+  const [final, setFinal] = useState<RunResult | null>(null);
+  const lastPraise = useRef<string | undefined>(undefined);
+  const save = useSaver(db, data?.ctx.profile.id);
+
+  useEffect(() => {
+    if (data && !run) setRun(data.run);
+  }, [data, run]);
+
+  const ctx = data?.ctx;
+  const step = run ? currentStep(run) : undefined;
+  const level = ctx?.profile.level ?? 'petits';
+  const oneTouch = checksOnTouch(level);
+  const back = useCallback(() => (router.canGoBack() ? router.back() : router.replace('/')), []);
+
+  // --- Voice ------------------------------------------------------------------------------
+
+  /** Speaker button: the full instruction, in French and Arabic. */
+  const sayInstruction = useCallback((r: LessonRun) => {
+    const s = currentStep(r);
+    if (!s) return;
+    voice.say(instructionFor(s)).then((done) => done && setHeard(true));
+  }, []);
+
+  // Exercise kinds whose French instruction was spoken in this lesson (saved at the end).
+  const spokenKinds = useRef<Set<string>>(new Set());
+
+  // A new exercise appears: say what must be heard (Arabic), plus the French instruction for
+  // Petits the first times. The tutorial lesson opens with Nour's greeting.
+  const stepKey = step?.key;
+  const firstSaid = useRef(false);
+  useEffect(() => {
+    if (!run || !stepKey || run.phase !== 'answer' || !ctx) return;
+    const s = currentStep(run)!;
+    setHeard(false);
+    const heardBefore = ctx.spoken[`${ctx.profile.id}:${s.kind}`] ?? 0;
+    const said = autoPrompt(s, level, heardBefore);
+    if (said.some((u) => u.lang === 'fr')) spokenKinds.current.add(s.kind);
+    const intro: Utterance[] = !firstSaid.current && lesson?.tutorial ? [phrase('tuto.hello')] : [];
+    const retry: Utterance[] = isFirstRetry(run) && level === 'petits' ? [phrase('lesson.retry')] : [];
+    firstSaid.current = true;
+    const items = [...intro, ...retry, ...said];
+    if (items.length === 0) {
+      setHeard(true);
+      return;
+    }
+    const handle = setTimeout(() => voice.say(items).then((done) => done && setHeard(true)), 250);
+    return () => clearTimeout(handle);
+    // Only when the exercise changes (not on every answer).
+  }, [stepKey]);
+
+  // Silence when leaving the screen.
+  useEffect(() => () => void voice.stop(), []);
+
+  // --- Actions ----------------------------------------------------------------------------
+
+  const afterCheck = useCallback(
+    (checked: LessonRun) => {
+      if (checked.phase !== 'feedback') return;
+      const s = currentStep(checked)!;
+      // Written in the result banner only (never spoken).
+      setFeedbackText(feedbackText_(checked, lastPraise));
+      const sound = answerSound(checked);
+      if (sound) playSound(sound);
+      if (ctx?.haptics) (checked.lastCorrect ? successHaptic : gentleHaptic)();
+      const said = afterAnswerSpeech(checked);
+      if (said.length) setTimeout(() => voice.say(said), 350);
+      else voice.stop();
+      save((d, child) => saveLearner(d, child, checked.learner, s.skills));
+    },
+    [ctx?.haptics, save],
+  );
+
+  const onCard = useCallback(
+    (choice: string) => {
+      if (!run || run.phase !== 'answer') return;
+      if (oneTouch) {
+        const checked = answer(run, choice, Date.now());
+        setRun(checked);
+        afterCheck(checked);
+      } else {
+        voice.stop();
+        setRun(select(run, choice));
+      }
+    },
+    [run, oneTouch, afterCheck],
+  );
+
+  const onCheck = useCallback(() => {
+    if (!run) return;
+    const checked = check(run, Date.now());
+    setRun(checked);
+    afterCheck(checked);
+  }, [run, afterCheck]);
+
+  const finish = useCallback(
+    (done: LessonRun) => {
+      const now = Date.now();
+      const r = result(done, now);
+      setFinal(r);
+      voice.stop();
+      playSound('complete');
+      const kinds = [...spokenKinds.current];
+      save(async (d, child) => {
+        await saveLearner(d, child, done.learner, r.skills);
+        await recordLesson(d, child, r, now);
+        await markInstructionsHeard(d, child, kinds);
+      });
+    },
+    [save],
+  );
+
+  const onContinue = useCallback(() => {
+    if (!run) return;
+    voice.stop();
+    const n = next(run);
+    setRun(n);
+    if (n.phase === 'done') finish(n);
+  }, [run, finish]);
+
+  const onLetter = useCallback((letterId: string) => {
+    voice.say([letterName(letterId), letterSound(letterId)]);
+  }, []);
+
+  // Back arrow and Android back button: ask first.
+  const askQuit = useCallback(() => {
+    tapHaptic();
+    setQuitting(true);
+    voice.stop();
+  }, []);
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (final) return false;
+      setQuitting((q) => !q);
+      return true;
+    });
+    return () => sub.remove();
+  }, [final]);
+
+  const quit = useCallback(() => {
+    voice.stop();
+    // Answers already given are saved (mastery); the lesson itself is not marked as done.
+    save(async () => undefined).then(back);
+  }, [save, back]);
+
+  // --- Render -----------------------------------------------------------------------------
+
+  if (!lesson) {
+    return (
+      <Screen style={styles.centered}>
+        <Nour size={150} mood="gentle" />
+        <AppText variant="title" center>
+          {t.unknown}
+        </AppText>
+        <BigButton size="big" label={t.back} icon={<Icon name="arrow" size={26} color={colors.onColor} />} onPress={back} />
+      </Screen>
+    );
+  }
+
+  if (!run || !ctx) {
+    return (
+      <View style={[styles.root, styles.centered]} accessibilityLabel={fr.path.loading}>
+        <Stack.Screen options={{ gestureEnabled: false }} />
+        <Nour size={140} />
+      </View>
+    );
+  }
+
+  if (run.phase === 'done' || !step) {
+    const r = final ?? result(run, Date.now());
+    return (
+      <>
+        <Stack.Screen options={{ gestureEnabled: false }} />
+        <LessonEnd
+          stars={r.stars}
+          score={{ correct: r.correct, total: r.total }}
+          durationMs={r.durationMs}
+          streak={ctx.streak}
+          color={ctx.profile.lanternColor}
+          onContinue={() => save(async () => undefined).then(back)}
+        />
+      </>
+    );
+  }
+
+  const pr = progress(run);
+  const inFeedback = run.phase === 'feedback';
+  const choiceStep = hasChoices(step);
+  const stateOf = (c: string): AnswerState => {
+    if (!inFeedback) return run.selected === c ? 'selected' : 'idle';
+    if (c === run.selected) return run.lastCorrect ? 'correct' : 'notYet';
+    if (c === step.target) return 'revealed';
+    return 'dimmed';
+  };
+  const nourMood = inFeedback ? (run.lastCorrect ? 'success' : 'gentle') : 'idle';
+
+  return (
+    <View style={[styles.root, { paddingTop: insets.top }]}>
+      <Stack.Screen options={{ gestureEnabled: false }} />
+      <View style={styles.top}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t.quit}
+          onPress={askQuit}
+          hitSlop={10}
+          style={({ pressed }) => [styles.close, pressed && { opacity: 0.6 }]}
+        >
+          <Icon name="arrow" size={30} color={colors.inkSoft} />
+        </Pressable>
+        <ProgressBar done={pr.done} total={pr.total} tone={run.correctStreak >= STREAK_CHEER ? 'gold' : 'success'} style={styles.bar} />
+        <Nour size={60} streak={ctx.streak} color={ctx.profile.lanternColor} mood={nourMood} playKey={run.attempts.length} />
+      </View>
+
+      <ScrollView
+        contentContainerStyle={[styles.body, { paddingBottom: 200 + insets.bottom }]}
+        scrollEnabled={compact}
+        key={step.key}
+      >
+        <ExerciseHeading kind={step.kind} isNew={step.kind === 'discover'} />
+        <ExercisePrompt
+          step={step}
+          showText={level === 'grands'}
+          speaking={speaking}
+          invite={!heard && !speaking}
+          onSpeaker={() => sayInstruction(run)}
+          onLetter={onLetter}
+          compact={compact}
+        />
+        {choiceStep && (
+          <ChoiceCards
+            choices={step.choices}
+            stateOf={stateOf}
+            onPress={onCard}
+            maxSide={compact ? 150 : 190}
+          />
+        )}
+      </ScrollView>
+
+      {!inFeedback && (!choiceStep || !oneTouch) && (
+        <View style={[styles.bottom, { paddingBottom: insets.bottom + space.m }]}>
+          <View style={styles.bottomInner}>
+            {!choiceStep ? (
+              <BigButton size="big" variant="success" label={t.continue} onPress={onContinue} />
+            ) : (
+              <BigButton size="big" label={t.check} disabled={run.selected === undefined} onPress={onCheck} />
+            )}
+          </View>
+        </View>
+      )}
+
+      {inFeedback && run.lastCorrect && run.correctStreak >= STREAK_CHEER && (
+        <ComboBadge key={`combo-${run.attempts.length}`} count={run.correctStreak} />
+      )}
+
+      {inFeedback && (
+        <FeedbackBar
+          key={`${step.key}-fb`}
+          correct={!!run.lastCorrect}
+          message={feedbackText}
+          answerId={run.lastCorrect ? undefined : step.target}
+          onContinue={onContinue}
+        />
+      )}
+
+      {quitting && (
+        <QuitSheet
+          color={ctx.profile.lanternColor}
+          onStay={() => setQuitting(false)}
+          onQuit={quit}
+        />
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: colors.background },
+  centered: { alignItems: 'center', justifyContent: 'center' },
+  top: {
+    flexDirection: 'row', alignItems: 'center', gap: space.s, paddingHorizontal: space.m, paddingTop: space.xs,
+    width: '100%', maxWidth: 640, alignSelf: 'center',
+  },
+  close: { width: touch.min - 8, height: touch.min - 8, borderRadius: radius.round, alignItems: 'center', justifyContent: 'center' },
+  bar: { flex: 1 },
+  body: { flexGrow: 1, justifyContent: 'flex-start', paddingTop: space.l, gap: space.xl, paddingHorizontal: space.m, width: '100%', maxWidth: 640, alignSelf: 'center' },
+  bottom: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: space.m, paddingTop: space.s, backgroundColor: colors.background },
+  bottomInner: { width: '100%', maxWidth: 640, alignSelf: 'center' },
+});

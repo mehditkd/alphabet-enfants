@@ -264,6 +264,13 @@ export type Settings = {
   reminderTime: string;
   /** Vibrations on answers. */
   haptics: boolean;
+  /** Short non-musical sounds on answers (A08). */
+  sounds: boolean;
+  /**
+   * A08: in how many lessons each child already heard the spoken instruction of each exercise
+   * kind. Key `<childId>:<kind>`. Petits hear it only the first times (lesson.ts).
+   */
+  spokenInstructions: Record<string, number>;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -272,6 +279,8 @@ export const DEFAULT_SETTINGS: Settings = {
   reminderEnabled: false,
   reminderTime: '18:00',
   haptics: true,
+  sounds: true,
+  spokenInstructions: {},
 };
 
 type Validators = { [K in keyof Settings]: (v: unknown) => v is Settings[K] };
@@ -282,6 +291,10 @@ const VALID: Validators = {
   reminderEnabled: (v): v is boolean => typeof v === 'boolean',
   reminderTime: (v): v is string => typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v),
   haptics: (v): v is boolean => typeof v === 'boolean',
+  sounds: (v): v is boolean => typeof v === 'boolean',
+  spokenInstructions: (v): v is Record<string, number> =>
+    typeof v === 'object' && v !== null && !Array.isArray(v) &&
+    Object.values(v).every((n) => typeof n === 'number' && Number.isInteger(n) && n >= 0),
 };
 
 function isSettingKey(k: string): k is keyof Settings {
@@ -314,4 +327,34 @@ export async function setSetting<K extends keyof Settings>(db: SqlDb, key: K, va
     'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value',
     [key, JSON.stringify(value)],
   );
+}
+
+/** A08: notes that a child heard the spoken instructions of these exercise kinds in a lesson. */
+export async function markInstructionsHeard(db: SqlDb, childId: string, kinds: readonly string[]): Promise<void> {
+  if (kinds.length === 0) return;
+  const current = await getSetting(db, 'spokenInstructions');
+  const nextValue = { ...current };
+  for (const k of new Set(kinds)) {
+    const key = `${childId}:${k}`;
+    nextValue[key] = (nextValue[key] ?? 0) + 1;
+  }
+  await setSetting(db, 'spokenInstructions', nextValue);
+}
+
+// ---------- Active child ----------
+
+/**
+ * The child using the app. On first launch (no profile yet) a default « Petits » profile is
+ * created so a child can start right away; the parent renames or configures it later (A30).
+ * If the active child was deleted or archived, falls back to the first remaining profile.
+ */
+export async function ensureActiveProfile(db: SqlDb, defaultName: string, now: number): Promise<Profile> {
+  const activeId = await getSetting(db, 'activeChildId');
+  if (activeId) {
+    const p = await getProfile(db, activeId);
+    if (p && !p.archived) return p;
+  }
+  const first = (await listProfiles(db))[0] ?? (await createProfile(db, { name: defaultName, level: 'petits' }, now));
+  await setSetting(db, 'activeChildId', first.id);
+  return first;
 }

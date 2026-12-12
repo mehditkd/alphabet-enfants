@@ -1,0 +1,345 @@
+// The lesson engine (A11): runs the exercises of one lesson for one child, one after the
+// other, as an immutable state machine. Pure TypeScript, no React Native: the lesson screen
+// (src/app/lecon/[id].tsx) only draws the current state and calls these functions.
+//
+// Flow of an exercise with choices:  answer ──select──▶ answer(selected) ──check──▶ feedback ──next──▶ …
+// Exercises without an answer (discover…) go straight from `answer` to the next one.
+//
+// - Every answer updates the child's mastery (mastery.ts `record`), with the confusion
+//   when the child chose another letter.
+// - A mistake is asked again at the end of the lesson (new order of the choices), at most
+//   MAX_RETRIES times, so the child always finishes on something they got right if possible.
+// - Stars come from first-try answers only; finishing a lesson always gives at least one star.
+//
+// Pedagogical choices here (retries, stars, Petits answer with a single touch) are « à valider ».
+
+import {
+  planLesson,
+  seededRandom,
+  type ExerciseKind,
+  type ExercisePlan,
+  type Lesson,
+  type Level,
+} from './curriculum';
+import { getLetter } from './letters';
+import { record, type Learner } from './mastery';
+import { letterName, letterSound, phrase, randomGentle, randomPraise, withLetter } from './phrases';
+import type { Utterance } from './voice';
+
+/**
+ * Exercise kinds the lesson screen can show today. `trace` comes with A14, `assemble` with
+ * A40: until then they are left out of the lesson (their skills do not gate any unit).
+ */
+export const SUPPORTED_KINDS: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>([
+  'discover',
+  'listen-tap',
+  'find-by-dots',
+  'sound-pair',
+  'discover-forms',
+  'match-forms',
+]);
+
+/** How many times a missed exercise comes back at the end of the lesson. */
+export const MAX_RETRIES = 2;
+
+/** A right answers streak of this length makes the progress bar gold and Nour cheer. */
+export const STREAK_CHEER = 3;
+
+export type Step = ExercisePlan & {
+  /** Index of the original exercise in the lesson (shared by its retries). */
+  origin: number;
+  /** 0 for the first time, 1+ for a retry at the end of the lesson. */
+  retry: number;
+  /** Unique key for the screen (React key). */
+  key: string;
+};
+
+export type Phase = 'answer' | 'feedback' | 'done';
+
+export type Attempt = { origin: number; retry: number; given: string; expected: string; correct: boolean; at: number };
+
+export type LessonRun = {
+  lessonId: string;
+  level: Level;
+  /** Steps to play, in order. Grows when a mistake is queued again. */
+  steps: readonly Step[];
+  index: number;
+  phase: Phase;
+  /** The card touched, waiting for "Vérifier" (or already checked in `feedback`). */
+  selected?: string;
+  /** Result of the last check (valid in `feedback`). */
+  lastCorrect?: boolean;
+  learner: Learner;
+  /** Original exercises finished (right answer, no answer needed, or retries used up). */
+  resolved: readonly number[];
+  attempts: readonly Attempt[];
+  /** Consecutive right answers. */
+  correctStreak: number;
+  startedAt: number;
+  /** Skills updated during the lesson (to save only those). */
+  touched: readonly string[];
+  /** Seed for the order of the choices of retried exercises (deterministic in tests). */
+  seed: number;
+};
+
+export type StartOptions = {
+  rnd?: () => number;
+  /** Kinds the screen can show (default SUPPORTED_KINDS). */
+  supported?: ReadonlySet<ExerciseKind>;
+};
+
+/** Plans the lesson for this child and returns the first state. */
+export function startLesson(lesson: Lesson, level: Level, learner: Learner, now: number, opts: StartOptions = {}): LessonRun {
+  const rnd = opts.rnd ?? Math.random;
+  const supported = opts.supported ?? SUPPORTED_KINDS;
+  const plans = planLesson(lesson, level, rnd, learner).filter((p) => supported.has(p.kind));
+  const steps: Step[] = plans.map((p, i) => ({ ...p, origin: i, retry: 0, key: `${p.id}#0` }));
+  return {
+    lessonId: lesson.id,
+    level,
+    steps,
+    index: 0,
+    phase: steps.length ? 'answer' : 'done',
+    learner,
+    resolved: [],
+    attempts: [],
+    correctStreak: 0,
+    startedAt: now,
+    touched: [],
+    seed: Math.floor(rnd() * 2 ** 31),
+  };
+}
+
+export function currentStep(run: LessonRun): Step | undefined {
+  return run.phase === 'done' ? undefined : run.steps[run.index];
+}
+
+/** True when the step asks the child to choose a card. */
+export function hasChoices(step: Step): boolean {
+  return step.choices.length > 0;
+}
+
+/** Petits answer with a single touch; Grands touch a card, then "Vérifier" (they can change their mind). */
+export function checksOnTouch(level: Level): boolean {
+  return level === 'petits';
+}
+
+/** The child touches a card. Ignored outside the answer phase or for an unknown choice. */
+export function select(run: LessonRun, choice: string): LessonRun {
+  const step = currentStep(run);
+  if (!step || run.phase !== 'answer' || !step.choices.includes(choice)) return run;
+  return { ...run, selected: choice };
+}
+
+/** Checks the selected card: updates mastery, queues the exercise again if missed. */
+export function check(run: LessonRun, now: number): LessonRun {
+  const step = currentStep(run);
+  if (!step || run.phase !== 'answer' || !hasChoices(step) || run.selected === undefined) return run;
+  const given = run.selected;
+  const correct = given === step.target;
+  let learner = run.learner;
+  for (const s of step.skills) learner = record(learner, s, correct, now, given, step.target);
+  let steps = run.steps;
+  let resolved = run.resolved;
+  if (correct || step.retry >= MAX_RETRIES) {
+    resolved = addOnce(resolved, step.origin);
+  } else {
+    const rnd = seededRandom(run.seed + run.attempts.length + 1);
+    const again: Step = { ...step, choices: reshuffle(step.choices, rnd), retry: step.retry + 1, key: `${step.id}#${step.retry + 1}` };
+    steps = [...steps, again];
+  }
+  return {
+    ...run,
+    phase: 'feedback',
+    lastCorrect: correct,
+    learner,
+    steps,
+    resolved,
+    attempts: [...run.attempts, { origin: step.origin, retry: step.retry, given, expected: step.target, correct, at: now }],
+    correctStreak: correct ? run.correctStreak + 1 : 0,
+    touched: [...new Set([...run.touched, ...step.skills])],
+  };
+}
+
+/** Select + check in one go (Petits). */
+export function answer(run: LessonRun, choice: string, now: number): LessonRun {
+  return check(select(run, choice), now);
+}
+
+/** "Continuer": after the feedback, or on an exercise without an answer. */
+export function next(run: LessonRun): LessonRun {
+  const step = currentStep(run);
+  if (!step) return run;
+  if (run.phase === 'answer' && hasChoices(step)) return run; // must answer first
+  const resolved = hasChoices(step) ? run.resolved : addOnce(run.resolved, step.origin);
+  const index = run.index + 1;
+  return {
+    ...run,
+    resolved,
+    index,
+    phase: index >= run.steps.length ? 'done' : 'answer',
+    selected: undefined,
+    lastCorrect: undefined,
+  };
+}
+
+/** Progress bar: original exercises finished out of all of them (retries do not add steps). */
+export function progress(run: LessonRun): { done: number; total: number } {
+  const total = run.steps.filter((s) => s.retry === 0).length;
+  return { done: run.phase === 'done' ? total : run.resolved.length, total };
+}
+
+/** True when the step being shown is a mistake asked again. */
+export function isRetry(run: LessonRun): boolean {
+  return (currentStep(run)?.retry ?? 0) > 0;
+}
+
+/** True when this is the first retried step (Nour says "on revoit…"). */
+export function isFirstRetry(run: LessonRun): boolean {
+  const step = currentStep(run);
+  return !!step && step.retry > 0 && run.steps.findIndex((s) => s.retry > 0) === run.index;
+}
+
+/** Stars for a finished lesson: 3 from 90 % right the first time, 2 from 70 %, otherwise 1. */
+export function starsFor(firstTryCorrect: number, answerable: number): 1 | 2 | 3 {
+  if (answerable <= 0) return 3;
+  const r = firstTryCorrect / answerable;
+  return r >= 0.9 ? 3 : r >= 0.7 ? 2 : 1;
+}
+
+export type RunResult = {
+  lessonId: string;
+  stars: 1 | 2 | 3;
+  /** Right the first time. */
+  correct: number;
+  /** Exercises with an answer (first time only). */
+  total: number;
+  durationMs: number;
+  /** Skills to save (saveLearner onlySkills). */
+  skills: readonly string[];
+};
+
+export function result(run: LessonRun, now: number): RunResult {
+  const first = run.attempts.filter((a) => a.retry === 0);
+  const correct = first.filter((a) => a.correct).length;
+  return {
+    lessonId: run.lessonId,
+    stars: starsFor(correct, first.length),
+    correct,
+    total: first.length,
+    durationMs: Math.max(0, now - run.startedAt),
+    skills: run.touched,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// What Nour says. Letters and sounds come from letters.ts through phrases.ts.
+
+/** The instruction said when an exercise appears (and again with the speaker button). */
+export function instructionFor(step: Step): Utterance[] {
+  const t = step.target;
+  switch (step.kind) {
+    case 'discover':
+      return [phrase('instr.discover'), letterName(t), phrase('instr.repeat_after'), letterSound(t)];
+    case 'discover-forms':
+      return [phrase('instr.forms'), letterName(t)];
+    case 'listen-tap':
+    case 'find-by-dots':
+      return withLetter('instr.touch_letter', t);
+    case 'sound-pair':
+      return [phrase('instr.match_sound'), letterSound(t)];
+    case 'match-forms':
+      return [phrase('instr.which_letter')];
+    case 'trace':
+      return withLetter('instr.trace', t);
+    case 'assemble':
+      return [phrase('instr.listen')];
+  }
+}
+
+// --- A08: less voice (Mehdi's feedback, « comme Duolingo ») ---------------------------------
+// The voice says the Arabic content (letter, sound). French instructions are spoken only to
+// Petits (who cannot read), and only the first few times they meet an exercise kind; Grands
+// read them. The speaker button always replays the full instruction.
+
+/** How many lessons a Petit hears the spoken instruction of a new exercise kind. */
+export const SPOKEN_INSTRUCTION_TIMES = 2;
+
+/** The Arabic part of an instruction: what the child must hear to answer. */
+export function contentFor(step: Step): Utterance[] {
+  return instructionFor(step).filter((u) => u.lang === 'ar');
+}
+
+/**
+ * What is said automatically when an exercise appears. `heardCount` = in how many earlier
+ * lessons this child already heard the instruction of this exercise kind.
+ */
+export function autoPrompt(step: Step, level: Level, heardCount: number): Utterance[] {
+  const spoken = level === 'petits' && heardCount < SPOKEN_INSTRUCTION_TIMES;
+  return spoken ? instructionFor(step) : contentFor(step);
+}
+
+export type AnswerSound = 'correct' | 'wrong' | 'streak';
+
+/** The sound after an answer: a bigger one every STREAK_CHEER right answers in a row. */
+export function answerSound(run: LessonRun): AnswerSound | undefined {
+  if (run.phase !== 'feedback') return undefined;
+  if (!run.lastCorrect) return 'wrong';
+  return run.correctStreak > 0 && run.correctStreak % STREAK_CHEER === 0 ? 'streak' : 'correct';
+}
+
+/** After a mistake, only the right answer is said (in Arabic), never a comment. */
+export function afterAnswerSpeech(run: LessonRun): Utterance[] {
+  const step = currentStep(run);
+  if (!step || run.phase !== 'feedback' || run.lastCorrect) return [];
+  return [answerSpeech(step)];
+}
+
+/** What the right answer sounds like (said after a mistake, and when a card is touched). */
+export function answerSpeech(step: Step, letterId = step.target): Utterance {
+  return step.kind === 'sound-pair' ? letterSound(letterId) : letterName(letterId);
+}
+
+/**
+ * Feedback after a check: praise (never twice the same in a row, a bigger one on a streak),
+ * or a calm correction followed by the right answer. `lastId` = id of the previous praise.
+ */
+export function feedbackSpeech(run: LessonRun, rnd: () => number = Math.random, lastId?: string): Utterance[] {
+  const step = currentStep(run);
+  if (!step || run.phase !== 'feedback') return [];
+  if (run.lastCorrect) {
+    if (run.correctStreak > 0 && run.correctStreak % STREAK_CHEER === 0) return [phrase('praise.streak')];
+    return [randomPraise(rnd, lastId)];
+  }
+  return [randomGentle(rnd, lastId), answerSpeech(step)];
+}
+
+/** Said at the end of the lesson. */
+export function endSpeech(stars: number): Utterance[] {
+  return stars >= 3 ? [phrase('lesson.done'), phrase('lesson.perfect')] : [phrase('lesson.done'), phrase('lesson.stars')];
+}
+
+/** The letter (isolated) shown on a card. */
+export function cardGlyph(letterId: string): string {
+  return getLetter(letterId).char;
+}
+
+// ---------------------------------------------------------------------------------------------
+
+function addOnce(xs: readonly number[], x: number): number[] {
+  return xs.includes(x) ? [...xs] : [...xs, x];
+}
+
+/** New order of the same choices, different from the previous one when possible. */
+function reshuffle(choices: readonly string[], rnd: () => number): string[] {
+  if (choices.length < 2) return [...choices];
+  for (let tries = 0; tries < 6; tries++) {
+    const a = [...choices];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    if (a.some((x, i) => x !== choices[i])) return a;
+  }
+  return [...choices.slice(1), choices[0]];
+}

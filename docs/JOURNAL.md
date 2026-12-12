@@ -2,6 +2,38 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 19:20 — développeur — A30
+- Fait : espace parents. Porte parentale (multiplication écrite en lettres, pavé, 30 s d'attente après 3 erreurs, ouverte 5 min) ; `/parents` : enfants (série, leçons du jour), « Faire jouer », ajout, réglages sons / vibrations / vitesse de la voix (enfin appliquée à la synthèse), rappel quotidien, liens Programme et Charte ; `/parents/enfant/[id]` : prénom, niveau, objectif, couleur de lanterne, pause aujourd'hui/demain, suppression (jamais le dernier enfant). Rappel = notification locale `expo-notifications` (import à la demande, sans push). Logique pure `parentGate.ts`, `reminder.ts`, `parents.ts` + 17 tests (305 au total). Export web et Android OK, parcours vérifié dans Chromium à 390 px sans erreur.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/12 (base `task/A08-less-voice-answer-sounds` : fusionner #8 → #9 → #10, puis passer la base de #12 sur `main`)
+- Décisions : aucune PR avec corrections demandées ; A08 en revue bloquait A09/A12/A17/A20, A30 (dépend d'A04) était la première tâche libre. Empilée sur #10 parce que l'entrée « Parents » du chemin (A10) et les réglages sons/vibrations (A08) n'existent pas encore sur `main`. L'appui long sur « Parents » ouvre maintenant la porte parentale (Programme et Charte déplacés dans l'espace parents). Un nouveau profil devient l'enfant qui joue. `expo-notifications` non ajouté aux plugins d'`app.json` (pas nécessaire pour des notifications locales).
+- Reste / problèmes : A31 (progrès, rapport) et A32 (crédits) sont débloquées dès la fusion de #12. Avertissement d'Expo Go à l'ouverture du rappel (« pas entièrement supporté ») : attendu, les notifications locales marchent.
+- Question pour Mehdi : voir `docs/A-VALIDER.md`, section A30 (difficulté de la porte, texte du rappel, pause sur plusieurs jours ?).
+
+## 2026-12-12 21:50 — chef de projet — résumé du jour
+- Santé de `main` : `npm ci`, `npm run check` (246 tests) et export web OK. Pas de T-FIX.
+- Backlog : A09 trop grosse → découpée en A09a (chemin vivant), A09b (animations, toucher, transitions), A09c (écrans début/fin de leçon) ; A20 recentrée sur objectif et série (l'écran de fin passe en A09c, plus de voix de félicitation). Ajout A17 (suivis non bloquants du relecteur : `/charte` à 420 px, `spin`/`hops` de Nour, `/charte` via `voice`). Aucune tâche `DOING` abandonnée, aucune `BLOCKED`.
+- Avancement : 9 tâches `DONE` sur 33, 4 en `REVIEW` (#8, #9, #10 empilées dans cet ordre ; #11 indépendante). Le goulot est la relecture : relecteur, fusionner #8 puis #9 puis #10 (changer leur base sur `main`), puis #11.
+- V1 non terminée.
+- Questions pour Mehdi : voir `docs/DAILY.md` (bugs vus, validation A13b, branches à supprimer).
+
+## 2026-12-12 21:25 — Claude (en direct avec Mehdi) — A08 suite
+- Voix de Mehdi : 28 sons des lettres enregistrés, découpés et améliorés (débruitage, chaleur, présence, compression) ; lecture fiable sur iPhone (un seul élément audio réutilisé).
+- Bug corrigé : dans la 1re leçon, « quelle lettre fait ce son ? » avait toujours Alif pour réponse → une question d'écoute sur deux vise une autre lettre des cartes.
+- Style Duolingo, premier pas : en-tête écrit sur chaque exercice, badge NOUVEAU, Nour avec bulle haut-parleur, badge « N d'affilée ! », écran de fin avec tuiles points / précision / temps, objectif du jour lisible. Tout dans la PR #10.
+- Mehdi trouve encore l'app « fade » et « buggée » : tâche **A09** prioritaire ajoutée (refonte visuelle Duolingo). Bugs précis demandés à Mehdi.
+
+## 2026-12-12 17:05 — développeur — A13b
+- Fait : modèles de tracé des formes attachées — `assets/strokes/initial.json` (22 lettres), `medial.json` (22), `final.json` (28 ; ا د ذ ر ز و n'ont que la forme finale), générés de façon **reproductible** par `scripts/make-joined-strokes.py` (forme de Noto Naskh choisie via ZWJ, squelette, points de passage choisis à la main). Branchés dans `src/core/strokes.ts` (`FORMS`), aperçu par forme (`node scripts/preview-strokes.mjs medial`), captures `docs/strokes-{initial,medial,final}.png`, `DATA-SOURCES.md` et section A13b dans `A-VALIDER.md`. 370 nouveaux tests (616 au total), export web OK.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/11
+- Décisions : A08 réservée par Claude en direct avec Mehdi, A10/A11 en revue → A13b était la première tâche libre. Conventions : début = comme la lettre seule jusqu'à l'attache gauche ; milieu et fin = départ à l'attache droite ; trait rencontré en chemin monté puis redescendu sans lever le doigt ; ـا de bas en haut ; boucles comme la lettre seule ; ـكـ en deux traits (base puis haut).
+- Reste / problèmes : A14 (exercice de tracé) pourra utiliser les 4 formes ; tolérance de `scoreTrace()` toujours à régler en A14.
+- Question pour Mehdi : valider les conventions de `docs/A-VALIDER.md`, section A13b (surtout « monter puis redescendre sans lever le doigt », ـا de bas en haut, et ه attaché).
+
+## 2026-12-12 20:25 — Claude (en direct avec Mehdi) — A08
+- Fait : voix réduite au contenu arabe ; consignes françaises dites aux Petits seulement les 2 premières leçons par type d'exercice ; plus de félicitations parlées ni de rappels vocaux ; sons de réponse non musicaux (`scripts/make-sounds.py`, `src/sound/`) joués même en mode silencieux ; chemin silencieux. 288 tests.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/10 (base `task/A11-lesson-engine`)
+- Relecteur : fusionner #8, puis #9, puis #10 (changer sa base sur `main` avant). Ne pas confier A08 à un développeur, elle est faite.
+
 ## 2026-12-12 19:15 — Mehdi (via Claude) — retours après son premier test de l'aperçu
 - **Trop de voix** : la voix qui commente tout le dérange, et la synthèse sonne trop robotique. Faire comme Duolingo : la voix dit **seulement le contenu arabe** (lettre, syllabe, mot) ; les consignes sont visuelles (icône, main animée) avec un bouton haut-parleur pour les réécouter. Pour les Petits, une consigne orale **courte et seulement la première fois** qu'un type d'exercice apparaît. Plus de « Bravo / Super » parlés à chaque réponse.
 - **Retour des réponses** : remplacer la voix par un **son court** pour une bonne réponse et un autre pour une erreur, avec l'animation de Nour et une vibration légère. **Choix de Mehdi (19:20) : sons non musicaux** — par ex. petit « pop » doux ou claquement de bois pour une bonne réponse, « tok » sourd et doux pour une erreur ; **aucune note, mélodie, carillon ni cloche**. Les générer soi-même par script reproductible (`scripts/make-sounds.*`, bruit filtré et enveloppes courtes, < 300 ms, volume modéré), licence : création originale du projet, notée dans `docs/DATA-SOURCES.md`. Le son d'erreur doit rester doux, jamais punitif.

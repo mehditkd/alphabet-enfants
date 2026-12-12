@@ -10,9 +10,9 @@ Tout ce que l’enseignant devra enregistrer pour remplacer la voix de synthèse
 - 0,2 s de silence au début et à la fin, aucun fond sonore ni musique ;
 - même voix et même distance du micro pour toute une section.
 
-Total : **327 enregistrements**. Les sections 7 et 8 (soukoun, chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
+Total : **345 enregistrements**. Les sections 7 et 8 (soukoun, chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
 
-## Consignes et encouragements (français) (50)
+## Consignes et encouragements (français) (68)
 
 Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phrase par fichier.
 
@@ -31,6 +31,8 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.instr.check` | Appuie sur le gros bouton bleu pour vérifier. |
 | `fr.instr.continue` | Appuie sur le bouton pour continuer. |
 | `fr.instr.listen_again` | Touche le haut-parleur pour écouter encore. |
+| `fr.instr.forms` | Voici les formes de la lettre |
+| `fr.instr.which_letter` | Cette forme, c’est quelle lettre ? Touche-la. |
 | `fr.hint.start_right` | Commence par la droite. |
 | `fr.hint.start_here` | Commence là où la flèche clignote. |
 | `fr.hint.order` | Fais d’abord le grand trait, les points à la fin. |
@@ -55,12 +57,28 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.lesson.done` | Leçon terminée, bravo ! |
 | `fr.lesson.stars` | Tu as gagné des étoiles ! |
 | `fr.lesson.review` | On révise les lettres que tu connais. |
+| `fr.lesson.perfect` | Trois étoiles, c’est parfait ! |
+| `fr.lesson.retry` | On revoit celles d’avant. Tu vas y arriver ! |
+| `fr.lesson.quit_ask` | Tu veux t’arrêter ? Tu pourras continuer plus tard. |
 | `fr.unit.done` | Bravo, tu as fini cette étape ! |
 | `fr.goal.done` | Tu as atteint ton objectif du jour ! |
 | `fr.streak.kept` | Nour brille encore plus fort aujourd’hui ! |
 | `fr.reward.new_pattern` | Tu as gagné un nouveau motif pour ta maison des lettres ! |
 | `fr.reward.new_lantern` | Tu as gagné une nouvelle lanterne ! |
 | `fr.welcome.back` | Te revoilà ! On continue ? |
+| `fr.path.first` | Touche la leçon qui brille pour commencer ! |
+| `fr.path.welcome` | Te revoilà ! Touche la leçon qui brille. |
+| `fr.path.replay_gate` | On s’entraîne encore un peu avec ces lettres. Touche la leçon qui brille. |
+| `fr.path.all_done` | Bravo, tu as fini toutes les leçons ! D’autres arrivent bientôt. |
+| `fr.path.locked` | Pas encore ! D’abord, la leçon qui brille. |
+| `fr.path.replay` | Tu veux la refaire ? Touche le bouton. |
+| `fr.path.new_letter` | Une nouvelle lettre t’attend : |
+| `fr.path.forms` | Les formes de la lettre |
+| `fr.path.practice` | On s’entraîne ! Touche le bouton pour commencer. |
+| `fr.path.review` | On révise ! Touche le bouton pour commencer. |
+| `fr.path.assemble` | On assemble des lettres ! Touche le bouton pour commencer. |
+| `fr.path.start` | Touche le bouton pour commencer. |
+| `fr.path.parents` | Ce bouton est pour les grandes personnes. |
 | `fr.tuto.hello` | As-salâmou ʿalaykoum ! Je suis Nour, la lanterne. Je vais t’apprendre à lire. |
 | `fr.tuto.touch_hand` | Touche là où la main te montre. |
 | `fr.tuto.speaker` | Ce bouton répète la consigne. |

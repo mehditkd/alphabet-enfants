@@ -43,6 +43,37 @@ Où regarder : `docs/strokes-initial.png`, `docs/strokes-medial.png`, `docs/stro
 
 ## Noms des lettres (A06)
 
-Où regarder : écran d'accueil (grille des lettres) ou `docs/CURRICULUM.md`.
+Où regarder : `/programme` (appui long sur « Parents » en bas du chemin) ou `docs/CURRICULUM.md`.
 
 - [ ] **ح et ه** : jusqu'ici, les deux lettres auraient été affichées « Ha ». Pour que l'enfant ne voie jamais deux lettres du même nom, ه s'écrit **Ha** et ح s'écrit **Ḥa** (avec un point dessous, comme Ṭa et Ẓa pour ط et ظ). Préférez-vous une autre écriture (par exemple « Hâ » pour ه, ou des points aussi sur Ṣad / Ḍad pour être cohérent) ?
+
+## Le chemin des leçons (A10)
+
+Où regarder : l'écran d'accueil de l'app (le chemin). Pour les écrans adultes : appui long (1 seconde) sur « Parents » tout en bas du chemin.
+
+- [ ] **Phrases de Nour sur le chemin** (`docs/RECORDING-LIST.md`, clés `path.*`) : « Touche la leçon qui brille pour commencer ! », « Pas encore ! D'abord, la leçon qui brille. », « Une nouvelle lettre t'attend : » + nom de la lettre, etc. Formulation adaptée à un enfant de 4 ans ?
+- [ ] **Reprise avant l'unité suivante** : quand toutes les leçons d'une unité sont faites mais que les lettres ne sont pas encore bien sues, le chemin fait refaire la dernière leçon de l'unité (Nour dit « On s'entraîne encore un peu avec ces lettres »). Est-ce le bon comportement, ou préférez-vous laisser passer avec une révision plus tard ?
+- [ ] **Premier lancement** : un profil « Mon enfant » (niveau Petits, objectif 1 leçon par jour) est créé tout seul pour que l'enfant puisse commencer tout de suite ; le parent le renommera et le réglera dans l'espace parent (A30).
+
+## Le moteur de leçon (A11)
+
+Où regarder : sur le chemin, toucher la leçon qui brille puis « Commencer ».
+
+- [ ] **Petits : un seul toucher pour répondre.** Les Petits (4–6 ans) répondent en touchant une carte, sans bouton « Vérifier » (une action par écran). Les Grands touchent une carte puis « Vérifier » (ils peuvent changer d'avis). D'accord ?
+- [ ] **Erreurs reposées en fin de leçon** : une question ratée revient à la fin (cartes dans un autre ordre), au plus 2 fois. La bonne réponse est montrée en vert, avec son nom dit à voix haute, sans aucun mot négatif.
+- [ ] **Étoiles** : comptées sur les réponses du premier coup — 3 étoiles à partir de 90 % de bonnes réponses, 2 à partir de 70 %, sinon 1. Finir une leçon donne toujours au moins une étoile.
+- [ ] **Relances** : si l'enfant ne fait rien pendant 12 secondes, Nour répète la consigne ; après une réponse, au bout de 9 secondes elle rappelle « Appuie sur le bouton pour continuer ».
+- [ ] **Nouvelles phrases** (`docs/RECORDING-LIST.md`) : « Voici les formes de la lettre… », « Cette forme, c'est quelle lettre ? Touche-la. », « On revoit celles d'avant. Tu vas y arriver ! », « Tu veux t'arrêter ? Tu pourras continuer plus tard. », « Trois étoiles, c'est parfait ! ».
+- [ ] **Tracé et assemblage** pas encore dans les leçons (ils arrivent avec A14 et A40) : les leçons sont donc un peu plus courtes pour l'instant.
+
+## L'espace parents (A30)
+
+Où regarder : en bas du chemin, appui long (1 s) sur « Parents ».
+
+- [ ] **Porte parentale** : une multiplication écrite en lettres (« Combien font sept fois huit ? », facteurs 3 à 9), réponse en chiffres sur un pavé. Mauvaise réponse → nouvelle question ; 3 erreurs de suite → pavé bloqué 30 s. Une fois ouverte, la porte reste ouverte 5 minutes (le temps de passer d'un écran parent à l'autre). Assez difficile pour un enfant de 8–10 ans qui connaît ses tables ?
+- [ ] **Qui joue** : le parent choisit l'enfant qui joue (« Faire jouer ») ; un nouveau profil devient l'enfant qui joue. L'enfant ne change jamais de profil lui-même (pas de menu pour lui).
+- [ ] **Niveaux** décrits aux parents : « Petits · 4 à 6 ans — 2 à 3 choix, tout à l'oral, un seul toucher pour répondre » ; « Grands · 6 à 10 ans — 3 à 4 choix, consignes écrites, bouton Vérifier ».
+- [ ] **Pause de la série** : aujourd'hui et demain seulement, depuis la fiche de l'enfant (« Un jour de pause ne casse pas la série »). Faut-il pouvoir choisir plusieurs jours (vacances) ?
+- [ ] **Rappel quotidien** (notification locale, pour le parent) : « Alif — C'est un bon moment pour une petite leçon avec Yasmine et Nour. » Heure réglable par pas de 15 min (18 h par défaut), sans son. D'accord avec le texte ?
+- [ ] **Vitesse de la voix** : Lente / Normale / Rapide, appliquée à la voix de synthèse seulement (les enregistrements de Mehdi gardent leur vitesse).
+- [ ] **Supprimer un profil** : définitif, après confirmation ; impossible de supprimer le dernier enfant.

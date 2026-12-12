@@ -6,10 +6,12 @@
 
 import { useSyncExternalStore } from 'react';
 import { VoiceQueue } from '../core/voice';
+import { RecordedBackend } from './recordedBackend';
 import { SpeechBackend } from './speechBackend';
 
 export const speechBackend = new SpeechBackend();
-export const voice = new VoiceQueue(speechBackend);
+/** Human recordings first (Mehdi's voice), speech synthesis for what is not recorded yet. */
+export const voice = new VoiceQueue(new RecordedBackend(speechBackend));
 
 /** True while something is being said (to animate the speaker button or Nour). */
 export function useSpeaking(): boolean {

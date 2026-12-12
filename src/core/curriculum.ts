@@ -475,13 +475,27 @@ export function pickDistractors(
 /** Builds the exercises of a lesson for a child: level filter, choices, stable ids. */
 export function planLesson(lesson: Lesson, level: Level, rnd: () => number = Math.random, learner?: Learner): ExercisePlan[] {
   const n = choiceCount(level, lesson.known.length);
+  const seen: Partial<Record<ExerciseKind, number>> = {};
   return exercisesFor(lesson, level).map((spec, i) => {
     const id = `${lesson.id}.${i}`;
     if (NO_CHOICES.has(spec.kind)) return { ...spec, id, choices: [] };
     const distractors = pickDistractors(spec, lesson.known, n - 1, rnd, learner);
-    return { ...spec, id, choices: shuffle([spec.target, ...distractors], rnd) };
+    const choices = shuffle([spec.target, ...distractors], rnd);
+    // Mehdi's feedback: « quelle lettre fait ce son ? » must not always have the same answer.
+    // Every 2nd listening exercise of a kind asks for another letter shown on the cards
+    // (a known one if possible; otherwise the child finds it by elimination).
+    const k = (seen[spec.kind] = (seen[spec.kind] ?? 0) + 1);
+    if (SWITCHABLE.has(spec.kind) && k % 2 === 0 && distractors.length > 0) {
+      const other = distractors.find((d) => lesson.known.includes(d)) ?? distractors[0];
+      const skills = spec.skills.map((sk) => sk.replace(`${spec.target}:`, `${other}:`) as SkillId);
+      return { ...spec, id, target: other, skills, choices };
+    }
+    return { ...spec, id, choices };
   });
 }
+
+/** Listening exercises whose answer may be another letter on the cards (variety). */
+const SWITCHABLE: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>(['listen-tap', 'sound-pair']);
 
 /** Every skill a lesson can update (for pickPractice candidates, reports…). */
 export function lessonSkills(lesson: Lesson): SkillId[] {
