@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 21:25 — Claude (en direct avec Mehdi) — A08 suite
+- Voix de Mehdi : 28 sons des lettres enregistrés, découpés et améliorés (débruitage, chaleur, présence, compression) ; lecture fiable sur iPhone (un seul élément audio réutilisé).
+- Bug corrigé : dans la 1re leçon, « quelle lettre fait ce son ? » avait toujours Alif pour réponse → une question d'écoute sur deux vise une autre lettre des cartes.
+- Style Duolingo, premier pas : en-tête écrit sur chaque exercice, badge NOUVEAU, Nour avec bulle haut-parleur, badge « N d'affilée ! », écran de fin avec tuiles points / précision / temps, objectif du jour lisible. Tout dans la PR #10.
+- Mehdi trouve encore l'app « fade » et « buggée » : tâche **A09** prioritaire ajoutée (refonte visuelle Duolingo). Bugs précis demandés à Mehdi.
+
 ## 2026-12-12 17:05 — développeur — A13b
 - Fait : modèles de tracé des formes attachées — `assets/strokes/initial.json` (22 lettres), `medial.json` (22), `final.json` (28 ; ا د ذ ر ز و n'ont que la forme finale), générés de façon **reproductible** par `scripts/make-joined-strokes.py` (forme de Noto Naskh choisie via ZWJ, squelette, points de passage choisis à la main). Branchés dans `src/core/strokes.ts` (`FORMS`), aperçu par forme (`node scripts/preview-strokes.mjs medial`), captures `docs/strokes-{initial,medial,final}.png`, `DATA-SOURCES.md` et section A13b dans `A-VALIDER.md`. 370 nouveaux tests (616 au total), export web OK.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/11
