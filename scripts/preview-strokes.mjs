@@ -1,5 +1,6 @@
 // Visual check of the tracing templates (assets/strokes/*.json).
-// Usage: node scripts/preview-strokes.mjs [isolated] > /tmp/strokes.html, then open the file.
+// Usage: node scripts/preview-strokes.mjs [isolated|initial|medial|final] > /tmp/strokes.html,
+// then open the file.
 // Each letter shows the reference glyph (Noto Naskh Arabic, faint, when assets/fonts is
 // present), every stroke in order with its number at the start and an arrow at the end,
 // and the dots last. A teacher can check shape, order and direction at a glance.
@@ -13,6 +14,9 @@ const data = JSON.parse(readFileSync(join(root, 'assets', 'strokes', `${form}.js
 const lettersSrc = readFileSync(join(root, 'src', 'core', 'letters.ts'), 'utf8');
 const chars = Object.fromEntries([...lettersSrc.matchAll(/L\('(\w+)', '(.)', '[^']*', '([^']*)'/g)].map((m) => [m[1], { char: m[2], name: m[3] }]));
 const fontUrl = join(root, 'assets', 'fonts', 'NotoNaskhArabic_400Regular.ttf');
+// Joined forms are shown with the zero-width joiner, so the font picks the right glyph.
+const ZWJ = '\u200d';
+const shaped = (c) => ({ initial: c + ZWJ, medial: ZWJ + c + ZWJ, final: ZWJ + c })[form] ?? c;
 const COLORS = ['#2f3290', '#d9480f', '#0b7285', '#862e9c', '#2b8a3e'];
 
 const fmt = (n) => +n.toFixed(4);
@@ -26,7 +30,7 @@ function arrow([x1, y1], [x2, y2], color) {
 function card(id, strokes) {
   const { char = '?', name = id } = chars[id] ?? {};
     // the glyph is drawn in a 1000-unit frame: browsers misplace text with tiny font sizes
-  let svg = `<g transform="scale(0.001)"><text x="500" y="580" font-size="800" text-anchor="middle" class="ref">${char}</text></g>`;
+  let svg = `<g transform="scale(0.001)"><text x="500" y="580" font-size="800" text-anchor="middle" class="ref">${shaped(char)}</text></g>`;
   strokes.forEach((s, i) => {
     const c = COLORS[i % COLORS.length];
     const [sx, sy] = s[0];
