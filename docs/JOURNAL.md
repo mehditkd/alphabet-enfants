@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 05:10 — développeur — A04
+- Fait : base SQLite locale versionnée (`src/core/db/schema.ts`, migrations par `PRAGMA user_version` en transaction) ; `src/core/db/repo.ts` : profils (niveau, objectif 1–3, couleur de lanterne), `Learner` par enfant, leçons terminées et étoiles, pauses, statut du jour, réglages validés ; `src/core/streak.ts` (série en jours locaux, pauses qui ne cassent rien) ; `<DatabaseProvider>` + `useDb()` ; `metro.config.js` pour expo-sqlite web ; `docs/DATA-MODEL.md`. Tests avec le vrai SQL via `node:sqlite` ; vérifié aussi avec expo-sqlite web dans Chromium.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/3
+- Décisions : le lancement manuel demandait A05, mais la procédure du développeur (première tâche `TODO` aux dépendances `DONE`) désignait A04, A03 étant déjà pris ; A05 reste libre pour la prochaine session. `DatabaseProvider` pas encore monté dans `_layout.tsx` pour éviter un conflit avec la PR A01 (à faire en A10/A11).
+- Reste / problèmes : réglages voix/vibrations stockés mais pas encore lus (A03/A30).
+
 ## 2026-12-12 05:05 — développeur — A03
 - Fait : interface `Voice` (`src/core/voice.ts`) avec file unique sans chevauchement (coupure propre, événements tardifs ignorés, délai de sécurité si le moteur ne signale pas la fin) ; backend expo-speech + hook `useSpeaking` (`src/voice/`) ; toutes les phrases dites dans `src/i18n/fr.ts` ; énoncés lettres/syllabes/tanwin/madd (`src/core/phrases.ts`) ; `docs/RECORDING-LIST.md` (327 enregistrements) généré et vérifié par un test. 18 nouveaux tests.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/2
