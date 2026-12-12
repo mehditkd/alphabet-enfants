@@ -2,6 +2,10 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 08:40 — Mehdi (via Claude) — décisions
+- **Salutation** : Nour salue l'enfant par « As-salâmou ʿalaykoum » (et non « Bonjour »). À appliquer dans `src/i18n/fr.ts` et dans `docs/RECORDING-LIST.md` (PR #2 si elle n'est pas encore fusionnée, sinon petite tâche).
+- **Enseignant** : dans un premier temps, c'est **Mehdi lui-même** qui valide la pédagogie (ordre et sens des traits, progression) et qui enregistrera les voix. Préparer pour lui des vérifications simples à faire sur téléphone (captures, liste claire), et regrouper les points « à valider » dans `docs/A-VALIDER.md`.
+
 ## 2026-12-12 05:15 — développeur — A13
 - Fait : modèles de tracé des 28 lettres isolées (`assets/strokes/isolated.json`), corps puis points, de droite à gauche, calés sur le squelette de Noto Naskh Arabic ; `src/core/strokes.ts` (`getTemplate`, `fitTemplate` à échelle et ligne de base communes) ; outil `scripts/preview-strokes.mjs` + capture `docs/strokes-isolated.png` pour l'enseignant ; 98 tests (dessins d'enfant acceptés, sens inversé et mauvais ordre détectés, chaque dessin plus proche de sa propre lettre).
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/4
