@@ -10,6 +10,7 @@ import {
   colors,
   gentleHaptic,
   Icon,
+  Nour,
   ProgressBar,
   radius,
   Screen,
@@ -19,7 +20,9 @@ import {
   type AnswerState,
   type ColorName,
 } from '../components';
+import { LANTERN_COLORS } from '../core/db/repo';
 import { form, getLetter } from '../core/letters';
+import { GLOW_THRESHOLDS, type NourMood } from '../core/nour';
 import { fr } from '../i18n/fr';
 
 // Living style guide: every base component in one place, playable as a mini exercise,
@@ -36,6 +39,9 @@ export default function Charter() {
   const [checked, setChecked] = useState(false);
   const [done, setDone] = useState(1);
   const [speaking, setSpeaking] = useState(false);
+  const [mood, setMood] = useState<NourMood>('idle');
+  const [play, setPlay] = useState(0);
+  const [streak, setStreak] = useState(3);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => () => {
@@ -67,8 +73,15 @@ export default function Charter() {
 
   const check = () => {
     setChecked(true);
-    if (selected === ANSWER) successHaptic();
+    const ok = selected === ANSWER;
+    if (ok) successHaptic();
     else gentleHaptic();
+    showMood(ok ? 'success' : 'gentle');
+  };
+
+  const showMood = (m: NourMood) => {
+    setMood(m);
+    setPlay((p) => p + 1);
   };
 
   const next = () => {
@@ -86,6 +99,36 @@ export default function Charter() {
       </View>
       <AppText variant="display">{t.title}</AppText>
       <AppText color={colors.inkSoft}>{t.subtitle}</AppText>
+
+      <Section title={t.nour}>
+        <AppText variant="caption" color={colors.inkSoft}>{t.nourHint}</AppText>
+        <View style={styles.center}>
+          <Nour mood={mood} playKey={play} streak={streak} size={220} onMoodEnd={() => setMood('idle')} />
+        </View>
+        <View style={styles.wrap}>
+          <BigButton label={t.nourIdle} variant="secondary" block={false} onPress={() => showMood('idle')} />
+          <BigButton label={t.nourSuccess} variant="success" block={false} onPress={() => showMood('success')} />
+          <BigButton label={t.nourGentle} variant="secondary" block={false} onPress={() => showMood('gentle')} />
+          <BigButton label={t.nourCelebrate} variant="gold" block={false} onPress={() => showMood('celebrate')} />
+        </View>
+        <View style={styles.row}>
+          <BigButton label="−" accessibilityHint={t.nourLess} variant="secondary" block={false} style={styles.step} onPress={() => setStreak((d) => Math.max(0, d - 1))} />
+          <AppText style={styles.flexCenter}>{t.nourStreak(streak)}</AppText>
+          <BigButton label="+" accessibilityHint={t.nourMore} variant="secondary" block={false} style={styles.step} onPress={() => setStreak((d) => d + 1)} />
+        </View>
+        <AppText variant="caption" color={colors.inkSoft}>{t.nourLevels}</AppText>
+        <View style={styles.wrap}>
+          {GLOW_THRESHOLDS.map((d) => (
+            <Nour key={d} streak={d} size={96} />
+          ))}
+        </View>
+        <AppText variant="caption" color={colors.inkSoft}>{t.nourColors}</AppText>
+        <View style={styles.wrap}>
+          {LANTERN_COLORS.map((c) => (
+            <Nour key={c} color={c} streak={streak} size={96} />
+          ))}
+        </View>
+      </Section>
 
       <Section title={t.progress}>
         <ProgressBar done={done} total={STEPS} />
@@ -176,6 +219,10 @@ const styles = StyleSheet.create({
   },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.m },
   flex: { flex: 1 },
+  flexCenter: { flex: 1, textAlign: 'center' },
+  center: { alignItems: 'center' },
+  step: { width: 80 },
+  wrap: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s },
   cards: { flexDirection: 'row-reverse', justifyContent: 'center', gap: space.m, paddingTop: space.s },
   forms: { flexDirection: 'row', justifyContent: 'space-around' },
   swatches: { flexDirection: 'row', flexWrap: 'wrap', gap: space.m },

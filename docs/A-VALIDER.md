@@ -15,6 +15,19 @@ Où regarder : sur le téléphone, écran d'accueil → « Programme (à valider
 - [ ] **Sections 4 à 8** : une unité par règle (fatha, kasra, damma, puis mélange ; tanwin ×3 ; madd alif/ya/waw ; soukoun ; chadda). À détailler en A40.
 - [ ] **Section 9** : Al-Fâtiha, puis les sourates 114 à 101 dans cet ordre (en remontant depuis la fin du Coran, ordre habituel d’apprentissage). D'accord sur l'ordre et le point d'arrêt de la V1 ?
 
+## Modèles de tracé (A13)
+
+Où regarder : `docs/strokes-isolated.png` (ouvrir l'image sur le téléphone depuis GitHub) — numéro = ordre du trait, rond blanc = départ, flèche = arrivée. Version interactive : `node scripts/preview-strokes.mjs > /tmp/strokes.html`.
+
+- [ ] **Règle générale** : le corps de la lettre d'abord, de droite à gauche, puis les points (de droite à gauche, le point du haut de ث ش en dernier).
+
+Points les plus discutables (le modèle fait ainsi : est-ce juste ?) :
+- [ ] **ه** : un seul trait qui part du haut et fait la boucle.
+- [ ] **ك** : le corps d'abord (de haut en bas puis vers la gauche), puis le petit signe intérieur en second trait.
+- [ ] **ح ج خ** : départ en haut à gauche du petit trait, vers la droite, puis la grande courbe vers le bas et la gauche ; points ensuite.
+- [ ] **ص ض** : départ à la jonction à gauche de la boucle, la boucle, puis la queue vers la gauche.
+- [ ] **ط ظ** : le corps (boucle) d'abord, puis le trait vertical de haut en bas, puis le point de ظ.
+
 ## Noms des lettres (A06)
 
 Où regarder : écran d'accueil (grille des lettres) ou `docs/CURRICULUM.md`.

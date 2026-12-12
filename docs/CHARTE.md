@@ -28,3 +28,14 @@ Les contrastes (WCAG) de chaque paire texte/fond utilisée sont vérifiés par `
 - Toutes les animations respectent le réglage « réduire les animations » du téléphone.
 
 Démonstration jouable : écran `/charte` (lien en bas de l'accueil provisoire).
+
+## Nour la lanterne (A02, `src/components/Nour.tsx`, règles dans `src/core/nour.ts`)
+
+Lanterne orientale en SVG, **sans visage** (ni yeux, ni bouche — vérifié par un test) : seules la lumière et le mouvement expriment quelque chose. Elle se balance depuis son anneau.
+
+- **Humeurs** (`mood`) : `idle` (balancement lent, flamme qui respire) · `success` (petit saut, éclat de lumière, 0,9 s) · `gentle` (« pas encore » : balancement calme, la flamme baisse un peu puis revient, 1,4 s — jamais triste, jamais de secousse) · `celebrate` (sauts, rayons qui tournent, étoiles à huit branches qui montent ; tourne en boucle tant qu'elle est affichée). `success` et `gentle` reviennent seules à `idle` (`onMoodEnd`) ; `playKey` rejoue la même humeur.
+- **Série** (`streak`, en jours, ou `level` 0–4) : seuils 0 · 1 · 3 · 7 · 14 jours. Chaque niveau agrandit le halo et la flamme et allume une des 4 perles du socle ; dès 3 jours l'étoile de la vitre devient dorée ; à 14 jours des rayons doux l'entourent. À 0 jour, Nour est quand même allumée (pas de culpabilisation).
+- **Couleur** (`color`) : la lanterne choisie dans le profil de l'enfant (or, indigo, menthe, abricot, ciel, rose). La flamme et le halo restent dorés pour tous : c'est la lumière de Nour.
+- **Réduire les animations** : aucune boucle ni mouvement ; l'humeur n'est rendue que par la lumière.
+- Le composant est purement visuel : la voix (`voice`) et la vibration (`successHaptic`, `gentleHaptic`) sont jouées par l'écran.
+- Démo : écran `/charte`, section « Nour la lanterne » (boutons d'humeur, série +/−, 5 niveaux, 6 couleurs).

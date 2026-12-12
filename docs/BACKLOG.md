@@ -12,8 +12,8 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A03 | Interface `Voice` (expo-speech en V1, enregistrements plus tard) + file d'attente sans chevauchement ; `docs/RECORDING-LIST.md` | A00 | DONE |
 | A04 | Base locale expo-sqlite versionnée : profils enfants, état `Learner` par enfant, leçons terminées, séries, objectifs, réglages ; tests | A00 | DONE |
 | A05 | Curriculum en données (`src/core/curriculum.ts`) : sections 1 à 9, unités, leçons, compétences visées, exercices ; sections 1–2 détaillées, 3–9 en squelette ; tout marqué `à valider` ; tests de cohérence | A00 | DONE |
-| A06 | Correctif : le nom français de `haa` dans `src/core/letters.ts` contient un « а » cyrillique (« Hа ») → « Ha » ; ajouter un test qui n'autorise que des lettres latines dans `nameFr` | A00 | DOING (dev, 2026-12-12) |
-| A07 | Correctif (décision de Mehdi du 2026-12-12) : Nour salue par « As-salâmou ʿalaykoum » au lieu de « Bonjour » dans `src/i18n/fr.ts` (`tuto.hello`), puis régénérer `docs/RECORDING-LIST.md` (`UPDATE_RECORDINGS=1 npx vitest run tests/voice.test.ts`) | A03 | TODO |
+| A06 | Correctif : le nom français de `haa` dans `src/core/letters.ts` contient un « а » cyrillique (« Hа ») → « Ha » ; ajouter un test qui n'autorise que des lettres latines dans `nameFr` | A00 | REVIEW (PR #7) |
+| A07 | Correctif (décision de Mehdi du 2026-12-12) : Nour salue par « As-salâmou ʿalaykoum » au lieu de « Bonjour » dans `src/i18n/fr.ts` (`tuto.hello`), puis régénérer `docs/RECORDING-LIST.md` (`UPDATE_RECORDINGS=1 npx vitest run tests/voice.test.ts`) | A03 | DONE (appliquée à la fusion de la PR #2) |
 
 ## Moteur de leçon
 

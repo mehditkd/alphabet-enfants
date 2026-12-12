@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 10:55 — développeur — A06
+- Fait : nom de ه (`haa`) « Hа » (а cyrillique) → « Ha » ; ح (`ha`), qui s'appelait aussi « Ha », devient « Ḥa » pour que l'enfant ne voie jamais deux lettres du même nom. Test : `nameFr` uniquement en lettres latines (+ ʿ), NFC, 28 noms distincts. `docs/CURRICULUM.md` régénéré, point ajouté dans `docs/A-VALIDER.md`. 112 tests, export web et accueil vérifié dans Chromium.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/7
+- Décisions : convention « point dessous » déjà utilisée pour Ṭa / Ẓa reprise pour Ḥa. A07 vérifiée sur `main` (`tuto.hello` = « As-salâmou ʿalaykoum », plus aucun « Bonjour » dans `fr.ts` ni `RECORDING-LIST.md`) → passée en `DONE`.
+- Reste / problèmes : PR #4 (A13) et #6 (A02) attendent la relecture ; ensuite A10/A11 se débloquent (A11 dépend d'A02).
+- Question pour Mehdi : écriture des noms ح « Ḥa » et ه « Ha » (voir `docs/A-VALIDER.md`, section A06).
+
 ## 2026-12-12 09:10 — développeur — A02
 - Fait : Nour la lanterne (`src/components/Nour.tsx`, règles pures dans `src/core/nour.ts`) : lanterne orientale SVG sans visage, balancement depuis l'anneau, flamme qui respire. Humeurs `idle` / `success` / `gentle` (calme, jamais triste) / `celebrate` (rayons + étoiles à huit branches). S'illumine selon la série (0, 1, 3, 7, 14 jours : halo, flamme, perles du socle, étoile dorée, rayons) ; couleur = `lanternColor` du profil ; « réduire les animations » respecté. Démo dans `/charte`, section dans `docs/CHARTE.md`, 17 tests (128 au total), export web et vérification Chromium OK.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/6
