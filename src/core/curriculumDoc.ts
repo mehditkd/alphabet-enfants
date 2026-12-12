@@ -1,7 +1,9 @@
 // Renders docs/CURRICULUM.md from the curriculum data, so Mehdi can check the whole
 // progression in one page. Kept in sync by tests/curriculum.test.ts.
 
-import { curriculumFr } from '../i18n/curriculum.fr';
+import { fr } from '../i18n/fr';
+
+const curriculumFr = fr.curriculum;
 import { CURRICULUM, exercisesFor, type Section } from './curriculum';
 import { getLetter } from './letters';
 import { getSurah } from './quran';

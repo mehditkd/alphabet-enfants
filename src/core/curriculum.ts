@@ -10,7 +10,9 @@
 //
 // Pure TypeScript, no React Native.
 
-import { curriculumFr as t } from '../i18n/curriculum.fr';
+import { fr } from '../i18n/fr';
+
+const t = fr.curriculum;
 import { LETTERS, confusables, getLetter, type Position } from './letters';
 import { isMastered, topConfusions, type Learner } from './mastery';
 

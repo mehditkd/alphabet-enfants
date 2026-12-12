@@ -3,12 +3,12 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { CURRICULUM, planLesson, seededRandom, type Lesson, type Level } from '../core/curriculum';
 import { getLetter } from '../core/letters';
 import { getSurah } from '../core/quran';
-import { curriculumFr } from '../i18n/curriculum.fr';
+import { fr } from '../i18n/fr';
 
 // Review screen for Mehdi (not for children): browse the whole programme on the phone and
 // open any lesson to see its exercises and answer choices. The parent space (A30) will link here.
 
-const r = curriculumFr.review;
+const r = fr.curriculum.review;
 
 const chars = (ids: readonly string[]) => ids.map((id) => getLetter(id).char).join(' ');
 
