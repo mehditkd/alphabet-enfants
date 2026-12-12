@@ -28,7 +28,7 @@ export const LETTERS: readonly Letter[] = [
   L('ta', 'ت', 'تَاء', 'Ta', 'تَ', true, 2, 'above', 'ba'),
   L('tha', 'ث', 'ثَاء', 'Tha', 'ثَ', true, 3, 'above', 'ba'),
   L('jim', 'ج', 'جِيم', 'Jim', 'جَ', true, 1, 'below', 'jim'),
-  L('ha', 'ح', 'حَاء', 'Ha', 'حَ', true, 0, 'none', 'jim'),
+  L('ha', 'ح', 'حَاء', 'Ḥa', 'حَ', true, 0, 'none', 'jim'),
   L('kha', 'خ', 'خَاء', 'Kha', 'خَ', true, 1, 'above', 'jim'),
   L('dal', 'د', 'دَال', 'Dal', 'دَ', false, 0, 'none', 'dal'),
   L('dhal', 'ذ', 'ذَال', 'Dhal', 'ذَ', false, 1, 'above', 'dal'),
@@ -48,7 +48,7 @@ export const LETTERS: readonly Letter[] = [
   L('lam', 'ل', 'لَام', 'Lam', 'لَ', true, 0, 'none', 'lam'),
   L('mim', 'م', 'مِيم', 'Mim', 'مَ', true, 0, 'none', 'mim'),
   L('nun', 'ن', 'نُون', 'Nun', 'نَ', true, 1, 'above', 'ba'),
-  L('haa', 'ه', 'هَاء', 'Hа', 'هَ', true, 0, 'none', 'haa'),
+  L('haa', 'ه', 'هَاء', 'Ha', 'هَ', true, 0, 'none', 'haa'),
   L('waw', 'و', 'وَاو', 'Waw', 'وَ', false, 0, 'none', 'waw'),
   L('ya', 'ي', 'يَاء', 'Ya', 'يَ', true, 2, 'below', 'ba'),
 ];

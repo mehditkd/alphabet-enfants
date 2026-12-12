@@ -27,3 +27,9 @@ Points les plus discutables (le modèle fait ainsi : est-ce juste ?) :
 - [ ] **ح ج خ** : départ en haut à gauche du petit trait, vers la droite, puis la grande courbe vers le bas et la gauche ; points ensuite.
 - [ ] **ص ض** : départ à la jonction à gauche de la boucle, la boucle, puis la queue vers la gauche.
 - [ ] **ط ظ** : le corps (boucle) d'abord, puis le trait vertical de haut en bas, puis le point de ظ.
+
+## Noms des lettres (A06)
+
+Où regarder : écran d'accueil (grille des lettres) ou `docs/CURRICULUM.md`.
+
+- [ ] **ح et ه** : jusqu'ici, les deux lettres auraient été affichées « Ha ». Pour que l'enfant ne voie jamais deux lettres du même nom, ه s'écrit **Ha** et ح s'écrit **Ḥa** (avec un point dessous, comme Ṭa et Ẓa pour ط et ظ). Préférez-vous une autre écriture (par exemple « Hâ » pour ه, ou des points aussi sur Ṣad / Ḍad pour être cohérent) ?
