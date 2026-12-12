@@ -57,10 +57,24 @@ export const fr = {
     defaultChildName: 'Mon enfant',
     loading: 'Chargement',
   },
-  // Lesson screen placeholder until the lesson engine (A11).
+  // Lesson screen (A11).
   lessonScreen: {
-    soon: 'Les exercices de cette leçon arrivent bientôt.',
     back: 'Revenir au chemin',
+    quit: 'Arrêter la leçon',
+    quitTitle: 'On s’arrête ?',
+    keepGoing: 'Je continue',
+    stop: 'J’arrête',
+    check: 'Vérifier',
+    continue: 'Continuer',
+    unknown: 'Cette leçon n’existe pas.',
+    listen: 'Écouter',
+    touchToHear: 'Touche la lettre pour l’entendre',
+    shownForm: 'Forme de la lettre à retrouver',
+    retry: 'On revoit',
+    done: 'Leçon terminée !',
+    stars: (n: number) => `${n} étoile${n > 1 ? 's' : ''} sur 3`,
+    score: (correct: number, total: number) => `${correct} bonne${correct > 1 ? 's' : ''} réponse${correct > 1 ? 's' : ''} du premier coup sur ${total}`,
+    formLabel: { isolated: 'seule', initial: 'au début', medial: 'au milieu', final: 'à la fin' } as Record<'isolated' | 'initial' | 'medial' | 'final', string>,
   },
   charter: {
     title: 'Charte visuelle',
@@ -183,6 +197,8 @@ export const fr = {
     'instr.check': 'Appuie sur le gros bouton bleu pour vérifier.',
     'instr.continue': 'Appuie sur le bouton pour continuer.',
     'instr.listen_again': 'Touche le haut-parleur pour écouter encore.',
+    'instr.forms': 'Voici les formes de la lettre', // + letter name
+    'instr.which_letter': 'Cette forme, c’est quelle lettre ? Touche-la.',
 
     // Tracing hints (from src/core/trace.ts results).
     'hint.start_right': 'Commence par la droite.',
@@ -215,6 +231,9 @@ export const fr = {
     'lesson.done': 'Leçon terminée, bravo !',
     'lesson.stars': 'Tu as gagné des étoiles !',
     'lesson.review': 'On révise les lettres que tu connais.',
+    'lesson.perfect': 'Trois étoiles, c’est parfait !',
+    'lesson.retry': 'On revoit celles d’avant. Tu vas y arriver !',
+    'lesson.quit_ask': 'Tu veux t’arrêter ? Tu pourras continuer plus tard.',
     'unit.done': 'Bravo, tu as fini cette étape !',
     'goal.done': 'Tu as atteint ton objectif du jour !',
     'streak.kept': 'Nour brille encore plus fort aujourd’hui !',
@@ -236,7 +255,6 @@ export const fr = {
     'path.assemble': 'On assemble des lettres ! Touche le bouton pour commencer.',
     'path.start': 'Touche le bouton pour commencer.',
     'path.parents': 'Ce bouton est pour les grandes personnes.',
-    'lesson.soon': 'Les exercices de cette leçon arrivent bientôt.',
 
     // First lesson tutorial (animated hand).
     'tuto.hello': 'As-salâmou ʿalaykoum ! Je suis Nour, la lanterne. Je vais t’apprendre à lire.',

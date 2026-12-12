@@ -41,3 +41,14 @@ Où regarder : l'écran d'accueil de l'app (le chemin). Pour les écrans adultes
 - [ ] **Phrases de Nour sur le chemin** (`docs/RECORDING-LIST.md`, clés `path.*`) : « Touche la leçon qui brille pour commencer ! », « Pas encore ! D'abord, la leçon qui brille. », « Une nouvelle lettre t'attend : » + nom de la lettre, etc. Formulation adaptée à un enfant de 4 ans ?
 - [ ] **Reprise avant l'unité suivante** : quand toutes les leçons d'une unité sont faites mais que les lettres ne sont pas encore bien sues, le chemin fait refaire la dernière leçon de l'unité (Nour dit « On s'entraîne encore un peu avec ces lettres »). Est-ce le bon comportement, ou préférez-vous laisser passer avec une révision plus tard ?
 - [ ] **Premier lancement** : un profil « Mon enfant » (niveau Petits, objectif 1 leçon par jour) est créé tout seul pour que l'enfant puisse commencer tout de suite ; le parent le renommera et le réglera dans l'espace parent (A30).
+
+## Le moteur de leçon (A11)
+
+Où regarder : sur le chemin, toucher la leçon qui brille puis « Commencer ».
+
+- [ ] **Petits : un seul toucher pour répondre.** Les Petits (4–6 ans) répondent en touchant une carte, sans bouton « Vérifier » (une action par écran). Les Grands touchent une carte puis « Vérifier » (ils peuvent changer d'avis). D'accord ?
+- [ ] **Erreurs reposées en fin de leçon** : une question ratée revient à la fin (cartes dans un autre ordre), au plus 2 fois. La bonne réponse est montrée en vert, avec son nom dit à voix haute, sans aucun mot négatif.
+- [ ] **Étoiles** : comptées sur les réponses du premier coup — 3 étoiles à partir de 90 % de bonnes réponses, 2 à partir de 70 %, sinon 1. Finir une leçon donne toujours au moins une étoile.
+- [ ] **Relances** : si l'enfant ne fait rien pendant 12 secondes, Nour répète la consigne ; après une réponse, au bout de 9 secondes elle rappelle « Appuie sur le bouton pour continuer ».
+- [ ] **Nouvelles phrases** (`docs/RECORDING-LIST.md`) : « Voici les formes de la lettre… », « Cette forme, c'est quelle lettre ? Touche-la. », « On revoit celles d'avant. Tu vas y arriver ! », « Tu veux t'arrêter ? Tu pourras continuer plus tard. », « Trois étoiles, c'est parfait ! ».
+- [ ] **Tracé et assemblage** pas encore dans les leçons (ils arrivent avec A14 et A40) : les leçons sont donc un peu plus courtes pour l'instant.
