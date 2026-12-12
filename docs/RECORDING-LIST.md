@@ -28,7 +28,7 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.instr.trace_follow` | Suis les pointillés avec ton doigt. |
 | `fr.instr.discover` | Voici une nouvelle lettre : |
 | `fr.instr.repeat_after` | Répète après moi : |
-| `fr.instr.check` | Appuie sur le bouton vert pour vérifier. |
+| `fr.instr.check` | Appuie sur le gros bouton bleu pour vérifier. |
 | `fr.instr.continue` | Appuie sur le bouton pour continuer. |
 | `fr.instr.listen_again` | Touche le haut-parleur pour écouter encore. |
 | `fr.hint.start_right` | Commence par la droite. |
@@ -61,7 +61,7 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.reward.new_pattern` | Tu as gagné un nouveau motif pour ta maison des lettres ! |
 | `fr.reward.new_lantern` | Tu as gagné une nouvelle lanterne ! |
 | `fr.welcome.back` | Te revoilà ! On continue ? |
-| `fr.tuto.hello` | Bonjour ! Je suis Nour, la lanterne. Je vais t’apprendre à lire. |
+| `fr.tuto.hello` | As-salâmou ʿalaykoum ! Je suis Nour, la lanterne. Je vais t’apprendre à lire. |
 | `fr.tuto.touch_hand` | Touche là où la main te montre. |
 | `fr.tuto.speaker` | Ce bouton répète la consigne. |
 | `fr.tuto.your_turn` | À toi maintenant ! |

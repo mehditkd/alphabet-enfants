@@ -1,5 +1,5 @@
-// All French texts of the app. Other languages will be added as sibling files with the
-// same shape.
+// Every French string shown or spoken in the app lives here (CLAUDE.md rule 8),
+// so other languages can be added later with the same keys.
 //
 // `voice`: every sentence Nour says out loud. Keys are stable recording ids (see
 // docs/RECORDING-LIST.md): never rename a key, add a new one instead. Sentences are short
@@ -7,6 +7,42 @@
 // Wording is « à valider » with Mehdi's teacher.
 
 export const fr = {
+  common: {
+    check: 'Vérifier',
+    continue: 'Continuer',
+    replayInstruction: 'Réécouter la consigne',
+    progress: (done: number, total: number) => `Étape ${done} sur ${total}`,
+  },
+  answer: {
+    correct: 'Bonne réponse',
+    notYet: 'Pas encore',
+    shownAnswer: 'Voici la bonne réponse',
+    selected: 'Choisie',
+  },
+  home: {
+    charter: 'Charte visuelle',
+  },
+  charter: {
+    title: 'Charte visuelle',
+    subtitle: 'Couleurs, lettres et boutons d’Alif',
+    colors: 'Couleurs',
+    typography: 'Écritures',
+    latinTitle: 'Alif',
+    latinSample: 'Écoute et touche la bonne lettre.',
+    buttons: 'Boutons',
+    primary: 'Vérifier',
+    success: 'Continuer',
+    gold: 'Ma collection',
+    secondary: 'Passer',
+    disabled: 'Choisis d’abord',
+    cards: 'Cartes-réponses',
+    cardsHint: 'Touche une carte, puis « Vérifier ».',
+    progress: 'Barre de progression',
+    speaker: 'Bouton haut-parleur',
+    speakerHint: 'Touche-le pour entendre la consigne.',
+    reset: 'Recommencer',
+    back: 'Retour',
+  },
   voice: {
     // Instructions. When followed by "+ letter", the letter name is said right after, in Arabic.
     'instr.listen': 'Écoute bien.',
@@ -19,7 +55,7 @@ export const fr = {
     'instr.trace_follow': 'Suis les pointillés avec ton doigt.',
     'instr.discover': 'Voici une nouvelle lettre :', // + letter name
     'instr.repeat_after': 'Répète après moi :', // + sound
-    'instr.check': 'Appuie sur le bouton vert pour vérifier.',
+    'instr.check': 'Appuie sur le gros bouton bleu pour vérifier.',
     'instr.continue': 'Appuie sur le bouton pour continuer.',
     'instr.listen_again': 'Touche le haut-parleur pour écouter encore.',
 
@@ -62,7 +98,7 @@ export const fr = {
     'welcome.back': 'Te revoilà ! On continue ?',
 
     // First lesson tutorial (animated hand).
-    'tuto.hello': 'Bonjour ! Je suis Nour, la lanterne. Je vais t’apprendre à lire.',
+    'tuto.hello': 'As-salâmou ʿalaykoum ! Je suis Nour, la lanterne. Je vais t’apprendre à lire.',
     'tuto.touch_hand': 'Touche là où la main te montre.',
     'tuto.speaker': 'Ce bouton répète la consigne.',
     'tuto.your_turn': 'À toi maintenant !',
@@ -74,4 +110,5 @@ export const fr = {
   },
 } as const;
 
+export type Strings = typeof fr;
 export type VoicePhraseId = keyof typeof fr.voice;

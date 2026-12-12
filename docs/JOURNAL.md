@@ -2,6 +2,43 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 07:05 — développeur — A05
+- Fait : programme en données (`src/core/curriculum.ts`), tout marqué `à valider`. Section 1 : 28 lettres dans l'ordre de la Qaida en 8 unités (familles ensemble) + unité de révision des lettres qui se ressemblent ; section 2 : formes début/milieu/fin, lettres qui ne s'attachent pas, 3 leçons « J'assemble » ; sections 3–9 en squelette (section 3 = références de versets vérifiées contre le texte officiel, section 9 = Al-Fâtiha puis 114 → 101). `pathState()` (verrous de maîtrise, leçon courante, reprise si non maîtrisé) et `planLesson()` (Petits/Grands, choix : confusions de l'enfant puis sosies déjà vus, jamais un sosie non appris). Écran `/programme` pour Mehdi, `docs/CURRICULUM.md` (généré) et création de `docs/A-VALIDER.md`. 32 tests.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/5
+- Décisions : le tracé est travaillé mais ne bloque pas le passage à l'unité suivante (verrou = reconnaître + son). Textes dans `src/i18n/curriculum.fr.ts` (pas dans `fr.ts`, qui est créé par deux PR en cours) : à brancher en `fr.curriculum` après fusion. Combinaisons « J'assemble » construites depuis les identifiants de lettres (aucun arabe tapé).
+- Reste / problèmes : après la fusion d'A06 (« а » cyrillique), régénérer `docs/CURRICULUM.md` (`UPDATE_CURRICULUM=1 npx vitest run tests/curriculum.test.ts`), sinon le test échoue. Les écrans enfant (A10, A11) restent à brancher.
+- Question pour Mehdi : cocher les points de `docs/A-VALIDER.md` (ordre des lettres, verrou sans tracé, longueur des leçons, combinaisons de la section 2, ordre des sourates de la section 9).
+
+## 2026-12-12 08:40 — Mehdi (via Claude) — décisions
+- **Salutation** : Nour salue l'enfant par « As-salâmou ʿalaykoum » (et non « Bonjour »). À appliquer dans `src/i18n/fr.ts` et dans `docs/RECORDING-LIST.md` (PR #2 si elle n'est pas encore fusionnée, sinon petite tâche).
+- **Enseignant** : dans un premier temps, c'est **Mehdi lui-même** qui valide la pédagogie (ordre et sens des traits, progression) et qui enregistrera les voix. Préparer pour lui des vérifications simples à faire sur téléphone (captures, liste claire), et regrouper les points « à valider » dans `docs/A-VALIDER.md`.
+
+## 2026-12-12 05:15 — développeur — A13
+- Fait : modèles de tracé des 28 lettres isolées (`assets/strokes/isolated.json`), corps puis points, de droite à gauche, calés sur le squelette de Noto Naskh Arabic ; `src/core/strokes.ts` (`getTemplate`, `fitTemplate` à échelle et ligne de base communes) ; outil `scripts/preview-strokes.mjs` + capture `docs/strokes-isolated.png` pour l'enseignant ; 98 tests (dessins d'enfant acceptés, sens inversé et mauvais ordre détectés, chaque dessin plus proche de sa propre lettre).
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/4
+- Décisions : lancement manuel avec la consigne « prendre A01 » — A01 était déjà en revue (PR #1), j'ai donc pris la première tâche libre ; A05 laissée de côté car un autre développeur y travaille (selon la note du lancement, même si le backlog ne la marquait pas). Formes attachées découpées en sous-tâche A13b.
+- Reste / problèmes : `scoreTrace()` sature à 0,12 de tolérance, donc د ر ل ou ح ع se valent si on dessine sans guide : à régler dans A14. Le script de visualisation a besoin de la police de A01 (`assets/fonts/`) pour le fond.
+- Question pour Mehdi : faire valider par l'enseignant l'ordre et le sens des traits (capture `docs/strokes-isolated.png`), surtout ه, ك, ح/ج/خ et ص/ض.
+
+## 2026-12-12 05:10 — développeur — A04
+- Fait : base SQLite locale versionnée (`src/core/db/schema.ts`, migrations par `PRAGMA user_version` en transaction) ; `src/core/db/repo.ts` : profils (niveau, objectif 1–3, couleur de lanterne), `Learner` par enfant, leçons terminées et étoiles, pauses, statut du jour, réglages validés ; `src/core/streak.ts` (série en jours locaux, pauses qui ne cassent rien) ; `<DatabaseProvider>` + `useDb()` ; `metro.config.js` pour expo-sqlite web ; `docs/DATA-MODEL.md`. Tests avec le vrai SQL via `node:sqlite` ; vérifié aussi avec expo-sqlite web dans Chromium.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/3
+- Décisions : le lancement manuel demandait A05, mais la procédure du développeur (première tâche `TODO` aux dépendances `DONE`) désignait A04, A03 étant déjà pris ; A05 reste libre pour la prochaine session. `DatabaseProvider` pas encore monté dans `_layout.tsx` pour éviter un conflit avec la PR A01 (à faire en A10/A11).
+- Reste / problèmes : réglages voix/vibrations stockés mais pas encore lus (A03/A30).
+
+## 2026-12-12 05:05 — développeur — A03
+- Fait : interface `Voice` (`src/core/voice.ts`) avec file unique sans chevauchement (coupure propre, événements tardifs ignorés, délai de sécurité si le moteur ne signale pas la fin) ; backend expo-speech + hook `useSpeaking` (`src/voice/`) ; toutes les phrases dites dans `src/i18n/fr.ts` ; énoncés lettres/syllabes/tanwin/madd (`src/core/phrases.ts`) ; `docs/RECORDING-LIST.md` (327 enregistrements) généré et vérifié par un test. 18 nouveaux tests.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/2
+- Décisions : A01 était réservé 3 min avant par un autre agent, j'ai pris A03 (première tâche libre). `src/i18n/fr.ts` est créé ici : si A01 le crée aussi, fusionner les deux objets (conflit simple). Le son d'une lettre = l'enregistrement de sa syllabe fatha (pas de doublon). Nour dit « Bonjour » (pas de formule de salutation religieuse sans accord).
+- Reste / problèmes : soukoun, chadda et mots à ajouter à la liste avec A05/A40 ; backend d'enregistrements (expo-audio) quand les fichiers existeront. iPhone en mode silencieux : expo-speech ne joue pas. Bug repéré hors tâche : dans `letters.ts`, le nom français de `haa` (« Hа ») contient un « а » cyrillique — à corriger dans une petite tâche.
+- Question pour Mehdi : Nour peut-elle saluer l'enfant par « As-salâmou ʿalaykoum » plutôt que « Bonjour » ? Liste des enregistrements et orthographe des syllabes (alif avec hamza, tanwin fath avec alif) à faire valider par l'enseignant.
+
+## 2026-12-12 05:05 — développeur — A01
+- Fait : charte visuelle (`src/components/theme.ts`, `docs/CHARTE.md`) : sable, indigo nuit, or lanterne, menthe pour « juste », abricot doux pour « pas encore » (jamais de rouge ni de croix) ; contrastes WCAG testés. Polices OFL Andika (latin, pour lecteurs débutants) et Noto Naskh Arabic, empreintes dans DATA-SOURCES et tests. Composants : BigButton 3D, AnswerCard à 6 états animés, ProgressBar, SpeakerButton (ondes + halo), AppText/ArabicText, icônes géométriques, Screen, vibrations légères ; respect de « réduire les animations ». Création de `src/i18n/fr.ts`. Démo jouable `/charte`.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/1
+- Décisions : polices copiées dans `assets/fonts/` (pas de dépendance npm) ; une famille par graisse (`Andika`, `Andika-Bold`…) pour la fiabilité Android/iOS/web ; erreur = carte abricot + petit point, la bonne réponse est montrée en menthe.
+- Reste / problèmes : la démo appelle encore expo-speech directement (remplacé par `Voice` en A03). Vérifié sur le web seulement.
+
 ## 2026-12-12 07:55 — mise en place — A00
 - Fait : projet Expo SDK 58 + TypeScript + Expo Router ; 28 lettres (`src/core/letters.ts`) ; maîtrise adaptative avec knowledge tracing, confusions et répétition espacée (`src/core/mastery.ts`) ; reconnaissance du tracé : forme, ordre et sens des traits (`src/core/trace.ts`) ; texte coranique officiel KFGQPC + test d'intégrité ; écran provisoire de lettres avec voix de synthèse.
 - Prototype web jouable validé dans l'esprit par Mehdi (chemin, écoute, points, formes, tracé, Petits/Grands, Nour la lanterne).
