@@ -2,6 +2,34 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 08:20 — développeur — suivi A03
+- Fait : PR #2 (A03) fusionnée avant la décision de Mehdi sur la salutation ; ajout au backlog de la petite tâche A07 (« As-salâmou ʿalaykoum » dans `fr.ts` + liste des enregistrements régénérée). PR #4 (A13) toujours sans conflit avec `main`.
+- Reste / problèmes : A01, A03 sont fusionnées mais encore marquées `REVIEW` dans le backlog (au relecteur de les passer en `DONE`).
+
+## 2026-12-12 07:05 — développeur — A05
+- Fait : programme en données (`src/core/curriculum.ts`), tout marqué `à valider`. Section 1 : 28 lettres dans l'ordre de la Qaida en 8 unités (familles ensemble) + unité de révision des lettres qui se ressemblent ; section 2 : formes début/milieu/fin, lettres qui ne s'attachent pas, 3 leçons « J'assemble » ; sections 3–9 en squelette (section 3 = références de versets vérifiées contre le texte officiel, section 9 = Al-Fâtiha puis 114 → 101). `pathState()` (verrous de maîtrise, leçon courante, reprise si non maîtrisé) et `planLesson()` (Petits/Grands, choix : confusions de l'enfant puis sosies déjà vus, jamais un sosie non appris). Écran `/programme` pour Mehdi, `docs/CURRICULUM.md` (généré) et création de `docs/A-VALIDER.md`. 32 tests.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/5
+- Décisions : le tracé est travaillé mais ne bloque pas le passage à l'unité suivante (verrou = reconnaître + son). Textes dans `src/i18n/curriculum.fr.ts` (pas dans `fr.ts`, qui est créé par deux PR en cours) : à brancher en `fr.curriculum` après fusion. Combinaisons « J'assemble » construites depuis les identifiants de lettres (aucun arabe tapé).
+- Reste / problèmes : après la fusion d'A06 (« а » cyrillique), régénérer `docs/CURRICULUM.md` (`UPDATE_CURRICULUM=1 npx vitest run tests/curriculum.test.ts`), sinon le test échoue. Les écrans enfant (A10, A11) restent à brancher.
+- Question pour Mehdi : cocher les points de `docs/A-VALIDER.md` (ordre des lettres, verrou sans tracé, longueur des leçons, combinaisons de la section 2, ordre des sourates de la section 9).
+
+## 2026-12-12 08:40 — Mehdi (via Claude) — décisions
+- **Salutation** : Nour salue l'enfant par « As-salâmou ʿalaykoum » (et non « Bonjour »). À appliquer dans `src/i18n/fr.ts` et dans `docs/RECORDING-LIST.md` (PR #2 si elle n'est pas encore fusionnée, sinon petite tâche).
+- **Enseignant** : dans un premier temps, c'est **Mehdi lui-même** qui valide la pédagogie (ordre et sens des traits, progression) et qui enregistrera les voix. Préparer pour lui des vérifications simples à faire sur téléphone (captures, liste claire), et regrouper les points « à valider » dans `docs/A-VALIDER.md`.
+
+## 2026-12-12 05:15 — développeur — A13
+- Fait : modèles de tracé des 28 lettres isolées (`assets/strokes/isolated.json`), corps puis points, de droite à gauche, calés sur le squelette de Noto Naskh Arabic ; `src/core/strokes.ts` (`getTemplate`, `fitTemplate` à échelle et ligne de base communes) ; outil `scripts/preview-strokes.mjs` + capture `docs/strokes-isolated.png` pour l'enseignant ; 98 tests (dessins d'enfant acceptés, sens inversé et mauvais ordre détectés, chaque dessin plus proche de sa propre lettre).
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/4
+- Décisions : lancement manuel avec la consigne « prendre A01 » — A01 était déjà en revue (PR #1), j'ai donc pris la première tâche libre ; A05 laissée de côté car un autre développeur y travaille (selon la note du lancement, même si le backlog ne la marquait pas). Formes attachées découpées en sous-tâche A13b.
+- Reste / problèmes : `scoreTrace()` sature à 0,12 de tolérance, donc د ر ل ou ح ع se valent si on dessine sans guide : à régler dans A14. Le script de visualisation a besoin de la police de A01 (`assets/fonts/`) pour le fond.
+- Question pour Mehdi : faire valider par l'enseignant l'ordre et le sens des traits (capture `docs/strokes-isolated.png`), surtout ه, ك, ح/ج/خ et ص/ض.
+
+## 2026-12-12 05:10 — développeur — A04
+- Fait : base SQLite locale versionnée (`src/core/db/schema.ts`, migrations par `PRAGMA user_version` en transaction) ; `src/core/db/repo.ts` : profils (niveau, objectif 1–3, couleur de lanterne), `Learner` par enfant, leçons terminées et étoiles, pauses, statut du jour, réglages validés ; `src/core/streak.ts` (série en jours locaux, pauses qui ne cassent rien) ; `<DatabaseProvider>` + `useDb()` ; `metro.config.js` pour expo-sqlite web ; `docs/DATA-MODEL.md`. Tests avec le vrai SQL via `node:sqlite` ; vérifié aussi avec expo-sqlite web dans Chromium.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/3
+- Décisions : le lancement manuel demandait A05, mais la procédure du développeur (première tâche `TODO` aux dépendances `DONE`) désignait A04, A03 étant déjà pris ; A05 reste libre pour la prochaine session. `DatabaseProvider` pas encore monté dans `_layout.tsx` pour éviter un conflit avec la PR A01 (à faire en A10/A11).
+- Reste / problèmes : réglages voix/vibrations stockés mais pas encore lus (A03/A30).
+
 ## 2026-12-12 05:05 — développeur — A03
 - Fait : interface `Voice` (`src/core/voice.ts`) avec file unique sans chevauchement (coupure propre, événements tardifs ignorés, délai de sécurité si le moteur ne signale pas la fin) ; backend expo-speech + hook `useSpeaking` (`src/voice/`) ; toutes les phrases dites dans `src/i18n/fr.ts` ; énoncés lettres/syllabes/tanwin/madd (`src/core/phrases.ts`) ; `docs/RECORDING-LIST.md` (327 enregistrements) généré et vérifié par un test. 18 nouveaux tests.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/2

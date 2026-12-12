@@ -9,3 +9,13 @@ Toute donnée ajoutée (texte, audio, police, image, modèles de tracé) figure 
 
 ## Voix
 - V1 : voix de synthèse du téléphone (expo-speech). À remplacer par des enregistrements d'un enseignant (liste dans `docs/RECORDING-LIST.md`).
+
+## Polices (A01, 2026-12-12)
+Copiées sans modification depuis les paquets npm `@expo-google-fonts/andika@0.4.1` et `@expo-google-fonts/noto-naskh-arabic@0.4.5` (redistribution des fichiers Google Fonts). Licence : **SIL Open Font License 1.1** (texte joint dans `assets/fonts/OFL-*.txt`), usage commercial et intégration dans une app autorisés ; ne pas vendre la police seule ; « Andika » et « SIL » sont des noms réservés (ne pas renommer une version modifiée).
+- Andika (SIL International) — texte latin, conçue pour les enfants qui apprennent à lire.
+  - `assets/fonts/Andika_400Regular.ttf` SHA-256 `0d9b1673be9264d5605b65c05aeef25b69934dbcf7f60141e5d67a35f10a9f5a`
+  - `assets/fonts/Andika_700Bold.ttf` SHA-256 `a861f699d41da5b304141f53ad145cc4a108be1a27a59faeab1b656551dc2d59`
+- Noto Naskh Arabic (The Noto Project Authors) — lettres et mots arabes d'apprentissage (pas le texte coranique, qui garde la police KFGQPC).
+  - `assets/fonts/NotoNaskhArabic_400Regular.ttf` SHA-256 `706b4580c025f6c75ec1c06013e17f00a23ec1780091b77a5a5b339469bda94d`
+  - `assets/fonts/NotoNaskhArabic_700Bold.ttf` SHA-256 `35418f91100645a36e4d72d75866b61c5da14dc5ebbade64db434d2c9e76234c`
+- Empreintes vérifiées par `tests/theme.test.ts`.
