@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 05:05 — développeur — A03
+- Fait : interface `Voice` (`src/core/voice.ts`) avec file unique sans chevauchement (coupure propre, événements tardifs ignorés, délai de sécurité si le moteur ne signale pas la fin) ; backend expo-speech + hook `useSpeaking` (`src/voice/`) ; toutes les phrases dites dans `src/i18n/fr.ts` ; énoncés lettres/syllabes/tanwin/madd (`src/core/phrases.ts`) ; `docs/RECORDING-LIST.md` (327 enregistrements) généré et vérifié par un test. 18 nouveaux tests.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/2
+- Décisions : A01 était réservé 3 min avant par un autre agent, j'ai pris A03 (première tâche libre). `src/i18n/fr.ts` est créé ici : si A01 le crée aussi, fusionner les deux objets (conflit simple). Le son d'une lettre = l'enregistrement de sa syllabe fatha (pas de doublon). Nour dit « Bonjour » (pas de formule de salutation religieuse sans accord).
+- Reste / problèmes : soukoun, chadda et mots à ajouter à la liste avec A05/A40 ; backend d'enregistrements (expo-audio) quand les fichiers existeront. iPhone en mode silencieux : expo-speech ne joue pas. Bug repéré hors tâche : dans `letters.ts`, le nom français de `haa` (« Hа ») contient un « а » cyrillique — à corriger dans une petite tâche.
+- Question pour Mehdi : Nour peut-elle saluer l'enfant par « As-salâmou ʿalaykoum » plutôt que « Bonjour » ? Liste des enregistrements et orthographe des syllabes (alif avec hamza, tanwin fath avec alif) à faire valider par l'enseignant.
+
 ## 2026-12-12 05:05 — développeur — A01
 - Fait : charte visuelle (`src/components/theme.ts`, `docs/CHARTE.md`) : sable, indigo nuit, or lanterne, menthe pour « juste », abricot doux pour « pas encore » (jamais de rouge ni de croix) ; contrastes WCAG testés. Polices OFL Andika (latin, pour lecteurs débutants) et Noto Naskh Arabic, empreintes dans DATA-SOURCES et tests. Composants : BigButton 3D, AnswerCard à 6 états animés, ProgressBar, SpeakerButton (ondes + halo), AppText/ArabicText, icônes géométriques, Screen, vibrations légères ; respect de « réduire les animations ». Création de `src/i18n/fr.ts`. Démo jouable `/charte`.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/1
