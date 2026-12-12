@@ -2,6 +2,10 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 08:20 — développeur — suivi A03
+- Fait : PR #2 (A03) fusionnée avant la décision de Mehdi sur la salutation ; ajout au backlog de la petite tâche A07 (« As-salâmou ʿalaykoum » dans `fr.ts` + liste des enregistrements régénérée). PR #4 (A13) toujours sans conflit avec `main`.
+- Reste / problèmes : A01, A03 sont fusionnées mais encore marquées `REVIEW` dans le backlog (au relecteur de les passer en `DONE`).
+
 ## 2026-12-12 07:05 — développeur — A05
 - Fait : programme en données (`src/core/curriculum.ts`), tout marqué `à valider`. Section 1 : 28 lettres dans l'ordre de la Qaida en 8 unités (familles ensemble) + unité de révision des lettres qui se ressemblent ; section 2 : formes début/milieu/fin, lettres qui ne s'attachent pas, 3 leçons « J'assemble » ; sections 3–9 en squelette (section 3 = références de versets vérifiées contre le texte officiel, section 9 = Al-Fâtiha puis 114 → 101). `pathState()` (verrous de maîtrise, leçon courante, reprise si non maîtrisé) et `planLesson()` (Petits/Grands, choix : confusions de l'enfant puis sosies déjà vus, jamais un sosie non appris). Écran `/programme` pour Mehdi, `docs/CURRICULUM.md` (généré) et création de `docs/A-VALIDER.md`. 32 tests.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/5
