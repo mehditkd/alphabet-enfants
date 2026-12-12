@@ -139,7 +139,6 @@ function StartBubble({ row, speaking, onReplay, onStart }: { row: LessonRow; spe
         size="big"
         variant={done ? 'gold' : 'primary'}
         label={done ? p.replay : p.start}
-        icon={<Icon name="arrow" size={26} color={done ? colors.goldInk : colors.onColor} />}
         onPress={onStart}
       />
     </View>
@@ -158,12 +157,11 @@ function TopBar({ data, speaking, onSpeaker }: { data: Data; speaking: boolean; 
           </AppText>
         )}
       </View>
-      <View style={styles.goal} accessible accessibilityLabel={p.goal(goal.done, goal.goal)}>
-        {Array.from({ length: goal.goal }, (_, i) => (
-          <View key={i} style={[styles.goalDot, i < goal.done && styles.goalDotOn]}>
-            {i < goal.done && <Icon name="star" size={22} color={colors.goldInk} />}
-          </View>
-        ))}
+      <View style={[styles.goalPill, goal.done >= goal.goal && styles.goalPillDone]} accessible accessibilityLabel={p.goal(goal.done, goal.goal)}>
+        <Icon name="star" size={24} color={goal.done >= goal.goal ? colors.goldInk : colors.goldDark} />
+        <AppText variant="title" color={goal.done >= goal.goal ? colors.goldInk : colors.ink}>
+          {`${Math.min(goal.done, goal.goal)}/${goal.goal}`}
+        </AppText>
       </View>
       <SpeakerButton size={60} speaking={speaking} invite={false} onPress={onSpeaker} />
     </View>
@@ -349,6 +347,11 @@ const styles = StyleSheet.create({
   },
   topStreak: { flexDirection: 'row', alignItems: 'center', gap: 2, minWidth: 96 },
   goal: { flexDirection: 'row', gap: space.s },
+  goalPill: {
+    flexDirection: 'row', alignItems: 'center', gap: space.xs, paddingHorizontal: space.m, paddingVertical: space.xs,
+    borderRadius: radius.round, backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.border, borderBottomWidth: 4,
+  },
+  goalPillDone: { backgroundColor: colors.gold, borderColor: colors.goldDark },
   goalDot: {
     width: 36, height: 36, borderRadius: radius.round, backgroundColor: colors.surfaceSunk,
     borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center',

@@ -1,8 +1,9 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import { instructionFor, type Step } from '../../core/lesson';
+import type { Step } from '../../core/lesson';
 import { form, getLetter, type Position } from '../../core/letters';
 import { fr } from '../../i18n/fr';
 import { tapHaptic } from '../haptics';
+import { Nour } from '../Nour';
 import { SpeakerButton } from '../SpeakerButton';
 import { colors, radius, space } from '../theme';
 import { AppText, ArabicText } from '../Typography';
@@ -30,17 +31,34 @@ export function distinctForms(letterId: string): { pos: Position; text: string }
   return positions.map((pos) => ({ pos, text: form(l, pos) }));
 }
 
+/**
+ * Duolingo-style heading, always written in big bold letters (Mehdi: « inspire-toi de
+ * Duolingo »). Never spoken: the voice only says the Arabic content.
+ */
+export function ExerciseHeading({ kind, isNew }: { kind: string; isNew?: boolean }) {
+  const t = fr.lessonScreen;
+  return (
+    <View style={styles.heading}>
+      {isNew && (
+        <View style={styles.badge}>
+          <AppText variant="caption" bold color={colors.onColor}>
+            {t.newBadge}
+          </AppText>
+        </View>
+      )}
+      <AppText variant="title" style={styles.headingText}>
+        {t.heading[kind] ?? ''}
+      </AppText>
+    </View>
+  );
+}
+
 /** The top of an exercise: what to look at or listen to. One clear thing per screen. */
 export function ExercisePrompt({ step, showText, speaking, invite, onSpeaker, onLetter, compact }: Props) {
   const t = fr.lessonScreen;
   const letter = getLetter(step.target);
-  const said = instructionFor(step);
-  const text = said.find((u) => u.lang === 'fr')?.text ?? '';
-  const written = showText && text ? (
-    <AppText variant="title" center>
-      {text}
-    </AppText>
-  ) : null;
+  // The written instruction is now the ExerciseHeading above the exercise (A08).
+  const written = null;
 
   if (step.kind === 'discover') {
     const side = compact ? 190 : 230;
@@ -110,16 +128,36 @@ export function ExercisePrompt({ step, showText, speaking, invite, onSpeaker, on
     );
   }
 
-  // Listen and touch, find by the dots, sound → letter: the prompt is the voice itself.
+  // Listen and touch, find by the dots, sound → letter: Nour "speaks" in a bubble, like
+  // Duolingo's character, and the big speaker replays the sound.
   return (
-    <View style={styles.center}>
-      <SpeakerButton size={compact ? 96 : 120} speaking={speaking} invite={invite} onPress={onSpeaker} accessibilityLabel={t.listen} />
-      {written}
+    <View style={styles.speakRow}>
+      <Nour size={compact ? 96 : 120} mood={speaking ? 'success' : 'idle'} />
+      <View style={styles.speech}>
+        <View style={styles.speechTip} />
+        <SpeakerButton size={compact ? 80 : 96} speaking={speaking} invite={invite} onPress={onSpeaker} accessibilityLabel={t.listen} />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  heading: { alignSelf: 'stretch', gap: space.xs },
+  headingText: { fontSize: 26, lineHeight: 32 },
+  badge: {
+    alignSelf: 'flex-start', backgroundColor: colors.primary, borderRadius: radius.round,
+    paddingHorizontal: space.s, paddingVertical: 2,
+  },
+  speakRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.m },
+  speech: {
+    backgroundColor: colors.surface, borderRadius: radius.l, borderWidth: 3, borderColor: colors.border,
+    borderBottomWidth: 6, padding: space.m,
+  },
+  speechTip: {
+    position: 'absolute', left: -12, top: '50%', marginTop: -10, width: 0, height: 0,
+    borderTopWidth: 10, borderBottomWidth: 10, borderRightWidth: 12,
+    borderTopColor: 'transparent', borderBottomColor: 'transparent', borderRightColor: colors.border,
+  },
   center: { alignItems: 'center', gap: space.m },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.l },
   hero: {

@@ -75,6 +75,23 @@ export const fr = {
     stars: (n: number) => `${n} étoile${n > 1 ? 's' : ''} sur 3`,
     score: (correct: number, total: number) => `${correct} bonne${correct > 1 ? 's' : ''} réponse${correct > 1 ? 's' : ''} du premier coup sur ${total}`,
     formLabel: { isolated: 'seule', initial: 'au début', medial: 'au milieu', final: 'à la fin' } as Record<'isolated' | 'initial' | 'medial' | 'final', string>,
+    // A08 — Duolingo-style screen (written, never spoken)
+    heading: {
+      discover: 'Nouvelle lettre',
+      'discover-forms': 'Les formes de la lettre',
+      'listen-tap': 'Touche la lettre que tu entends',
+      'find-by-dots': 'Trouve la lettre avec ces points',
+      'sound-pair': 'Quelle lettre fait ce son ?',
+      'match-forms': 'Cette forme, c’est quelle lettre ?',
+      trace: 'Écris la lettre',
+      assemble: 'Assemble les lettres',
+    } as Record<string, string>,
+    newBadge: 'NOUVEAU',
+    combo: (n: number) => `${n} d’affilée !`,
+    statPoints: 'Points',
+    statAccuracy: 'Précision',
+    statTime: 'Temps',
+    perfect: 'Parfait !',
   },
   charter: {
     title: 'Charte visuelle',

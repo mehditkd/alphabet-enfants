@@ -19,7 +19,8 @@ import {
   type AnswerState,
 } from '../../components';
 import { ChoiceCards } from '../../components/lesson/ChoiceCards';
-import { ExercisePrompt } from '../../components/lesson/ExercisePrompt';
+import { ComboBadge } from '../../components/lesson/ComboBadge';
+import { ExerciseHeading, ExercisePrompt } from '../../components/lesson/ExercisePrompt';
 import { FeedbackBar } from '../../components/lesson/FeedbackBar';
 import { LessonEnd } from '../../components/lesson/LessonEnd';
 import { QuitSheet } from '../../components/lesson/QuitSheet';
@@ -320,7 +321,8 @@ export default function LessonScreen() {
         <Stack.Screen options={{ gestureEnabled: false }} />
         <LessonEnd
           stars={r.stars}
-          score={level === 'grands' ? { correct: r.correct, total: r.total } : undefined}
+          score={{ correct: r.correct, total: r.total }}
+          durationMs={r.durationMs}
           streak={ctx.streak}
           color={ctx.profile.lanternColor}
           onContinue={() => save(async () => undefined).then(back)}
@@ -362,6 +364,7 @@ export default function LessonScreen() {
         scrollEnabled={compact}
         key={step.key}
       >
+        <ExerciseHeading kind={step.kind} isNew={step.kind === 'discover'} />
         <ExercisePrompt
           step={step}
           showText={level === 'grands'}
@@ -376,7 +379,7 @@ export default function LessonScreen() {
             choices={step.choices}
             stateOf={stateOf}
             onPress={onCard}
-            maxSide={compact ? 128 : 156}
+            maxSide={compact ? 150 : 190}
           />
         )}
       </ScrollView>
@@ -391,6 +394,10 @@ export default function LessonScreen() {
             )}
           </View>
         </View>
+      )}
+
+      {inFeedback && run.lastCorrect && run.correctStreak >= STREAK_CHEER && (
+        <ComboBadge key={`combo-${run.attempts.length}`} count={run.correctStreak} />
       )}
 
       {inFeedback && (
@@ -423,7 +430,7 @@ const styles = StyleSheet.create({
   },
   close: { width: touch.min - 8, height: touch.min - 8, borderRadius: radius.round, alignItems: 'center', justifyContent: 'center' },
   bar: { flex: 1 },
-  body: { flexGrow: 1, justifyContent: 'center', gap: space.xl, paddingHorizontal: space.m, width: '100%', maxWidth: 640, alignSelf: 'center' },
+  body: { flexGrow: 1, justifyContent: 'flex-start', paddingTop: space.l, gap: space.xl, paddingHorizontal: space.m, width: '100%', maxWidth: 640, alignSelf: 'center' },
   bottom: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: space.m, paddingTop: space.s, backgroundColor: colors.background },
   bottomInner: { width: '100%', maxWidth: 640, alignSelf: 'center' },
 });
