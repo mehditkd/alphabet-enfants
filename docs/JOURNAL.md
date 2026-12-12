@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 07:05 — développeur — A05
+- Fait : programme en données (`src/core/curriculum.ts`), tout marqué `à valider`. Section 1 : 28 lettres dans l'ordre de la Qaida en 8 unités (familles ensemble) + unité de révision des lettres qui se ressemblent ; section 2 : formes début/milieu/fin, lettres qui ne s'attachent pas, 3 leçons « J'assemble » ; sections 3–9 en squelette (section 3 = références de versets vérifiées contre le texte officiel, section 9 = Al-Fâtiha puis 114 → 101). `pathState()` (verrous de maîtrise, leçon courante, reprise si non maîtrisé) et `planLesson()` (Petits/Grands, choix : confusions de l'enfant puis sosies déjà vus, jamais un sosie non appris). Écran `/programme` pour Mehdi, `docs/CURRICULUM.md` (généré) et création de `docs/A-VALIDER.md`. 32 tests.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/5
+- Décisions : le tracé est travaillé mais ne bloque pas le passage à l'unité suivante (verrou = reconnaître + son). Textes dans `src/i18n/curriculum.fr.ts` (pas dans `fr.ts`, qui est créé par deux PR en cours) : à brancher en `fr.curriculum` après fusion. Combinaisons « J'assemble » construites depuis les identifiants de lettres (aucun arabe tapé).
+- Reste / problèmes : après la fusion d'A06 (« а » cyrillique), régénérer `docs/CURRICULUM.md` (`UPDATE_CURRICULUM=1 npx vitest run tests/curriculum.test.ts`), sinon le test échoue. Les écrans enfant (A10, A11) restent à brancher.
+- Question pour Mehdi : cocher les points de `docs/A-VALIDER.md` (ordre des lettres, verrou sans tracé, longueur des leçons, combinaisons de la section 2, ordre des sourates de la section 9).
+
 ## 2026-12-12 08:40 — Mehdi (via Claude) — décisions
 - **Salutation** : Nour salue l'enfant par « As-salâmou ʿalaykoum » (et non « Bonjour »). À appliquer dans `src/i18n/fr.ts` et dans `docs/RECORDING-LIST.md` (PR #2 si elle n'est pas encore fusionnée, sinon petite tâche).
 - **Enseignant** : dans un premier temps, c'est **Mehdi lui-même** qui valide la pédagogie (ordre et sens des traits, progression) et qui enregistrera les voix. Préparer pour lui des vérifications simples à faire sur téléphone (captures, liste claire), et regrouper les points « à valider » dans `docs/A-VALIDER.md`.
