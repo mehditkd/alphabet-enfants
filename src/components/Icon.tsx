@@ -1,0 +1,66 @@
+import Svg, { Circle, Path, Rect } from 'react-native-svg';
+import { colors } from './theme';
+
+// Simple geometric icons drawn in SVG: no living being, no face (SPEC, manhaj rule).
+
+export type IconName = 'speaker' | 'check' | 'star' | 'lock' | 'arrow' | 'dot';
+
+type Props = {
+  name: IconName;
+  size?: number;
+  color?: string;
+  /** For the speaker: how many sound waves to draw (0–2), used for the "speaking" animation. */
+  waves?: number;
+};
+
+export function Icon({ name, size = 28, color = colors.ink, waves = 2 }: Props) {
+  const common = { width: size, height: size, viewBox: '0 0 24 24' } as const;
+  switch (name) {
+    case 'speaker':
+      return (
+        <Svg {...common}>
+          <Path d="M3.5 9.2h3.6L12 5v14l-4.9-4.2H3.5z" fill={color} strokeLinejoin="round" stroke={color} strokeWidth={1.2} />
+          {waves >= 1 && (
+            <Path d="M15 9.2a4 4 0 0 1 0 5.6" fill="none" stroke={color} strokeWidth={2.2} strokeLinecap="round" />
+          )}
+          {waves >= 2 && (
+            <Path d="M17.6 6.5a8 8 0 0 1 0 11" fill="none" stroke={color} strokeWidth={2.2} strokeLinecap="round" />
+          )}
+        </Svg>
+      );
+    case 'check':
+      return (
+        <Svg {...common}>
+          <Path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke={color} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
+        </Svg>
+      );
+    case 'star':
+      // Eight-pointed star (two overlapping squares), a classic geometric motif.
+      return (
+        <Svg {...common}>
+          <Rect x={5.5} y={5.5} width={13} height={13} rx={1} fill={color} />
+          <Rect x={5.5} y={5.5} width={13} height={13} rx={1} fill={color} transform="rotate(45 12 12)" />
+        </Svg>
+      );
+    case 'lock':
+      return (
+        <Svg {...common}>
+          <Path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke={color} strokeWidth={2.4} strokeLinecap="round" />
+          <Rect x={5} y={10} width={14} height={10.5} rx={3} fill={color} />
+        </Svg>
+      );
+    case 'arrow':
+      // Points left: Arabic is read and written from right to left.
+      return (
+        <Svg {...common}>
+          <Path d="M19 12H6M11 6.5L5.5 12l5.5 5.5" fill="none" stroke={color} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" />
+        </Svg>
+      );
+    case 'dot':
+      return (
+        <Svg {...common}>
+          <Circle cx={12} cy={12} r={5} fill={color} />
+        </Svg>
+      );
+  }
+}
