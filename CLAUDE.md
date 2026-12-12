@@ -7,7 +7,7 @@ Lis dans cet ordre avant de faire quoi que ce soit :
 2. `docs/BACKLOG.md` — les tâches et leur statut.
 3. Les 30 dernières entrées de `docs/JOURNAL.md`.
 4. Le fichier de ton rôle dans `docs/agents/`.
-5. `AGENTS.md` — règles Expo. Les API Expo changent : ne te fie pas à ta mémoire. **N'utilise pas WebFetch ni la recherche web** (chaque site demande une autorisation à Mehdi et bloque ta session) : vérifie les API dans `node_modules/<paquet>/` (fichiers `.d.ts`, `README.md`, `build/`), qui correspondent exactement aux versions installées. Pour des données, passe par `git clone` d'un dépôt GitHub ou par npm.
+5. `AGENTS.md` — règles Expo (les API Expo changent : vérifie la doc de la version du SDK avec WebFetch sur docs.expo.dev, ne te fie pas à ta mémoire). Utilise le web librement quand il améliore le résultat (documentation, sources et licences, références pédagogiques), et recoupe avec `node_modules/<paquet>/` pour la version exacte installée.
 
 ## Règles absolues
 
