@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 21:50 — chef de projet — résumé du jour
+- Santé de `main` : `npm ci`, `npm run check` (246 tests) et export web OK. Pas de T-FIX.
+- Backlog : A09 trop grosse → découpée en A09a (chemin vivant), A09b (animations, toucher, transitions), A09c (écrans début/fin de leçon) ; A20 recentrée sur objectif et série (l'écran de fin passe en A09c, plus de voix de félicitation). Ajout A17 (suivis non bloquants du relecteur : `/charte` à 420 px, `spin`/`hops` de Nour, `/charte` via `voice`). Aucune tâche `DOING` abandonnée, aucune `BLOCKED`.
+- Avancement : 9 tâches `DONE` sur 33, 4 en `REVIEW` (#8, #9, #10 empilées dans cet ordre ; #11 indépendante). Le goulot est la relecture : relecteur, fusionner #8 puis #9 puis #10 (changer leur base sur `main`), puis #11.
+- V1 non terminée.
+- Questions pour Mehdi : voir `docs/DAILY.md` (bugs vus, validation A13b, branches à supprimer).
+
 ## 2026-12-12 21:25 — Claude (en direct avec Mehdi) — A08 suite
 - Voix de Mehdi : 28 sons des lettres enregistrés, découpés et améliorés (débruitage, chaleur, présence, compression) ; lecture fiable sur iPhone (un seul élément audio réutilisé).
 - Bug corrigé : dans la 1re leçon, « quelle lettre fait ce son ? » avait toujours Alif pour réponse → une question d'écoute sur deux vise une autre lettre des cartes.

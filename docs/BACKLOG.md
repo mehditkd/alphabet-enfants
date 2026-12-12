@@ -15,7 +15,10 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A06 | Correctif : le nom français de `haa` dans `src/core/letters.ts` contient un « а » cyrillique (« Hа ») → « Ha » ; ajouter un test qui n'autorise que des lettres latines dans `nameFr` | A00 | DONE (PR #7) |
 | A07 | Correctif (décision de Mehdi du 2026-12-12) : Nour salue par « As-salâmou ʿalaykoum » au lieu de « Bonjour » dans `src/i18n/fr.ts` (`tuto.hello`), puis régénérer `docs/RECORDING-LIST.md` (`UPDATE_RECORDINGS=1 npx vitest run tests/voice.test.ts`) | A03 | DONE (appliquée à la fusion de la PR #2) |
 | A08 | **Prioritaire — retours de Mehdi** (voir journal 19:15) : voix réduite au contenu arabe ; consignes visuelles + consigne orale courte la 1re fois seulement (Petits) ; plus de félicitations parlées ; sons courts bonne/mauvaise réponse (fichiers dans `assets/sounds/`, type choisi par Mehdi, sans musique ni cloche) + Nour + vibration ; meilleure voix disponible ; lecteur de fichiers audio (expo-audio, mode silencieux) prioritaire sur la synthèse | A00 | REVIEW (PR #10, base PR #9) |
-| A09 | **Prioritaire — « trop fade », s'inspirer beaucoup de Duolingo** (Mehdi, 12/12 21:15) : chemin plus vivant (nœuds 3D épais avec anneau de progression, bannières d'unité colorées et variées, décor géométrique entre les unités, Nour qui suit l'enfant) ; boutons et cartes qui s'enfoncent au toucher ; transitions rapides entre exercices (glissé) ; petites animations partout (apparition des cartes, rebond de la bonne réponse, secousse douce de l'erreur) ; écran de début de leçon ; écran de fin qui compte les points ; aucune musique ni être vivant. Partir de la PR #10 (en-têtes, bulle de Nour, combo, tuiles déjà faits). Vérifier chaque écran sur téléphone 390 px | A08 | TODO |
+| A09a | **Prioritaire — « trop fade », s'inspirer beaucoup de Duolingo** (Mehdi, 12/12 21:15), découpée par le chef de projet le 12/12 : **chemin vivant** — nœuds 3D épais avec anneau de progression, bannières d'unité colorées et variées, décor géométrique entre les unités, Nour qui suit l'enfant. Partir de la PR #10 (en-têtes, bulle de Nour, combo, tuiles déjà faits). Aucune musique ni être vivant. Vérifier sur téléphone 390 px | A08 | TODO |
+| A09b | **Prioritaire — Duolingo, suite** : boutons et cartes qui s'enfoncent au toucher ; transitions rapides entre exercices (glissé) ; petites animations partout (apparition des cartes, rebond de la bonne réponse, secousse douce de l'erreur), « réduire les animations » respecté. Vérifier sur téléphone 390 px | A08 | TODO |
+| A09c | **Prioritaire — Duolingo, suite** : écran de début de leçon ; écran de fin qui compte les points (tuiles qui s'animent). A20 garde l'objectif du jour et la série. Vérifier sur téléphone 390 px | A08 | TODO |
+| A17 | Petits correctifs signalés par le relecteur (journal 12/12 15:30 et 11:30) : sur `/charte`, boutons − / + qui débordent de la carte à 420 px ; `spin` de Nour animé en `idle` sans rayons ; `MOOD_MOTION.hops` inutilisé ; `/charte` doit passer par `voice` et non `expo-speech` directement (vérifier si encore vrai après A08) | A08 | TODO |
 
 ## Moteur de leçon
 
@@ -34,7 +37,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 
 | ID | Tâche | Dépend de | Statut |
 |---|---|---|---|
-| A20 | Objectif du jour, série avec pause, écran de fin de leçon (étoiles, Nour, voix) | A11 | TODO |
+| A20 | Objectif du jour, série avec pause, sur l'écran de fin de leçon (l'écran lui-même est fait en A09c ; pas de voix de félicitation, décision du 12/12 19:15) | A11, A09c | TODO |
 | A21 | Collection de motifs géométriques et lanternes, « maison des lettres » à décorer | A20 | TODO |
 | A22 | Célébrations de fin d'unité et de section | A20 | TODO |
 
