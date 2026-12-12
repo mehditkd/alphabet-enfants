@@ -19,6 +19,21 @@ export const fr = {
     shownAnswer: 'Voici la bonne réponse',
     selected: 'Choisie',
   },
+  // Nour the lantern (A02): accessibility description (read by screen readers, never spoken by Nour).
+  nour: {
+    name: 'Nour, la lanterne',
+    glow: ['brille doucement', 'brille', 'brille fort', 'brille très fort', 'rayonne de lumière'] as readonly string[],
+    mood: {
+      idle: '',
+      success: 'saute de joie',
+      gentle: 'se balance doucement',
+      celebrate: 'fait la fête',
+    } as Record<'idle' | 'success' | 'gentle' | 'celebrate', string>,
+    label(level: number, mood: 'idle' | 'success' | 'gentle' | 'celebrate'): string {
+      const parts = [this.glow[Math.max(0, Math.min(4, level))], this.mood[mood]].filter(Boolean);
+      return `${this.name} ${parts.join(' et ')}`;
+    },
+  },
   home: {
     charter: 'Charte visuelle',
   },
@@ -42,6 +57,17 @@ export const fr = {
     speakerHint: 'Touche-le pour entendre la consigne.',
     reset: 'Recommencer',
     back: 'Retour',
+    nour: 'Nour la lanterne',
+    nourHint: 'Nour n’a pas de visage : la lumière et le mouvement disent tout.',
+    nourIdle: 'Au repos',
+    nourSuccess: 'Bravo',
+    nourGentle: 'Pas encore',
+    nourCelebrate: 'Fête',
+    nourStreak: (days: number) => (days <= 1 ? `Série : ${days} jour` : `Série : ${days} jours`),
+    nourLess: 'Un jour de moins',
+    nourMore: 'Un jour de plus',
+    nourLevels: 'Plus la série est longue, plus Nour brille (0, 1, 3, 7 et 14 jours).',
+    nourColors: 'La lanterne de chaque enfant (couleur choisie dans son profil).',
   },
   // Curriculum texts (A05): section, unit and lesson titles, goals. Pedagogical content « à valider ».
   curriculum: {

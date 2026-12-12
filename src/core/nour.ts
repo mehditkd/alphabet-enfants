@@ -1,0 +1,139 @@
+// Nour, the lantern mascot: pure data and rules (no React Native), tested in tests/nour.test.ts.
+//
+// Nour has no face (manhaj rule, docs/SPEC.md): everything she "feels" is told by light
+// and movement only — the flame, the halo, a hop, a calm sway. She shines brighter as the
+// child's streak grows, but a streak of 0 is never sad: she is simply lit, warmly.
+
+import type { LanternColor } from './db/repo';
+
+/**
+ * What Nour is doing.
+ * - `idle`: calm, slow sway, the flame breathes.
+ * - `success`: a happy hop and a bright flash (right answer).
+ * - `gentle`: a soft, slow "almost" sway, the flame dips then comes back (not yet). Never sad.
+ * - `celebrate`: hops, turning rays and rising stars (end of lesson, unit…). Loops while shown.
+ */
+export type NourMood = 'idle' | 'success' | 'gentle' | 'celebrate';
+
+export const NOUR_MOODS: readonly NourMood[] = ['idle', 'success', 'gentle', 'celebrate'];
+
+/** Moods played once, after which Nour goes back to `idle` by herself. */
+export function isOneShot(mood: NourMood): boolean {
+  return mood === 'success' || mood === 'gentle';
+}
+
+/** Glow level from 0 (just lit) to 4 (radiant). */
+export type GlowLevel = 0 | 1 | 2 | 3 | 4;
+export const MAX_GLOW_LEVEL: GlowLevel = 4;
+
+/** Streak (days) needed to reach each level. Index = level. */
+export const GLOW_THRESHOLDS: readonly number[] = [0, 1, 3, 7, 14];
+
+/** Glow level for a streak of `days` consecutive days (pauses already bridged by `computeStreak`). */
+export function glowLevel(days: number): GlowLevel {
+  if (!Number.isFinite(days) || days <= 0) return 0;
+  let level = 0;
+  for (let i = 0; i < GLOW_THRESHOLDS.length; i++) if (days >= GLOW_THRESHOLDS[i]) level = i;
+  return level as GlowLevel;
+}
+
+/** Days still needed to reach the next level, or null when already radiant. */
+export function daysToNextLevel(days: number): number | null {
+  const level = glowLevel(days);
+  if (level >= MAX_GLOW_LEVEL) return null;
+  const safe = Number.isFinite(days) && days > 0 ? Math.floor(days) : 0;
+  return GLOW_THRESHOLDS[level + 1] - safe;
+}
+
+export type GlowParams = {
+  /** Opacity of the halo around the lantern (0..1). */
+  haloOpacity: number;
+  /** Halo radius relative to the lantern width. */
+  haloScale: number;
+  /** Size of the flame (1 = normal). */
+  flameScale: number;
+  /** Number of the 4 little beads on the base that are lit (one per level). */
+  litBeads: number;
+  /** The star window glows gold (from level 2). */
+  starLit: boolean;
+  /** Soft rays around the halo even when idle (level 4 only; always shown in `celebrate`). */
+  rays: boolean;
+};
+
+const GLOW: Record<GlowLevel, GlowParams> = {
+  0: { haloOpacity: 0.3, haloScale: 0.9, flameScale: 0.85, litBeads: 0, starLit: false, rays: false },
+  1: { haloOpacity: 0.42, haloScale: 1.0, flameScale: 0.92, litBeads: 1, starLit: false, rays: false },
+  2: { haloOpacity: 0.54, haloScale: 1.1, flameScale: 1.0, litBeads: 2, starLit: true, rays: false },
+  3: { haloOpacity: 0.66, haloScale: 1.2, flameScale: 1.08, litBeads: 3, starLit: true, rays: false },
+  4: { haloOpacity: 0.78, haloScale: 1.3, flameScale: 1.15, litBeads: 4, starLit: true, rays: true },
+};
+
+export function glowParams(level: GlowLevel): GlowParams {
+  return GLOW[level];
+}
+
+/** How each mood moves. Angles in degrees, distances relative to the lantern width. */
+export type MoodMotion = {
+  /** Total length of one play of the mood (ms). For looping moods: one cycle. */
+  duration: number;
+  /** Maximum sway angle each side. */
+  sway: number;
+  /** Hop height (fraction of the width); 0 = no hop. */
+  hop: number;
+  /** Number of hops in one play. */
+  hops: number;
+  /** Extra halo brightness at the peak (added to the level's opacity, capped at 1). */
+  flash: number;
+  /** Flame size at the "dip" (gentle) or peak (success/celebrate), multiplied with the level's. */
+  flame: number;
+};
+
+export const MOOD_MOTION: Record<NourMood, MoodMotion> = {
+  idle: { duration: 2600, sway: 3, hop: 0, hops: 0, flash: 0, flame: 1.06 },
+  success: { duration: 900, sway: 4, hop: 0.12, hops: 1, flash: 0.3, flame: 1.25 },
+  gentle: { duration: 1400, sway: 6, hop: 0, hops: 0, flash: -0.08, flame: 0.8 },
+  celebrate: { duration: 1600, sway: 5, hop: 0.16, hops: 2, flash: 0.35, flame: 1.3 },
+};
+
+/** Halo opacity at the peak of a mood, for a given level (kept within 0.15..1). */
+export function peakHalo(level: GlowLevel, mood: NourMood): number {
+  const v = GLOW[level].haloOpacity + MOOD_MOTION[mood].flash;
+  return Math.min(1, Math.max(0.15, v));
+}
+
+/** Colours of one lantern. `metal*` = frame, `glass` = tinted panes over the flame. */
+export type LanternPalette = {
+  metal: string;
+  metalDark: string;
+  metalLight: string;
+  glass: string;
+};
+
+/**
+ * The six lanterns a child can choose (profile `lanternColor`, A04). The flame and halo are
+ * always gold: it is Nour's light, the same for every child.
+ */
+export const LANTERN_PALETTES: Record<LanternColor, LanternPalette> = {
+  gold: { metal: '#C98A12', metalDark: '#7A5206', metalLight: '#F2C866', glass: '#FFE3A1' },
+  indigo: { metal: '#3A3EB0', metalDark: '#22246E', metalLight: '#8F93E8', glass: '#E4E5FA' },
+  mint: { metal: '#1F8353', metalDark: '#11512F', metalLight: '#7FCFA4', glass: '#DCF3E6' },
+  apricot: { metal: '#C8702A', metalDark: '#7D4110', metalLight: '#F2B27A', glass: '#FDEBD8' },
+  sky: { metal: '#2A7FB8', metalDark: '#154C70', metalLight: '#86C3EA', glass: '#DDF0FB' },
+  rose: { metal: '#B5486E', metalDark: '#6E2440', metalLight: '#E89AB6', glass: '#FBE1EA' },
+};
+
+/** Nour's light: flame and halo colours (shared by every lantern). */
+export const NOUR_LIGHT = {
+  flameOuter: '#F4B12E',
+  flameInner: '#FFE6A3',
+  flameCore: '#FFFBEE',
+  halo: '#FFD36B',
+  sparkle: '#F4B12E',
+} as const;
+
+/** Lantern geometry, in a 100 × 140 viewBox. Shared by the SVG and the animated flame. */
+export const NOUR_BOX = { width: 100, height: 140 } as const;
+/** Where the flame sits inside the lantern (centre bottom of the flame) and its size. */
+export const NOUR_FLAME = { cx: 50, baseY: 92, width: 18, height: 30 } as const;
+/** Pivot of the sway: the hanging ring. */
+export const NOUR_PIVOT = { x: 50, y: 8 } as const;
