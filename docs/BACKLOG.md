@@ -19,7 +19,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 
 | ID | Tâche | Dépend de | Statut |
 |---|---|---|---|
-| A10 | Écran chemin (carte en zigzag, unités, verrous, prochaine leçon qui pulse) branché sur le curriculum et la maîtrise | A01, A04, A05 | TODO |
+| A10 | Écran chemin (carte en zigzag, unités, verrous, prochaine leçon qui pulse) branché sur le curriculum et la maîtrise | A01, A04, A05 | DOING (dev, 2026-12-12) |
 | A11 | Moteur de leçon : enchaînement d'exercices, barre de progression, bouton Vérifier/Continuer, retour immédiat (voix, vibration, Nour), erreurs reposées en fin de leçon, enregistrement dans `mastery` | A02, A03, A04, A05 | TODO |
 | A12 | Exercices de reconnaissance : découvrir une lettre ; écouter et toucher ; trouver par les points ; associer les formes ; paire lettre/son | A11 | TODO |
 | A13 | Modèles de tracé (`assets/strokes/`) des 28 lettres en forme isolée : traits ordonnés et orientés, outil de visualisation pour les vérifier, tests ; puis les formes attachées (sous-tâches) | A00 | DONE (PR #4) |
