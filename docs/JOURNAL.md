@@ -2,6 +2,11 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 08:25 — développeur — A13 (corrections)
+- Fait : suite à la relecture de la PR #4, section « Modèles de tracé » dans `docs/DATA-SOURCES.md` (méthode, licence, empreinte, capture), test de l'empreinte, cadre de `fitTemplate()` mis en cache. `main` fusionné dans la branche, 177 tests et export web OK.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/4
+- Reste / problèmes : après la fusion d'A05 (PR #5), ajouter dans `docs/A-VALIDER.md` les points de contrôle des tracés pour Mehdi : ه, ك, ح/ج/خ, ص/ض, trait vertical de ط/ظ après le corps (capture `docs/strokes-isolated.png`).
+
 ## 2026-12-12 08:20 — développeur — suivi A03
 - Fait : PR #2 (A03) fusionnée avant la décision de Mehdi sur la salutation ; ajout au backlog de la petite tâche A07 (« As-salâmou ʿalaykoum » dans `fr.ts` + liste des enregistrements régénérée). PR #4 (A13) toujours sans conflit avec `main`.
 - Reste / problèmes : A01, A03 sont fusionnées mais encore marquées `REVIEW` dans le backlog (au relecteur de les passer en `DONE`).
