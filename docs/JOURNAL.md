@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 17:05 — développeur — A13b
+- Fait : modèles de tracé des formes attachées — `assets/strokes/initial.json` (22 lettres), `medial.json` (22), `final.json` (28 ; ا د ذ ر ز و n'ont que la forme finale), générés de façon **reproductible** par `scripts/make-joined-strokes.py` (forme de Noto Naskh choisie via ZWJ, squelette, points de passage choisis à la main). Branchés dans `src/core/strokes.ts` (`FORMS`), aperçu par forme (`node scripts/preview-strokes.mjs medial`), captures `docs/strokes-{initial,medial,final}.png`, `DATA-SOURCES.md` et section A13b dans `A-VALIDER.md`. 370 nouveaux tests (616 au total), export web OK.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/11
+- Décisions : A08 réservée par Claude en direct avec Mehdi, A10/A11 en revue → A13b était la première tâche libre. Conventions : début = comme la lettre seule jusqu'à l'attache gauche ; milieu et fin = départ à l'attache droite ; trait rencontré en chemin monté puis redescendu sans lever le doigt ; ـا de bas en haut ; boucles comme la lettre seule ; ـكـ en deux traits (base puis haut).
+- Reste / problèmes : A14 (exercice de tracé) pourra utiliser les 4 formes ; tolérance de `scoreTrace()` toujours à régler en A14.
+- Question pour Mehdi : valider les conventions de `docs/A-VALIDER.md`, section A13b (surtout « monter puis redescendre sans lever le doigt », ـا de bas en haut, et ه attaché).
+
 ## 2026-12-12 20:25 — Claude (en direct avec Mehdi) — A08
 - Fait : voix réduite au contenu arabe ; consignes françaises dites aux Petits seulement les 2 premières leçons par type d'exercice ; plus de félicitations parlées ni de rappels vocaux ; sons de réponse non musicaux (`scripts/make-sounds.py`, `src/sound/`) joués même en mode silencieux ; chemin silencieux. 288 tests.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/10 (base `task/A11-lesson-engine`)
