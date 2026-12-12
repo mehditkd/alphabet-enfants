@@ -21,7 +21,7 @@ import {
 import { getLesson, getUnit } from '../core/curriculum';
 import { ensureActiveProfile, getDailyStatus, lessonStars, loadLearner, type DailyStatus, type Profile } from '../core/db/repo';
 import { getLetter } from '../core/letters';
-import { buildPath, greeting, isPlayable, nodeSpeech, type LessonRow, type PathView, type SectionRow, type UnitRow } from '../core/path';
+import { buildPath, greeting, isPlayable, type LessonRow, type PathView, type SectionRow, type UnitRow } from '../core/path';
 import { dayKey } from '../core/streak';
 import { fr } from '../i18n/fr';
 import { useDb } from '../storage/database';
@@ -139,7 +139,6 @@ function StartBubble({ row, speaking, onReplay, onStart }: { row: LessonRow; spe
         size="big"
         variant={done ? 'gold' : 'primary'}
         label={done ? p.replay : p.start}
-        icon={<Icon name="arrow" size={26} color={done ? colors.goldInk : colors.onColor} />}
         onPress={onStart}
       />
     </View>
@@ -158,12 +157,11 @@ function TopBar({ data, speaking, onSpeaker }: { data: Data; speaking: boolean; 
           </AppText>
         )}
       </View>
-      <View style={styles.goal} accessible accessibilityLabel={p.goal(goal.done, goal.goal)}>
-        {Array.from({ length: goal.goal }, (_, i) => (
-          <View key={i} style={[styles.goalDot, i < goal.done && styles.goalDotOn]}>
-            {i < goal.done && <Icon name="star" size={22} color={colors.goldInk} />}
-          </View>
-        ))}
+      <View style={[styles.goalPill, goal.done >= goal.goal && styles.goalPillDone]} accessible accessibilityLabel={p.goal(goal.done, goal.goal)}>
+        <Icon name="star" size={24} color={goal.done >= goal.goal ? colors.goldInk : colors.goldDark} />
+        <AppText variant="title" color={goal.done >= goal.goal ? colors.goldInk : colors.ink}>
+          {`${Math.min(goal.done, goal.goal)}/${goal.goal}`}
+        </AppText>
       </View>
       <SpeakerButton size={60} speaking={speaking} invite={false} onPress={onSpeaker} />
     </View>
@@ -186,26 +184,17 @@ export default function PathScreen() {
     if (view) voice.say(phrase(greeting(view)));
   }, [view]);
 
-  // Greets the child each time the path comes back (after a lesson, at launch); silence on leave.
+  // A08 (« comme Duolingo »): no automatic greeting; the path stays quiet. Silence on leave.
   useFocusEffect(
     useCallback(() => {
       setSelected(null);
-      if (!view) return;
-      const id = setTimeout(sayGreeting, 450);
-      return () => {
-        clearTimeout(id);
-        voice.stop();
-      };
-    }, [view, sayGreeting]),
+      return () => void voice.stop();
+    }, []),
   );
 
+  // Touching a lesson only says its Arabic content (the letter), never a French comment.
   const sayNode = useCallback((row: LessonRow) => {
-    const id = nodeSpeech(row);
-    if ((id === 'path.new_letter' || id === 'path.forms') && row.glyph.kind === 'letter') {
-      voice.say([phrase(id), letterName(row.glyph.letterId), phrase('path.start')]);
-    } else {
-      voice.say(phrase(id));
-    }
+    if (row.glyph.kind === 'letter') voice.say(letterName(row.glyph.letterId));
   }, []);
 
   const currentY = useRef(0);
@@ -219,7 +208,6 @@ export default function PathScreen() {
       if (!isPlayable(row.status)) {
         gentleHaptic();
         setSelected(null);
-        voice.say(phrase('path.locked'));
         scrollToCurrent(true);
         return;
       }
@@ -233,7 +221,6 @@ export default function PathScreen() {
   const onUnit = useCallback((row: UnitRow) => {
     if (row.status === 'locked') {
       gentleHaptic();
-      voice.say(phrase('path.locked'));
       return;
     }
     if (row.sectionId === 1 && row.letters.length <= 5) voice.say(row.letters.map(letterName));
@@ -360,6 +347,11 @@ const styles = StyleSheet.create({
   },
   topStreak: { flexDirection: 'row', alignItems: 'center', gap: 2, minWidth: 96 },
   goal: { flexDirection: 'row', gap: space.s },
+  goalPill: {
+    flexDirection: 'row', alignItems: 'center', gap: space.xs, paddingHorizontal: space.m, paddingVertical: space.xs,
+    borderRadius: radius.round, backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.border, borderBottomWidth: 4,
+  },
+  goalPillDone: { backgroundColor: colors.gold, borderColor: colors.goldDark },
   goalDot: {
     width: 36, height: 36, borderRadius: radius.round, backgroundColor: colors.surfaceSunk,
     borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center',

@@ -27,3 +27,15 @@ Copiées sans modification depuis les paquets npm `@expo-google-fonts/andika@0.4
 - `docs/strokes-isolated.png` : capture générée par `scripts/preview-strokes.mjs` (modèles par-dessus le rendu de la police Noto Naskh Arabic, OFL 1.1, rendu d'image autorisé par la licence).
 - Statut : **à valider** (ordre et sens des traits) par Mehdi.
 - Empreinte vérifiée par `tests/strokes.test.ts`.
+
+## Sons de réponse (A08)
+- Création originale du projet, générée par `scripts/make-sounds.py` (bruit filtré à enveloppe courte, graine fixe, résultat identique à chaque exécution). **Aucune note, mélodie, carillon ni cloche** (choix de Mehdi, manhaj). Licence : propriété du projet.
+- `assets/sounds/correct.wav` (bonne réponse, 240 ms) SHA-256 `8e89e7bfb4f746afe4f8c2aa0eb2da2c8811e7625afcdb3befee6f2ec7435946`
+- `assets/sounds/wrong.wav` (pas encore, 180 ms) SHA-256 `3d44b69b15126932eb3b75ca976cf24009974926975711b187ecd9a05cb648c2`
+- `assets/sounds/complete.wav` (fin de leçon, 950 ms) SHA-256 `1f3327b697b615c0bd8a7647635a7dc106250775f089d5887c3684e7467de450`
+- `assets/sounds/streak.wav` (série de bonnes réponses, 350 ms) SHA-256 `1fb38cd4d68609d12dee63e7ac7bbc2e63e230f604cad679aeb0cfe81466bdc6`
+
+## Voix enregistrées (A08)
+- `assets/voice/ar/<lettre>.mp3` : les 28 sons des lettres avec fatha (أَ بَ تَ …), **voix de Mehdi**, enregistrés le 2026-12-12 sur iPhone (Dictaphone). Propriété du projet.
+- Traitement : découpage automatique sur les silences, fondu 15 ms ; puis voix améliorée : passe-haut 90 Hz, débruitage, chaleur (+2 dB à 200 Hz), présence (+3,5 dB à 3,5 kHz), adoucissement des sifflantes, compression douce, très légère ambiance, normalisation −15 LUFS ; MP3 128 kb/s mono. Associés aux ids `ar.syl.<lettre>.fatha` dans `src/voice/recordings.ts`.
+- **À vérifier par Mehdi** : écouter chaque lettre dans l'app (découpage automatique, l'ordre suppose la liste 1 à 28 lue dans l'ordre). Les noms des lettres (`ar.name.*`) ne sont pas encore enregistrés : l'app joue le son de la lettre à la place.
