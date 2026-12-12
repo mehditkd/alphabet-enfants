@@ -1,0 +1,375 @@
+# Liste des enregistrements
+
+> Fichier généré par `UPDATE_RECORDINGS=1 npx vitest run tests/voice.test.ts` depuis `src/core/phrases.ts` et `src/i18n/fr.ts` : ne pas éditer à la main.
+> Tout le contenu est **à valider** par l’enseignant de Mehdi (liste, orthographe, prononciation).
+
+Tout ce que l’enseignant devra enregistrer pour remplacer la voix de synthèse. Consignes techniques :
+
+- un fichier par ligne, nommé exactement comme l’identifiant (`fr.praise.1.m4a`, `ar.syl.ba.fatha.m4a`) ;
+- format m4a (AAC) mono 44,1 kHz, pièce calme, sans écho ;
+- 0,2 s de silence au début et à la fin, aucun fond sonore ni musique ;
+- même voix et même distance du micro pour toute une section.
+
+Total : **327 enregistrements**. Les sections 7 et 8 (soukoun, chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
+
+## Consignes et encouragements (français) (50)
+
+Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phrase par fichier.
+
+| Identifiant | Texte |
+|---|---|
+| `fr.instr.listen` | Écoute bien. |
+| `fr.instr.listen_and_touch` | Écoute, puis touche la bonne lettre. |
+| `fr.instr.touch_letter` | Touche la lettre |
+| `fr.instr.find_by_dots` | Trouve la lettre qui a ces points. |
+| `fr.instr.match_forms` | Relie les formes de la même lettre. |
+| `fr.instr.match_sound` | Quelle lettre fait ce son ? |
+| `fr.instr.trace` | Avec ton doigt, écris la lettre |
+| `fr.instr.trace_follow` | Suis les pointillés avec ton doigt. |
+| `fr.instr.discover` | Voici une nouvelle lettre : |
+| `fr.instr.repeat_after` | Répète après moi : |
+| `fr.instr.check` | Appuie sur le bouton vert pour vérifier. |
+| `fr.instr.continue` | Appuie sur le bouton pour continuer. |
+| `fr.instr.listen_again` | Touche le haut-parleur pour écouter encore. |
+| `fr.hint.start_right` | Commence par la droite. |
+| `fr.hint.start_here` | Commence là où la flèche clignote. |
+| `fr.hint.order` | Fais d’abord le grand trait, les points à la fin. |
+| `fr.hint.dots_missing` | N’oublie pas les points. |
+| `fr.hint.dots_count` | Compte bien les points. |
+| `fr.hint.shape` | Regarde bien le modèle et essaie encore. |
+| `fr.hint.watch` | Regarde, je te montre. |
+| `fr.praise.1` | Bravo ! |
+| `fr.praise.2` | Très bien ! |
+| `fr.praise.3` | Super ! |
+| `fr.praise.4` | Excellent ! |
+| `fr.praise.5` | Tu as trouvé ! |
+| `fr.praise.6` | Magnifique ! |
+| `fr.praise.streak` | Bravo, tu enchaînes les bonnes réponses ! |
+| `fr.praise.trace` | Belle écriture ! |
+| `fr.gentle.1` | Regarde, c’est celle-ci. |
+| `fr.gentle.2` | Presque ! La bonne réponse est ici. |
+| `fr.gentle.3` | On réessaie ensemble. |
+| `fr.gentle.retry_later` | On la reverra tout à l’heure. |
+| `fr.lesson.start` | C’est parti ! |
+| `fr.lesson.almost_done` | Encore un petit effort ! |
+| `fr.lesson.done` | Leçon terminée, bravo ! |
+| `fr.lesson.stars` | Tu as gagné des étoiles ! |
+| `fr.lesson.review` | On révise les lettres que tu connais. |
+| `fr.unit.done` | Bravo, tu as fini cette étape ! |
+| `fr.goal.done` | Tu as atteint ton objectif du jour ! |
+| `fr.streak.kept` | Nour brille encore plus fort aujourd’hui ! |
+| `fr.reward.new_pattern` | Tu as gagné un nouveau motif pour ta maison des lettres ! |
+| `fr.reward.new_lantern` | Tu as gagné une nouvelle lanterne ! |
+| `fr.welcome.back` | Te revoilà ! On continue ? |
+| `fr.tuto.hello` | Bonjour ! Je suis Nour, la lanterne. Je vais t’apprendre à lire. |
+| `fr.tuto.touch_hand` | Touche là où la main te montre. |
+| `fr.tuto.speaker` | Ce bouton répète la consigne. |
+| `fr.tuto.your_turn` | À toi maintenant ! |
+| `fr.vowel.fatha` | La fatha, le petit trait au-dessus, fait « a ». |
+| `fr.vowel.kasra` | La kasra, le petit trait en dessous, fait « i ». |
+| `fr.vowel.damma` | La damma, le petit waw au-dessus, fait « ou ». |
+
+## Noms des lettres (arabe) (28)
+
+Le nom complet de chaque lettre, lentement, comme dans la Qaida.
+
+| Identifiant | Texte |
+|---|---|
+| `ar.name.alif` | أَلِف |
+| `ar.name.ba` | بَاء |
+| `ar.name.ta` | تَاء |
+| `ar.name.tha` | ثَاء |
+| `ar.name.jim` | جِيم |
+| `ar.name.ha` | حَاء |
+| `ar.name.kha` | خَاء |
+| `ar.name.dal` | دَال |
+| `ar.name.dhal` | ذَال |
+| `ar.name.ra` | رَاء |
+| `ar.name.zay` | زَاي |
+| `ar.name.sin` | سِين |
+| `ar.name.shin` | شِين |
+| `ar.name.sad` | صَاد |
+| `ar.name.dad` | ضَاد |
+| `ar.name.taa` | طَاء |
+| `ar.name.zaa` | ظَاء |
+| `ar.name.ayn` | عَيْن |
+| `ar.name.ghayn` | غَيْن |
+| `ar.name.fa` | فَاء |
+| `ar.name.qaf` | قَاف |
+| `ar.name.kaf` | كَاف |
+| `ar.name.lam` | لَام |
+| `ar.name.mim` | مِيم |
+| `ar.name.nun` | نُون |
+| `ar.name.haa` | هَاء |
+| `ar.name.waw` | وَاو |
+| `ar.name.ya` | يَاء |
+
+## Voyelles courtes (arabe) (84)
+
+Chaque lettre avec fatha, kasra et damma (section 4). La fatha sert aussi de « son de la lettre » dès la section 1 : son bref et net, depuis le bon point d’articulation.
+
+| Identifiant | Texte |
+|---|---|
+| `ar.syl.alif.fatha` | أَ |
+| `ar.syl.alif.kasra` | إِ |
+| `ar.syl.alif.damma` | أُ |
+| `ar.syl.ba.fatha` | بَ |
+| `ar.syl.ba.kasra` | بِ |
+| `ar.syl.ba.damma` | بُ |
+| `ar.syl.ta.fatha` | تَ |
+| `ar.syl.ta.kasra` | تِ |
+| `ar.syl.ta.damma` | تُ |
+| `ar.syl.tha.fatha` | ثَ |
+| `ar.syl.tha.kasra` | ثِ |
+| `ar.syl.tha.damma` | ثُ |
+| `ar.syl.jim.fatha` | جَ |
+| `ar.syl.jim.kasra` | جِ |
+| `ar.syl.jim.damma` | جُ |
+| `ar.syl.ha.fatha` | حَ |
+| `ar.syl.ha.kasra` | حِ |
+| `ar.syl.ha.damma` | حُ |
+| `ar.syl.kha.fatha` | خَ |
+| `ar.syl.kha.kasra` | خِ |
+| `ar.syl.kha.damma` | خُ |
+| `ar.syl.dal.fatha` | دَ |
+| `ar.syl.dal.kasra` | دِ |
+| `ar.syl.dal.damma` | دُ |
+| `ar.syl.dhal.fatha` | ذَ |
+| `ar.syl.dhal.kasra` | ذِ |
+| `ar.syl.dhal.damma` | ذُ |
+| `ar.syl.ra.fatha` | رَ |
+| `ar.syl.ra.kasra` | رِ |
+| `ar.syl.ra.damma` | رُ |
+| `ar.syl.zay.fatha` | زَ |
+| `ar.syl.zay.kasra` | زِ |
+| `ar.syl.zay.damma` | زُ |
+| `ar.syl.sin.fatha` | سَ |
+| `ar.syl.sin.kasra` | سِ |
+| `ar.syl.sin.damma` | سُ |
+| `ar.syl.shin.fatha` | شَ |
+| `ar.syl.shin.kasra` | شِ |
+| `ar.syl.shin.damma` | شُ |
+| `ar.syl.sad.fatha` | صَ |
+| `ar.syl.sad.kasra` | صِ |
+| `ar.syl.sad.damma` | صُ |
+| `ar.syl.dad.fatha` | ضَ |
+| `ar.syl.dad.kasra` | ضِ |
+| `ar.syl.dad.damma` | ضُ |
+| `ar.syl.taa.fatha` | طَ |
+| `ar.syl.taa.kasra` | طِ |
+| `ar.syl.taa.damma` | طُ |
+| `ar.syl.zaa.fatha` | ظَ |
+| `ar.syl.zaa.kasra` | ظِ |
+| `ar.syl.zaa.damma` | ظُ |
+| `ar.syl.ayn.fatha` | عَ |
+| `ar.syl.ayn.kasra` | عِ |
+| `ar.syl.ayn.damma` | عُ |
+| `ar.syl.ghayn.fatha` | غَ |
+| `ar.syl.ghayn.kasra` | غِ |
+| `ar.syl.ghayn.damma` | غُ |
+| `ar.syl.fa.fatha` | فَ |
+| `ar.syl.fa.kasra` | فِ |
+| `ar.syl.fa.damma` | فُ |
+| `ar.syl.qaf.fatha` | قَ |
+| `ar.syl.qaf.kasra` | قِ |
+| `ar.syl.qaf.damma` | قُ |
+| `ar.syl.kaf.fatha` | كَ |
+| `ar.syl.kaf.kasra` | كِ |
+| `ar.syl.kaf.damma` | كُ |
+| `ar.syl.lam.fatha` | لَ |
+| `ar.syl.lam.kasra` | لِ |
+| `ar.syl.lam.damma` | لُ |
+| `ar.syl.mim.fatha` | مَ |
+| `ar.syl.mim.kasra` | مِ |
+| `ar.syl.mim.damma` | مُ |
+| `ar.syl.nun.fatha` | نَ |
+| `ar.syl.nun.kasra` | نِ |
+| `ar.syl.nun.damma` | نُ |
+| `ar.syl.haa.fatha` | هَ |
+| `ar.syl.haa.kasra` | هِ |
+| `ar.syl.haa.damma` | هُ |
+| `ar.syl.waw.fatha` | وَ |
+| `ar.syl.waw.kasra` | وِ |
+| `ar.syl.waw.damma` | وُ |
+| `ar.syl.ya.fatha` | يَ |
+| `ar.syl.ya.kasra` | يِ |
+| `ar.syl.ya.damma` | يُ |
+
+## Tanwin (arabe) (84)
+
+Chaque lettre avec tanwin fath, kasr et damm (section 5).
+
+| Identifiant | Texte |
+|---|---|
+| `ar.tanwin.alif.fathatan` | أً |
+| `ar.tanwin.alif.kasratan` | إٍ |
+| `ar.tanwin.alif.dammatan` | أٌ |
+| `ar.tanwin.ba.fathatan` | بًا |
+| `ar.tanwin.ba.kasratan` | بٍ |
+| `ar.tanwin.ba.dammatan` | بٌ |
+| `ar.tanwin.ta.fathatan` | تًا |
+| `ar.tanwin.ta.kasratan` | تٍ |
+| `ar.tanwin.ta.dammatan` | تٌ |
+| `ar.tanwin.tha.fathatan` | ثًا |
+| `ar.tanwin.tha.kasratan` | ثٍ |
+| `ar.tanwin.tha.dammatan` | ثٌ |
+| `ar.tanwin.jim.fathatan` | جًا |
+| `ar.tanwin.jim.kasratan` | جٍ |
+| `ar.tanwin.jim.dammatan` | جٌ |
+| `ar.tanwin.ha.fathatan` | حًا |
+| `ar.tanwin.ha.kasratan` | حٍ |
+| `ar.tanwin.ha.dammatan` | حٌ |
+| `ar.tanwin.kha.fathatan` | خًا |
+| `ar.tanwin.kha.kasratan` | خٍ |
+| `ar.tanwin.kha.dammatan` | خٌ |
+| `ar.tanwin.dal.fathatan` | دًا |
+| `ar.tanwin.dal.kasratan` | دٍ |
+| `ar.tanwin.dal.dammatan` | دٌ |
+| `ar.tanwin.dhal.fathatan` | ذًا |
+| `ar.tanwin.dhal.kasratan` | ذٍ |
+| `ar.tanwin.dhal.dammatan` | ذٌ |
+| `ar.tanwin.ra.fathatan` | رًا |
+| `ar.tanwin.ra.kasratan` | رٍ |
+| `ar.tanwin.ra.dammatan` | رٌ |
+| `ar.tanwin.zay.fathatan` | زًا |
+| `ar.tanwin.zay.kasratan` | زٍ |
+| `ar.tanwin.zay.dammatan` | زٌ |
+| `ar.tanwin.sin.fathatan` | سًا |
+| `ar.tanwin.sin.kasratan` | سٍ |
+| `ar.tanwin.sin.dammatan` | سٌ |
+| `ar.tanwin.shin.fathatan` | شًا |
+| `ar.tanwin.shin.kasratan` | شٍ |
+| `ar.tanwin.shin.dammatan` | شٌ |
+| `ar.tanwin.sad.fathatan` | صًا |
+| `ar.tanwin.sad.kasratan` | صٍ |
+| `ar.tanwin.sad.dammatan` | صٌ |
+| `ar.tanwin.dad.fathatan` | ضًا |
+| `ar.tanwin.dad.kasratan` | ضٍ |
+| `ar.tanwin.dad.dammatan` | ضٌ |
+| `ar.tanwin.taa.fathatan` | طًا |
+| `ar.tanwin.taa.kasratan` | طٍ |
+| `ar.tanwin.taa.dammatan` | طٌ |
+| `ar.tanwin.zaa.fathatan` | ظًا |
+| `ar.tanwin.zaa.kasratan` | ظٍ |
+| `ar.tanwin.zaa.dammatan` | ظٌ |
+| `ar.tanwin.ayn.fathatan` | عًا |
+| `ar.tanwin.ayn.kasratan` | عٍ |
+| `ar.tanwin.ayn.dammatan` | عٌ |
+| `ar.tanwin.ghayn.fathatan` | غًا |
+| `ar.tanwin.ghayn.kasratan` | غٍ |
+| `ar.tanwin.ghayn.dammatan` | غٌ |
+| `ar.tanwin.fa.fathatan` | فًا |
+| `ar.tanwin.fa.kasratan` | فٍ |
+| `ar.tanwin.fa.dammatan` | فٌ |
+| `ar.tanwin.qaf.fathatan` | قًا |
+| `ar.tanwin.qaf.kasratan` | قٍ |
+| `ar.tanwin.qaf.dammatan` | قٌ |
+| `ar.tanwin.kaf.fathatan` | كًا |
+| `ar.tanwin.kaf.kasratan` | كٍ |
+| `ar.tanwin.kaf.dammatan` | كٌ |
+| `ar.tanwin.lam.fathatan` | لًا |
+| `ar.tanwin.lam.kasratan` | لٍ |
+| `ar.tanwin.lam.dammatan` | لٌ |
+| `ar.tanwin.mim.fathatan` | مًا |
+| `ar.tanwin.mim.kasratan` | مٍ |
+| `ar.tanwin.mim.dammatan` | مٌ |
+| `ar.tanwin.nun.fathatan` | نًا |
+| `ar.tanwin.nun.kasratan` | نٍ |
+| `ar.tanwin.nun.dammatan` | نٌ |
+| `ar.tanwin.haa.fathatan` | هًا |
+| `ar.tanwin.haa.kasratan` | هٍ |
+| `ar.tanwin.haa.dammatan` | هٌ |
+| `ar.tanwin.waw.fathatan` | وًا |
+| `ar.tanwin.waw.kasratan` | وٍ |
+| `ar.tanwin.waw.dammatan` | وٌ |
+| `ar.tanwin.ya.fathatan` | يًا |
+| `ar.tanwin.ya.kasratan` | يٍ |
+| `ar.tanwin.ya.dammatan` | يٌ |
+
+## Voyelles longues — madd (arabe) (81)
+
+Allongement de deux temps (section 6).
+
+| Identifiant | Texte |
+|---|---|
+| `ar.madd.ba.fatha` | بَا |
+| `ar.madd.ba.kasra` | بِي |
+| `ar.madd.ba.damma` | بُو |
+| `ar.madd.ta.fatha` | تَا |
+| `ar.madd.ta.kasra` | تِي |
+| `ar.madd.ta.damma` | تُو |
+| `ar.madd.tha.fatha` | ثَا |
+| `ar.madd.tha.kasra` | ثِي |
+| `ar.madd.tha.damma` | ثُو |
+| `ar.madd.jim.fatha` | جَا |
+| `ar.madd.jim.kasra` | جِي |
+| `ar.madd.jim.damma` | جُو |
+| `ar.madd.ha.fatha` | حَا |
+| `ar.madd.ha.kasra` | حِي |
+| `ar.madd.ha.damma` | حُو |
+| `ar.madd.kha.fatha` | خَا |
+| `ar.madd.kha.kasra` | خِي |
+| `ar.madd.kha.damma` | خُو |
+| `ar.madd.dal.fatha` | دَا |
+| `ar.madd.dal.kasra` | دِي |
+| `ar.madd.dal.damma` | دُو |
+| `ar.madd.dhal.fatha` | ذَا |
+| `ar.madd.dhal.kasra` | ذِي |
+| `ar.madd.dhal.damma` | ذُو |
+| `ar.madd.ra.fatha` | رَا |
+| `ar.madd.ra.kasra` | رِي |
+| `ar.madd.ra.damma` | رُو |
+| `ar.madd.zay.fatha` | زَا |
+| `ar.madd.zay.kasra` | زِي |
+| `ar.madd.zay.damma` | زُو |
+| `ar.madd.sin.fatha` | سَا |
+| `ar.madd.sin.kasra` | سِي |
+| `ar.madd.sin.damma` | سُو |
+| `ar.madd.shin.fatha` | شَا |
+| `ar.madd.shin.kasra` | شِي |
+| `ar.madd.shin.damma` | شُو |
+| `ar.madd.sad.fatha` | صَا |
+| `ar.madd.sad.kasra` | صِي |
+| `ar.madd.sad.damma` | صُو |
+| `ar.madd.dad.fatha` | ضَا |
+| `ar.madd.dad.kasra` | ضِي |
+| `ar.madd.dad.damma` | ضُو |
+| `ar.madd.taa.fatha` | طَا |
+| `ar.madd.taa.kasra` | طِي |
+| `ar.madd.taa.damma` | طُو |
+| `ar.madd.zaa.fatha` | ظَا |
+| `ar.madd.zaa.kasra` | ظِي |
+| `ar.madd.zaa.damma` | ظُو |
+| `ar.madd.ayn.fatha` | عَا |
+| `ar.madd.ayn.kasra` | عِي |
+| `ar.madd.ayn.damma` | عُو |
+| `ar.madd.ghayn.fatha` | غَا |
+| `ar.madd.ghayn.kasra` | غِي |
+| `ar.madd.ghayn.damma` | غُو |
+| `ar.madd.fa.fatha` | فَا |
+| `ar.madd.fa.kasra` | فِي |
+| `ar.madd.fa.damma` | فُو |
+| `ar.madd.qaf.fatha` | قَا |
+| `ar.madd.qaf.kasra` | قِي |
+| `ar.madd.qaf.damma` | قُو |
+| `ar.madd.kaf.fatha` | كَا |
+| `ar.madd.kaf.kasra` | كِي |
+| `ar.madd.kaf.damma` | كُو |
+| `ar.madd.lam.fatha` | لَا |
+| `ar.madd.lam.kasra` | لِي |
+| `ar.madd.lam.damma` | لُو |
+| `ar.madd.mim.fatha` | مَا |
+| `ar.madd.mim.kasra` | مِي |
+| `ar.madd.mim.damma` | مُو |
+| `ar.madd.nun.fatha` | نَا |
+| `ar.madd.nun.kasra` | نِي |
+| `ar.madd.nun.damma` | نُو |
+| `ar.madd.haa.fatha` | هَا |
+| `ar.madd.haa.kasra` | هِي |
+| `ar.madd.haa.damma` | هُو |
+| `ar.madd.waw.fatha` | وَا |
+| `ar.madd.waw.kasra` | وِي |
+| `ar.madd.waw.damma` | وُو |
+| `ar.madd.ya.fatha` | يَا |
+| `ar.madd.ya.kasra` | يِي |
+| `ar.madd.ya.damma` | يُو |

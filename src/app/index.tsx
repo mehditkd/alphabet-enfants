@@ -1,6 +1,6 @@
-import * as Speech from 'expo-speech';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { LETTERS } from '../core/letters';
+import { letterName, voice } from '../voice';
 
 // Starting point only: the lesson path (T10) replaces this screen.
 export default function Home() {
@@ -17,7 +17,7 @@ export default function Home() {
           <Pressable
             style={styles.tile}
             accessibilityLabel={item.nameFr}
-            onPress={() => Speech.speak(item.nameAr, { language: 'ar-SA', rate: 0.8 })}
+            onPress={() => voice.say(letterName(item.id))}
           >
             <Text style={styles.letter}>{item.char}</Text>
             <Text style={styles.name}>{item.nameFr}</Text>
