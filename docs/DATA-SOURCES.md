@@ -37,5 +37,5 @@ Copiées sans modification depuis les paquets npm `@expo-google-fonts/andika@0.4
 
 ## Voix enregistrées (A08)
 - `assets/voice/ar/<lettre>.mp3` : les 28 sons des lettres avec fatha (أَ بَ تَ …), **voix de Mehdi**, enregistrés le 2026-12-12 sur iPhone (Dictaphone). Propriété du projet.
-- Traitement : découpage automatique sur les silences, fondu 15 ms, filtre passe-haut 80 Hz, normalisation EBU R128 (−16 LUFS), MP3 96 kb/s mono. Associés aux ids `ar.syl.<lettre>.fatha` dans `src/voice/recordings.ts`.
+- Traitement : découpage automatique sur les silences, fondu 15 ms ; puis voix améliorée : passe-haut 90 Hz, débruitage, chaleur (+2 dB à 200 Hz), présence (+3,5 dB à 3,5 kHz), adoucissement des sifflantes, compression douce, très légère ambiance, normalisation −15 LUFS ; MP3 128 kb/s mono. Associés aux ids `ar.syl.<lettre>.fatha` dans `src/voice/recordings.ts`.
 - **À vérifier par Mehdi** : écouter chaque lettre dans l'app (découpage automatique, l'ordre suppose la liste 1 à 28 lue dans l'ordre). Les noms des lettres (`ar.name.*`) ne sont pas encore enregistrés : l'app joue le son de la lettre à la place.
