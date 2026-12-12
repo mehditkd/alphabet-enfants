@@ -29,6 +29,7 @@ export default function Home() {
       />
       <View style={styles.footer}>
         <BigButton label={fr.home.charter} variant="secondary" onPress={() => router.push('/charte')} />
+        <BigButton label={fr.curriculum.review.link} variant="secondary" onPress={() => router.push('/programme')} />
       </View>
     </View>
   );
@@ -40,5 +41,5 @@ const styles = StyleSheet.create({
   tile: { flex: 1, aspectRatio: 1, borderRadius: 20, backgroundColor: '#fffaf0', borderWidth: 3, borderColor: '#eadfc6', alignItems: 'center', justifyContent: 'center' },
   letter: { fontSize: 40, lineHeight: 64, fontFamily: fonts.arabic, color: colors.ink },
   name: { fontSize: 13, fontFamily: fonts.latin, color: colors.inkSoft },
-  footer: { padding: 16, paddingBottom: 32 },
+  footer: { padding: 16, paddingBottom: 32, gap: 12 },
 });
