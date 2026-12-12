@@ -30,6 +30,14 @@ Points les plus discutables (le modèle fait ainsi : est-ce juste ?) :
 
 ## Noms des lettres (A06)
 
-Où regarder : écran d'accueil (grille des lettres) ou `docs/CURRICULUM.md`.
+Où regarder : `/programme` (appui long sur « Parents » en bas du chemin) ou `docs/CURRICULUM.md`.
 
 - [ ] **ح et ه** : jusqu'ici, les deux lettres auraient été affichées « Ha ». Pour que l'enfant ne voie jamais deux lettres du même nom, ه s'écrit **Ha** et ح s'écrit **Ḥa** (avec un point dessous, comme Ṭa et Ẓa pour ط et ظ). Préférez-vous une autre écriture (par exemple « Hâ » pour ه, ou des points aussi sur Ṣad / Ḍad pour être cohérent) ?
+
+## Le chemin des leçons (A10)
+
+Où regarder : l'écran d'accueil de l'app (le chemin). Pour les écrans adultes : appui long (1 seconde) sur « Parents » tout en bas du chemin.
+
+- [ ] **Phrases de Nour sur le chemin** (`docs/RECORDING-LIST.md`, clés `path.*`) : « Touche la leçon qui brille pour commencer ! », « Pas encore ! D'abord, la leçon qui brille. », « Une nouvelle lettre t'attend : » + nom de la lettre, etc. Formulation adaptée à un enfant de 4 ans ?
+- [ ] **Reprise avant l'unité suivante** : quand toutes les leçons d'une unité sont faites mais que les lettres ne sont pas encore bien sues, le chemin fait refaire la dernière leçon de l'unité (Nour dit « On s'entraîne encore un peu avec ces lettres »). Est-ce le bon comportement, ou préférez-vous laisser passer avec une révision plus tard ?
+- [ ] **Premier lancement** : un profil « Mon enfant » (niveau Petits, objectif 1 leçon par jour) est créé tout seul pour que l'enfant puisse commencer tout de suite ; le parent le renommera et le réglera dans l'espace parent (A30).

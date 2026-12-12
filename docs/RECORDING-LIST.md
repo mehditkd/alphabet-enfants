@@ -10,9 +10,9 @@ Tout ce que l’enseignant devra enregistrer pour remplacer la voix de synthèse
 - 0,2 s de silence au début et à la fin, aucun fond sonore ni musique ;
 - même voix et même distance du micro pour toute une section.
 
-Total : **327 enregistrements**. Les sections 7 et 8 (soukoun, chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
+Total : **341 enregistrements**. Les sections 7 et 8 (soukoun, chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
 
-## Consignes et encouragements (français) (50)
+## Consignes et encouragements (français) (64)
 
 Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phrase par fichier.
 
@@ -61,6 +61,20 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.reward.new_pattern` | Tu as gagné un nouveau motif pour ta maison des lettres ! |
 | `fr.reward.new_lantern` | Tu as gagné une nouvelle lanterne ! |
 | `fr.welcome.back` | Te revoilà ! On continue ? |
+| `fr.path.first` | Touche la leçon qui brille pour commencer ! |
+| `fr.path.welcome` | Te revoilà ! Touche la leçon qui brille. |
+| `fr.path.replay_gate` | On s’entraîne encore un peu avec ces lettres. Touche la leçon qui brille. |
+| `fr.path.all_done` | Bravo, tu as fini toutes les leçons ! D’autres arrivent bientôt. |
+| `fr.path.locked` | Pas encore ! D’abord, la leçon qui brille. |
+| `fr.path.replay` | Tu veux la refaire ? Touche le bouton. |
+| `fr.path.new_letter` | Une nouvelle lettre t’attend : |
+| `fr.path.forms` | Les formes de la lettre |
+| `fr.path.practice` | On s’entraîne ! Touche le bouton pour commencer. |
+| `fr.path.review` | On révise ! Touche le bouton pour commencer. |
+| `fr.path.assemble` | On assemble des lettres ! Touche le bouton pour commencer. |
+| `fr.path.start` | Touche le bouton pour commencer. |
+| `fr.path.parents` | Ce bouton est pour les grandes personnes. |
+| `fr.lesson.soon` | Les exercices de cette leçon arrivent bientôt. |
 | `fr.tuto.hello` | As-salâmou ʿalaykoum ! Je suis Nour, la lanterne. Je vais t’apprendre à lire. |
 | `fr.tuto.touch_hand` | Touche là où la main te montre. |
 | `fr.tuto.speaker` | Ce bouton répète la consigne. |

@@ -37,6 +37,31 @@ export const fr = {
   home: {
     charter: 'Charte visuelle',
   },
+  // The lesson path (A10), the child's home screen.
+  path: {
+    a11yTitle: 'Le chemin des leçons',
+    section: (n: number) => `Partie ${n}`,
+    soon: 'Bientôt',
+    unitProgress: (done: number, total: number) => `${done} sur ${total}`,
+    start: 'Commencer',
+    replay: 'Refaire',
+    status: { done: 'terminée', current: 'à faire maintenant', available: 'ouverte', locked: 'pas encore ouverte' },
+    lessonLabel: (title: string, status: string, stars: number) =>
+      stars > 0 ? `${title}, ${status}, ${stars} étoile${stars > 1 ? 's' : ''}` : `${title}, ${status}`,
+    unitLocked: 'pas encore ouverte',
+    unitDone: 'terminée',
+    streak: (days: number) => (days <= 1 ? `Série : ${days} jour` : `Série : ${days} jours`),
+    goal: (done: number, goal: number) => `Objectif du jour : ${Math.min(done, goal)} leçon${goal > 1 ? 's' : ''} sur ${goal}`,
+    parents: 'Parents',
+    parentsHint: 'Appui long pour ouvrir l’espace des parents',
+    defaultChildName: 'Mon enfant',
+    loading: 'Chargement',
+  },
+  // Lesson screen placeholder until the lesson engine (A11).
+  lessonScreen: {
+    soon: 'Les exercices de cette leçon arrivent bientôt.',
+    back: 'Revenir au chemin',
+  },
   charter: {
     title: 'Charte visuelle',
     subtitle: 'Couleurs, lettres et boutons d’Alif',
@@ -196,6 +221,22 @@ export const fr = {
     'reward.new_pattern': 'Tu as gagné un nouveau motif pour ta maison des lettres !',
     'reward.new_lantern': 'Tu as gagné une nouvelle lanterne !',
     'welcome.back': 'Te revoilà ! On continue ?',
+
+    // Lesson path (A10).
+    'path.first': 'Touche la leçon qui brille pour commencer !',
+    'path.welcome': 'Te revoilà ! Touche la leçon qui brille.',
+    'path.replay_gate': 'On s’entraîne encore un peu avec ces lettres. Touche la leçon qui brille.',
+    'path.all_done': 'Bravo, tu as fini toutes les leçons ! D’autres arrivent bientôt.',
+    'path.locked': 'Pas encore ! D’abord, la leçon qui brille.',
+    'path.replay': 'Tu veux la refaire ? Touche le bouton.',
+    'path.new_letter': 'Une nouvelle lettre t’attend :', // + letter name
+    'path.forms': 'Les formes de la lettre', // + letter name
+    'path.practice': 'On s’entraîne ! Touche le bouton pour commencer.',
+    'path.review': 'On révise ! Touche le bouton pour commencer.',
+    'path.assemble': 'On assemble des lettres ! Touche le bouton pour commencer.',
+    'path.start': 'Touche le bouton pour commencer.',
+    'path.parents': 'Ce bouton est pour les grandes personnes.',
+    'lesson.soon': 'Les exercices de cette leçon arrivent bientôt.',
 
     // First lesson tutorial (animated hand).
     'tuto.hello': 'As-salâmou ʿalaykoum ! Je suis Nour, la lanterne. Je vais t’apprendre à lire.',

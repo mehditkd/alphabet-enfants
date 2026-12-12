@@ -23,6 +23,10 @@ export const colors = {
   primaryDark: '#272A80', // 3D edge under the button
   primarySoft: '#E4E5FA', // selected card
 
+  // Second colour for path units (alternates with primary)
+  teal: '#1D6E7A',
+  tealDark: '#134E57',
+
   // Nour and rewards (lantern gold)
   gold: '#F4B12E',
   goldDark: '#B9800C',
@@ -57,6 +61,8 @@ export const CONTRAST_PAIRS: readonly { fg: ColorName; bg: ColorName; min: numbe
   { fg: 'inkSoft', bg: 'surface', min: 4.5, use: 'secondary text on cards' },
   { fg: 'onColor', bg: 'primary', min: 4.5, use: 'primary button label' },
   { fg: 'onColor', bg: 'success', min: 4.5, use: 'continue button after a right answer' },
+  { fg: 'onColor', bg: 'teal', min: 4.5, use: 'unit banner and lesson node on the path (A10)' },
+  { fg: 'goldInk', bg: 'goldSoft', min: 7, use: 'finished lesson node on the path (A10)' },
   { fg: 'ink', bg: 'primarySoft', min: 7, use: 'selected answer card' },
   { fg: 'ink', bg: 'successSoft', min: 7, use: 'right answer card' },
   { fg: 'ink', bg: 'gentleSoft', min: 7, use: 'gentle "not yet" card' },
