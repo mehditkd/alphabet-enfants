@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 21:05 — développeur — A09a
+- Fait : chemin vivant. Bandeaux d'unité épais 3D en 5 couleurs à tour de rôle (indigo, canard, prune, argile, océan ; contrastes testés), motif d'étoiles en filigrane, « Partie · Unité », barre de progression et pastille des lettres ; leçons plus épaisses avec reflet, anneau de progression de l'unité et étiquette « Commencer » qui rebondit sur la leçon à faire ; zigzag qui alterne droite/gauche d'une unité à l'autre ; motifs géométriques (étoile à 8 branches, arc, rosace, zellige) dans les virages et ornement entre les unités ; Nour s'envole en arc vers la nouvelle leçon au retour d'une leçon ; bouton flèche « Revenir à ma leçon ». Logique pure dans `path.ts` + 12 tests (690 au total). Captures `docs/path-a09a.png`, `docs/path-a09a-nour.png`. Vérifié dans Chromium à 390 px, sans erreur console.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/13
+- Décisions : aucune PR avec corrections demandées ; A09a était la première tâche libre. Pas de motif à côté de la leçon où se tient Nour (elle est la décoration). La place de Nour est retenue en mémoire tant que l'app est ouverte (pas en base). Étiquette « Commencer » écrite (les Petits voient surtout le rebond et l'anneau). Arc « fenêtre » plutôt que coupole/croissant pour rester purement géométrique.
+- Reste / problèmes : A09b (s'enfoncer partout, transitions) et A09c (écrans début/fin) libres. Suivi relecteur (3) « bandeau d'unité hors section 1 ne fait rien » non traité ici.
+- Question pour Mehdi : les 5 couleurs d'unité et les 4 motifs te conviennent-ils (voir `docs/path-a09a.png`) ?
+
 ## 2026-12-12 23:45 — relecteur — PR #8, #9, #10, #12, #11
 - Fusionnées (squash), dans l'ordre de la pile : #8 A10 chemin, #9 A11 moteur de leçon, #10 A08 moins de voix + sons non musicaux + voix de Mehdi, #12 A30 espace parents, puis #11 A13b tracés des formes attachées → `DONE`. Chaque branche : `npm ci`, `npm run check`, export web OK. `main` final : 675 tests, export web OK, chemin, 1re leçon et porte parentale vérifiés dans Chromium à 390 px sans erreur.
 - Contrôles : aucun fichier protégé touché, aucun texte coranique tapé ; sons = bruit filtré sans note ni cloche (`make-sounds.py`), sons et voix de Mehdi documentés dans `DATA-SOURCES.md` ; notification du rappel locale uniquement (pas de jeton push, aucun réseau) ; Nour sans visage.
