@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, {
   cancelAnimation,
   Easing,
@@ -10,8 +10,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { fr } from '../i18n/fr';
-import { tapHaptic } from './haptics';
 import { Icon } from './Icon';
+import { Sink } from './Sink';
 import { colors, motion, radius, touch } from './theme';
 
 type Props = {
@@ -71,34 +71,23 @@ export function SpeakerButton({ onPress, speaking = false, invite = false, size 
         pointerEvents="none"
         style={[styles.halo, { width: size, height: size, borderRadius: radius.round }, haloStyle]}
       />
-      <Pressable
-        accessibilityRole="button"
+      <Sink
         accessibilityLabel={accessibilityLabel}
-        onPressIn={tapHaptic}
         onPress={onPress}
         hitSlop={12}
-        style={styles.fill}
+        edgeColor={colors.primaryDark}
+        height={size}
+        borderRadius={radius.round}
+        style={{ width: size }}
+        faceStyle={styles.face}
       >
-        {({ pressed }) => (
-          <View style={[styles.edge, { width: size, height: size, borderRadius: radius.round }]}>
-            <View
-              style={[
-                styles.face,
-                { width: size, height: size, borderRadius: radius.round, top: pressed ? 0 : -touch.edge },
-              ]}
-            >
-              <Icon name="speaker" size={size * 0.5} color={colors.onColor} waves={waves} />
-            </View>
-          </View>
-        )}
-      </Pressable>
+        <Icon name="speaker" size={size * 0.5} color={colors.onColor} waves={waves} />
+      </Sink>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  fill: { flex: 1 },
   halo: { position: 'absolute', top: 0, left: 0, backgroundColor: colors.primary },
-  edge: { top: touch.edge, backgroundColor: colors.primaryDark },
   face: { backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
 });

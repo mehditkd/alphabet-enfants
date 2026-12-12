@@ -1,6 +1,7 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   AppText,
@@ -24,6 +25,7 @@ import { ExerciseHeading, ExercisePrompt } from '../../components/lesson/Exercis
 import { FeedbackBar } from '../../components/lesson/FeedbackBar';
 import { LessonEnd } from '../../components/lesson/LessonEnd';
 import { QuitSheet } from '../../components/lesson/QuitSheet';
+import { StepTransition } from '../../components/lesson/StepTransition';
 import { allLessons, type Lesson } from '../../core/curriculum';
 import {
   ensureActiveProfile,
@@ -56,6 +58,7 @@ import {
   type LessonRun,
   type RunResult,
 } from '../../core/lesson';
+import { createOnceGate, createTimerBag, MOTION } from '../../core/motion';
 import { letterName, letterSound } from '../../core/phrases';
 import { dayKey } from '../../core/streak';
 import type { Utterance } from '../../core/voice';
@@ -71,6 +74,8 @@ import { playSound, prepareSounds, setSoundsEnabled } from '../../sound';
 // are spoken to Petits only the first times they meet an exercise kind (speaker button to
 // replay). Each answer gets a short non-musical sound, a light vibration and Nour — no spoken
 // praise. After a mistake, only the right answer is said, in Arabic. Rules: src/core/lesson.ts.
+// A09b: exercises slide in and out, cards pop in, every press sinks (src/core/motion.ts); a very
+// fast double tap answers or advances only once.
 
 const t = fr.lessonScreen;
 
@@ -148,6 +153,13 @@ export default function LessonScreen() {
   const [quitting, setQuitting] = useState(false);
   const [feedbackText, setFeedbackText] = useState('');
   const [final, setFinal] = useState<RunResult | null>(null);
+  const [leaving, setLeaving] = useState(false);
+  const reduceMotion = useReducedMotion();
+  // One answer per exercise and one "Continuer" per result, whatever the number of taps.
+  const answerGate = useRef(createOnceGate()).current;
+  const continueGate = useRef(createOnceGate()).current;
+  // Delayed things (speech after a mistake, the slide out) cancelled when moving on or leaving.
+  const timers = useRef(createTimerBag()).current;
   const lastPraise = useRef<string | undefined>(undefined);
   const save = useSaver(db, data?.ctx.profile.id);
 
@@ -198,7 +210,13 @@ export default function LessonScreen() {
   }, [stepKey]);
 
   // Silence when leaving the screen.
-  useEffect(() => () => void voice.stop(), []);
+  useEffect(
+    () => () => {
+      timers.cancelAll();
+      void voice.stop();
+    },
+    [timers],
+  );
 
   // --- Actions ----------------------------------------------------------------------------
 
@@ -212,17 +230,18 @@ export default function LessonScreen() {
       if (sound) playSound(sound);
       if (ctx?.haptics) (checked.lastCorrect ? successHaptic : gentleHaptic)();
       const said = afterAnswerSpeech(checked);
-      if (said.length) setTimeout(() => voice.say(said), 350);
+      if (said.length) timers.after(350, () => void voice.say(said));
       else voice.stop();
       save((d, child) => saveLearner(d, child, checked.learner, s.skills));
     },
-    [ctx?.haptics, save],
+    [ctx?.haptics, save, timers],
   );
 
   const onCard = useCallback(
     (choice: string) => {
       if (!run || run.phase !== 'answer') return;
       if (oneTouch) {
+        if (!answerGate.enter(`a:${run.index}`)) return;
         const checked = answer(run, choice, Date.now());
         setRun(checked);
         afterCheck(checked);
@@ -231,15 +250,16 @@ export default function LessonScreen() {
         setRun(select(run, choice));
       }
     },
-    [run, oneTouch, afterCheck],
+    [run, oneTouch, afterCheck, answerGate],
   );
 
   const onCheck = useCallback(() => {
-    if (!run) return;
+    if (!run || run.phase !== 'answer' || run.selected === undefined) return;
+    if (!answerGate.enter(`a:${run.index}`)) return;
     const checked = check(run, Date.now());
     setRun(checked);
     afterCheck(checked);
-  }, [run, afterCheck]);
+  }, [run, afterCheck, answerGate]);
 
   const finish = useCallback(
     (done: LessonRun) => {
@@ -260,11 +280,22 @@ export default function LessonScreen() {
 
   const onContinue = useCallback(() => {
     if (!run) return;
+    if (!continueGate.enter(`c:${run.index}`)) return;
+    timers.cancelAll();
     voice.stop();
-    const n = next(run);
-    setRun(n);
-    if (n.phase === 'done') finish(n);
-  }, [run, finish]);
+    const advance = () => {
+      setLeaving(false);
+      const n = next(run);
+      setRun(n);
+      if (n.phase === 'done') finish(n);
+    };
+    // The finished exercise slides away first (very short), then the next one comes in.
+    if (reduceMotion) advance();
+    else {
+      setLeaving(true);
+      timers.after(MOTION.stepOut, advance);
+    }
+  }, [run, finish, continueGate, timers, reduceMotion]);
 
   const onLetter = useCallback((letterId: string) => {
     voice.say([letterName(letterId), letterSound(letterId)]);
@@ -364,24 +395,26 @@ export default function LessonScreen() {
         scrollEnabled={compact}
         key={step.key}
       >
-        <ExerciseHeading kind={step.kind} isNew={step.kind === 'discover'} />
-        <ExercisePrompt
-          step={step}
-          showText={level === 'grands'}
-          speaking={speaking}
-          invite={!heard && !speaking}
-          onSpeaker={() => sayInstruction(run)}
-          onLetter={onLetter}
-          compact={compact}
-        />
-        {choiceStep && (
-          <ChoiceCards
-            choices={step.choices}
-            stateOf={stateOf}
-            onPress={onCard}
-            maxSide={compact ? 150 : 190}
+        <StepTransition leaving={leaving}>
+          <ExerciseHeading kind={step.kind} isNew={step.kind === 'discover'} />
+          <ExercisePrompt
+            step={step}
+            showText={level === 'grands'}
+            speaking={speaking}
+            invite={!heard && !speaking}
+            onSpeaker={() => sayInstruction(run)}
+            onLetter={onLetter}
+            compact={compact}
           />
-        )}
+          {choiceStep && (
+            <ChoiceCards
+              choices={step.choices}
+              stateOf={stateOf}
+              onPress={onCard}
+              maxSide={compact ? 150 : 190}
+            />
+          )}
+        </StepTransition>
       </ScrollView>
 
       {!inFeedback && (!choiceStep || !oneTouch) && (
