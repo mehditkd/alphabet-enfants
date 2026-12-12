@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-12 19:20 — développeur — A30
+- Fait : espace parents. Porte parentale (multiplication écrite en lettres, pavé, 30 s d'attente après 3 erreurs, ouverte 5 min) ; `/parents` : enfants (série, leçons du jour), « Faire jouer », ajout, réglages sons / vibrations / vitesse de la voix (enfin appliquée à la synthèse), rappel quotidien, liens Programme et Charte ; `/parents/enfant/[id]` : prénom, niveau, objectif, couleur de lanterne, pause aujourd'hui/demain, suppression (jamais le dernier enfant). Rappel = notification locale `expo-notifications` (import à la demande, sans push). Logique pure `parentGate.ts`, `reminder.ts`, `parents.ts` + 17 tests (305 au total). Export web et Android OK, parcours vérifié dans Chromium à 390 px sans erreur.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/12 (base `task/A08-less-voice-answer-sounds` : fusionner #8 → #9 → #10, puis passer la base de #12 sur `main`)
+- Décisions : aucune PR avec corrections demandées ; A08 en revue bloquait A09/A12/A17/A20, A30 (dépend d'A04) était la première tâche libre. Empilée sur #10 parce que l'entrée « Parents » du chemin (A10) et les réglages sons/vibrations (A08) n'existent pas encore sur `main`. L'appui long sur « Parents » ouvre maintenant la porte parentale (Programme et Charte déplacés dans l'espace parents). Un nouveau profil devient l'enfant qui joue. `expo-notifications` non ajouté aux plugins d'`app.json` (pas nécessaire pour des notifications locales).
+- Reste / problèmes : A31 (progrès, rapport) et A32 (crédits) sont débloquées dès la fusion de #12. Avertissement d'Expo Go à l'ouverture du rappel (« pas entièrement supporté ») : attendu, les notifications locales marchent.
+- Question pour Mehdi : voir `docs/A-VALIDER.md`, section A30 (difficulté de la porte, texte du rappel, pause sur plusieurs jours ?).
+
 ## 2026-12-12 21:50 — chef de projet — résumé du jour
 - Santé de `main` : `npm ci`, `npm run check` (246 tests) et export web OK. Pas de T-FIX.
 - Backlog : A09 trop grosse → découpée en A09a (chemin vivant), A09b (animations, toucher, transitions), A09c (écrans début/fin de leçon) ; A20 recentrée sur objectif et série (l'écran de fin passe en A09c, plus de voix de félicitation). Ajout A17 (suivis non bloquants du relecteur : `/charte` à 420 px, `spin`/`hops` de Nour, `/charte` via `voice`). Aucune tâche `DOING` abandonnée, aucune `BLOCKED`.
