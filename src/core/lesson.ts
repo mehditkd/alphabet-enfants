@@ -27,11 +27,12 @@ import { letterName, letterSound, phrase, randomGentle, randomPraise, withLetter
 import type { Utterance } from './voice';
 
 /**
- * Exercise kinds the lesson screen can show today. `trace` comes with A14, `assemble` with
- * A40: until then they are left out of the lesson (their skills do not gate any unit).
+ * Exercise kinds the lesson screen can show today. `assemble` comes with A40: until then it is
+ * left out of the lesson (its skills do not gate any unit). `trace` arrived with A14.
  */
 export const SUPPORTED_KINDS: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>([
   'discover',
+  'trace',
   'listen-tap',
   'find-by-dots',
   'sound-pair',
@@ -161,6 +162,32 @@ export function check(run: LessonRun, now: number): LessonRun {
   };
 }
 
+/**
+ * A14: the child has finished writing the letter of a `trace` step. `alone` = written without
+ * Nour's demonstration (src/core/tracing.ts tracedAlone): it counts as a right answer for
+ * mastery, the streak and the stars. A tracing is never asked again at the end of the lesson:
+ * the child already wrote the whole letter, with help if needed (« à valider »).
+ */
+export function traceDone(run: LessonRun, alone: boolean, now: number): LessonRun {
+  const step = currentStep(run);
+  if (!step || run.phase !== 'answer' || step.kind !== 'trace') return run;
+  let learner = run.learner;
+  for (const s of step.skills) learner = record(learner, s, alone, now);
+  return {
+    ...run,
+    phase: 'feedback',
+    lastCorrect: alone,
+    learner,
+    resolved: addOnce(run.resolved, step.origin),
+    attempts: [...run.attempts, { origin: step.origin, retry: step.retry, given: alone ? step.target : TRACE_HELPED, expected: step.target, correct: alone, at: now }],
+    correctStreak: alone ? run.correctStreak + 1 : 0,
+    touched: [...new Set([...run.touched, ...step.skills])],
+  };
+}
+
+/** `given` of the attempt of a tracing finished with Nour's help. */
+export const TRACE_HELPED = '(help)';
+
 /** Select + check in one go (Petits). */
 export function answer(run: LessonRun, choice: string, now: number): LessonRun {
   return check(select(run, choice), now);
@@ -171,6 +198,7 @@ export function next(run: LessonRun): LessonRun {
   const step = currentStep(run);
   if (!step) return run;
   if (run.phase === 'answer' && hasChoices(step)) return run; // must answer first
+  if (run.phase === 'answer' && step.kind === 'trace') return run; // must write the letter first
   const resolved = hasChoices(step) ? run.resolved : addOnce(run.resolved, step.origin);
   const index = run.index + 1;
   return {
@@ -284,7 +312,8 @@ export type AnswerSound = 'correct' | 'wrong' | 'streak';
 /** The sound after an answer: a bigger one every STREAK_CHEER right answers in a row. */
 export function answerSound(run: LessonRun): AnswerSound | undefined {
   if (run.phase !== 'feedback') return undefined;
-  if (!run.lastCorrect) return 'wrong';
+  // A finished tracing always sounds right: the child wrote the whole letter (with help or not).
+  if (!run.lastCorrect) return currentStep(run)?.kind === 'trace' ? 'correct' : 'wrong';
   return run.correctStreak > 0 && run.correctStreak % STREAK_CHEER === 0 ? 'streak' : 'correct';
 }
 

@@ -64,7 +64,7 @@ Où regarder : sur le chemin, toucher la leçon qui brille puis « Commencer ».
 - [ ] **Étoiles** : comptées sur les réponses du premier coup — 3 étoiles à partir de 90 % de bonnes réponses, 2 à partir de 70 %, sinon 1. Finir une leçon donne toujours au moins une étoile.
 - [ ] **Relances** : si l'enfant ne fait rien pendant 12 secondes, Nour répète la consigne ; après une réponse, au bout de 9 secondes elle rappelle « Appuie sur le bouton pour continuer ».
 - [ ] **Nouvelles phrases** (`docs/RECORDING-LIST.md`) : « Voici les formes de la lettre… », « Cette forme, c'est quelle lettre ? Touche-la. », « On revoit celles d'avant. Tu vas y arriver ! », « Tu veux t'arrêter ? Tu pourras continuer plus tard. », « Trois étoiles, c'est parfait ! ».
-- [ ] **Tracé et assemblage** pas encore dans les leçons (ils arrivent avec A14 et A40) : les leçons sont donc un peu plus courtes pour l'instant.
+- [ ] **Assemblage** pas encore dans les leçons (il arrive avec A40) : les leçons sont donc un peu plus courtes pour l'instant. Le tracé y est depuis A14.
 
 ## L'espace parents (A30)
 
@@ -87,3 +87,14 @@ Où regarder : `docs/recognition-a12.png` (de gauche à droite : nouvelle lettre
 - [ ] **Nouvelle lettre** : l'enfant doit toucher la grande lettre une fois (il l'entend) avant que « Continuer » s'allume ; la lettre « respire » pour inviter à la toucher.
 - [ ] **Après une erreur** (trouve par les points, Grands) : une ligne explique « Tha : 3 points au-dessus ».
 - [ ] **Associer les formes** : après la réponse, les formes de la lettre s'affichent côte à côte dans le bandeau, celle demandée encadrée en or ; les Grands lisent aussi « au début / au milieu / à la fin » sous la forme.
+
+## Exercice de tracé (A14)
+
+Où regarder : `docs/trace-a14.png` (de gauche à droite : début du tracé de ب avec la route pâle, les pointillés et le point de départ vert avec sa flèche ; trait fait à l'envers avec le conseil « Commence par la droite » ; démonstration par la lumière de Nour ; ج terminé). Sur le téléphone : leçon « Découvre Alif » ou « Découvre Ba », 4e exercice.
+
+- [ ] **Un trait à la fois** : l'enfant trace les traits du modèle dans l'ordre (le corps, puis les points). Chaque trait est vérifié quand le doigt se lève : réussi → il devient un trait propre à l'encre ; pas encore → il s'efface doucement, la zone tremble un peu et un conseil s'écrit. D'accord avec cette façon de faire (plutôt que de vérifier la lettre entière à la fin) ?
+- [ ] **Conseils écrits** (jamais dits, décision A08) : « Commence là où la flèche clignote. », « Commence par la droite. », « D'abord le grand trait, les points à la fin. », « Touche le point qui clignote. », « Suis bien les pointillés. ». Les Petits s'appuient surtout sur le point vert qui clignote et la flèche qui court sur le début du trait.
+- [ ] **3 essais puis démonstration** : après 3 essais ratés sur un trait, la lumière de Nour dessine le trait (« Regarde, Nour te montre. »), puis l'enfant réessaie avec plus de tolérance (« À toi ! »). Après 3 nouveaux essais, le trait se dessine tout seul pour que l'enfant ne soit jamais bloqué.
+- [ ] **Tolérance** : un Petit peut s'écarter en moyenne d'environ 16 % de la zone d'écriture, un Grand d'environ 15 %, et 21 % après la démonstration. Un toucher très court là où un trait est attendu n'est pas compté comme une erreur. Trop facile, trop dur ?
+- [ ] **Ce qui compte comme réussi** : la lettre écrite **sans démonstration** compte comme une bonne réponse (maîtrise, série, étoiles), même avec quelques essais ratés. Avec la démonstration, le bandeau reste vert (« Tu l'as écrite, bravo ! ») mais la compétence « tracer » ne progresse pas autant. Un tracé n'est jamais reposé en fin de leçon.
+- [ ] **Ligne d'écriture** en pointillés sous la lettre, comme dans un cahier ; toutes les lettres à la même échelle (alif grand, dal petit, ra qui descend sous la ligne).

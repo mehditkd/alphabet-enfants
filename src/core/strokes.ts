@@ -90,6 +90,16 @@ export function fitTemplate(t: Template, margin = 0.08): Template {
   return { ...t, strokes: t.strokes.map((s) => s.map(([x, y]) => [r(x * scale + ox), r(y * scale + oy)] as Point)) };
 }
 
+/** Baseline of the Naskh font in the reference frame of the stroke files. */
+export const BASELINE = 0.58;
+
+/** Where the font baseline falls in the tracing box, for the same placement as fitTemplate(). */
+export function fittedBaseline(form: Template['form'] = 'isolated', margin = 0.08): number {
+  const f = frameOf(form);
+  const scale = (1 - 2 * margin) / Math.max(f.height, f.maxWidth, 1e-6);
+  return Math.round((margin + (BASELINE - f.top) * scale) * 1000) / 1000;
+}
+
 /** Ids of the letters that have a template for this form. */
 export function lettersWithTemplate(form: Template['form'] = 'isolated'): string[] {
   return LETTERS.filter((l) => hasTemplate(l.id, form)).map((l) => l.id);
