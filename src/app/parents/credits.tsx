@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { AppText, colors, Icon, Nour, radius, Screen, space, tapHaptic } from '../../components';
 import { Card } from '../../components/parents/ParentUI';
@@ -18,7 +18,7 @@ import {
   type SoftwareGroup,
 } from '../../core/credits';
 import { fr } from '../../i18n/fr';
-import { isParentAreaOpen } from '../../parents/gate';
+import { useParentGuard } from '../../parents/useParentGuard';
 
 // A32: credits and data sources, in the parent area. Adult screen, nothing spoken: where each
 // piece of Alif comes from, who made it, its licence (full text readable offline) and the
@@ -39,14 +39,12 @@ function back() {
 }
 
 export default function CreditsScreen() {
-  // The gate protects every parent screen, even one reached by a link.
-  useEffect(() => {
-    if (!isParentAreaOpen()) router.replace('/parents');
-  }, []);
-
+  // The gate protects every parent screen, even one reached by a link (nothing shown before).
+  const allowed = useParentGuard();
   const groups = useMemo(() => softwareGroups(), []);
   const pending = pendingCount();
   const version = Constants.expoConfig?.version ?? '1.0.0';
+  if (!allowed) return null;
 
   return (
     <Screen scroll>
