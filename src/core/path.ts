@@ -24,6 +24,13 @@ export type NodeGlyph =
   | { kind: 'review' } // review lesson: circular arrows
   | { kind: 'assemble' }; // assemble letters (section 2)
 
+/** Geometric motifs drawn beside the path (A09a). Never a living being. */
+export const DECOR_MOTIFS = ['khatam', 'arch', 'rosette', 'zellige'] as const;
+export type DecorMotif = (typeof DECOR_MOTIFS)[number];
+
+/** A motif standing in the bend of the zigzag, on the side away from the lessons. */
+export type Decor = { motif: DecorMotif; side: 'left' | 'right' };
+
 export type UnitStatus = 'locked' | 'open' | 'done';
 
 export type SectionRow = {
@@ -47,6 +54,8 @@ export type UnitRow = {
   total: number;
   /** Alternates the banner colour from one unit to the next. */
   tint: number;
+  /** Number of the unit inside its section (1, 2, 3…). */
+  number: number;
 };
 
 export type LessonRow = {
@@ -63,6 +72,11 @@ export type LessonRow = {
   tint: number;
   /** The current lesson is a replay because the unit's skills are not mastered yet. */
   replay: boolean;
+  /** Lessons of the unit finished, and how many it has (progress ring of the current lesson). */
+  unitDone: number;
+  unitTotal: number;
+  /** Geometric motif beside this lesson, if any (never next to the current lesson: Nour is there). */
+  decor?: Decor;
 };
 
 export type PathRow = SectionRow | UnitRow | LessonRow;
@@ -81,9 +95,36 @@ export type PathView = {
 /** Zigzag pattern, starting in the middle: 0, ½, 1, ½, 0, -½, -1, -½, 0… */
 const ZIGZAG = [0, 0.5, 1, 0.5, 0, -0.5, -1, -0.5] as const;
 
-/** Horizontal offset of the i-th lesson of a unit. Each unit starts in the middle, under its banner. */
-export function zigzagOffset(i: number): number {
-  return ZIGZAG[((i % ZIGZAG.length) + ZIGZAG.length) % ZIGZAG.length];
+/**
+ * Horizontal offset of the i-th lesson of a unit. Each unit starts in the middle, under its
+ * banner; units swing alternately to the right (even `unit`) and to the left (odd `unit`), so
+ * that short units still draw a zigzag down the screen.
+ */
+export function zigzagOffset(i: number, unit = 0): number {
+  const x = ZIGZAG[((i % ZIGZAG.length) + ZIGZAG.length) % ZIGZAG.length];
+  return unit % 2 === 0 ? x : x === 0 ? 0 : -x;
+}
+
+/** Side where Nour (or a motif) stands next to a lesson: in the bend, away from the swing. */
+export function besideSide(offset: number): 'left' | 'right' {
+  return offset > 0 ? 'left' : 'right';
+}
+
+/** Fraction (0–1) drawn by the progress ring around the current lesson. */
+export function ringProgress(done: number, total: number): number {
+  if (!(total > 0)) return 0;
+  return Math.max(0, Math.min(1, done / total));
+}
+
+/**
+ * Whether the « back to my lesson » button is needed, and which way it points: when the current
+ * lesson's row (top at `targetY`, content coordinates) is out of the visible window.
+ */
+export function jumpDirection(scrollY: number, viewport: number, targetY: number, rowHeight = 120): 'up' | 'down' | null {
+  if (!(viewport > 0)) return null;
+  if (targetY + rowHeight < scrollY) return 'up';
+  if (targetY > scrollY + viewport) return 'down';
+  return null;
 }
 
 export function nodeGlyph(lesson: Lesson): NodeGlyph {
@@ -112,33 +153,45 @@ export function buildPath(stars: ReadonlyMap<string, number>, learner: Learner, 
   const state = pathState(done, learner, c);
   const rows: PathRow[] = [];
   let tint = 0;
+  let decorCount = 0;
   let currentIndex = -1;
   for (const section of c) {
     const units = section.units.filter((u) => u.lessons.length > 0);
     const playable = units.length > 0;
     const sectionLocked = !units.some((u) => u.lessons.some((l) => state.status.get(l.id) !== 'locked'));
     rows.push({ type: 'section', key: `section-${section.id}`, sectionId: section.id, playable, locked: sectionLocked });
-    for (const unit of units) {
+    units.forEach((unit, unitIndex) => {
       const statuses = unit.lessons.map((l) => state.status.get(l.id) ?? 'locked');
+      const unitDone = unit.lessons.filter((l) => done.has(l.id)).length;
       rows.push({
         type: 'unit', key: `unit-${unit.id}`, unitId: unit.id, sectionId: section.id, letters: unit.letters,
         status: unitStatus(unit, state, learner),
-        done: unit.lessons.filter((l) => done.has(l.id)).length,
+        done: unitDone,
         total: unit.lessons.length,
         tint,
+        number: unitIndex + 1,
       });
       unit.lessons.forEach((lesson, i) => {
         const status = statuses[i];
         if (status === 'current') currentIndex = rows.length;
+        const offset = zigzagOffset(i, tint);
+        let decor: Decor | undefined;
+        if (Math.abs(offset) === 1) {
+          // Every bend gets a motif, in turn. Where Nour stands, she is the decoration (no motif).
+          const motif = DECOR_MOTIFS[decorCount++ % DECOR_MOTIFS.length];
+          if (status !== 'current') decor = { motif, side: besideSide(offset) };
+        }
         rows.push({
           type: 'lesson', key: `lesson-${lesson.id}`, lessonId: lesson.id, unitId: unit.id, status,
           stars: Math.max(0, Math.min(3, stars.get(lesson.id) ?? 0)),
-          offset: zigzagOffset(i), glyph: nodeGlyph(lesson), tint,
+          offset, glyph: nodeGlyph(lesson), tint,
           replay: status === 'current' && state.replay,
+          unitDone, unitTotal: unit.lessons.length,
+          ...(decor ? { decor } : {}),
         });
       });
       tint++;
-    }
+    });
   }
   return { rows, current: state.current, replay: state.replay, currentIndex, doneCount: done.size };
 }
