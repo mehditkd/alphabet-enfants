@@ -27,6 +27,7 @@ import { LessonEnd } from '../../components/lesson/LessonEnd';
 import { LessonIntro } from '../../components/lesson/LessonIntro';
 import { QuitSheet } from '../../components/lesson/QuitSheet';
 import { StepTransition } from '../../components/lesson/StepTransition';
+import { TraceBoard } from '../../components/lesson/TraceBoard';
 import { allLessons, type Lesson } from '../../core/curriculum';
 import {
   ensureActiveProfile,
@@ -56,6 +57,7 @@ import {
   select,
   startLesson,
   STREAK_CHEER,
+  traceDone,
   type LessonRun,
   type RunResult,
 } from '../../core/lesson';
@@ -85,6 +87,9 @@ import { playSound, prepareSounds, setSoundsEnabled } from '../../sound';
 // A12: recognition exercises (src/core/recognition.ts): the new letter must be touched once
 // before « Continuer »; find-by-dots colours the dots and shows a clue that fades as the letter
 // is learnt; match-forms shows the forms of the letter in the result banner.
+// A14: tracing (src/core/tracing.ts, TraceBoard): the child writes the letter stroke by stroke;
+// the result banner comes when the whole letter is written (always green: the letter is done;
+// it counts as right for mastery only without Nour's demonstration). No « Continuer » before.
 
 const t = fr.lessonScreen;
 
@@ -154,7 +159,7 @@ export default function LessonScreen() {
   const db = useDb();
   const speaking = useSpeaking();
   const insets = useSafeAreaInsets();
-  const { height } = useWindowDimensions();
+  const { height, width: windowWidth } = useWindowDimensions();
   const compact = height < 720;
 
   const [run, setRun] = useState<LessonRun | null>(null);
@@ -312,6 +317,18 @@ export default function LessonScreen() {
     }
   }, [run, finish, continueGate, timers, reduceMotion]);
 
+  const onTraced = useCallback(
+    (alone: boolean) => {
+      if (!run || run.phase !== 'answer') return;
+      if (!answerGate.enter(`a:${run.index}`)) return;
+      const checked = traceDone(run, alone, Date.now());
+      setRun(checked);
+      afterCheck(checked);
+      setFeedbackText(alone ? fr.tracing.doneAlone : fr.tracing.doneHelped);
+    },
+    [run, afterCheck, answerGate],
+  );
+
   const onLetter = useCallback((letterId: string) => {
     setLetterTouches((n) => n + 1);
     voice.say([letterName(letterId), letterSound(letterId)]);
@@ -416,7 +433,12 @@ export default function LessonScreen() {
   const dotted = colourDots(step.kind);
   const hintKeys = inFeedback && !run.lastCorrect && level === 'grands' ? dotsHint(step.kind, step.target, run.selected) : undefined;
   const hint = hintKeys ? fr.recognition.hint(getLetter(step.target).nameFr, fr.recognition.dots[hintKeys.expected]) : undefined;
-  const nourMood = inFeedback ? (run.lastCorrect ? 'success' : 'gentle') : 'idle';
+  const tracing = step.kind === 'trace';
+  // A finished tracing is always shown as a success: the whole letter is written.
+  const shownCorrect = !!run.lastCorrect || tracing;
+  const nourMood = inFeedback ? (shownCorrect ? 'success' : 'gentle') : 'idle';
+  // The writing area: as big as the screen allows, under the heading and the model.
+  const boardSide = Math.round(Math.max(220, Math.min(Math.min(windowWidth, 640) - 2 * space.m - 12, 360, height - 360)));
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
@@ -437,11 +459,23 @@ export default function LessonScreen() {
 
       <ScrollView
         contentContainerStyle={[styles.body, { paddingBottom: 200 + insets.bottom }]}
-        scrollEnabled={compact}
+        scrollEnabled={compact && step.kind !== 'trace'}
         key={step.key}
       >
         <StepTransition leaving={leaving}>
           <ExerciseHeading kind={headingKey(step, clue)} isNew={step.kind === 'discover'} />
+          {tracing ? (
+            <TraceBoard
+              letterId={step.target}
+              level={level}
+              side={boardSide}
+              haptics={ctx.haptics}
+              speaking={speaking}
+              invite={!heard && !speaking}
+              onSpeaker={() => sayInstruction(run)}
+              onDone={onTraced}
+            />
+          ) : (
           <ExercisePrompt
             step={step}
             showText={level === 'grands'}
@@ -453,6 +487,7 @@ export default function LessonScreen() {
             clue={clue}
             inviteTouch={!canContinue(step.kind, letterTouches)}
           />
+          )}
           {choiceStep && (
             <ChoiceCards
               choices={step.choices}
@@ -465,7 +500,7 @@ export default function LessonScreen() {
         </StepTransition>
       </ScrollView>
 
-      {!inFeedback && (!choiceStep || !oneTouch) && (
+      {!inFeedback && !tracing && (!choiceStep || !oneTouch) && (
         <View style={[styles.bottom, { paddingBottom: insets.bottom + space.m }]}>
           <View style={styles.bottomInner}>
             {!choiceStep ? (
@@ -490,9 +525,9 @@ export default function LessonScreen() {
       {inFeedback && (
         <FeedbackBar
           key={`${step.key}-fb`}
-          correct={!!run.lastCorrect}
+          correct={shownCorrect}
           message={feedbackText}
-          answerId={run.lastCorrect ? undefined : step.target}
+          answerId={shownCorrect ? undefined : step.target}
           dotted={dotted}
           hint={hint}
           forms={step.kind === 'match-forms' && step.position ? formsStrip(step.target, step.position) : undefined}

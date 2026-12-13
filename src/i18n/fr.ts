@@ -126,6 +126,25 @@ export const fr = {
     formsTitle: 'Ses formes',
     hint: (name: string, dots: string) => `${name} : ${dots.toLowerCase()}`,
   },
+  // A14 — tracing exercise (written, never spoken: the voice only says Arabic letters)
+  tracing: {
+    board: (name: string) => `Zone d’écriture de la lettre ${name}`,
+    model: 'Modèle',
+    strokes: (done: number, total: number) => `Trait ${Math.min(done + 1, total)} sur ${total}`,
+    hints: {
+      start_here: 'Commence là où la flèche clignote.',
+      start_right: 'Commence par la droite.',
+      order: 'D’abord le grand trait, les points à la fin.',
+      dot_here: 'Touche le point qui clignote.',
+      shape: 'Suis bien les pointillés.',
+    } as Record<'start_here' | 'start_right' | 'order' | 'dot_here' | 'shape', string>,
+    watch: 'Regarde, Nour te montre.',
+    yourTurn: 'À toi !',
+    showMe: 'Montre-moi',
+    given: 'Nour a fini ce trait avec toi.',
+    doneAlone: 'Belle écriture !',
+    doneHelped: 'Tu l’as écrite, bravo !',
+  },
   // Parent area (A30): read by adults only, never spoken by Nour.
   parents: {
     title: 'Espace parents',

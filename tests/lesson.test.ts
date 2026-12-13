@@ -30,8 +30,10 @@ import { fr } from '../src/i18n/fr';
 import { openTestDb } from './helpers/node-sqlite';
 
 const T0 = 1_000_000;
+// These tests play choice exercises; tracing (A14, a letter to write) is tested in tracing.test.ts.
+const CHOICE_KINDS = new Set([...SUPPORTED_KINDS].filter((k) => k !== 'trace'));
 const start = (id = 's1-learn-ba', level: 'petits' | 'grands' = 'petits', seed = 7) =>
-  startLesson(getLesson(id), level, emptyLearner(), T0, { rnd: seededRandom(seed) });
+  startLesson(getLesson(id), level, emptyLearner(), T0, { rnd: seededRandom(seed), supported: CHOICE_KINDS });
 
 /** Plays the whole lesson; `wrongFirst(step)` decides which first tries are missed. */
 function play(run: LessonRun, wrong: (run: LessonRun) => boolean = () => false, maxSteps = 200): LessonRun {
@@ -52,10 +54,10 @@ function play(run: LessonRun, wrong: (run: LessonRun) => boolean = () => false, 
 describe('lesson engine: planning', () => {
   it('keeps only the kinds the screen can show, in the curriculum order', () => {
     const lesson = getLesson('s1-learn-ba');
-    const run = start();
+    const run = startLesson(lesson, 'petits', emptyLearner(), T0, { rnd: seededRandom(7) });
     const expected = exercisesFor(lesson, 'petits').filter((e) => SUPPORTED_KINDS.has(e.kind)).map((e) => e.kind);
     expect(run.steps.map((s) => s.kind)).toEqual(expected);
-    expect(run.steps.some((s) => s.kind === 'trace' || s.kind === 'assemble')).toBe(false);
+    expect(run.steps.some((s) => s.kind === 'assemble')).toBe(false);
     expect(run.phase).toBe('answer');
     expect(run.index).toBe(0);
   });

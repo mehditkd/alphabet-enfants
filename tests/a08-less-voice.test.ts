@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { getLesson, seededRandom } from '../src/core/curriculum';
 import {
+  SUPPORTED_KINDS,
   afterAnswerSpeech, answer, answerSound, autoPrompt, contentFor, currentStep, hasChoices,
   instructionFor, next, startLesson, STREAK_CHEER, SPOKEN_INSTRUCTION_TIMES, type LessonRun,
 } from '../src/core/lesson';
@@ -10,7 +11,11 @@ import { emptyLearner } from '../src/core/mastery';
 
 const T0 = Date.UTC(2026, 11, 12, 8);
 const run = (level: 'petits' | 'grands' = 'petits') =>
-  startLesson(getLesson('s1-learn-ba'), level, emptyLearner(), T0, { rnd: seededRandom(7) });
+  startLesson(getLesson('s1-learn-ba'), level, emptyLearner(), T0, {
+    rnd: seededRandom(7),
+    // Choice exercises only: tracing (A14) is tested in tracing.test.ts.
+    supported: new Set([...SUPPORTED_KINDS].filter((k) => k !== 'trace')),
+  });
 
 /** Moves to the first exercise with choices. */
 function toChoice(r: LessonRun): LessonRun {
