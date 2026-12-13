@@ -47,7 +47,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | ID | Tâche | Dépend de | Statut |
 |---|---|---|---|
 | A30 | Porte parentale + espace parent : profils, niveau Petits/Grands, objectif, rappel (notification locale) | A04 | DONE (PR #12) |
-| A31 | Progrès et rapport hebdomadaire (lettres maîtrisées, confusions, conseil) | A30, A15 | DOING (dev, 2026-12-13) |
+| A31 | Progrès et rapport hebdomadaire (lettres maîtrisées, confusions, conseil) | A30, A15 | REVIEW (PR #23) |
 | A32 | Écran crédits et sources des données | A30 | TODO |
 
 ## Lecture et Coran
