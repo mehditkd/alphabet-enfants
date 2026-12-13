@@ -26,11 +26,14 @@ import { FeedbackBar } from '../../components/lesson/FeedbackBar';
 import { Guided } from '../../components/lesson/GuideLight';
 import { DayProgress } from '../../components/lesson/DayProgress';
 import { LessonEnd } from '../../components/lesson/LessonEnd';
+import { UnitCelebration } from '../../components/lesson/UnitCelebration';
+import { celebrationAfter, withLesson, type Celebration } from '../../core/celebration';
 import { LessonIntro } from '../../components/lesson/LessonIntro';
 import { QuitSheet } from '../../components/lesson/QuitSheet';
 import { StepTransition } from '../../components/lesson/StepTransition';
 import { TraceBoard } from '../../components/lesson/TraceBoard';
 import { allLessons, type Lesson } from '../../core/curriculum';
+import type { Learner } from '../../core/mastery';
 import { buildDailyReview, DAILY_REVIEW_ID } from '../../core/dailyReview';
 import {
   ensureActiveProfile,
@@ -100,6 +103,8 @@ import { playSound, prepareSounds, setSoundsEnabled } from '../../sound';
 // it counts as right for mastery only without Nour's demonstration). No « Continuer » before.
 // A16: the first lesson is a tutorial (src/core/tutorial.ts): the first time each gesture comes,
 // Nour's light shows it (GuideLight) and only that gesture works; then « À toi maintenant ! ».
+// A22: a lesson that finishes a unit (or a section) ends on its celebration (src/core/celebration.ts),
+// after the stars and the day screen.
 
 const t = fr.lessonScreen;
 
@@ -112,6 +117,8 @@ type Ctx = {
   tutorial: boolean;
   /** A20: lessons per day and paused days, for the day screen after the lesson. */
   history: DayHistory;
+  /** A22: the path when the lesson started (finished lessons, mastery), to see if a unit ends. */
+  pathBefore: { stars: ReadonlyMap<string, number>; learner: Learner };
 };
 
 /** A20: what this lesson did for the day (streak, goal), computed without reading the db again. */
@@ -172,6 +179,7 @@ function useLessonData(id: string | undefined) {
           spoken: settings.spokenInstructions,
           tutorial: tutorialActive(lesson, stars),
           history,
+          pathBefore: { stars, learner },
         },
         run: startLesson(lesson, profile.level, learner, now),
       });
@@ -225,6 +233,9 @@ export default function LessonScreen() {
   const [final, setFinal] = useState<RunResult | null>(null);
   const [day, setDay] = useState<{ celebration: DayCelebration; week: WeekDay[] } | null>(null);
   const [showDay, setShowDay] = useState(false);
+  // A22: a unit (or a section) finished by this lesson, celebrated after the day screen.
+  const [celebration, setCelebration] = useState<Celebration | null>(null);
+  const [showCelebration, setShowCelebration] = useState(false);
   const [leaving, setLeaving] = useState(false);
   // Touches of the big letter on the current discover screen (A12).
   const [letterTouches, setLetterTouches] = useState(0);
@@ -359,7 +370,12 @@ export default function LessonScreen() {
       const now = Date.now();
       const r = result(done, now);
       setFinal(r);
-      if (ctx) setDay(dayAfter(ctx, now));
+      if (ctx) {
+        setDay(dayAfter(ctx, now));
+        // The daily review is not on the path: only its mastery counts (it can master a gate).
+        const onPath = !lesson?.focus && lesson ? withLesson(ctx.pathBefore.stars, lesson.id, r.stars) : ctx.pathBefore.stars;
+        setCelebration(celebrationAfter(ctx.pathBefore, { stars: onPath, learner: done.learner }));
+      }
       voice.stop();
       playSound('complete');
       const kinds = [...spokenKinds.current];
@@ -369,7 +385,7 @@ export default function LessonScreen() {
         await markInstructionsHeard(d, child, kinds);
       });
     },
-    [save, ctx],
+    [save, ctx, lesson],
   );
 
   const onContinue = useCallback(() => {
@@ -475,6 +491,26 @@ export default function LessonScreen() {
     );
   }
 
+  /** Back to the path once everything is saved. */
+  const leave = () => save(async () => undefined).then(back);
+  /** After the stars (and the day screen): the unit celebration, if this lesson finished one (A22). */
+  const afterDay = () => (celebration ? setShowCelebration(true) : leave());
+
+  if ((run.phase === 'done' || !step) && showCelebration && celebration) {
+    return (
+      <>
+        <Stack.Screen options={{ gestureEnabled: false }} />
+        <UnitCelebration
+          celebration={celebration}
+          color={ctx.profile.lanternColor}
+          haptics={ctx.haptics}
+          onLetter={(letterId) => voice.say([letterName(letterId), letterSound(letterId)])}
+          onContinue={leave}
+        />
+      </>
+    );
+  }
+
   if ((run.phase === 'done' || !step) && showDay && day) {
     return (
       <>
@@ -484,7 +520,7 @@ export default function LessonScreen() {
           week={day.week}
           color={ctx.profile.lanternColor}
           haptics={ctx.haptics}
-          onContinue={() => save(async () => undefined).then(back)}
+          onContinue={afterDay}
         />
       </>
     );
@@ -503,7 +539,7 @@ export default function LessonScreen() {
           color={ctx.profile.lanternColor}
           learned={lesson.newLetters}
           haptics={ctx.haptics}
-          onContinue={() => (day?.celebration.show ? setShowDay(true) : save(async () => undefined).then(back))}
+          onContinue={() => (day?.celebration.show ? setShowDay(true) : afterDay())}
         />
       </>
     );

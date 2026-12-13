@@ -145,3 +145,13 @@ Où regarder : `docs/credits-a32.png`. Sur le téléphone : espace parents → �
 - [ ] **Votre voix** : « Voix de Mehdi, enregistrée pour Alif ». Voulez-vous être cité ainsi, autrement, ou pas nommé ?
 - [ ] **Encart « Les données restent sur ce téléphone »** : « pas de publicité, pas de traceur, pas de compte, rien n'est envoyé ». C'est vrai aujourd'hui ; à garder vrai (et à relire avant la publication, avec la politique de confidentialité des stores, A52).
 - [ ] **États affichés aux parents** (« Vérifié », « À confirmer », « À valider », « Provisoire ») : utiles pendant la V1 ; à mettre à jour avant la publication (A53), ou à masquer ?
+
+## Célébrations de fin d'unité et de partie (A22)
+
+Où regarder : `docs/celebration-a22.png` (unité 4 de la partie 1, unité 7 de la partie 2, fin de la partie 2). Sur le téléphone : finir la dernière leçon d'une unité, quand ses lettres sont maîtrisées.
+
+- [ ] **Quand fêter une unité** : au moment exact où l'unité suivante s'ouvre sur le chemin (toutes les leçons faites **et** les lettres maîtrisées). Si les lettres ne sont pas encore sûres, pas de fête : le chemin propose de refaire la dernière leçon, et la fête vient quand c'est acquis (même pendant une révision du jour). Faut-il plutôt fêter dès la dernière leçon finie ?
+- [ ] **Fin de partie** : une seule grande fête (médaille dorée, toutes les lettres de la partie qui s'allument une à une) à la place de celle de l'unité. Pour la partie 2 (lettres attachées), les lettres sont montrées seules : faut-il montrer leurs formes attachées ?
+- [ ] **Voix** : rien n'est dit automatiquement (pas de félicitations parlées, décision du 12/12) ; toucher une lettre dit son nom et son son. Le cahier des charges parle d'« animation et voix » : faut-il dire les lettres de l'unité une fois, ou une phrase enregistrée par vous ?
+- [ ] **Ordre des écrans** après une leçon : étoiles → journée (objectif, série) → fête de l'unité → (trésors, A21) → chemin. Trop d'écrans d'affilée pour un petit ?
+- [ ] La « grande fête de la première sourate lue » viendra avec la partie 9 (A41).

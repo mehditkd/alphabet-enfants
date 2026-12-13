@@ -142,6 +142,21 @@ export const fr = {
     goalLabel: (done: number, goal: number) => `Objectif du jour : ${done} leçon${done > 1 ? 's' : ''} sur ${goal}`,
     continue: 'Continuer',
   },
+  // A22 — end of unit / end of section celebration (written, never spoken: the voice only says
+  // the Arabic letters, on touch)
+  celebration: {
+    unitTitle: 'Unité terminée !',
+    sectionTitle: (n: number) => `Partie ${n} terminée !`,
+    unitKicker: (section: number, unit: number) => `Partie ${section} · Unité ${unit}`,
+    learnt: 'Tes lettres',
+    learntSection: (n: number) => `Tu connais ces ${n} lettres !`,
+    stars: (n: number, max: number) => `${n} étoiles sur ${max}`,
+    nextUnit: 'Nouvelle unité ouverte',
+    nextSection: (n: number) => `La partie ${n} s’ouvre`,
+    medal: (title: string) => `Médaille : ${title}`,
+    hear: (name: string) => `Écouter ${name}`,
+    continue: 'Continuer',
+  },
   // A09c — start screen of a lesson (written, never spoken: the voice only says Arabic letters)
   lessonIntro: {
     part: (n: number) => `Partie ${n}`,
