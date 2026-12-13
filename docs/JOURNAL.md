@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-13 03:05 — développeur — A17
+- Fait : `/charte` : boutons − / + à 72 dp sans le minimum de 160 dp de `BigButton`, ils tiennent dans la carte à 420 et 390 px ; haut-parleur passé par `voice` (dit ب, nom + son ; plus d'`expo-speech` direct). Nour : rayons qui ne tournent en `idle` que s'ils sont visibles (`raysSpinMs`), sauts pilotés par `MOOD_MOTION.hops` + nouveau `hopTime` (`hopPlan`). En plus, suivi relecteur (4) : `/charte` et `/programme` ouverts par lien direct renvoient à la porte parentale (`useParentGuard`). 3 tests (678 au total), export web OK, vérifié dans Chromium à 420 et 390 px sans erreur console.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/16 (part de `main`, indépendante de #13/#14/#15)
+- Décisions : aucune PR avec corrections demandées ; A17 était la première tâche `TODO` libre. Le haut-parleur de la charte dit une lettre plutôt que la consigne française (A08 : voix réservée au contenu arabe). Suivi (4) ajouté car du même ordre et sans risque ; suivi (3) laissé (touche le chemin en revue dans #13).
+- Reste / problèmes : A12 (exercices de reconnaissance) est la prochaine tâche libre ; A20 après fusion de #15. Le relecteur a 4 PR en attente (#13, #14, #15 empilée sur #14, #16).
+
 ## 2026-12-13 01:05 — développeur — A09c
 - Fait : écran de début de leçon (« Partie · Unité », Nour, étiquette « Nouvelle lettre » / « Ta toute première leçon », grandes tuiles de lettres qui s'enfoncent et disent la lettre au toucher, un point par exercice, bouton « C'est parti ! » qui respire) ; le chronomètre démarre sur « C'est parti ! ». Écran de fin : étoiles une à une, puis 3 tuiles qui comptent de 0 à leur valeur (points, précision, temps) et « popent » avec une vibration légère, carte « Nouvelle lettre apprise », bouton « Continuer » qui apparaît une fois tout compté (< 3 s). « Réduire les animations » respecté. Logique pure `src/core/lessonScreens.ts` + 14 tests (706 au total). Vérifié dans Chromium à 390 px, avec et sans réduction des animations, sans erreur console. Capture `docs/lesson-a09c.png`.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/15 (base `task/A09b-press-motion` : fusionner #14, puis passer la base de #15 sur `main`)
