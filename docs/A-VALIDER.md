@@ -136,3 +136,12 @@ Où regarder : `docs/report-a31.png` (semaine, conseil, lettres avec le détail 
 - [ ] **Semaine** : du lundi au dimanche (comme l'écran de la journée), avec « semaine dernière » en choix. Leçons, temps, part de bonnes réponses, jours de lecture, lettres travaillées.
 - [ ] **Confusions** : les deux sens sont regroupés (ب prise pour ت et ت pour ب) ; « réglé » quand les deux lettres sont reconnues de façon sûre. Trois au plus, celles à travailler d'abord.
 - [ ] **Le conseil (un seul, dans cet ordre)** : première leçon pas encore faite → s'asseoir à côté ; aucune leçon cette semaine → moment fixe, 3 minutes ; deux lettres mélangées au moins 2 fois → les écrire côte à côte et compter les points (ou comparer la forme si les points sont pareils) ; moins de 60 % de bonnes réponses sur 10 réponses ou plus → refaire une leçon réussie ; tracé faible (< 0,5 après 2 essais) → tracer du doigt dans l'air, le sable, une feuille ; moins de 3 jours de lecture → la régularité ; 4 révisions ou plus en attente → le bouton de révision ; 5 jours ou plus et 85 % ou plus → proposer une leçon de plus par jour ; sinon → félicitations et « montre-moi une lettre ». Textes dans `src/i18n/fr.ts` (`parents.report.advice`) : à relire et corriger librement.
+
+## Crédits et sources (A32)
+
+Où regarder : `docs/credits-a32.png`. Sur le téléphone : espace parents → « Crédits et sources ».
+
+- [ ] **Texte et police du Coran** : affichés « À confirmer » avec « Conditions d'usage du Complexe du Roi Fahd ». Une fois les conditions confirmées, passer `quranText` et `quranFont` en `ok` dans `src/core/credits.ts` (et la ligne de `DATA-SOURCES.md`). Faut-il citer le Complexe autrement (nom exact, mention demandée) ?
+- [ ] **Votre voix** : « Voix de Mehdi, enregistrée pour Alif ». Voulez-vous être cité ainsi, autrement, ou pas nommé ?
+- [ ] **Encart « Les données restent sur ce téléphone »** : « pas de publicité, pas de traceur, pas de compte, rien n'est envoyé ». C'est vrai aujourd'hui ; à garder vrai (et à relire avant la publication, avec la politique de confidentialité des stores, A52).
+- [ ] **États affichés aux parents** (« Vérifié », « À confirmer », « À valider », « Provisoire ») : utiles pendant la V1 ; à mettre à jour avant la publication (A53), ou à masquer ?
