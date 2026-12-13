@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-13 19:05 — développeur — A19
+- Fait : suivi (3) du relecteur — toucher un bandeau d'unité répond toujours, dans toutes les parties. Unité fermée : léger tremblement du bandeau, vibration douce, retour à la leçon à faire (comme une leçon fermée). Unité ouverte ou terminée : le chemin va à sa leçon (en cours, sinon première ouverte non finie, sinon la première pour la refaire) et ouvre la bulle « Commencer » ; lettres de la partie 1 toujours dites. Logique pure `unitTapTarget()` (`src/core/path.ts`), 6 tests (827 au total), indices pour lecteurs d'écran dans `fr.ts`, « Réduire les animations » respecté. Suivi (4) déjà fait par A17 (`useParentGuard`), vérifié. Export web OK ; vérifié dans Chromium à 390 px sans erreur console. Capture `docs/unit-tap-a19.png`.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/25
+- Décisions : aucune PR avec corrections demandées (#22, #23, #24 attendent la revue) ; A19 était la première tâche libre. Main local était en retard (dépôt de session ancien) : remis sur `origin/main`. Pas de texte « bientôt » dit ni écrit : la réponse est visuelle (A08), la leçon qui brille montre où aller.
+- Reste / problèmes : A40a est la prochaine tâche libre ; A21, A22, A51 après fusion de #22.
+
 ## 2026-12-13 21:50 — chef de projet — résumé du jour
 - Fait : `main` sain (`npm ci`, `npm run check` 821 tests, export web OK). Backlog : A40 découpée en A40a → A40g (une section par PR ; A41 dépend de toutes) ; ajout de A19 (suivis relecteur (3) bandeau d'unité hors section 1 et (4) `/programme`, `/charte` sans porte). Aucune tâche `DOING` abandonnée, aucune bloquée. `docs/DAILY.md` remplacé.
 - Avancement : 23 tâches terminées sur 41 (3 en relecture : #22, #23, #24 ; 15 à faire). V1 pas terminée.

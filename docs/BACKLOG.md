@@ -20,7 +20,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A09c | **Prioritaire — Duolingo, suite** : écran de début de leçon ; écran de fin qui compte les points (tuiles qui s'animent). A20 garde l'objectif du jour et la série. Vérifier sur téléphone 390 px | A08 | DONE (PR #15) |
 | A17 | Petits correctifs signalés par le relecteur (journal 12/12 15:30 et 11:30) : sur `/charte`, boutons − / + qui débordent de la carte à 420 px ; `spin` de Nour animé en `idle` sans rayons ; `MOOD_MOTION.hops` inutilisé ; `/charte` doit passer par `voice` et non `expo-speech` directement (vérifier si encore vrai après A08) | A08 | DONE (PR #16) |
 | A18 | Son des lettres instantané au toucher (retour de Mehdi, 13/12) | A08 | DONE (PR #17) |
-| A19 | Suivis du relecteur encore ouverts (ajoutés par le chef de projet le 13/12) : (3) toucher un bandeau d'unité hors section 1 ne fait rien (donner un retour clair, ex. « bientôt » visuel, ou désactiver) ; (4) `/programme` et `/charte` accessibles sans porte parentale (les mettre derrière la porte ou les réserver au mode développement) | A10, A30 | DOING (dev, 2026-12-13) |
+| A19 | Suivis du relecteur encore ouverts (ajoutés par le chef de projet le 13/12) : (3) toucher un bandeau d'unité hors section 1 ne fait rien (donner un retour clair, ex. « bientôt » visuel, ou désactiver) ; (4) `/programme` et `/charte` accessibles sans porte parentale (les mettre derrière la porte ou les réserver au mode développement) | A10, A30 | REVIEW (PR #25) |
 
 ## Moteur de leçon
 
