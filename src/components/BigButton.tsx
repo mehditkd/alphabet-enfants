@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
-import { tapHaptic } from './haptics';
+import { StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
+import { Sink } from './Sink';
 import { colors, fonts, radius, space, touch, type } from './theme';
 
 export type ButtonVariant = 'primary' | 'success' | 'gold' | 'secondary';
@@ -29,7 +29,7 @@ type Props = {
 
 /**
  * The main action button ("Vérifier", "Continuer"): big, chunky, with a 3D edge
- * that sinks when pressed so a child feels the press even without sound.
+ * that sinks when pressed so a child feels the press even without sound (animated, see Sink).
  */
 export function BigButton({
   label, onPress, variant = 'primary', disabled, icon, block = true, size = 'normal', style, accessibilityHint,
@@ -41,54 +41,32 @@ export function BigButton({
   const text = disabled ? colors.disabledInk : p.text;
 
   return (
-    <Pressable
-      accessibilityRole="button"
+    <Sink
       accessibilityLabel={label}
       accessibilityHint={accessibilityHint}
-      accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
-      onPressIn={() => !disabled && tapHaptic()}
       onPress={onPress}
-      hitSlop={8}
-      style={[block ? styles.block : styles.hug, { height: height + touch.edge }, style]}
+      edgeColor={edge}
+      height={height}
+      borderRadius={radius.m}
+      style={[block ? styles.block : styles.hug, style]}
+      faceStyle={[styles.face, { backgroundColor: face, borderColor: disabled ? colors.disabled : (p.border ?? face) }]}
     >
-      {({ pressed }) => {
-        const sunk = pressed && !disabled;
-        return (
-          // The edge sits `touch.edge` lower than the face; pressing slides the face down onto it.
-          <View style={[styles.edge, { backgroundColor: edge, height }]}>
-            <View
-              style={[
-                styles.face,
-                {
-                  backgroundColor: face,
-                  height,
-                  top: -touch.edge,
-                  borderColor: disabled ? colors.disabled : (p.border ?? face),
-                },
-                sunk && { top: 0 },
-              ]}
-            >
-              {icon}
-              <Text
-                numberOfLines={1}
-                adjustsFontSizeToFit
-                style={[styles.label, { color: text, fontSize: size === 'big' ? type.button + 4 : type.button }]}
-              >
-                {label}
-              </Text>
-            </View>
-          </View>
-        );
-      }}
-    </Pressable>
+      {icon}
+      <Text
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        style={[styles.label, { color: text, fontSize: size === 'big' ? type.button + 4 : type.button }]}
+      >
+        {label}
+      </Text>
+    </Sink>
   );
 }
 
 const styles = StyleSheet.create({
   block: { alignSelf: 'stretch' },
   hug: { alignSelf: 'center', minWidth: 160 },
-  edge: { borderRadius: radius.m, top: touch.edge },
   face: {
     borderRadius: radius.m,
     borderWidth: 2,

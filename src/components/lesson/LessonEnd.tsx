@@ -49,9 +49,10 @@ function Tile({ label, value, tint, dark, index }: { label: string; value: strin
   const y = useSharedValue(reduce ? 0 : 40);
   const o = useSharedValue(reduce ? 1 : 0);
   useEffect(() => {
+    if (reduce) return;
     y.value = withDelay(900 + index * 180, withSpring(0, { damping: 12 }));
     o.value = withDelay(900 + index * 180, withTiming(1, { duration: 250 }));
-  }, [index, o, y]);
+  }, [index, o, y, reduce]);
   const anim = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }], opacity: o.value }));
   return (
     <Animated.View style={[styles.tile, { backgroundColor: tint, borderColor: tint }, anim]}>

@@ -1,12 +1,13 @@
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
+import { MOTION, POP_SPRING } from '../../core/motion';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getLetter } from '../../core/letters';
 import { fr } from '../../i18n/fr';
 import { BigButton } from '../BigButton';
 import { Icon } from '../Icon';
-import { colors, motion, radius, space } from '../theme';
+import { colors, radius, space } from '../theme';
 import { AppText, ArabicText } from '../Typography';
 
 type Props = {
@@ -26,10 +27,15 @@ export function FeedbackBar({ correct, message, answerId, onContinue }: Props) {
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
   const y = useSharedValue(reduceMotion ? 0 : 160);
+  const pop = useSharedValue(reduceMotion ? 1 : 0);
   useEffect(() => {
-    y.value = withTiming(0, { duration: motion.feedback + 60, easing: Easing.out(Easing.cubic) });
-  }, [y]);
+    if (reduceMotion) return;
+    y.value = withTiming(0, { duration: MOTION.sheetIn, easing: Easing.out(Easing.cubic) });
+    // The round badge (check or dot) pops once the banner is up.
+    pop.value = withDelay(MOTION.sheetIn * 0.6, withSpring(1, POP_SPRING));
+  }, [y, pop, reduceMotion]);
   const anim = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }] }));
+  const popAnim = useAnimatedStyle(() => ({ transform: [{ scale: pop.value }] }));
 
   const bg = correct ? colors.successSoft : colors.gentleSoft;
   const ink = correct ? colors.successDark : colors.gentleDark;
@@ -42,9 +48,9 @@ export function FeedbackBar({ correct, message, answerId, onContinue }: Props) {
     >
       <View style={styles.inner}>
         <View style={styles.head}>
-          <View style={[styles.badge, { backgroundColor: correct ? colors.success : colors.gentle }]}>
+          <Animated.View style={[styles.badge, { backgroundColor: correct ? colors.success : colors.gentle }, popAnim]}>
             <Icon name={correct ? 'check' : 'dot'} size={correct ? 30 : 18} color={colors.onColor} />
-          </View>
+          </Animated.View>
           <AppText variant="title" color={correct ? colors.successDark : colors.ink} style={styles.message}>
             {message}
           </AppText>
