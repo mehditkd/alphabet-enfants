@@ -3,7 +3,7 @@ import { colors } from './theme';
 
 // Simple geometric icons drawn in SVG: no living being, no face (SPEC, manhaj rule).
 
-export type IconName = 'speaker' | 'check' | 'star' | 'lock' | 'arrow' | 'dot' | 'review' | 'assemble';
+export type IconName = 'speaker' | 'check' | 'star' | 'lock' | 'arrow' | 'dot' | 'review' | 'assemble' | 'moon';
 
 type Props = {
   name: IconName;
@@ -74,6 +74,13 @@ export function Icon({ name, size = 28, color = colors.ink, waves = 2 }: Props) 
           <Rect x={2.5} y={7} width={5.5} height={6} rx={1.5} fill={color} />
           <Rect x={9.25} y={7} width={5.5} height={6} rx={1.5} fill={color} />
           <Rect x={16} y={7} width={5.5} height={6} rx={1.5} fill={color} />
+        </Svg>
+      );
+    case 'moon':
+      // A crescent: a day of rest (paused streak day, A20).
+      return (
+        <Svg {...common}>
+          <Path d="M15.5 3.5a8.5 8.5 0 1 0 5 14.2A7 7 0 0 1 15.5 3.5z" fill={color} />
         </Svg>
       );
     case 'dot':

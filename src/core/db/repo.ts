@@ -236,6 +236,19 @@ export async function getStreak(db: SqlDb, childId: string, today: DayKey): Prom
   return computeStreak(active.map((r) => r.day), await pausedDays(db, childId), today);
 }
 
+/** A20: lessons finished per day and paused days, for the day screen after a lesson. */
+export type DayHistory = { lessonsByDay: Record<DayKey, number>; paused: DayKey[] };
+
+export async function dayHistory(db: SqlDb, childId: string): Promise<DayHistory> {
+  const rows = await db.getAllAsync<{ day: string; n: number }>(
+    'SELECT day, COUNT(*) AS n FROM lessons_done WHERE child_id = ? GROUP BY day',
+    [childId],
+  );
+  const lessonsByDay: Record<DayKey, number> = {};
+  for (const r of rows) lessonsByDay[r.day] = r.n;
+  return { lessonsByDay, paused: await pausedDays(db, childId) };
+}
+
 export type DailyStatus = { goal: GoalProgress; streak: StreakInfo; pausedToday: boolean };
 
 /** Everything the home screen needs about today, in one call. */
