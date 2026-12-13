@@ -43,6 +43,8 @@ type Props = {
   onSpeaker: () => void;
   /** The whole letter is written. `alone` = without Nour's demonstration. */
   onDone: (alone: boolean) => void;
+  /** A16 tutorial: Nour's light presses on the start point and slides along the stroke. */
+  guided?: boolean;
 };
 
 const t = fr.tracing;
@@ -54,6 +56,9 @@ const GUIDE_DOT = 0.024; // dots of the dotted guide
 const GUIDE_GAP = 0.045;
 const START = 0.05; // the start point
 const BORDER = 3;
+// A16 tutorial guide: press on the start point, slide along the stroke, rest (ms).
+const GUIDE_PRESS = 550;
+const GUIDE_REST = 700;
 
 /** A clock (ms) that runs while `active`, about 30 times a second (small SVG redraws only). */
 function useClock(active: boolean): number {
@@ -105,7 +110,7 @@ function arrowPath(x: number, y: number, angle: number, r: number): string {
  * - « réduire les animations »: no shake, no moving arrow, the demonstration shows the stroke
  *   at once.
  */
-export function TraceBoard({ letterId, level, side, haptics, speaking, invite, onSpeaker, onDone }: Props) {
+export function TraceBoard({ letterId, level, side, haptics, speaking, invite, onSpeaker, onDone, guided = false }: Props) {
   const reduceMotion = useReducedMotion();
   const [trace, setTrace] = useState<TraceState>(() => startTrace(letterId));
   const [live, setLive] = useState<Stroke | null>(null);
@@ -210,6 +215,22 @@ export function TraceBoard({ letterId, level, side, haptics, speaking, invite, o
     return { x: end[0] * S, y: end[1] * S, angle: headingAt(part, arrow.angle) };
   }, [current, arrow, pulse, S, reduceMotion]);
 
+  // A16 tutorial: the light presses on the start point, then slides along the stroke, again and
+  // again while the child does not write (still at the start point with reduced motion).
+  const guide = useMemo(() => {
+    if (!guided || !current || !arrow || demoing || drawing || done) return undefined;
+    const slide = isDot(current) ? 0 : demoDuration(current);
+    const loop = GUIDE_PRESS + slide + GUIDE_REST;
+    const t = reduceMotion ? 0 : idle % loop;
+    const k = isDot(current) ? 1 : Math.min(1, Math.max(0, (t - GUIDE_PRESS) / Math.max(1, slide)));
+    const part = isDot(current) ? current : partialStroke(current, k);
+    const end = part[part.length - 1];
+    // The press: the ring spreads out from the start point during the first moment.
+    const press = reduceMotion ? 0.6 : Math.min(1, t / GUIDE_PRESS);
+    const fade = reduceMotion ? 1 : t > GUIDE_PRESS + slide ? Math.max(0, 1 - (t - GUIDE_PRESS - slide) / GUIDE_REST) : 1;
+    return { path: k > 0 && !isDot(current) ? svgPath(part, S) : undefined, x: end[0] * S, y: end[1] * S, press, fade };
+  }, [guided, current, arrow, demoing, drawing, done, idle, S, reduceMotion]);
+
   // Demonstration: Nour's light draws the stroke little by little.
   const demo = useMemo(() => {
     if (!demoing || !current) return undefined;
@@ -290,7 +311,30 @@ export function TraceBoard({ letterId, level, side, haptics, speaking, invite, o
               <G>
                 <Circle cx={arrow.at[0] * S} cy={arrow.at[1] * S} r={(START + 0.05 * pulse) * S} fill={colors.success} opacity={0.35 * (1 - pulse)} />
                 <Circle cx={arrow.at[0] * S} cy={arrow.at[1] * S} r={START * S} fill={colors.success} />
-                {runner && <Path d={arrowPath(runner.x, runner.y, runner.angle, 0.035 * S)} fill={colors.onColor} stroke={colors.successDark} strokeWidth={2} strokeLinejoin="round" />}
+                {runner && !guide && <Path d={arrowPath(runner.x, runner.y, runner.angle, 0.035 * S)} fill={colors.onColor} stroke={colors.successDark} strokeWidth={2} strokeLinejoin="round" />}
+              </G>
+            )}
+
+            {/* A16 tutorial: Nour's light shows the gesture (press, then slide) */}
+            {guide && (
+              <G opacity={guide.fade}>
+                {guide.path && (
+                  <Path d={guide.path} stroke={colors.gold} strokeWidth={INK * S} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={0.45} />
+                )}
+                {guide.press < 1 && arrow && (
+                  <Circle
+                    cx={arrow.at[0] * S}
+                    cy={arrow.at[1] * S}
+                    r={(0.04 + 0.08 * guide.press) * S}
+                    fill="none"
+                    stroke={colors.gold}
+                    strokeWidth={4}
+                    opacity={0.9 * (1 - guide.press)}
+                  />
+                )}
+                <Circle cx={guide.x} cy={guide.y} r={0.085 * S} fill={colors.gold} opacity={0.3} />
+                <Circle cx={guide.x} cy={guide.y} r={0.05 * S} fill={colors.goldSoft} stroke={colors.gold} strokeWidth={4} />
+                <Circle cx={guide.x} cy={guide.y} r={0.018 * S} fill={colors.onColor} />
               </G>
             )}
 

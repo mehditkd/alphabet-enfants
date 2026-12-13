@@ -23,6 +23,7 @@ import { ChoiceCards } from '../../components/lesson/ChoiceCards';
 import { ComboBadge } from '../../components/lesson/ComboBadge';
 import { ExerciseHeading, ExercisePrompt } from '../../components/lesson/ExercisePrompt';
 import { FeedbackBar } from '../../components/lesson/FeedbackBar';
+import { Guided } from '../../components/lesson/GuideLight';
 import { LessonEnd } from '../../components/lesson/LessonEnd';
 import { LessonIntro } from '../../components/lesson/LessonIntro';
 import { QuitSheet } from '../../components/lesson/QuitSheet';
@@ -64,6 +65,7 @@ import {
   type RunResult,
 } from '../../core/lesson';
 import { lessonIntro } from '../../core/lessonScreens';
+import { choiceAllowed, guidedCheck, guidedTouch, guideTarget, isGuided, tutorialActive, tutorialLines } from '../../core/tutorial';
 import { getLetter } from '../../core/letters';
 import { canContinue, colourDots, dotsHint, formsStrip, headingKey, showDotsClue } from '../../core/recognition';
 import { createOnceGate, createTimerBag, MOTION } from '../../core/motion';
@@ -92,10 +94,19 @@ import { playSound, prepareSounds, setSoundsEnabled } from '../../sound';
 // A14: tracing (src/core/tracing.ts, TraceBoard): the child writes the letter stroke by stroke;
 // the result banner comes when the whole letter is written (always green: the letter is done;
 // it counts as right for mastery only without Nour's demonstration). No « Continuer » before.
+// A16: the first lesson is a tutorial (src/core/tutorial.ts): the first time each gesture comes,
+// Nour's light shows it (GuideLight) and only that gesture works; then « À toi maintenant ! ».
 
 const t = fr.lessonScreen;
 
-type Ctx = { profile: Profile; streak: number; haptics: boolean; spoken: Record<string, number> };
+type Ctx = {
+  profile: Profile;
+  streak: number;
+  haptics: boolean;
+  spoken: Record<string, number>;
+  /** A16: this lesson is the tutorial and the child has never finished it. */
+  tutorial: boolean;
+};
 
 /**
  * Loads the child and starts the lesson. A curriculum lesson is known in advance; the daily
@@ -119,10 +130,11 @@ function useLessonData(id: string | undefined) {
         loadLearner(db, profile.id),
         getSettings(db),
         getDailyStatus(db, profile.id, dayKey(now)),
-        fixed ? Promise.resolve(undefined) : lessonStars(db, profile.id),
+        // Finished lessons: the tutorial (A16) and the daily review (A15) both need them.
+        lessonStars(db, profile.id),
       ]);
       if (!alive) return;
-      const lesson = fixed ?? buildDailyReview(learner, new Set(stars?.keys()), profile.level, now, fr.dailyReview.title);
+      const lesson = fixed ?? buildDailyReview(learner, new Set(stars.keys()), profile.level, now, fr.dailyReview.title);
       if (!lesson) {
         setState({ missing: true });
         return;
@@ -136,6 +148,7 @@ function useLessonData(id: string | undefined) {
           streak: daily.streak.current,
           haptics: settings.haptics,
           spoken: settings.spokenInstructions,
+          tutorial: tutorialActive(lesson, stars),
         },
         run: startLesson(lesson, profile.level, learner, now),
       });
@@ -190,6 +203,8 @@ export default function LessonScreen() {
   const [leaving, setLeaving] = useState(false);
   // Touches of the big letter on the current discover screen (A12).
   const [letterTouches, setLetterTouches] = useState(0);
+  // A16: a touch on a dimmed card of a guided exercise makes the light come again.
+  const [guideReplay, setGuideReplay] = useState(0);
   // The find-by-dots clue is decided when the exercise appears (not changed by its answer).
   const clueFor = useRef<{ key: string; clue: boolean } | null>(null);
   const reduceMotion = useReducedMotion();
@@ -209,6 +224,7 @@ export default function LessonScreen() {
   const step = run ? currentStep(run) : undefined;
   const level = ctx?.profile.level ?? 'petits';
   const oneTouch = checksOnTouch(level);
+  const tutorial = !!ctx?.tutorial;
   const back = useCallback(() => (router.canGoBack() ? router.back() : router.replace('/')), []);
 
   // --- Voice ------------------------------------------------------------------------------
@@ -235,10 +251,11 @@ export default function LessonScreen() {
     const heardBefore = ctx.spoken[`${ctx.profile.id}:${s.kind}`] ?? 0;
     const said = autoPrompt(s, level, heardBefore);
     if (said.some((u) => u.lang === 'fr')) spokenKinds.current.add(s.kind);
-    const intro: Utterance[] = !firstSaid.current && lesson?.tutorial ? [phrase('tuto.hello')] : [];
+    const intro: Utterance[] = !firstSaid.current && ctx.tutorial ? [phrase('tuto.hello')] : [];
+    const tuto: Utterance[] = tutorialLines(run, ctx.tutorial, level).map((id) => phrase(id));
     const retry: Utterance[] = isFirstRetry(run) && level === 'petits' ? [phrase('lesson.retry')] : [];
     firstSaid.current = true;
-    const items = [...intro, ...retry, ...said];
+    const items = [...intro, ...tuto, ...retry, ...said];
     if (items.length === 0) {
       setHeard(true);
       return;
@@ -279,6 +296,18 @@ export default function LessonScreen() {
   const onCard = useCallback(
     (choice: string) => {
       if (!run || run.phase !== 'answer') return;
+      if (!choiceAllowed(run, tutorial, choice)) {
+        setGuideReplay((n) => n + 1);
+        return;
+      }
+      if (isGuided(run, tutorial)) {
+        if (oneTouch && !answerGate.enter(`a:${run.index}`)) return;
+        voice.stop();
+        const touched = guidedTouch(run, choice);
+        setRun(touched);
+        afterCheck(touched);
+        return;
+      }
       if (oneTouch) {
         if (!answerGate.enter(`a:${run.index}`)) return;
         const checked = answer(run, choice, Date.now());
@@ -289,16 +318,16 @@ export default function LessonScreen() {
         setRun(select(run, choice));
       }
     },
-    [run, oneTouch, afterCheck, answerGate],
+    [run, oneTouch, tutorial, afterCheck, answerGate],
   );
 
   const onCheck = useCallback(() => {
     if (!run || run.phase !== 'answer' || run.selected === undefined) return;
     if (!answerGate.enter(`a:${run.index}`)) return;
-    const checked = check(run, Date.now());
+    const checked = isGuided(run, tutorial) ? guidedCheck(run) : check(run, Date.now());
     setRun(checked);
     afterCheck(checked);
-  }, [run, afterCheck, answerGate]);
+  }, [run, tutorial, afterCheck, answerGate]);
 
   const finish = useCallback(
     (done: LessonRun) => {
@@ -414,6 +443,7 @@ export default function LessonScreen() {
           onLetter={onLetter}
           onStart={start}
           onClose={back}
+          guide={tutorial}
         />
       </>
     );
@@ -439,9 +469,13 @@ export default function LessonScreen() {
   }
 
   const pr = progress(run);
+  const guide = guideTarget(run, { tutorial, started, letterTouches });
+  const guidedNow = isGuided(run, tutorial);
   const inFeedback = run.phase === 'feedback';
   const choiceStep = hasChoices(step);
   const stateOf = (c: string): AnswerState => {
+    // A16: on a guided choice, only the card shown by the light can be touched.
+    if (!inFeedback && guidedNow && c !== step.target) return 'dimmed';
     if (!inFeedback) return run.selected === c ? 'selected' : 'idle';
     if (c === run.selected) return run.lastCorrect ? 'correct' : 'notYet';
     if (c === step.target) return 'revealed';
@@ -493,6 +527,7 @@ export default function LessonScreen() {
               invite={!heard && !speaking}
               onSpeaker={() => sayInstruction(run)}
               onDone={onTraced}
+              guided={guide.at === 'board'}
             />
           ) : (
           <ExercisePrompt
@@ -505,6 +540,7 @@ export default function LessonScreen() {
             compact={compact}
             clue={clue}
             inviteTouch={!canContinue(step.kind, letterTouches)}
+            guide={guide.at === 'letter'}
           />
           )}
           {choiceStep && (
@@ -514,6 +550,8 @@ export default function LessonScreen() {
               onPress={onCard}
               maxSide={compact ? 150 : 190}
               dotted={dotted}
+              guide={guide.at === 'card' ? guide.card : undefined}
+              guideKey={guideReplay}
             />
           )}
         </StepTransition>
@@ -522,17 +560,19 @@ export default function LessonScreen() {
       {!inFeedback && !tracing && (!choiceStep || !oneTouch) && (
         <View style={[styles.bottom, { paddingBottom: insets.bottom + space.m }]}>
           <View style={styles.bottomInner}>
-            {!choiceStep ? (
-              <BigButton
-                size="big"
-                variant="success"
-                label={t.continue}
-                disabled={!canContinue(step.kind, letterTouches)}
-                onPress={onContinue}
-              />
-            ) : (
-              <BigButton size="big" label={t.check} disabled={run.selected === undefined} onPress={onCheck} />
-            )}
+            <Guided active={guide.at === 'continue' || guide.at === 'check'} x={0.84} y={0.7}>
+              {!choiceStep ? (
+                <BigButton
+                  size="big"
+                  variant="success"
+                  label={t.continue}
+                  disabled={!canContinue(step.kind, letterTouches)}
+                  onPress={onContinue}
+                />
+              ) : (
+                <BigButton size="big" label={t.check} disabled={run.selected === undefined} onPress={onCheck} />
+              )}
+            </Guided>
           </View>
         </View>
       )}
@@ -551,6 +591,7 @@ export default function LessonScreen() {
           hint={hint}
           forms={step.kind === 'match-forms' && step.position ? formsStrip(step.target, step.position) : undefined}
           onContinue={onContinue}
+          guide={guide.at === 'continue'}
         />
       )}
 

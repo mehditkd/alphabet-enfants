@@ -3,6 +3,7 @@ import { getLetter } from '../../core/letters';
 import { AnswerCard, cardArabicSize } from '../AnswerCard';
 import { DottedLetter } from '../DottedLetter';
 import { space, type AnswerState } from '../theme';
+import { Guided } from './GuideLight';
 
 type Props = {
   choices: readonly string[];
@@ -15,6 +16,10 @@ type Props = {
   maxSide?: number;
   /** Draw the dots of the letters in their own colour (find by the dots, A12). */
   dotted?: boolean;
+  /** A16 tutorial: Nour's light shows this card. */
+  guide?: string;
+  /** Makes the light come again (a touch elsewhere). */
+  guideKey?: number;
 };
 
 /**
@@ -22,7 +27,7 @@ type Props = {
  * Cards are drawn in the reading order of Arabic (first choice on the right) and pop in in that
  * order when the exercise appears (A09b).
  */
-export function ChoiceCards({ choices, stateOf, onPress, maxWidth = 560, maxSide = 156, dotted = false }: Props) {
+export function ChoiceCards({ choices, stateOf, onPress, maxWidth = 560, maxSide = 156, dotted = false, guide, guideKey }: Props) {
   const { width } = useWindowDimensions();
   const area = Math.min(width - space.m * 2, maxWidth);
   const perRow = choices.length === 4 ? 2 : choices.length;
@@ -33,8 +38,8 @@ export function ChoiceCards({ choices, stateOf, onPress, maxWidth = 560, maxSide
       {rows.map((row, i) => (
         <View key={i} style={styles.row}>
           {row.map((id, j) => (
+            <Guided key={id} active={guide === id} replayKey={guideKey}>
             <AnswerCard
-              key={id}
               arabic={dotted ? undefined : getLetter(id).char}
               size={side}
               state={stateOf(id)}
@@ -44,6 +49,7 @@ export function ChoiceCards({ choices, stateOf, onPress, maxWidth = 560, maxSide
             >
               {dotted ? <DottedLetter letterId={id} size={cardArabicSize(side)} /> : undefined}
             </AnswerCard>
+            </Guided>
           ))}
         </View>
       ))}

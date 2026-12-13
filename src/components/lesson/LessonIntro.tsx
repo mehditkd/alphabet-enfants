@@ -18,6 +18,7 @@ import { getLetter } from '../../core/letters';
 import { CARD_START_SCALE, POP_SPRING } from '../../core/motion';
 import { fr } from '../../i18n/fr';
 import { BigButton } from '../BigButton';
+import { Guided } from './GuideLight';
 import { Icon } from '../Icon';
 import { Nour } from '../Nour';
 import { Sink } from '../Sink';
@@ -31,6 +32,8 @@ type Props = {
   /** A letter tile was touched: say its name and sound (Arabic content only). */
   onLetter: (letterId: string) => void;
   onStart: () => void;
+  /** A16 tutorial: Nour's light shows « C'est parti ! ». */
+  guide?: boolean;
   onClose: () => void;
 };
 
@@ -121,7 +124,7 @@ function Breathing({ children }: { children: React.ReactNode }) {
  * Nothing is said automatically: the first touch ("C'est parti !") also unlocks the sound on
  * phones and browsers that need a gesture before playing audio.
  */
-export function LessonIntro({ intro, color, streak, onLetter, onStart, onClose }: Props) {
+export function LessonIntro({ intro, color, streak, onLetter, onStart, onClose, guide }: Props) {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const compact = height < 720;
@@ -180,14 +183,16 @@ export function LessonIntro({ intro, color, streak, onLetter, onStart, onClose }
       </View>
 
       <View style={styles.bottom}>
-        <Breathing>
-          <BigButton
-            size="big"
-            variant="success"
-            label={t.start}
-            onPress={onStart}
-          />
-        </Breathing>
+        <Guided active={!!guide} x={0.84} y={0.7}>
+          <Breathing>
+            <BigButton
+              size="big"
+              variant="success"
+              label={t.start}
+              onPress={onStart}
+            />
+          </Breathing>
+        </Guided>
       </View>
     </View>
   );

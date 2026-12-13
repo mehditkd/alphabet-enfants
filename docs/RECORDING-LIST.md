@@ -80,7 +80,7 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.path.start` | Touche le bouton pour commencer. |
 | `fr.path.parents` | Ce bouton est pour les grandes personnes. |
 | `fr.tuto.hello` | As-salâmou ʿalaykoum ! Je suis Nour, la lanterne. Je vais t’apprendre à lire. |
-| `fr.tuto.touch_hand` | Touche là où la main te montre. |
+| `fr.tuto.touch_light` | Touche là où la lumière te montre. |
 | `fr.tuto.speaker` | Ce bouton répète la consigne. |
 | `fr.tuto.your_turn` | À toi maintenant ! |
 | `fr.vowel.fatha` | La fatha, le petit trait au-dessus, fait « a ». |

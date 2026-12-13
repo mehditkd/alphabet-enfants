@@ -108,3 +108,13 @@ Où regarder : `docs/review-a15.png` (de gauche à droite : la feuille « Révis
 - [ ] **Taille** : 6 exercices pour les Petits (environ 2 min), 9 pour les Grands ; au plus 1 tracé (Petits) ou 2 (Grands), jamais en premier.
 - [ ] **Ce qui est revu** : reconnaître, son, tracé des lettres déjà travaillées (pas les formes attachées pour l'instant). D'abord ce qui est en retard (le moins su d'abord, et à égalité les lettres que l'enfant confond), puis ce qui n'est pas encore maîtrisé, puis ce qui a été vu il y a le plus longtemps. Une compétence par lettre avant d'en reprendre une deuxième, et jamais deux fois la même lettre d'affilée.
 - [ ] **Confusions** : si l'enfant a déjà pris ت pour ث, un exercice sur ت vient juste après celui sur ث (contraste), et ت est proposée parmi les cartes de ث. Les lettres qui se ressemblent et que l'enfant connaît se trouvent « par les points ».
+
+## Tutoriel de la première leçon (A16)
+
+Où regarder : `docs/tutorial-a16.png` (de gauche à droite : « C'est parti ! », toucher la grande lettre, toucher la bonne carte, « Continuer » du bandeau, tracé guidé). Sur le téléphone : un nouvel enfant, leçon « Découvre Alif ».
+
+- [ ] **La lumière de Nour au lieu d'une main** : le cahier des charges parle d'une « main animée » ; pour respecter la règle « aucune image d'être vivant », c'est une petite lumière dorée qui arrive, appuie (un anneau s'élargit) et se relève là où il faut toucher, et qui glisse le long du trait à écrire. Une main (dessin simple, sans visage) serait-elle acceptable, ou garde-t-on la lumière ?
+- [ ] **Quand elle guide** : la première fois que chaque geste arrive dans la leçon (toucher la lettre puis « Continuer », choisir une carte, écrire au doigt), plus « C'est parti ! ». Les exercices suivants sont libres ; Nour dit alors « À toi maintenant ! » (Petits). Au début : « Touche là où la lumière te montre. » (Petits).
+- [ ] **On ne peut pas se tromper** : pendant un choix guidé, les autres cartes sont pâles et ne réagissent pas ; toucher ailleurs fait revenir la lumière.
+- [ ] **Ce qui compte** : un choix guidé n'est pas compté (ni maîtrise, ni étoiles : la réponse a été montrée). Le tracé guidé compte normalement (l'enfant écrit vraiment la lettre).
+- [ ] **Une seule fois** : le tutoriel (et la salutation de Nour) ne revient pas quand l'enfant rejoue la leçon après l'avoir finie.
