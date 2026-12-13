@@ -41,6 +41,11 @@ export const fr = {
   path: {
     a11yTitle: 'Le chemin des leçons',
     section: (n: number) => `Partie ${n}`,
+    unit: (n: number) => `Unité ${n}`,
+    /** Little tag bouncing above the lesson to play (A09a). */
+    here: 'Commencer',
+    /** Round button that scrolls back to the lesson to play (A09a). */
+    backToLesson: 'Revenir à ma leçon',
     soon: 'Bientôt',
     unitProgress: (done: number, total: number) => `${done} sur ${total}`,
     start: 'Commencer',
