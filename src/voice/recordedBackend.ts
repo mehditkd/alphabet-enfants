@@ -3,7 +3,7 @@
 
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import type { PlayCallbacks, Utterance, VoiceBackend } from '../core/voice';
-import { recordingFor } from './recordings';
+import { RECORDINGS, recordingFor } from './recordings';
 
 export class RecordedBackend implements VoiceBackend {
   /** One player per recording: replacing the source of a single player is unreliable (web kept the first sound). */
@@ -13,6 +13,12 @@ export class RecordedBackend implements VoiceBackend {
 
   constructor(private fallback: VoiceBackend) {
     setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'mixWithOthers' }).catch(() => undefined);
+    // Load every recording at start so a tap plays instantly (Mehdi: no delay).
+    for (const source of new Set(Object.values(RECORDINGS))) {
+      try {
+        this.players.set(source, createAudioPlayer(source));
+      } catch {}
+    }
   }
 
   play(u: Utterance, cb: PlayCallbacks): void {
