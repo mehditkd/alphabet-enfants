@@ -58,6 +58,7 @@ export type Lesson = {
   known: readonly string[]; // letters the child has met when starting this lesson (incl. new ones)
   exercises: readonly ExerciseSpec[];
   tutorial?: boolean; // first lesson of the app: the animated hand shows each gesture (A16)
+  focus?: readonly string[]; // daily review (A15): the letters reviewed, shown on the start screen
 };
 
 export type VerseRef = { surah: number; ayah: number };
@@ -123,6 +124,10 @@ const trace = (id: string) => ex('trace', id, [skillId(id, 'trace')]);
 const grands = (e: ExerciseSpec): ExerciseSpec => ({ ...e, grandsOnly: true });
 
 /** Known look-alikes of a letter (same base shape), the ones we can interleave with. */
+export function confusablesKnown(id: string, known: readonly string[]): string[] {
+  return knownConfusables(id, known);
+}
+
 function knownConfusables(id: string, known: readonly string[]): string[] {
   return confusables(id).map((l) => l.id).filter((x) => known.includes(x));
 }

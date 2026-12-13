@@ -37,8 +37,19 @@ import {
   touch,
   UnitBanner,
 } from '../components';
+import { ReviewButton, ReviewSheet } from '../components/DailyReview';
 import { getLesson, getUnit } from '../core/curriculum';
-import { ensureActiveProfile, getDailyStatus, getSettings, lessonStars, loadLearner, type DailyStatus, type Profile } from '../core/db/repo';
+import { DAILY_REVIEW_ID, dailyReviewState, previewLetters, type DailyReviewState } from '../core/dailyReview';
+import {
+  ensureActiveProfile,
+  getDailyStatus,
+  getSettings,
+  lessonsBetween,
+  lessonStars,
+  loadLearner,
+  type DailyStatus,
+  type Profile,
+} from '../core/db/repo';
 import { getLetter } from '../core/letters';
 import {
   besideSide,
@@ -87,7 +98,10 @@ function nourCenterX(offset: number, swing: number): number {
   return offset * swing + (besideSide(offset) === 'left' ? -d : d);
 }
 
-type Data = { profile: Profile; view: PathView; daily: DailyStatus };
+/** A15: today's review (state of the top bar button, letters shown in its sheet). */
+type Review = { state: DailyReviewState; letters: readonly string[] };
+
+type Data = { profile: Profile; view: PathView; daily: DailyStatus; review: Review };
 
 /** Loads the active child's progress each time the path comes back on screen. */
 function usePathData() {
@@ -101,12 +115,17 @@ function usePathData() {
         const profile = await ensureActiveProfile(db, p.defaultChildName, now);
         // Voice speed chosen in the parent area (A30), applied to the synthetic voice.
         speechBackend.rate = speechMultiplier((await getSettings(db)).voiceRate);
-        const [learner, stars, daily] = await Promise.all([
+        const today = dayKey(now);
+        const [learner, stars, daily, todays] = await Promise.all([
           loadLearner(db, profile.id),
           lessonStars(db, profile.id),
-          getDailyStatus(db, profile.id, dayKey(now)),
+          getDailyStatus(db, profile.id, today),
+          lessonsBetween(db, profile.id, today, today),
         ]);
-        if (alive) setData({ profile, view: buildPath(stars, learner), daily });
+        const done = new Set(stars.keys());
+        const state = dailyReviewState(learner, done, now, todays.some((r) => r.lessonId === DAILY_REVIEW_ID));
+        const review: Review = { state, letters: state === 'ready' ? previewLetters(learner, done, profile.level, now) : [] };
+        if (alive) setData({ profile, view: buildPath(stars, learner), daily, review });
       })().catch((e) => console.warn('path: load failed', e));
       return () => {
         alive = false;
@@ -211,8 +230,9 @@ function StartBubble({ row, speaking, onReplay, onStart }: { row: LessonRow; spe
   );
 }
 
-function TopBar({ data, speaking, onSpeaker }: { data: Data; speaking: boolean; onSpeaker: () => void }) {
+function TopBar({ data, speaking, onSpeaker, onReview }: { data: Data; speaking: boolean; onSpeaker: () => void; onReview: () => void }) {
   const { goal, streak } = data.daily;
+  const review = data.review.state;
   return (
     <View style={styles.top}>
       <View style={styles.topStreak} accessible accessibilityLabel={p.streak(streak.current)}>
@@ -229,7 +249,10 @@ function TopBar({ data, speaking, onSpeaker }: { data: Data; speaking: boolean; 
           {`${Math.min(goal.done, goal.goal)}/${goal.goal}`}
         </AppText>
       </View>
-      <SpeakerButton size={60} speaking={speaking} invite={false} onPress={onSpeaker} />
+      <View style={styles.topRight}>
+        {review !== 'none' && <ReviewButton state={review} onPress={onReview} />}
+        <SpeakerButton size={60} speaking={speaking} invite={false} onPress={onSpeaker} />
+      </View>
     </View>
   );
 }
@@ -243,6 +266,7 @@ export default function PathScreen() {
   const [selected, setSelected] = useState<string | null>(null);
   const [travel, setTravel] = useState<Travel | null>(null);
   const [jump, setJump] = useState<'up' | 'down' | null>(null);
+  const [reviewOpen, setReviewOpen] = useState(false);
   const arrivedFor = useRef<string | undefined>(undefined);
   /** Top of each lesson row in the scroll content (dp), filled by onLayout. */
   const rowY = useRef(new Map<string, number>());
@@ -259,6 +283,7 @@ export default function PathScreen() {
   useFocusEffect(
     useCallback(() => {
       setSelected(null);
+      setReviewOpen(false);
       return () => void voice.stop();
     }, []),
   );
@@ -352,6 +377,11 @@ export default function PathScreen() {
     router.push({ pathname: '/lecon/[id]', params: { id: lessonId } });
   }, []);
 
+  const openReview = useCallback(() => {
+    setSelected(null);
+    setReviewOpen(true);
+  }, []);
+
   if (!data || !view) {
     return (
       <View style={[styles.root, styles.loading]} accessibilityLabel={p.loading}>
@@ -362,7 +392,7 @@ export default function PathScreen() {
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
-      <TopBar data={data} speaking={speaking} onSpeaker={sayGreeting} />
+      <TopBar data={data} speaking={speaking} onSpeaker={sayGreeting} onReview={openReview} />
       <ScrollView
         // A new child (switched in the parent area, A30) gets a fresh path, scrolled to their lesson.
         key={data.profile.id}
@@ -493,6 +523,23 @@ export default function PathScreen() {
           )}
         </Pressable>
       )}
+      {reviewOpen && data.review.state !== 'none' && (
+        <ReviewSheet
+          state={data.review.state}
+          letters={data.review.letters}
+          color={data.profile.lanternColor}
+          streak={data.daily.streak.current}
+          onLetter={(id) => voice.say(letterName(id))}
+          onStart={() => {
+            setReviewOpen(false);
+            start(DAILY_REVIEW_ID);
+          }}
+          onClose={() => {
+            voice.stop();
+            setReviewOpen(false);
+          }}
+        />
+      )}
     </View>
   );
 }
@@ -514,6 +561,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   topStreak: { flexDirection: 'row', alignItems: 'center', gap: 2, minWidth: 96 },
+  topRight: { flexDirection: 'row', alignItems: 'center', gap: space.s },
   goal: { flexDirection: 'row', gap: space.s },
   goalPill: {
     flexDirection: 'row', alignItems: 'center', gap: space.xs, paddingHorizontal: space.m, paddingVertical: space.xs,

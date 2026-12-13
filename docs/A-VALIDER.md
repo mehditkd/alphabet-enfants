@@ -98,3 +98,13 @@ Où regarder : `docs/trace-a14.png` (de gauche à droite : début du tracé de �
 - [ ] **Tolérance** : un Petit peut s'écarter en moyenne d'environ 16 % de la zone d'écriture, un Grand d'environ 15 %, et 21 % après la démonstration. Un toucher très court là où un trait est attendu n'est pas compté comme une erreur. Trop facile, trop dur ?
 - [ ] **Ce qui compte comme réussi** : la lettre écrite **sans démonstration** compte comme une bonne réponse (maîtrise, série, étoiles), même avec quelques essais ratés. Avec la démonstration, le bandeau reste vert (« Tu l'as écrite, bravo ! ») mais la compétence « tracer » ne progresse pas autant. Un tracé n'est jamais reposé en fin de leçon.
 - [ ] **Ligne d'écriture** en pointillés sous la lettre, comme dans un cahier ; toutes les lettres à la même échelle (alif grand, dal petit, ra qui descend sous la ligne).
+
+## Révision du jour (A15)
+
+Où regarder : `docs/review-a15.png` (de gauche à droite : la feuille « Révision du jour » ouverte depuis le bouton aux flèches en haut du chemin, l'écran de début de la révision, la feuille une fois la révision faite). Sur le téléphone : le bouton apparaît en haut du chemin le lendemain d'une leçon (quand au moins 2 compétences sont « à revoir »).
+
+- [ ] **Quand la proposer** : dès que l'enfant connaît au moins 2 lettres et qu'au moins 2 compétences sont arrivées à leur date de révision (répétition espacée : 10 min après une erreur, 1 jour, 3 jours, 7 jours…). Une seule révision par jour ; elle compte pour l'objectif du jour et la série.
+- [ ] **Où la proposer** : un bouton rond (deux flèches, point doré qui respire) en haut du chemin, à côté du haut-parleur. Elle ne bloque jamais le chemin : la leçon qui brille reste la même. Faut-il plutôt la mettre sur le chemin comme une leçon à faire avant la suivante ?
+- [ ] **Taille** : 6 exercices pour les Petits (environ 2 min), 9 pour les Grands ; au plus 1 tracé (Petits) ou 2 (Grands), jamais en premier.
+- [ ] **Ce qui est revu** : reconnaître, son, tracé des lettres déjà travaillées (pas les formes attachées pour l'instant). D'abord ce qui est en retard (le moins su d'abord, et à égalité les lettres que l'enfant confond), puis ce qui n'est pas encore maîtrisé, puis ce qui a été vu il y a le plus longtemps. Une compétence par lettre avant d'en reprendre une deuxième, et jamais deux fois la même lettre d'affilée.
+- [ ] **Confusions** : si l'enfant a déjà pris ت pour ث, un exercice sur ت vient juste après celui sur ث (contraste), et ت est proposée parmi les cartes de ث. Les lettres qui se ressemblent et que l'enfant connaît se trouvent « par les points ».
