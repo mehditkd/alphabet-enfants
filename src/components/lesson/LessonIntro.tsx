@@ -148,7 +148,7 @@ export function LessonIntro({ intro, color, streak, onLetter, onStart, onClose, 
           <Icon name="arrow" size={30} color={colors.inkSoft} />
         </Pressable>
         <AppText variant="caption" bold color={colors.inkSoft} style={styles.where} numberOfLines={1}>
-          {`${t.part(intro.sectionId)} · ${intro.unitTitle}`}
+          {intro.sectionId > 0 ? `${t.part(intro.sectionId)} · ${intro.unitTitle}` : intro.unitTitle}
         </AppText>
       </View>
 

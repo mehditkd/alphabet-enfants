@@ -62,6 +62,19 @@ export const fr = {
     defaultChildName: 'Mon enfant',
     loading: 'Chargement',
   },
+  // A15 — daily review (written, never spoken: the voice only says Arabic letters)
+  dailyReview: {
+    title: 'Révision du jour',
+    button: 'Révision du jour : des lettres à revoir',
+    buttonDone: 'Révision du jour faite',
+    ready: 'Des lettres à revoir',
+    start: 'Réviser',
+    later: 'Plus tard',
+    done: 'Révision faite !',
+    doneHint: 'Reviens demain pour la suivante.',
+    close: 'Fermer',
+    hear: (name: string) => `Écouter ${name}`,
+  },
   // Lesson screen (A11).
   lessonScreen: {
     back: 'Revenir au chemin',

@@ -11,7 +11,7 @@ import type { RunResult } from './lesson';
 
 export type LessonIntro = {
   kind: LessonKind;
-  /** "Partie 1" etc. (section number). */
+  /** "Partie 1" etc. (section number); 0 for the daily review (not on the path). */
   sectionId: number;
   /** Title of the unit, e.g. "Alif · Ba". */
   unitTitle: string;
@@ -36,13 +36,14 @@ export const INTRO_MAX_LETTERS = 4;
  * INTRO_MAX_LETTERS, the most recent first being the least useful: we keep the unit order.
  */
 export function lessonIntro(lesson: Lesson, exercises: number, c: readonly Section[] = CURRICULUM): LessonIntro {
-  const unit = getUnit(lesson.unitId, c);
+  // The daily review (A15) is not on the path: no unit, its own letters.
+  const unit = lesson.focus ? undefined : getUnit(lesson.unitId, c);
   const isNew = lesson.newLetters.length > 0;
-  const pool = isNew ? lesson.newLetters : unit.letters.length > 0 ? unit.letters : lesson.known;
+  const pool = isNew ? lesson.newLetters : lesson.focus ?? (unit && unit.letters.length > 0 ? unit.letters : lesson.known);
   return {
     kind: lesson.kind,
-    sectionId: unit.sectionId,
-    unitTitle: unit.title,
+    sectionId: unit?.sectionId ?? 0,
+    unitTitle: unit?.title ?? lesson.title,
     title: lesson.title,
     letters: pool.slice(0, INTRO_MAX_LETTERS),
     isNew,
