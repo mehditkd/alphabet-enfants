@@ -41,6 +41,11 @@ export const fr = {
   path: {
     a11yTitle: 'Le chemin des leçons',
     section: (n: number) => `Partie ${n}`,
+    unit: (n: number) => `Unité ${n}`,
+    /** Little tag bouncing above the lesson to play (A09a). */
+    here: 'Commencer',
+    /** Round button that scrolls back to the lesson to play (A09a). */
+    backToLesson: 'Revenir à ma leçon',
     soon: 'Bientôt',
     unitProgress: (done: number, total: number) => `${done} sur ${total}`,
     start: 'Commencer',
@@ -92,6 +97,23 @@ export const fr = {
     statAccuracy: 'Précision',
     statTime: 'Temps',
     perfect: 'Parfait !',
+    // A09c — end screen
+    learned: (n: number) => (n > 1 ? 'Nouvelles lettres apprises' : 'Nouvelle lettre apprise'),
+    summary: (points: number, pct: number, time: string) => `${points} points, ${pct} % de bonnes réponses, en ${time}`,
+  },
+  // A09c — start screen of a lesson (written, never spoken: the voice only says Arabic letters)
+  lessonIntro: {
+    part: (n: number) => `Partie ${n}`,
+    start: 'C’est parti !',
+    close: 'Revenir au chemin',
+    kicker: {
+      learn: (n: number) => (n > 1 ? 'Nouvelles lettres' : 'Nouvelle lettre'),
+      practice: () => 'Entraînement',
+      review: () => 'Révision',
+    } as Record<'learn' | 'practice' | 'review', (n: number) => string>,
+    tutorial: 'Ta toute première leçon',
+    exercises: (n: number) => `${n} exercice${n > 1 ? 's' : ''}`,
+    hear: (name: string) => `Écouter ${name}`,
   },
   // Parent area (A30): read by adults only, never spoken by Nour.
   parents: {
@@ -199,7 +221,7 @@ export const fr = {
     cardsHint: 'Touche une carte, puis « Vérifier ».',
     progress: 'Barre de progression',
     speaker: 'Bouton haut-parleur',
-    speakerHint: 'Touche-le pour entendre la consigne.',
+    speakerHint: 'Touche-le pour entendre la lettre.',
     reset: 'Recommencer',
     back: 'Retour',
     nour: 'Nour la lanterne',

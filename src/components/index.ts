@@ -9,4 +9,6 @@ export { SpeakerButton } from './SpeakerButton';
 export { AppText, ArabicText } from './Typography';
 export { useAppFonts } from './fonts';
 export { tapHaptic, successHaptic, gentleHaptic } from './haptics';
-export { PathNode, PATH_TINTS, pathTint } from './PathNode';
+export { PathNode, pathTint } from './PathNode';
+export { PathDecor } from './PathDecor';
+export { UnitBanner } from './UnitBanner';

@@ -1,11 +1,11 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import type { Step } from '../../core/lesson';
 import { form, getLetter, type Position } from '../../core/letters';
 import { fr } from '../../i18n/fr';
-import { tapHaptic } from '../haptics';
 import { Nour } from '../Nour';
+import { Sink } from '../Sink';
 import { SpeakerButton } from '../SpeakerButton';
-import { colors, radius, space } from '../theme';
+import { arabicLineHeight, colors, radius, space } from '../theme';
 import { AppText, ArabicText } from '../Typography';
 
 type Props = {
@@ -65,15 +65,18 @@ export function ExercisePrompt({ step, showText, speaking, invite, onSpeaker, on
     return (
       <View style={styles.center}>
         {written}
-        <Pressable
-          accessibilityRole="button"
+        <Sink
           accessibilityLabel={`${letter.nameFr}, ${t.touchToHear}`}
-          onPressIn={tapHaptic}
           onPress={() => onLetter(letter.id)}
-          style={({ pressed }) => [styles.hero, { width: side, height: side }, pressed && styles.heroPressed]}
+          edgeColor={colors.gold}
+          edge={7}
+          height={side}
+          borderRadius={radius.l}
+          style={{ width: side }}
+          faceStyle={styles.hero}
         >
           <ArabicText size={Math.round(side * 0.62)}>{letter.char}</ArabicText>
-        </Pressable>
+        </Sink>
         <AppText variant="display" center color={colors.primary}>
           {letter.nameFr}
         </AppText>
@@ -84,26 +87,30 @@ export function ExercisePrompt({ step, showText, speaking, invite, onSpeaker, on
 
   if (step.kind === 'discover-forms') {
     const forms = distinctForms(letter.id);
+    const formSize = compact ? 52 : 64;
+    const formHeight = arabicLineHeight(formSize) + (showText ? 22 : 0);
     return (
       <View style={styles.center}>
         {written}
         <View style={styles.forms}>
           {forms.map((f) => (
-            <Pressable
+            <Sink
               key={f.pos}
-              accessibilityRole="button"
               accessibilityLabel={`${letter.nameFr} ${t.formLabel[f.pos]}`}
-              onPressIn={tapHaptic}
               onPress={() => onLetter(letter.id)}
-              style={({ pressed }) => [styles.formCard, pressed && styles.heroPressed]}
+              edgeColor={colors.border}
+              height={formHeight}
+              borderRadius={radius.m}
+              style={styles.formOuter}
+              faceStyle={styles.formCard}
             >
-              <ArabicText size={compact ? 52 : 64}>{f.text}</ArabicText>
+              <ArabicText size={formSize}>{f.text}</ArabicText>
               {showText && (
                 <AppText variant="caption" color={colors.inkSoft}>
                   {t.formLabel[f.pos]}
                 </AppText>
               )}
-            </Pressable>
+            </Sink>
           ))}
         </View>
         <AppText variant="display" center color={colors.primary}>
@@ -160,16 +167,10 @@ const styles = StyleSheet.create({
   },
   center: { alignItems: 'center', gap: space.m },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.l },
-  hero: {
-    borderRadius: radius.l, backgroundColor: colors.surface, borderWidth: 3, borderColor: colors.gold,
-    borderBottomWidth: 8, alignItems: 'center', justifyContent: 'center',
-  },
-  heroPressed: { transform: [{ scale: 0.97 }] },
+  hero: { backgroundColor: colors.surface, borderWidth: 3, borderColor: colors.gold },
   forms: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', gap: space.s },
-  formCard: {
-    minWidth: 76, paddingHorizontal: space.s, borderRadius: radius.m, backgroundColor: colors.surface,
-    borderWidth: 2, borderColor: colors.border, borderBottomWidth: 5, alignItems: 'center',
-  },
+  formOuter: { minWidth: 76 },
+  formCard: { paddingHorizontal: space.s, backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.border },
   shown: {
     minWidth: 150, paddingHorizontal: space.l, borderRadius: radius.l, backgroundColor: colors.goldSoft,
     borderWidth: 3, borderColor: colors.gold, alignItems: 'center', justifyContent: 'center',

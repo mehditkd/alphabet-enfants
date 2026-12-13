@@ -16,7 +16,8 @@ type Props = {
 
 /**
  * The answer cards of an exercise: 2–3 cards on one row, 4 cards in a 2 × 2 grid.
- * Cards are drawn in the reading order of Arabic (first choice on the right).
+ * Cards are drawn in the reading order of Arabic (first choice on the right) and pop in in that
+ * order when the exercise appears (A09b).
  */
 export function ChoiceCards({ choices, stateOf, onPress, maxWidth = 560, maxSide = 156 }: Props) {
   const { width } = useWindowDimensions();
@@ -28,7 +29,7 @@ export function ChoiceCards({ choices, stateOf, onPress, maxWidth = 560, maxSide
     <View style={styles.root}>
       {rows.map((row, i) => (
         <View key={i} style={styles.row}>
-          {row.map((id) => (
+          {row.map((id, j) => (
             <AnswerCard
               key={id}
               arabic={getLetter(id).char}
@@ -36,6 +37,7 @@ export function ChoiceCards({ choices, stateOf, onPress, maxWidth = 560, maxSide
               state={stateOf(id)}
               accessibilityLabel={getLetter(id).nameFr}
               onPress={() => onPress(id)}
+              enterIndex={i * perRow + j}
             />
           ))}
         </View>

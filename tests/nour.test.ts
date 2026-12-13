@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { contrastRatio, parseHex } from '../src/core/color';
 import { LANTERN_COLORS } from '../src/core/db/repo';
 import {
+  hopPlan,
+  raysSpinMs,
   daysToNextLevel,
   GLOW_THRESHOLDS,
   glowLevel,
@@ -147,5 +149,39 @@ describe('Nour accessibility label', () => {
     expect(fr.nour.label(4, 'celebrate')).toBe('Nour, la lanterne rayonne de lumière et fait la fête');
     expect(fr.nour.label(9, 'success')).toContain('rayonne');
     expect(fr.nour.glow.length).toBe(MAX_GLOW_LEVEL + 1);
+  });
+});
+
+describe('Nour hops and rays (A17)', () => {
+  it('hopPlan follows MOOD_MOTION.hops, each hop lower than the last', () => {
+    for (const mood of NOUR_MOODS) {
+      const { hops, restMs } = hopPlan(mood);
+      const m = MOOD_MOTION[mood];
+      expect(hops).toHaveLength(m.hop > 0 ? m.hops : 0);
+      for (let i = 1; i < hops.length; i++) expect(hops[i].height).toBeLessThan(hops[i - 1].height);
+      const used = hops.reduce((a, h) => a + h.upMs + h.downMs, 0);
+      expect(used + restMs).toBe(m.duration);
+      for (const h of hops) {
+        expect(h.upMs).toBeGreaterThan(80);
+        expect(h.downMs).toBeGreaterThan(h.upMs);
+      }
+    }
+    expect(hopPlan('success').hops).toHaveLength(1);
+    expect(hopPlan('celebrate').hops).toHaveLength(2);
+    expect(hopPlan('celebrate').hops[0].height).toBe(1);
+  });
+
+  it('gentle and idle never hop', () => {
+    expect(hopPlan('gentle').hops).toEqual([]);
+    expect(hopPlan('idle').hops).toEqual([]);
+  });
+
+  it('rays only turn when they can be seen', () => {
+    for (const l of LEVELS) {
+      expect(raysSpinMs(l, 'idle') > 0).toBe(glowParams(l).rays);
+      expect(raysSpinMs(l, 'celebrate')).toBeGreaterThan(0);
+      expect(raysSpinMs(l, 'success')).toBe(0);
+      expect(raysSpinMs(l, 'gentle')).toBe(0);
+    }
   });
 });
