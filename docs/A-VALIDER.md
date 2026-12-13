@@ -118,3 +118,12 @@ Où regarder : `docs/tutorial-a16.png` (de gauche à droite : « C'est parti ! �
 - [ ] **On ne peut pas se tromper** : pendant un choix guidé, les autres cartes sont pâles et ne réagissent pas ; toucher ailleurs fait revenir la lumière.
 - [ ] **Ce qui compte** : un choix guidé n'est pas compté (ni maîtrise, ni étoiles : la réponse a été montrée). Le tracé guidé compte normalement (l'enfant écrit vraiment la lettre).
 - [ ] **Une seule fois** : le tutoriel (et la salutation de Nour) ne revient pas quand l'enfant rejoue la leçon après l'avoir finie.
+
+## Crédits et sources (A32)
+
+Où regarder : `docs/credits-a32.png`. Sur le téléphone : espace parents → « Crédits et sources ».
+
+- [ ] **Texte et police du Coran** : affichés « À confirmer » avec « Conditions d'usage du Complexe du Roi Fahd ». Une fois les conditions confirmées, passer `quranText` et `quranFont` en `ok` dans `src/core/credits.ts` (et la ligne de `DATA-SOURCES.md`). Faut-il citer le Complexe autrement (nom exact, mention demandée) ?
+- [ ] **Votre voix** : « Voix de Mehdi, enregistrée pour Alif ». Voulez-vous être cité ainsi, autrement, ou pas nommé ?
+- [ ] **Encart « Les données restent sur ce téléphone »** : « pas de publicité, pas de traceur, pas de compte, rien n'est envoyé ». C'est vrai aujourd'hui ; à garder vrai (et à relire avant la publication, avec la politique de confidentialité des stores, A52).
+- [ ] **États affichés aux parents** (« Vérifié », « À confirmer », « À valider », « Provisoire ») : utiles pendant la V1 ; à mettre à jour avant la publication (A53), ou à masquer ?

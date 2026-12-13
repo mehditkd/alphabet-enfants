@@ -199,6 +199,7 @@ function Hub() {
       <Card title={t.hub.more}>
         <BigButton label={t.hub.programme} variant="secondary" onPress={() => router.push('/programme')} />
         <BigButton label={t.hub.charter} variant="secondary" onPress={() => router.push('/charte')} />
+        <BigButton label={t.hub.credits} variant="secondary" onPress={() => router.push('/parents/credits')} />
       </Card>
 
       <BigButton label={t.hub.backToPath} onPress={leave} />
