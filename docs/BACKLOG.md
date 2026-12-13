@@ -40,7 +40,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | ID | Tâche | Dépend de | Statut |
 |---|---|---|---|
 | A20 | Objectif du jour, série avec pause, sur l'écran de fin de leçon (l'écran lui-même est fait en A09c ; pas de voix de félicitation, décision du 12/12 19:15) | A11, A09c | DONE (PR #22) |
-| A21 | Collection de motifs géométriques et lanternes, « maison des lettres » à décorer | A20 | TODO |
+| A21 | Collection de motifs géométriques et lanternes, « maison des lettres » à décorer | A20 | DOING (dev, 2026-12-13) |
 | A22 | Célébrations de fin d'unité et de section | A20 | TODO |
 
 ## Parents
