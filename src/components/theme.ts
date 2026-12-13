@@ -33,6 +33,7 @@ export const colors = {
   clayDark: '#82321C',
   ocean: '#1F64A6',
   oceanDark: '#164675',
+  oceanSoft: '#E3EEF8', // paused day (A20)
 
   // Nour and rewards (lantern gold)
   gold: '#F4B12E',

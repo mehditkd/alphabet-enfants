@@ -114,6 +114,31 @@ export const fr = {
     learned: (n: number) => (n > 1 ? 'Nouvelles lettres apprises' : 'Nouvelle lettre apprise'),
     summary: (points: number, pct: number, time: string) => `${points} points, ${pct} % de bonnes réponses, en ${time}`,
   },
+  // A20 — the day screen after a lesson: streak and daily goal (written, never spoken: A08)
+  day: {
+    title: {
+      goalReached: 'Objectif du jour atteint\u00A0!',
+      record: 'Ta plus longue série\u00A0!',
+      restart: 'Une nouvelle série commence\u00A0!',
+      firstDay: 'Ta série commence\u00A0!',
+      streakUp: 'Ta série grandit\u00A0!',
+      goalStep: 'Encore une leçon de faite\u00A0!',
+    } as Record<'goalReached' | 'record' | 'restart' | 'firstDay' | 'streakUp' | 'goalStep', string>,
+    days: (n: number) => (n > 1 ? 'jours d’affilée' : 'jour'),
+    streakLabel: (n: number) => (n > 1 ? `Série : ${n} jours d’affilée` : `Série : ${n} jour`),
+    weekdays: ['L', 'M', 'M', 'J', 'V', 'S', 'D'],
+    weekdayNames: ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'],
+    dayState: { done: 'leçon faite', paused: 'jour de pause', today: 'aujourd’hui', rest: 'repos', future: 'à venir' } as Record<
+      'done' | 'paused' | 'today' | 'rest' | 'future',
+      string
+    >,
+    week: 'Ta semaine',
+    goal: 'Objectif du jour',
+    goalLeft: (n: number) => (n > 1 ? `Encore ${n} leçons` : 'Encore 1 leçon'),
+    goalDone: 'Bravo, c’est fait pour aujourd’hui\u00A0!',
+    goalLabel: (done: number, goal: number) => `Objectif du jour : ${done} leçon${done > 1 ? 's' : ''} sur ${goal}`,
+    continue: 'Continuer',
+  },
   // A09c — start screen of a lesson (written, never spoken: the voice only says Arabic letters)
   lessonIntro: {
     part: (n: number) => `Partie ${n}`,
