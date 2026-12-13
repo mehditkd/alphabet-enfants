@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getLetter } from '../../core/letters';
 import { fr } from '../../i18n/fr';
 import { BigButton } from '../BigButton';
+import { DottedLetter } from '../DottedLetter';
 import { Icon } from '../Icon';
 import { colors, radius, space } from '../theme';
 import { AppText, ArabicText } from '../Typography';
@@ -16,6 +17,12 @@ type Props = {
   message: string;
   /** After a mistake: the right letter, shown with its name. */
   answerId?: string;
+  /** Draw the answer's dots in their own colour (find by the dots, A12). */
+  dotted?: boolean;
+  /** A short written explanation under the message (Grands, e.g. the dots of the right letter). */
+  hint?: string;
+  /** Match the forms: the forms of the right letter, the one asked marked (A12). */
+  forms?: readonly { pos: string; text: string; asked: boolean }[];
   onContinue: () => void;
 };
 
@@ -23,7 +30,7 @@ type Props = {
  * Slides up from the bottom after "Vérifier": mint when right, soft apricot when "not yet"
  * (never red, never a cross), with the big "Continuer" button in the same place as "Vérifier".
  */
-export function FeedbackBar({ correct, message, answerId, onContinue }: Props) {
+export function FeedbackBar({ correct, message, answerId, dotted, hint, forms, onContinue }: Props) {
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
   const y = useSharedValue(reduceMotion ? 0 : 160);
@@ -51,18 +58,34 @@ export function FeedbackBar({ correct, message, answerId, onContinue }: Props) {
           <Animated.View style={[styles.badge, { backgroundColor: correct ? colors.success : colors.gentle }, popAnim]}>
             <Icon name={correct ? 'check' : 'dot'} size={correct ? 30 : 18} color={colors.onColor} />
           </Animated.View>
-          <AppText variant="title" color={correct ? colors.successDark : colors.ink} style={styles.message}>
-            {message}
-          </AppText>
+          <View style={styles.message}>
+            <AppText variant="title" color={correct ? colors.successDark : colors.ink}>
+              {message}
+            </AppText>
+            {hint ? (
+              <AppText variant="caption" bold color={colors.ink}>
+                {hint}
+              </AppText>
+            ) : null}
+          </View>
           {letter && (
             <View style={styles.answer} accessible accessibilityLabel={`${fr.answer.shownAnswer} : ${letter.nameFr}`}>
-              <ArabicText size={44}>{letter.char}</ArabicText>
+              {dotted ? <DottedLetter letterId={letter.id} size={44} /> : <ArabicText size={44}>{letter.char}</ArabicText>}
               <AppText variant="caption" bold color={ink}>
                 {letter.nameFr}
               </AppText>
             </View>
           )}
         </View>
+        {forms && (
+          <View style={styles.strip} accessible accessibilityLabel={fr.recognition.formsTitle}>
+            {forms.map((f) => (
+              <View key={f.pos} style={[styles.stripCell, f.asked && styles.stripAsked]}>
+                <ArabicText size={34}>{f.text}</ArabicText>
+              </View>
+            ))}
+          </View>
+        )}
         <BigButton size="big" variant={correct ? 'success' : 'primary'} label={fr.lessonScreen.continue} onPress={onContinue} />
       </View>
     </Animated.View>
@@ -79,6 +102,12 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: space.m, minHeight: 64 },
   badge: { width: 48, height: 48, borderRadius: radius.round, alignItems: 'center', justifyContent: 'center' },
   message: { flex: 1 },
+  strip: { flexDirection: 'row-reverse', gap: space.s, justifyContent: 'center' },
+  stripCell: {
+    minWidth: 60, paddingHorizontal: space.s, borderRadius: radius.m, backgroundColor: colors.surface,
+    borderWidth: 2, borderColor: colors.border, alignItems: 'center',
+  },
+  stripAsked: { borderColor: colors.gold, backgroundColor: colors.goldSoft, borderWidth: 3 },
   answer: {
     alignItems: 'center', backgroundColor: colors.surface, borderRadius: radius.m,
     paddingHorizontal: space.m, borderWidth: 2, borderColor: colors.success,

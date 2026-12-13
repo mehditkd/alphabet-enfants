@@ -1,6 +1,7 @@
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { getLetter } from '../../core/letters';
-import { AnswerCard } from '../AnswerCard';
+import { AnswerCard, cardArabicSize } from '../AnswerCard';
+import { DottedLetter } from '../DottedLetter';
 import { space, type AnswerState } from '../theme';
 
 type Props = {
@@ -12,6 +13,8 @@ type Props = {
   maxWidth?: number;
   /** Max card side (dp): smaller on short screens. */
   maxSide?: number;
+  /** Draw the dots of the letters in their own colour (find by the dots, A12). */
+  dotted?: boolean;
 };
 
 /**
@@ -19,7 +22,7 @@ type Props = {
  * Cards are drawn in the reading order of Arabic (first choice on the right) and pop in in that
  * order when the exercise appears (A09b).
  */
-export function ChoiceCards({ choices, stateOf, onPress, maxWidth = 560, maxSide = 156 }: Props) {
+export function ChoiceCards({ choices, stateOf, onPress, maxWidth = 560, maxSide = 156, dotted = false }: Props) {
   const { width } = useWindowDimensions();
   const area = Math.min(width - space.m * 2, maxWidth);
   const perRow = choices.length === 4 ? 2 : choices.length;
@@ -32,13 +35,15 @@ export function ChoiceCards({ choices, stateOf, onPress, maxWidth = 560, maxSide
           {row.map((id, j) => (
             <AnswerCard
               key={id}
-              arabic={getLetter(id).char}
+              arabic={dotted ? undefined : getLetter(id).char}
               size={side}
               state={stateOf(id)}
               accessibilityLabel={getLetter(id).nameFr}
               onPress={() => onPress(id)}
               enterIndex={i * perRow + j}
-            />
+            >
+              {dotted ? <DottedLetter letterId={id} size={cardArabicSize(side)} /> : undefined}
+            </AnswerCard>
           ))}
         </View>
       ))}

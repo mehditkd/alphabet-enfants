@@ -60,6 +60,8 @@ import {
   type RunResult,
 } from '../../core/lesson';
 import { lessonIntro } from '../../core/lessonScreens';
+import { getLetter } from '../../core/letters';
+import { canContinue, colourDots, dotsHint, formsStrip, headingKey, showDotsClue } from '../../core/recognition';
 import { createOnceGate, createTimerBag, MOTION } from '../../core/motion';
 import { letterName, letterSound } from '../../core/phrases';
 import { dayKey } from '../../core/streak';
@@ -80,6 +82,9 @@ import { playSound, prepareSounds, setSoundsEnabled } from '../../sound';
 // fast double tap answers or advances only once.
 // A09c: every lesson opens on a start screen (letters of the lesson, one dot per exercise, « C'est
 // parti ! ») and ends on a screen whose tiles count up. The clock starts on « C'est parti ! ».
+// A12: recognition exercises (src/core/recognition.ts): the new letter must be touched once
+// before « Continuer »; find-by-dots colours the dots and shows a clue that fades as the letter
+// is learnt; match-forms shows the forms of the letter in the result banner.
 
 const t = fr.lessonScreen;
 
@@ -159,6 +164,10 @@ export default function LessonScreen() {
   const [feedbackText, setFeedbackText] = useState('');
   const [final, setFinal] = useState<RunResult | null>(null);
   const [leaving, setLeaving] = useState(false);
+  // Touches of the big letter on the current discover screen (A12).
+  const [letterTouches, setLetterTouches] = useState(0);
+  // The find-by-dots clue is decided when the exercise appears (not changed by its answer).
+  const clueFor = useRef<{ key: string; clue: boolean } | null>(null);
   const reduceMotion = useReducedMotion();
   // One answer per exercise and one "Continuer" per result, whatever the number of taps.
   const answerGate = useRef(createOnceGate()).current;
@@ -198,6 +207,7 @@ export default function LessonScreen() {
     if (!started || !run || !stepKey || run.phase !== 'answer' || !ctx) return;
     const s = currentStep(run)!;
     setHeard(false);
+    setLetterTouches(0);
     const heardBefore = ctx.spoken[`${ctx.profile.id}:${s.kind}`] ?? 0;
     const said = autoPrompt(s, level, heardBefore);
     if (said.some((u) => u.lang === 'fr')) spokenKinds.current.add(s.kind);
@@ -303,6 +313,7 @@ export default function LessonScreen() {
   }, [run, finish, continueGate, timers, reduceMotion]);
 
   const onLetter = useCallback((letterId: string) => {
+    setLetterTouches((n) => n + 1);
     voice.say([letterName(letterId), letterSound(letterId)]);
   }, []);
 
@@ -400,6 +411,11 @@ export default function LessonScreen() {
     if (c === step.target) return 'revealed';
     return 'dimmed';
   };
+  if (clueFor.current?.key !== step.key) clueFor.current = { key: step.key, clue: showDotsClue(step, run.learner) };
+  const clue = clueFor.current.clue;
+  const dotted = colourDots(step.kind);
+  const hintKeys = inFeedback && !run.lastCorrect && level === 'grands' ? dotsHint(step.kind, step.target, run.selected) : undefined;
+  const hint = hintKeys ? fr.recognition.hint(getLetter(step.target).nameFr, fr.recognition.dots[hintKeys.expected]) : undefined;
   const nourMood = inFeedback ? (run.lastCorrect ? 'success' : 'gentle') : 'idle';
 
   return (
@@ -425,7 +441,7 @@ export default function LessonScreen() {
         key={step.key}
       >
         <StepTransition leaving={leaving}>
-          <ExerciseHeading kind={step.kind} isNew={step.kind === 'discover'} />
+          <ExerciseHeading kind={headingKey(step, clue)} isNew={step.kind === 'discover'} />
           <ExercisePrompt
             step={step}
             showText={level === 'grands'}
@@ -434,6 +450,8 @@ export default function LessonScreen() {
             onSpeaker={() => sayInstruction(run)}
             onLetter={onLetter}
             compact={compact}
+            clue={clue}
+            inviteTouch={!canContinue(step.kind, letterTouches)}
           />
           {choiceStep && (
             <ChoiceCards
@@ -441,6 +459,7 @@ export default function LessonScreen() {
               stateOf={stateOf}
               onPress={onCard}
               maxSide={compact ? 150 : 190}
+              dotted={dotted}
             />
           )}
         </StepTransition>
@@ -450,7 +469,13 @@ export default function LessonScreen() {
         <View style={[styles.bottom, { paddingBottom: insets.bottom + space.m }]}>
           <View style={styles.bottomInner}>
             {!choiceStep ? (
-              <BigButton size="big" variant="success" label={t.continue} onPress={onContinue} />
+              <BigButton
+                size="big"
+                variant="success"
+                label={t.continue}
+                disabled={!canContinue(step.kind, letterTouches)}
+                onPress={onContinue}
+              />
             ) : (
               <BigButton size="big" label={t.check} disabled={run.selected === undefined} onPress={onCheck} />
             )}
@@ -468,6 +493,9 @@ export default function LessonScreen() {
           correct={!!run.lastCorrect}
           message={feedbackText}
           answerId={run.lastCorrect ? undefined : step.target}
+          dotted={dotted}
+          hint={hint}
+          forms={step.kind === 'match-forms' && step.position ? formsStrip(step.target, step.position) : undefined}
           onContinue={onContinue}
         />
       )}

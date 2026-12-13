@@ -110,6 +110,22 @@ export const fr = {
     exercises: (n: number) => `${n} exercice${n > 1 ? 's' : ''}`,
     hear: (name: string) => `Écouter ${name}`,
   },
+  // A12 — recognition exercises (written, never spoken)
+  recognition: {
+    dots: {
+      none: 'Sans point',
+      '1-above': '1 point au-dessus',
+      '2-above': '2 points au-dessus',
+      '3-above': '3 points au-dessus',
+      '1-below': '1 point en dessous',
+      '2-below': '2 points en dessous',
+      '3-below': '3 points en dessous',
+    } as Record<string, string>,
+    clue: (dots: string) => `Indice : ${dots.toLowerCase()}`,
+    touchLetter: 'Touche la lettre !',
+    formsTitle: 'Ses formes',
+    hint: (name: string, dots: string) => `${name} : ${dots.toLowerCase()}`,
+  },
   // Parent area (A30): read by adults only, never spoken by Nour.
   parents: {
     title: 'Espace parents',

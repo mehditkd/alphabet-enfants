@@ -77,3 +77,13 @@ Où regarder : en bas du chemin, appui long (1 s) sur « Parents ».
 - [ ] **Rappel quotidien** (notification locale, pour le parent) : « Alif — C'est un bon moment pour une petite leçon avec Yasmine et Nour. » Heure réglable par pas de 15 min (18 h par défaut), sans son. D'accord avec le texte ?
 - [ ] **Vitesse de la voix** : Lente / Normale / Rapide, appliquée à la voix de synthèse seulement (les enregistrements de Mehdi gardent leur vitesse).
 - [ ] **Supprimer un profil** : définitif, après confirmation ; impossible de supprimer le dernier enfant.
+
+## Exercices de reconnaissance (A12)
+
+Où regarder : `docs/recognition-a12.png` (de gauche à droite : nouvelle lettre, « trouve par les points » avec son indice, erreur expliquée chez les Grands, « cette forme, c'est quelle lettre ? » avec ses formes). Sur le téléphone : leçon « Découvre Tha » (points) et section 2 (formes).
+
+- [ ] **Les points en couleur** : dans « trouve la lettre avec ces points » et sur l'écran « Nouvelle lettre », les points des lettres sont dessinés en orange foncé, le corps en bleu nuit, pour que l'enfant regarde les points. D'accord ?
+- [ ] **L'indice** (corps pâle + points à trouver, et « 2 points au-dessus » écrit pour les Grands) s'affiche tant que la lettre n'est pas bien reconnue (estimation < 0,6, soit environ 2 bonnes réponses), et toujours quand l'exercice revient après une erreur. Ensuite l'enfant ne fait qu'écouter et choisir parmi les lettres qui se ressemblent.
+- [ ] **Nouvelle lettre** : l'enfant doit toucher la grande lettre une fois (il l'entend) avant que « Continuer » s'allume ; la lettre « respire » pour inviter à la toucher.
+- [ ] **Après une erreur** (trouve par les points, Grands) : une ligne explique « Tha : 3 points au-dessus ».
+- [ ] **Associer les formes** : après la réponse, les formes de la lettre s'affichent côte à côte dans le bandeau, celle demandée encadrée en or ; les Grands lisent aussi « au début / au milieu / à la fin » sous la forme.
