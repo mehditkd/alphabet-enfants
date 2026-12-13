@@ -55,6 +55,9 @@ export const fr = {
       stars > 0 ? `${title}, ${status}, ${stars} étoile${stars > 1 ? 's' : ''}` : `${title}, ${status}`,
     unitLocked: 'pas encore ouverte',
     unitDone: 'terminée',
+    /** Screen-reader hints of a unit banner (A19): what touching it does. */
+    unitHint: 'Touche pour aller à sa leçon',
+    unitLockedHint: 'Touche pour revenir à ta leçon',
     streak: (days: number) => (days <= 1 ? `Série : ${days} jour` : `Série : ${days} jours`),
     goal: (done: number, goal: number) => `Objectif du jour : ${Math.min(done, goal)} leçon${goal > 1 ? 's' : ''} sur ${goal}`,
     parents: 'Parents',

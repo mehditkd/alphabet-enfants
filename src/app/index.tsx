@@ -62,6 +62,7 @@ import {
   type PathView,
   type SectionRow,
   type UnitRow,
+  unitTapTarget,
 } from '../core/path';
 import { speechMultiplier } from '../core/parents';
 import { dayKey } from '../core/streak';
@@ -133,6 +134,11 @@ function usePathData() {
     }, [db]),
   );
   return data;
+}
+
+/** Section 1 banners show (and say) their letters; later units teach forms and signs. */
+function showUnitLetters(row: UnitRow): boolean {
+  return row.sectionId === 1 && row.letters.length <= 5;
 }
 
 function SectionBanner({ row }: { row: SectionRow }) {
@@ -364,13 +370,35 @@ export default function PathScreen() {
     [sayNode, scrollToCurrent],
   );
 
-  const onUnit = useCallback((row: UnitRow) => {
-    if (row.status === 'locked') {
-      gentleHaptic();
-      return;
-    }
-    if (row.sectionId === 1 && row.letters.length <= 5) voice.say(row.letters.map(letterName));
-  }, []);
+  const scrollToLesson = useCallback(
+    (lessonId: string) => {
+      const y = rowY.current.get(lessonId);
+      if (y !== undefined) scrollRef.current?.scrollTo({ y: Math.max(0, y - height * 0.35), animated: true });
+    },
+    [height],
+  );
+
+  // A19 (reviewer follow-up 3): a unit banner always answers. Locked: soft wobble and back to
+  // the lesson to play (like a locked lesson). Open or finished: go to its lesson and open the
+  // « Commencer » bubble, in every section — the letters are still said when the banner shows them.
+  const [wobble, setWobble] = useState<{ unitId: string; n: number } | null>(null);
+  const onUnit = useCallback(
+    (row: UnitRow) => {
+      if (!view) return;
+      const tap = unitTapTarget(view, row.unitId);
+      if (tap.kind === 'locked') {
+        gentleHaptic();
+        setSelected(null);
+        setWobble((w) => ({ unitId: row.unitId, n: (w?.n ?? 0) + 1 }));
+        scrollToCurrent(true);
+        return;
+      }
+      if (showUnitLetters(row)) voice.say(row.letters.map(letterName));
+      setSelected(tap.lessonId);
+      scrollToLesson(tap.lessonId);
+    },
+    [view, scrollToCurrent, scrollToLesson],
+  );
 
   const start = useCallback((lessonId: string) => {
     voice.stop();
@@ -408,7 +436,7 @@ export default function PathScreen() {
         {view.rows.map((row) => {
           if (row.type === 'section') return <SectionBanner key={row.key} row={row} />;
           if (row.type === 'unit') {
-            const showLetters = row.sectionId === 1 && row.letters.length <= 5;
+            const showLetters = showUnitLetters(row);
             const title = getUnit(row.unitId).title;
             const state = row.status === 'locked' ? p.unitLocked : row.status === 'done' ? p.unitDone : p.unitProgress(row.done, row.total);
             return (
@@ -423,6 +451,8 @@ export default function PathScreen() {
                   total={row.total}
                   tint={row.tint}
                   accessibilityLabel={`${p.unit(row.number)}, ${title}, ${state}`}
+                  accessibilityHint={row.status === 'locked' ? p.unitLockedHint : p.unitHint}
+                  wobble={wobble?.unitId === row.unitId ? wobble.n : 0}
                   onPressIn={tapHaptic}
                   onPress={() => onUnit(row)}
                 />
