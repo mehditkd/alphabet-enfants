@@ -224,7 +224,7 @@ export default function LessonScreen() {
       setHeard(true);
       return;
     }
-    const handle = setTimeout(() => voice.say(items).then((done) => done && setHeard(true)), 250);
+    const handle = setTimeout(() => voice.say(items).then((done) => done && setHeard(true)), 120);
     return () => clearTimeout(handle);
     // Only when the exercise changes (not on every answer), or when the lesson starts.
   }, [stepKey, started]);
@@ -250,7 +250,7 @@ export default function LessonScreen() {
       if (sound) playSound(sound);
       if (ctx?.haptics) (checked.lastCorrect ? successHaptic : gentleHaptic)();
       const said = afterAnswerSpeech(checked);
-      if (said.length) timers.after(350, () => void voice.say(said));
+      if (said.length) timers.after(250, () => void voice.say(said));
       else voice.stop();
       save((d, child) => saveLearner(d, child, checked.learner, s.skills));
     },

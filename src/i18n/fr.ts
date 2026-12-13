@@ -41,6 +41,11 @@ export const fr = {
   path: {
     a11yTitle: 'Le chemin des leçons',
     section: (n: number) => `Partie ${n}`,
+    unit: (n: number) => `Unité ${n}`,
+    /** Little tag bouncing above the lesson to play (A09a). */
+    here: 'Commencer',
+    /** Round button that scrolls back to the lesson to play (A09a). */
+    backToLesson: 'Revenir à ma leçon',
     soon: 'Bientôt',
     unitProgress: (done: number, total: number) => `${done} sur ${total}`,
     start: 'Commencer',
@@ -251,7 +256,7 @@ export const fr = {
     cardsHint: 'Touche une carte, puis « Vérifier ».',
     progress: 'Barre de progression',
     speaker: 'Bouton haut-parleur',
-    speakerHint: 'Touche-le pour entendre la consigne.',
+    speakerHint: 'Touche-le pour entendre la lettre.',
     reset: 'Recommencer',
     back: 'Retour',
     nour: 'Nour la lanterne',

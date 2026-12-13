@@ -21,3 +21,14 @@ describe('recordings', () => {
     for (const l of LETTERS) expect(ids.has(letterSound(l.id).id)).toBe(true);
   });
 });
+
+describe('instant letter sound', () => {
+  it('a letter name and sound sharing one recording are played once', async () => {
+    const { dedupeRecordings } = await import('../src/voice/dedupe');
+    const { letterName } = await import('../src/core/phrases');
+    const ids = dedupeRecordings([letterName('ba'), letterSound('ba')], (id) => (id.includes('.ba') ? 7 : undefined));
+    expect(ids).toHaveLength(1);
+    const two = dedupeRecordings([letterSound('ba'), letterSound('ta')], (id) => (id.includes('.ba') ? 7 : id.includes('.ta') ? 8 : undefined));
+    expect(two).toHaveLength(2);
+  });
+});

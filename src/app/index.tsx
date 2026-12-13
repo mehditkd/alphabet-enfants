@@ -1,6 +1,23 @@
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  type ScrollViewInstance,
+} from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withTiming,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   AppText,
@@ -10,6 +27,7 @@ import {
   gentleHaptic,
   Icon,
   Nour,
+  PathDecor,
   pathTint,
   PathNode,
   radius,
@@ -17,11 +35,23 @@ import {
   SpeakerButton,
   tapHaptic,
   touch,
+  UnitBanner,
 } from '../components';
 import { getLesson, getUnit } from '../core/curriculum';
 import { ensureActiveProfile, getDailyStatus, getSettings, lessonStars, loadLearner, type DailyStatus, type Profile } from '../core/db/repo';
 import { getLetter } from '../core/letters';
-import { buildPath, greeting, isPlayable, type LessonRow, type PathView, type SectionRow, type UnitRow } from '../core/path';
+import {
+  besideSide,
+  buildPath,
+  greeting,
+  isPlayable,
+  jumpDirection,
+  ringProgress,
+  type LessonRow,
+  type PathView,
+  type SectionRow,
+  type UnitRow,
+} from '../core/path';
 import { speechMultiplier } from '../core/parents';
 import { dayKey } from '../core/streak';
 import { fr } from '../i18n/fr';
@@ -34,8 +64,28 @@ import { letterName, phrase, speechBackend, useSpeaking, voice } from '../voice'
 
 const p = fr.path;
 const NODE = touch.big; // 80 dp: big enough for Petits
+/** Width of a node with its progress ring (see PathNode). */
+const NODE_OUTER = NODE + 30;
 /** Maximum horizontal swing of the zigzag (dp). */
 const SWING = 92;
+/** Nour beside the current lesson (dp), and the gap between them. */
+const NOUR = 84;
+const NOUR_GAP = 14;
+/** Geometric motifs in the bends of the zigzag (dp). */
+const DECOR = 96;
+
+/**
+ * Where Nour stood the last time each child saw the path (lesson id), for this run of the app.
+ * When the child comes back from a lesson and the path points further, Nour flies from there
+ * to the new lesson: the child sees that they moved forward (A09a, « Nour qui suit l'enfant »).
+ */
+const nourSpots = new Map<string, string>();
+
+/** Horizontal centre of Nour next to a lesson at `offset` (dp from the middle of the path). */
+function nourCenterX(offset: number, swing: number): number {
+  const d = NODE_OUTER / 2 + NOUR_GAP + NOUR / 2;
+  return offset * swing + (besideSide(offset) === 'left' ? -d : d);
+}
 
 type Data = { profile: Profile; view: PathView; daily: DailyStatus };
 
@@ -87,41 +137,53 @@ function SectionBanner({ row }: { row: SectionRow }) {
   );
 }
 
-function UnitBanner({ row, title, onPress }: { row: UnitRow; title: string; onPress: () => void }) {
-  const locked = row.status === 'locked';
-  const t = pathTint(row.tint);
-  const showLetters = row.sectionId === 1 && row.letters.length <= 5;
-  const state = locked ? p.unitLocked : row.status === 'done' ? p.unitDone : p.unitProgress(row.done, row.total);
+/** Small geometric ornament between two units: a line, three eight-pointed stars, a line. */
+function UnitDivider({ locked }: { locked: boolean }) {
+  const c = locked ? colors.border : colors.goldDark;
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${title}, ${state}`}
-      onPressIn={tapHaptic}
-      onPress={onPress}
-      style={[styles.unit, { backgroundColor: locked ? colors.surfaceSunk : t.face, borderColor: locked ? colors.border : t.edge }]}
-    >
-      <View style={{ flex: 1, gap: 2 }}>
-        <AppText variant="body" bold color={locked ? colors.disabledInk : colors.onColor} numberOfLines={2}>
-          {title}
-        </AppText>
-        {!locked && (
-          <AppText variant="caption" color={colors.onColor} style={{ opacity: 0.9 }}>
-            {row.status === 'done' ? '' : p.unitProgress(row.done, row.total)}
-          </AppText>
-        )}
-      </View>
-      {showLetters && (
-        <ArabicText size={34} color={locked ? colors.disabledInk : colors.onColor} style={styles.unitLetters}>
-          {row.letters.map((id) => getLetter(id).char).join(' ')}
-        </ArabicText>
-      )}
-      {row.status === 'done' && (
-        <View style={styles.unitBadge}>
-          <Icon name="check" size={22} color={colors.success} />
-        </View>
-      )}
-      {locked && <Icon name="lock" size={22} color={colors.disabledInk} />}
-    </Pressable>
+    <View style={styles.divider} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <View style={[styles.dividerLine, { backgroundColor: c }]} />
+      <Icon name="star" size={12} color={c} />
+      <Icon name="star" size={18} color={locked ? colors.border : colors.gold} />
+      <Icon name="star" size={12} color={c} />
+      <View style={[styles.dividerLine, { backgroundColor: c }]} />
+    </View>
+  );
+}
+
+type Travel = { dx: number; dy: number; key: string };
+
+/**
+ * Nour next to the current lesson. With `travel`, she starts where she stood before (dx, dy
+ * from here) and flies in an arc to her new place, then glows with joy.
+ */
+function NourBeside({ travel, streak, color }: { travel: Travel | null; streak: number; color: Profile['lanternColor'] }) {
+  const reduceMotion = useReducedMotion();
+  const p = useSharedValue(1);
+  const [joy, setJoy] = useState(0);
+  const dx = travel?.dx ?? 0;
+  const dy = travel?.dy ?? 0;
+  useEffect(() => {
+    if (!travel || reduceMotion) {
+      p.value = 1;
+      return;
+    }
+    p.value = 0;
+    p.value = withDelay(450, withTiming(1, { duration: 950, easing: Easing.inOut(Easing.quad) }));
+    const id = setTimeout(() => setJoy((n) => n + 1), 450 + 950);
+    return () => clearTimeout(id);
+  }, [travel, reduceMotion, p]);
+  const style = useAnimatedStyle(() => {
+    const t = p.value;
+    const lift = Math.min(140, 50 + Math.abs(dy) * 0.25);
+    return {
+      transform: [{ translateX: dx * (1 - t) }, { translateY: dy * (1 - t) - lift * Math.sin(Math.PI * t) }],
+    };
+  });
+  return (
+    <Animated.View style={style}>
+      <Nour size={NOUR} streak={streak} color={color} mood={joy > 0 ? 'success' : 'idle'} playKey={joy} />
+    </Animated.View>
   );
 }
 
@@ -179,8 +241,14 @@ export default function PathScreen() {
   const { width, height } = useWindowDimensions();
   const scrollRef = useRef<ScrollViewInstance>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const scrolledFor = useRef<string | undefined>(undefined);
-  const swing = Math.min(SWING, (Math.min(width, 640) - NODE) / 2 - 70);
+  const [travel, setTravel] = useState<Travel | null>(null);
+  const [jump, setJump] = useState<'up' | 'down' | null>(null);
+  const arrivedFor = useRef<string | undefined>(undefined);
+  /** Top of each lesson row in the scroll content (dp), filled by onLayout. */
+  const rowY = useRef(new Map<string, number>());
+  const scrollY = useRef(0);
+  const viewport = useRef(height);
+  const swing = Math.min(SWING, (Math.min(width, 640) - NODE_OUTER) / 2 - 40);
 
   const view = data?.view;
   const sayGreeting = useCallback(() => {
@@ -200,10 +268,60 @@ export default function PathScreen() {
     if (row.glyph.kind === 'letter') voice.say(letterName(row.glyph.letterId));
   }, []);
 
-  const currentY = useRef(0);
+  const currentY = useCallback(() => (view?.current ? rowY.current.get(view.current) : undefined), [view]);
   const scrollToCurrent = useCallback(
-    (animated: boolean) => scrollRef.current?.scrollTo({ y: Math.max(0, currentY.current - height * 0.35), animated }),
-    [height],
+    (animated: boolean) => {
+      const y = currentY();
+      if (y !== undefined) scrollRef.current?.scrollTo({ y: Math.max(0, y - height * 0.35), animated });
+    },
+    [height, currentY],
+  );
+
+  /**
+   * Once the current lesson's row is laid out: scroll to it and, if the child moved forward since
+   * Nour was last seen, make her fly from her old place. Runs once per child and current lesson.
+   */
+  const arrive = useCallback(() => {
+    if (!data || !view?.current) return;
+    const cur = view.current;
+    const y = rowY.current.get(cur);
+    if (y === undefined) return;
+    const key = `${data.profile.id}:${cur}`;
+    if (arrivedFor.current === key) return;
+    arrivedFor.current = key;
+    const prev = nourSpots.get(data.profile.id);
+    nourSpots.set(data.profile.id, cur);
+    const curRow = view.rows[view.currentIndex] as LessonRow | undefined;
+    const prevRow = view.rows.find((r): r is LessonRow => r.type === 'lesson' && r.lessonId === prev);
+    const prevY = prev ? rowY.current.get(prev) : undefined;
+    if (curRow && prevRow && prevY !== undefined && prev !== cur) {
+      setTravel({ dx: nourCenterX(prevRow.offset, swing) - nourCenterX(curRow.offset, swing), dy: prevY - y, key });
+      requestAnimationFrame(() => scrollToCurrent(true));
+    } else {
+      setTravel(null);
+      requestAnimationFrame(() => scrollToCurrent(false));
+    }
+  }, [data, view, swing, scrollToCurrent]);
+
+  // Coming back from a lesson re-renders the same rows: their layout may not change, so
+  // onLayout would not fire again. Positions are kept in rowY, try as soon as data changes.
+  useEffect(() => {
+    arrive();
+  }, [arrive]);
+
+  const updateJump = useCallback(() => {
+    const y = currentY();
+    const next = y === undefined ? null : jumpDirection(scrollY.current, viewport.current, y, NODE_OUTER + 40);
+    setJump((j) => (j === next ? j : next));
+  }, [currentY]);
+
+  const onScroll = useCallback(
+    (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+      scrollY.current = e.nativeEvent.contentOffset.y;
+      viewport.current = e.nativeEvent.layoutMeasurement.height;
+      updateJump();
+    },
+    [updateJump],
   );
 
   const onNode = useCallback(
@@ -250,35 +368,62 @@ export default function PathScreen() {
         key={data.profile.id}
         ref={scrollRef}
         accessibilityLabel={p.a11yTitle}
+        onScroll={onScroll}
+        scrollEventThrottle={100}
+        onLayout={(e) => {
+          viewport.current = e.nativeEvent.layout.height;
+        }}
         contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.xxl }]}
       >
         {view.rows.map((row) => {
           if (row.type === 'section') return <SectionBanner key={row.key} row={row} />;
           if (row.type === 'unit') {
-            return <UnitBanner key={row.key} row={row} title={getUnit(row.unitId).title} onPress={() => onUnit(row)} />;
+            const showLetters = row.sectionId === 1 && row.letters.length <= 5;
+            const title = getUnit(row.unitId).title;
+            const state = row.status === 'locked' ? p.unitLocked : row.status === 'done' ? p.unitDone : p.unitProgress(row.done, row.total);
+            return (
+              <View key={row.key}>
+                {row.number > 1 && <UnitDivider locked={row.status === 'locked'} />}
+                <UnitBanner
+                  kicker={`${p.section(row.sectionId)} · ${p.unit(row.number)}`}
+                  title={title}
+                  letters={showLetters ? row.letters.map((id) => getLetter(id).char).join(' ') : undefined}
+                  status={row.status}
+                  done={row.done}
+                  total={row.total}
+                  tint={row.tint}
+                  accessibilityLabel={`${p.unit(row.number)}, ${title}, ${state}`}
+                  onPressIn={tapHaptic}
+                  onPress={() => onUnit(row)}
+                />
+              </View>
+            );
           }
           const lesson = getLesson(row.lessonId);
           const x = row.offset * swing;
           const isCurrent = row.status === 'current';
-          const nourLeft = row.offset > 0;
+          const side = besideSide(row.offset);
+          const t = pathTint(row.tint);
           return (
             <View
               key={row.key}
-              style={styles.nodeRow}
-              onLayout={
-                isCurrent
-                  ? (e) => {
-                      currentY.current = e.nativeEvent.layout.y;
-                      // Per child too: after a parent switches child (A30), scroll to that child's lesson.
-                      const key = `${data.profile.id}:${row.lessonId}`;
-                      if (scrolledFor.current !== key) {
-                        scrolledFor.current = key;
-                        requestAnimationFrame(() => scrollToCurrent(false));
-                      }
-                    }
-                  : undefined
-              }
+              style={[styles.nodeRow, isCurrent && styles.nodeRowCurrent]}
+              onLayout={(e) => {
+                rowY.current.set(row.lessonId, e.nativeEvent.layout.y);
+                if (isCurrent) arrive();
+              }}
             >
+              {row.decor && (
+                <View
+                  pointerEvents="none"
+                  style={[
+                    styles.decor,
+                    row.decor.side === 'left' ? { right: '50%', marginRight: -x + NODE_OUTER / 2 + 12 } : { left: '50%', marginLeft: x + NODE_OUTER / 2 + 12 },
+                  ]}
+                >
+                  <PathDecor motif={row.decor.motif} face={t.face} edge={t.edge} locked={row.status === 'locked'} size={DECOR} />
+                </View>
+              )}
               <View style={{ transform: [{ translateX: x }], alignItems: 'center' }}>
                 <PathNode
                   status={row.status}
@@ -286,15 +431,17 @@ export default function PathScreen() {
                   stars={row.stars}
                   tint={row.tint}
                   selected={selected === row.lessonId}
+                  progress={ringProgress(row.unitDone, row.unitTotal)}
+                  tag={selected === row.lessonId ? undefined : p.here}
                   accessibilityLabel={p.lessonLabel(lesson.title, p.status[row.status], row.stars)}
                   onPress={() => onNode(row)}
                 />
                 {isCurrent && (
                   <View
                     pointerEvents="none"
-                    style={[styles.nourBeside, nourLeft ? { right: NODE + 24 } : { left: NODE + 24 }]}
+                    style={[styles.nourBeside, side === 'left' ? { right: NODE_OUTER + NOUR_GAP } : { left: NODE_OUTER + NOUR_GAP }]}
                   >
-                    <Nour size={84} streak={data.daily.streak.current} color={data.profile.lanternColor} />
+                    <NourBeside travel={travel} streak={data.daily.streak.current} color={data.profile.lanternColor} />
                   </View>
                 )}
               </View>
@@ -329,6 +476,23 @@ export default function PathScreen() {
           </Pressable>
         </View>
       </ScrollView>
+      {jump && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={p.backToLesson}
+          onPressIn={tapHaptic}
+          onPress={() => scrollToCurrent(true)}
+          style={[styles.jump, { bottom: insets.bottom + space.l }]}
+        >
+          {({ pressed }) => (
+            <View style={styles.jumpEdge}>
+              <View style={[styles.jumpFace, { transform: [{ translateY: pressed ? 0 : -touch.edge }, { rotate: jump === 'up' ? '90deg' : '-90deg' }] }]}>
+                <Icon name="arrow" size={34} color={colors.primary} />
+              </View>
+            </View>
+          )}
+        </Pressable>
+      )}
     </View>
   );
 }
@@ -370,18 +534,19 @@ const styles = StyleSheet.create({
     backgroundColor: colors.goldSoft, borderRadius: radius.round, paddingHorizontal: space.m, paddingVertical: space.xs,
   },
   sectionPillClosed: { backgroundColor: colors.surfaceSunk },
-  unit: {
-    flexDirection: 'row', alignItems: 'center', gap: space.m,
-    borderRadius: radius.m, borderWidth: 2, borderBottomWidth: 6,
-    paddingHorizontal: space.m, paddingVertical: space.s + 2, marginTop: space.m, marginBottom: space.m, minHeight: touch.min,
-  },
-  unitLetters: { writingDirection: 'rtl', lineHeight: 52 },
-  unitBadge: {
-    width: 34, height: 34, borderRadius: radius.round, backgroundColor: colors.surface,
-    alignItems: 'center', justifyContent: 'center',
-  },
+  divider: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.s, marginTop: space.l, paddingHorizontal: space.xl },
+  dividerLine: { flex: 1, height: 3, borderRadius: 2, opacity: 0.5 },
   nodeRow: { alignItems: 'center', marginVertical: space.xs },
-  nourBeside: { position: 'absolute', top: -2 },
+  // Room for the « Commencer » tag bouncing above the current lesson.
+  nodeRowCurrent: { marginTop: space.l + 14 },
+  decor: { position: 'absolute', top: 6 },
+  nourBeside: { position: 'absolute', top: 4 },
+  jump: { position: 'absolute', right: space.m },
+  jumpEdge: { width: 64, height: 64, borderRadius: radius.round, backgroundColor: colors.border, marginTop: touch.edge },
+  jumpFace: {
+    width: 64, height: 64, borderRadius: radius.round, backgroundColor: colors.surface,
+    borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center',
+  },
   bubble: {
     alignSelf: 'stretch', marginTop: space.m, marginBottom: space.s, padding: space.m, gap: space.m,
     backgroundColor: colors.surface, borderRadius: radius.l, borderWidth: 3,
