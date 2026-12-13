@@ -236,6 +236,21 @@ function ChildRow({ profile, daily, active, onPlay, onEdit }: { profile: Profile
           <Icon name="arrow" size={20} color={colors.inkSoft} />
         </View>
       </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => {
+          tapHaptic();
+          router.push({ pathname: '/parents/progres/[id]', params: { id: profile.id } });
+        }}
+        style={({ pressed }) => [styles.report, pressed && styles.pressed]}
+      >
+        <AppText variant="body" bold color={colors.primary}>
+          {t.report.openShort}
+        </AppText>
+        <View style={styles.chevron}>
+          <Icon name="arrow" size={18} color={colors.primary} />
+        </View>
+      </Pressable>
       {active ? (
         <View style={styles.playing}>
           <Icon name="check" size={18} color={colors.successDark} />
@@ -291,6 +306,15 @@ const styles = StyleSheet.create({
   childText: { flex: 1, gap: 2 },
   playing: { flexDirection: 'row', alignItems: 'center', gap: space.xs, alignSelf: 'center', minHeight: 32 },
   pressed: { opacity: 0.7 },
+  report: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    minHeight: 48,
+    paddingHorizontal: space.s,
+    borderRadius: radius.s,
+    backgroundColor: colors.primarySoft,
+  },
   // The arrow icon points left (towards the next letter, right-to-left): flipped to say « open ».
   chevron: { transform: [{ scaleX: -1 }] },
   timeRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.s },

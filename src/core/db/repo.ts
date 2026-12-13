@@ -218,6 +218,12 @@ export async function lessonsBetween(db: SqlDb, childId: string, fromDay: DayKey
   }));
 }
 
+/** Number of lessons a child ever finished (A31: the report's first advice). */
+export async function lessonCount(db: SqlDb, childId: string): Promise<number> {
+  const row = await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM lessons_done WHERE child_id = ?', [childId]);
+  return row?.n ?? 0;
+}
+
 // ---------- Streak, pauses and daily goal ----------
 
 export async function setPause(db: SqlDb, childId: string, day: DayKey, paused: boolean): Promise<void> {
@@ -234,6 +240,19 @@ export async function pausedDays(db: SqlDb, childId: string): Promise<DayKey[]> 
 export async function getStreak(db: SqlDb, childId: string, today: DayKey): Promise<StreakInfo> {
   const active = await db.getAllAsync<{ day: string }>('SELECT DISTINCT day FROM lessons_done WHERE child_id = ?', [childId]);
   return computeStreak(active.map((r) => r.day), await pausedDays(db, childId), today);
+}
+
+/** A20: lessons finished per day and paused days, for the day screen after a lesson. */
+export type DayHistory = { lessonsByDay: Record<DayKey, number>; paused: DayKey[] };
+
+export async function dayHistory(db: SqlDb, childId: string): Promise<DayHistory> {
+  const rows = await db.getAllAsync<{ day: string; n: number }>(
+    'SELECT day, COUNT(*) AS n FROM lessons_done WHERE child_id = ? GROUP BY day',
+    [childId],
+  );
+  const lessonsByDay: Record<DayKey, number> = {};
+  for (const r of rows) lessonsByDay[r.day] = r.n;
+  return { lessonsByDay, paused: await pausedDays(db, childId) };
 }
 
 export type DailyStatus = { goal: GoalProgress; streak: StreakInfo; pausedToday: boolean };

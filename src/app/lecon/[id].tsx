@@ -24,6 +24,7 @@ import { ComboBadge } from '../../components/lesson/ComboBadge';
 import { ExerciseHeading, ExercisePrompt } from '../../components/lesson/ExercisePrompt';
 import { FeedbackBar } from '../../components/lesson/FeedbackBar';
 import { Guided } from '../../components/lesson/GuideLight';
+import { DayProgress } from '../../components/lesson/DayProgress';
 import { LessonEnd } from '../../components/lesson/LessonEnd';
 import { LessonIntro } from '../../components/lesson/LessonIntro';
 import { QuitSheet } from '../../components/lesson/QuitSheet';
@@ -39,6 +40,8 @@ import {
   loadLearner,
   markInstructionsHeard,
   recordLesson,
+  dayHistory,
+  type DayHistory,
   saveLearner,
   type Profile,
 } from '../../core/db/repo';
@@ -70,7 +73,8 @@ import { getLetter } from '../../core/letters';
 import { canContinue, colourDots, dotsHint, formsStrip, headingKey, showDotsClue } from '../../core/recognition';
 import { createOnceGate, createTimerBag, MOTION } from '../../core/motion';
 import { letterName, letterSound } from '../../core/phrases';
-import { dayKey } from '../../core/streak';
+import { afterLesson, dayCelebration, weekStrip, type DayCelebration, type WeekDay } from '../../core/dayProgress';
+import { computeStreak, dayKey, goalProgress } from '../../core/streak';
 import type { Utterance } from '../../core/voice';
 import { fr } from '../../i18n/fr';
 import type { SqlDb } from '../../core/db/schema';
@@ -106,7 +110,24 @@ type Ctx = {
   spoken: Record<string, number>;
   /** A16: this lesson is the tutorial and the child has never finished it. */
   tutorial: boolean;
+  /** A20: lessons per day and paused days, for the day screen after the lesson. */
+  history: DayHistory;
 };
+
+/** A20: what this lesson did for the day (streak, goal), computed without reading the db again. */
+function dayAfter(ctx: Ctx, now: number): { celebration: DayCelebration; week: WeekDay[] } {
+  const today = dayKey(now);
+  const { lessonsByDay, paused } = ctx.history;
+  const active = Object.keys(lessonsByDay);
+  const todayBefore = lessonsByDay[today] ?? 0;
+  const before = {
+    goal: goalProgress(todayBefore, ctx.profile.dailyGoal),
+    streak: computeStreak(active, paused, today),
+  };
+  const after = afterLesson(active, paused, today, todayBefore, ctx.profile.dailyGoal);
+  const celebration = dayCelebration(before, after);
+  return { celebration, week: weekStrip([...active, today], paused, today, { freshToday: celebration.streakUp }) };
+}
 
 /**
  * Loads the child and starts the lesson. A curriculum lesson is known in advance; the daily
@@ -126,12 +147,13 @@ function useLessonData(id: string | undefined) {
     (async () => {
       const now = Date.now();
       const profile = await ensureActiveProfile(db, fr.path.defaultChildName, now);
-      const [learner, settings, daily, stars] = await Promise.all([
+      const [learner, settings, daily, stars, history] = await Promise.all([
         loadLearner(db, profile.id),
         getSettings(db),
         getDailyStatus(db, profile.id, dayKey(now)),
         // Finished lessons: the tutorial (A16) and the daily review (A15) both need them.
         lessonStars(db, profile.id),
+        dayHistory(db, profile.id),
       ]);
       if (!alive) return;
       const lesson = fixed ?? buildDailyReview(learner, new Set(stars.keys()), profile.level, now, fr.dailyReview.title);
@@ -149,6 +171,7 @@ function useLessonData(id: string | undefined) {
           haptics: settings.haptics,
           spoken: settings.spokenInstructions,
           tutorial: tutorialActive(lesson, stars),
+          history,
         },
         run: startLesson(lesson, profile.level, learner, now),
       });
@@ -200,6 +223,8 @@ export default function LessonScreen() {
   const [quitting, setQuitting] = useState(false);
   const [feedbackText, setFeedbackText] = useState('');
   const [final, setFinal] = useState<RunResult | null>(null);
+  const [day, setDay] = useState<{ celebration: DayCelebration; week: WeekDay[] } | null>(null);
+  const [showDay, setShowDay] = useState(false);
   const [leaving, setLeaving] = useState(false);
   // Touches of the big letter on the current discover screen (A12).
   const [letterTouches, setLetterTouches] = useState(0);
@@ -334,6 +359,7 @@ export default function LessonScreen() {
       const now = Date.now();
       const r = result(done, now);
       setFinal(r);
+      if (ctx) setDay(dayAfter(ctx, now));
       voice.stop();
       playSound('complete');
       const kinds = [...spokenKinds.current];
@@ -343,7 +369,7 @@ export default function LessonScreen() {
         await markInstructionsHeard(d, child, kinds);
       });
     },
-    [save],
+    [save, ctx],
   );
 
   const onContinue = useCallback(() => {
@@ -449,6 +475,21 @@ export default function LessonScreen() {
     );
   }
 
+  if ((run.phase === 'done' || !step) && showDay && day) {
+    return (
+      <>
+        <Stack.Screen options={{ gestureEnabled: false }} />
+        <DayProgress
+          celebration={day.celebration}
+          week={day.week}
+          color={ctx.profile.lanternColor}
+          haptics={ctx.haptics}
+          onContinue={() => save(async () => undefined).then(back)}
+        />
+      </>
+    );
+  }
+
   if (run.phase === 'done' || !step) {
     const r = final ?? result(run, Date.now());
     return (
@@ -462,7 +503,7 @@ export default function LessonScreen() {
           color={ctx.profile.lanternColor}
           learned={lesson.newLetters}
           haptics={ctx.haptics}
-          onContinue={() => save(async () => undefined).then(back)}
+          onContinue={() => (day?.celebration.show ? setShowDay(true) : save(async () => undefined).then(back))}
         />
       </>
     );
