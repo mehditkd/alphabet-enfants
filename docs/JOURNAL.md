@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-13 11:05 — développeur — A16
+- Fait : la première leçon est un tutoriel. Logique pure `src/core/tutorial.ts` : la première fois que chaque geste arrive (toucher la lettre puis « Continuer », choisir une carte, écrire au doigt), plus « C'est parti ! » et le « Continuer » du bandeau, la lumière de Nour (`GuideLight`) arrive, appuie et se relève à l'endroit à toucher, ou glisse le long du trait à écrire ; pendant un choix guidé, les autres cartes sont pâles et inactives. Ensuite c'est libre (« À toi maintenant ! » dit aux Petits). 17 tests (799 au total), export web OK. Vérifié dans Chromium à 390 px, parcours complet jusqu'au tracé réussi, sans erreur console. Capture `docs/tutorial-a16.png`.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/21
+- Décisions : aucune PR avec corrections demandées ; A16 était la première tâche libre. Lumière de Nour au lieu d'une main (règle 10, comme la démonstration d'A14) ; `tuto.touch_hand` → `tuto.touch_light` (« Touche là où la lumière te montre. »), `RECORDING-LIST.md` régénéré. Un choix guidé ne compte ni pour la maîtrise ni pour les étoiles ; le tracé guidé compte. Tutoriel et salutation seulement tant que la leçon n'a jamais été finie. Phrases du tutoriel dites aux Petits seulement.
+- Reste / problèmes : #21 et #20 modifient toutes deux `src/app/lecon/[id].tsx` (petit conflit possible). A20 (objectif du jour, série) est la prochaine tâche libre.
+- Question pour Mehdi : voir `docs/A-VALIDER.md`, section A16 (garder la lumière ou une main dessinée sans visage ?).
+
 ## 2026-12-13 09:05 — développeur — A15
 - Fait : révision du jour. Logique pure `src/core/dailyReview.ts` : compétences déjà travaillées des leçons terminées (reconnaître, son, tracé), choisies par `pickPractice` (en retard, puis non maîtrisées, puis vues il y a le plus longtemps), une par lettre avant une deuxième, lettres confondues en premier à égalité ; entrelacement des confusions (la lettre prise à tort vient juste après, et figure parmi les cartes) ; jamais deux fois la même lettre d'affilée ; 6 exercices Petits / 9 Grands, 1 / 2 tracés au plus. Bouton rond aux flèches en haut du chemin (point doré qui respire, coche une fois faite) qui ouvre une feuille avec les lettres à revoir et « Réviser ». Leçon `/lecon/daily-review` construite au chargement, enregistrée comme une leçon (objectif du jour et série). 22 tests (804 au total), export web OK. Vérifié dans Chromium à 390 px (progression injectée dans une copie locale, pas dans le dépôt), sans erreur console. Capture `docs/review-a15.png`.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/20
