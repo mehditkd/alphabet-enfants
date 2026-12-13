@@ -2,6 +2,10 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-13 07:00 — Claude (en direct avec Mehdi) — A18
+- Mehdi : le son des lettres met trop de temps à partir quand il appuie. Corrigé dans la PR #17 (sons préchargés et décodés en mémoire, aucun silence avant le son, doublon nom/son supprimé).
+- Aperçu de test publié pour Mehdi avec toutes les leçons débloquées (modification locale uniquement, pas dans le dépôt). Idée pour plus tard : un « mode test » dans l'espace parents pour tout débloquer.
+
 ## 2026-12-13 03:05 — développeur — A17
 - Fait : `/charte` : boutons − / + à 72 dp sans le minimum de 160 dp de `BigButton`, ils tiennent dans la carte à 420 et 390 px ; haut-parleur passé par `voice` (dit ب, nom + son ; plus d'`expo-speech` direct). Nour : rayons qui ne tournent en `idle` que s'ils sont visibles (`raysSpinMs`), sauts pilotés par `MOOD_MOTION.hops` + nouveau `hopTime` (`hopPlan`). En plus, suivi relecteur (4) : `/charte` et `/programme` ouverts par lien direct renvoient à la porte parentale (`useParentGuard`). 3 tests (678 au total), export web OK, vérifié dans Chromium à 420 et 390 px sans erreur console.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/16 (part de `main`, indépendante de #13/#14/#15)

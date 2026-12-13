@@ -19,6 +19,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A09b | **Prioritaire — Duolingo, suite** : boutons et cartes qui s'enfoncent au toucher ; transitions rapides entre exercices (glissé) ; petites animations partout (apparition des cartes, rebond de la bonne réponse, secousse douce de l'erreur), « réduire les animations » respecté. Vérifier sur téléphone 390 px | A08 | REVIEW (PR #14) |
 | A09c | **Prioritaire — Duolingo, suite** : écran de début de leçon ; écran de fin qui compte les points (tuiles qui s'animent). A20 garde l'objectif du jour et la série. Vérifier sur téléphone 390 px | A08 | REVIEW (PR #15) |
 | A17 | Petits correctifs signalés par le relecteur (journal 12/12 15:30 et 11:30) : sur `/charte`, boutons − / + qui débordent de la carte à 420 px ; `spin` de Nour animé en `idle` sans rayons ; `MOOD_MOTION.hops` inutilisé ; `/charte` doit passer par `voice` et non `expo-speech` directement (vérifier si encore vrai après A08) | A08 | REVIEW (PR #16) |
+| A18 | Son des lettres instantané au toucher (retour de Mehdi, 13/12) | A08 | REVIEW (PR #17, Claude en direct) |
 
 ## Moteur de leçon
 
