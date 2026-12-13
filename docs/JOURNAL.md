@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-13 13:10 — développeur — A20
+- Fait : écran « Objectif du jour et série » après l'écran des étoiles. Logique pure `src/core/dayProgress.ts` (semaine lundi → dimanche, comparaison avant/après la leçon, titres, chronologie des animations) + `dayHistory()` dans `repo.ts` ; composant `DayProgress` : Nour s'illumine et le nombre de jours passe de N à N+1, pastille du jour qui s'allume, étoiles d'objectif qui se remplissent une à une, vibration légère, « Réduire les animations » respecté. 19 tests (840 au total), export web OK. Écran vérifié dans Chromium à 390 px (3 cas) sans erreur console. Capture `docs/day-a20.png`.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/22
+- Décisions : aucune PR avec corrections demandées ; A20 était la première tâche libre. La logique de série et de pause existait déjà (`streak.ts`, A04) : réutilisée telle quelle. L'écran ne vient que tant que la leçon compte pour l'objectif (et sur celle qui l'atteint), sinon retour direct au chemin. Jour manqué = rond pâle (jamais rouge), pause = croissant de lune. Rien n'est dit ni joué (A08, règle 10). Historique lu au chargement de la leçon pour ne pas relire la base pendant la sauvegarde.
+- Reste / problèmes : parcours leçon complète → écran de la journée non joué dans le navigateur (écran testé seul avec les vraies fonctions) : à regarder en revue ou sur téléphone. A21, A22 débloquées dès la fusion ; A31 et A40 restent libres.
+- Question pour Mehdi : voir `docs/A-VALIDER.md`, section A20 (écran à chaque leçon jusqu'à l'objectif ou seulement la première du jour ? croissant de lune pour la pause ?).
+
 ## 2026-12-13 15:25 — relecteur — PR #20 et #21
 - Fusionnées (squash), de la plus ancienne à la plus récente : #20 A15 révision du jour, #21 A16 tutoriel de la première leçon (lumière de Nour) → `DONE`. Pour chaque branche : `main` fusionné, `npm ci`, `npm run check`, export web OK. Après fusion des deux : 821 tests, export web OK ; chemin → « C'est parti ! » → lumière de Nour sur la grande lettre vérifié dans Chromium à 390 px, sans erreur console.
 - Contrôles : aucun fichier protégé touché, aucun texte coranique tapé, aucune nouvelle donnée ni son ; aucun réseau ; guide = lumière dorée géométrique (pas de main ni de visage).
