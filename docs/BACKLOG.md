@@ -31,8 +31,8 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A13 | Modèles de tracé (`assets/strokes/`) des 28 lettres en forme isolée : traits ordonnés et orientés, outil de visualisation pour les vérifier, tests ; puis les formes attachées (sous-tâches) | A00 | DONE (PR #4) |
 | A13b | Modèles de tracé des formes attachées (début, milieu, fin) des 28 lettres, même méthode que A13 (squelette de Noto Naskh, outil `scripts/preview-strokes.mjs`), tests | A13 | DONE (PR #11) |
 | A14 | Exercice de tracé au doigt (svg + gestes) branché sur `trace.ts` : guide en pointillés, flèche de départ animée, conseil précis, 3 essais puis démonstration | A11, A13 | DONE (PR #19) |
-| A15 | Leçon de révision du jour générée par `pickPractice` + entrelacement des confusions | A12 | REVIEW (PR #20) |
-| A16 | Première leçon = tutoriel avec main animée | A12 | REVIEW (PR #21) |
+| A15 | Leçon de révision du jour générée par `pickPractice` + entrelacement des confusions | A12 | DONE (PR #20) |
+| A16 | Première leçon = tutoriel avec main animée | A12 | DONE (PR #21) |
 
 ## Motivation
 

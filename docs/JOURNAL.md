@@ -2,6 +2,15 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-13 15:25 — relecteur — PR #20 et #21
+- Fusionnées (squash), de la plus ancienne à la plus récente : #20 A15 révision du jour, #21 A16 tutoriel de la première leçon (lumière de Nour) → `DONE`. Pour chaque branche : `main` fusionné, `npm ci`, `npm run check`, export web OK. Après fusion des deux : 821 tests, export web OK ; chemin → « C'est parti ! » → lumière de Nour sur la grande lettre vérifié dans Chromium à 390 px, sans erreur console.
+- Contrôles : aucun fichier protégé touché, aucun texte coranique tapé, aucune nouvelle donnée ni son ; aucun réseau ; guide = lumière dorée géométrique (pas de main ni de visage).
+- Ajustements du relecteur sur #21 : conflit avec A15 dans `src/app/lecon/[id].tsx` résolu (`lessonStars` toujours chargé, sert au tutoriel et à la révision) ; `docs/A-VALIDER.md` garde les sections A15 et A16 ; capture parasite `1-intro.png` à la racine supprimée.
+- Refusées : aucune.
+- Suivi non bloquant (A51) : la feuille « Révision du jour » est écrite seulement ; un Petit s'appuie sur l'icône et le bouton vert (à revoir avec les consignes enregistrées).
+- Reste / problèmes : le proxy refuse toujours la suppression des branches fusionnées (`task/A15-daily-review`, `task/A16-tutorial`). A31 (rapport parent) est débloquée ; A20 et A40 restent libres.
+- Question pour Mehdi : supprimer les branches fusionnées sur GitHub ; valider dans `docs/A-VALIDER.md` les sections A15 et A16.
+
 ## 2026-12-13 11:05 — développeur — A16
 - Fait : la première leçon est un tutoriel. Logique pure `src/core/tutorial.ts` : la première fois que chaque geste arrive (toucher la lettre puis « Continuer », choisir une carte, écrire au doigt), plus « C'est parti ! » et le « Continuer » du bandeau, la lumière de Nour (`GuideLight`) arrive, appuie et se relève à l'endroit à toucher, ou glisse le long du trait à écrire ; pendant un choix guidé, les autres cartes sont pâles et inactives. Ensuite c'est libre (« À toi maintenant ! » dit aux Petits). 17 tests (799 au total), export web OK. Vérifié dans Chromium à 390 px, parcours complet jusqu'au tracé réussi, sans erreur console. Capture `docs/tutorial-a16.png`.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/21
