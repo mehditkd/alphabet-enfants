@@ -10,6 +10,7 @@ import Animated, {
   withRepeat,
   withSequence,
   withTiming,
+  type EasingFunction,
   type SharedValue,
 } from 'react-native-reanimated';
 import Svg, { Circle, Defs, Ellipse, G, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
@@ -24,8 +25,11 @@ import {
   NOUR_FLAME,
   NOUR_LIGHT,
   NOUR_PIVOT,
+  hopPlan,
   peakHalo,
+  raysSpinMs,
   type GlowLevel,
+  type Hop,
   type NourMood,
 } from '../core/nour';
 import { fr } from '../i18n/fr';
@@ -54,6 +58,16 @@ type Props = {
 };
 
 const SPARKLES = 6;
+
+/** The hops of `hopPlan` as one animation: quick lift, landing with `landing` easing. */
+function hopSequence(hops: readonly Hop[], lift: number, landing: EasingFunction) {
+  return withSequence(
+    ...hops.flatMap((h) => [
+      withTiming(lift * h.height, { duration: h.upMs, easing: Easing.out(Easing.quad) }),
+      withTiming(0, { duration: h.downMs, easing: landing }),
+    ]),
+  );
+}
 
 export function Nour({ mood = 'idle', playKey = 0, streak = 0, level, color = 'gold', size = 200, onMoodEnd, style }: Props) {
   const reduceMotion = useReducedMotion();
@@ -129,14 +143,12 @@ export function Nour({ mood = 'idle', playKey = 0, streak = 0, level, color = 'g
         halo.value = withRepeat(withSequence(withTiming(Math.min(1, base + 0.07), { duration: 1300, easing: ease }), withTiming(base, { duration: 1300, easing: ease })), -1);
         party.value = withTiming(0, { duration: 300 });
         spin.value = 0;
-        spin.value = withRepeat(withTiming(360, { duration: 24000, easing: Easing.linear }), -1);
+        const turn = raysSpinMs(lvl, 'idle'); // 0 when no rays are shown: nothing to spin
+        if (turn > 0) spin.value = withRepeat(withTiming(360, { duration: turn, easing: Easing.linear }), -1);
         break;
       }
       case 'success': {
-        hop.value = withSequence(
-          withTiming(lift, { duration: 220, easing: Easing.out(Easing.quad) }),
-          withTiming(0, { duration: 380, easing: Easing.bounce }),
-        );
+        hop.value = hopSequence(hopPlan('success').hops, lift, Easing.bounce);
         sway.value = withSequence(withTiming(m.sway, { duration: 150 }), withTiming(-m.sway, { duration: 260, easing: ease }), withTiming(0, { duration: 320, easing: ease }));
         flame.value = withSequence(withTiming(m.flame, { duration: 200 }), withTiming(1, { duration: 600, easing: ease }));
         halo.value = withSequence(withTiming(peak, { duration: 200 }), withTiming(base, { duration: 650, easing: ease }));
@@ -158,13 +170,11 @@ export function Nour({ mood = 'idle', playKey = 0, streak = 0, level, color = 'g
       }
       case 'celebrate': {
         const d = m.duration;
+        const plan = hopPlan('celebrate');
         hop.value = withRepeat(
           withSequence(
-            withTiming(lift, { duration: d * 0.16, easing: Easing.out(Easing.quad) }),
-            withTiming(0, { duration: d * 0.16, easing: Easing.in(Easing.quad) }),
-            withTiming(lift * 0.6, { duration: d * 0.13, easing: Easing.out(Easing.quad) }),
-            withTiming(0, { duration: d * 0.13, easing: Easing.in(Easing.quad) }),
-            withDelay(d * 0.42, withTiming(0, { duration: 1 })),
+            hopSequence(plan.hops, lift, Easing.in(Easing.quad)),
+            withDelay(plan.restMs, withTiming(0, { duration: 1 })),
           ),
           -1,
         );
@@ -173,7 +183,7 @@ export function Nour({ mood = 'idle', playKey = 0, streak = 0, level, color = 'g
         halo.value = withRepeat(withSequence(withTiming(peak, { duration: 400 }), withTiming(Math.max(base, peak - 0.15), { duration: 500, easing: ease })), -1, true);
         party.value = withTiming(1, { duration: 300 });
         spin.value = 0;
-        spin.value = withRepeat(withTiming(360, { duration: 9000, easing: Easing.linear }), -1);
+        spin.value = withRepeat(withTiming(360, { duration: raysSpinMs(lvl, 'celebrate'), easing: Easing.linear }), -1);
         spark.value = 0;
         spark.value = withRepeat(withTiming(1, { duration: 2400, easing: Easing.linear }), -1);
         break;

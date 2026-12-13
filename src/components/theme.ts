@@ -26,6 +26,13 @@ export const colors = {
   // Second colour for path units (alternates with primary)
   teal: '#1D6E7A',
   tealDark: '#134E57',
+  // More unit colours on the path (A09a): each unit banner gets its own, in turn
+  plum: '#8A3C8F',
+  plumDark: '#622A66',
+  clay: '#B5482A',
+  clayDark: '#82321C',
+  ocean: '#1F64A6',
+  oceanDark: '#164675',
 
   // Nour and rewards (lantern gold)
   gold: '#F4B12E',
@@ -53,6 +60,18 @@ export const colors = {
 export type ColorName = keyof typeof colors;
 
 /**
+ * Unit colours on the path, in turn from one unit to the next (A09a: « bannières colorées et
+ * variées »). Each face carries white text (see CONTRAST_PAIRS); the edge is the 3D side.
+ */
+export const PATH_TINTS: readonly { face: ColorName; edge: ColorName }[] = [
+  { face: 'primary', edge: 'primaryDark' },
+  { face: 'teal', edge: 'tealDark' },
+  { face: 'plum', edge: 'plumDark' },
+  { face: 'clay', edge: 'clayDark' },
+  { face: 'ocean', edge: 'oceanDark' },
+];
+
+/**
  * Text / background pairs the components actually use, with the WCAG minimum
  * each must reach (4.5 normal text, 3 for large bold text and icons).
  * Checked by tests/theme.test.ts.
@@ -65,6 +84,9 @@ export const CONTRAST_PAIRS: readonly { fg: ColorName; bg: ColorName; min: numbe
   { fg: 'onColor', bg: 'primary', min: 4.5, use: 'primary button label' },
   { fg: 'onColor', bg: 'success', min: 4.5, use: 'continue button after a right answer' },
   { fg: 'onColor', bg: 'teal', min: 4.5, use: 'unit banner and lesson node on the path (A10)' },
+  { fg: 'onColor', bg: 'plum', min: 4.5, use: 'unit banner and lesson node on the path (A09a)' },
+  { fg: 'onColor', bg: 'clay', min: 4.5, use: 'unit banner and lesson node on the path (A09a)' },
+  { fg: 'onColor', bg: 'ocean', min: 4.5, use: 'unit banner and lesson node on the path (A09a)' },
   { fg: 'goldInk', bg: 'goldSoft', min: 7, use: 'finished lesson node on the path (A10)' },
   { fg: 'ink', bg: 'primarySoft', min: 7, use: 'selected answer card' },
   { fg: 'ink', bg: 'successSoft', min: 7, use: 'right answer card' },

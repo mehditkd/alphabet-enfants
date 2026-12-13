@@ -80,8 +80,10 @@ export type MoodMotion = {
   sway: number;
   /** Hop height (fraction of the width); 0 = no hop. */
   hop: number;
-  /** Number of hops in one play. */
+  /** Number of hops in one play (each one lower and quicker than the last, see `hopPlan`). */
   hops: number;
+  /** Share of `duration` spent hopping; the rest is a pause on the ground. */
+  hopTime: number;
   /** Extra halo brightness at the peak (added to the level's opacity, capped at 1). */
   flash: number;
   /** Flame size at the "dip" (gentle) or peak (success/celebrate), multiplied with the level's. */
@@ -89,11 +91,48 @@ export type MoodMotion = {
 };
 
 export const MOOD_MOTION: Record<NourMood, MoodMotion> = {
-  idle: { duration: 2600, sway: 3, hop: 0, hops: 0, flash: 0, flame: 1.06 },
-  success: { duration: 900, sway: 4, hop: 0.12, hops: 1, flash: 0.3, flame: 1.25 },
-  gentle: { duration: 1400, sway: 6, hop: 0, hops: 0, flash: -0.08, flame: 0.8 },
-  celebrate: { duration: 1600, sway: 5, hop: 0.16, hops: 2, flash: 0.35, flame: 1.3 },
+  idle: { duration: 2600, sway: 3, hop: 0, hops: 0, hopTime: 0, flash: 0, flame: 1.06 },
+  success: { duration: 900, sway: 4, hop: 0.12, hops: 1, hopTime: 0.67, flash: 0.3, flame: 1.25 },
+  gentle: { duration: 1400, sway: 6, hop: 0, hops: 0, hopTime: 0, flash: -0.08, flame: 0.8 },
+  celebrate: { duration: 1600, sway: 5, hop: 0.16, hops: 2, hopTime: 0.58, flash: 0.35, flame: 1.3 },
 };
+
+/** One hop: height as a fraction of the mood's `hop`, time going up and coming down (ms). */
+export type Hop = { height: number; upMs: number; downMs: number };
+
+const HOP_HEIGHT_DECAY = 0.6; // each hop is 60 % as high as the previous one
+const HOP_TIME_DECAY = 0.8; // …and a bit quicker
+const HOP_UP_SHARE = 0.4; // quick lift, slower landing
+
+/**
+ * The hops of one play of a mood, from `hops` and `hopTime`: a bouncing ball that loses
+ * height. `restMs` is the pause on the ground that completes `duration` (for looping moods).
+ */
+export function hopPlan(mood: NourMood): { hops: Hop[]; restMs: number } {
+  const m = MOOD_MOTION[mood];
+  if (m.hop <= 0 || m.hops <= 0) return { hops: [], restMs: m.duration };
+  const weights = Array.from({ length: m.hops }, (_, i) => HOP_TIME_DECAY ** i);
+  const sum = weights.reduce((a, b) => a + b, 0);
+  const hopMs = m.duration * m.hopTime;
+  const hops = weights.map((w, i) => {
+    const total = Math.round((hopMs * w) / sum);
+    const upMs = Math.round(total * HOP_UP_SHARE);
+    return { height: HOP_HEIGHT_DECAY ** i, upMs, downMs: total - upMs };
+  });
+  const used = hops.reduce((a, h) => a + h.upMs + h.downMs, 0);
+  return { hops, restMs: Math.max(0, m.duration - used) };
+}
+
+/**
+ * How long the rays take to turn once (ms), or 0 when they must stay still. They only turn
+ * when they can be seen: always in `celebrate`, and in `idle` when the streak is radiant
+ * (level 4). Otherwise there is nothing to animate.
+ */
+export function raysSpinMs(level: GlowLevel, mood: NourMood): number {
+  if (mood === 'celebrate') return 9000;
+  if (mood === 'idle' && GLOW[level].rays) return 24000;
+  return 0;
+}
 
 /** Halo opacity at the peak of a mood, for a given level (kept within 0.15..1). */
 export function peakHalo(level: GlowLevel, mood: NourMood): number {
