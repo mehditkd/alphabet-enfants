@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-13 05:10 — développeur — A12
+- Fait : exercices de reconnaissance distincts, logique pure `src/core/recognition.ts` + 20 tests (731 au total). Points des lettres en orange foncé (composant `DottedLetter` : la lettre en orange, sa forme Unicode sans points par-dessus en bleu nuit, même largeur dans Noto Naskh, vérifié par test) sur la nouvelle lettre, les cartes de « trouve par les points » et la réponse. Indice « corps pâle + points à trouver » (+ « 3 points au-dessus » écrit pour les Grands) tant que la lettre est peu reconnue (< 0,6) et à chaque reprise après erreur ; sans indice, l'en-tête devient « Touche la lettre que tu entends ». Après une erreur, les Grands lisent « Tha : 3 points au-dessus ». Nouvelle lettre : « Continuer » s'allume après un toucher de la grande lettre (qui respire). Formes : « au début / au milieu / à la fin » (Grands) et formes de la lettre côte à côte dans le bandeau après la réponse. Vérifié dans Chromium à 390 px, Petits et Grands, sans erreur console. Capture `docs/recognition-a12.png`.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/18 (base `task/A09c-lesson-start-end` : fusionner #14, #15, puis passer la base de #18 sur `main`)
+- Décisions : aucune PR avec corrections demandées ; A12 était la première tâche libre. Empilée sur #15 (mêmes composants de leçon). Les formes après la réponse vont dans le bandeau (ailleurs elles poussaient les cartes sous le bandeau en 2 × 2). « Paire lettre/son » gardée telle quelle (entendre puis toucher) : un vrai jeu de paires serait une nouvelle sorte d'exercice dans le programme, à proposer comme tâche à part (chef de projet).
+- Reste / problèmes : A14 (tracé) est la prochaine tâche libre ; A15 et A16 sont débloquées dès la fusion de #18. Le relecteur a 6 PR en attente (#13 à #18).
+- Question pour Mehdi : voir `docs/A-VALIDER.md`, section A12 (points en orange, seuil de l'indice, toucher la nouvelle lettre avant de continuer).
+
 ## 2026-12-13 07:00 — Claude (en direct avec Mehdi) — A18
 - Mehdi : le son des lettres met trop de temps à partir quand il appuie. Corrigé dans la PR #17 (sons préchargés et décodés en mémoire, aucun silence avant le son, doublon nom/son supprimé).
 - Aperçu de test publié pour Mehdi avec toutes les leçons débloquées (modification locale uniquement, pas dans le dépôt). Idée pour plus tard : un « mode test » dans l'espace parents pour tout débloquer.
