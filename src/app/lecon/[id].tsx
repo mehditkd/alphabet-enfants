@@ -1,5 +1,5 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { BackHandler, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -29,10 +29,12 @@ import { QuitSheet } from '../../components/lesson/QuitSheet';
 import { StepTransition } from '../../components/lesson/StepTransition';
 import { TraceBoard } from '../../components/lesson/TraceBoard';
 import { allLessons, type Lesson } from '../../core/curriculum';
+import { buildDailyReview, DAILY_REVIEW_ID } from '../../core/dailyReview';
 import {
   ensureActiveProfile,
   getDailyStatus,
   getSettings,
+  lessonStars,
   loadLearner,
   markInstructionsHeard,
   recordLesson,
@@ -95,24 +97,40 @@ const t = fr.lessonScreen;
 
 type Ctx = { profile: Profile; streak: number; haptics: boolean; spoken: Record<string, number> };
 
-function useLessonData(lesson: Lesson | undefined) {
+/**
+ * Loads the child and starts the lesson. A curriculum lesson is known in advance; the daily
+ * review (A15) is built here from the child's mastery and finished lessons. `missing` = the id
+ * matches no lesson (or there is nothing to review).
+ */
+function useLessonData(id: string | undefined) {
   const db = useDb();
-  const [state, setState] = useState<{ ctx: Ctx; run: LessonRun } | null>(null);
+  const [state, setState] = useState<{ ctx: Ctx; run: LessonRun; lesson: Lesson } | { missing: true } | null>(null);
   useEffect(() => {
-    if (!lesson) return;
+    const fixed = id === DAILY_REVIEW_ID ? undefined : allLessons().find((l) => l.id === id);
+    if (!fixed && id !== DAILY_REVIEW_ID) {
+      setState({ missing: true });
+      return;
+    }
     let alive = true;
     (async () => {
       const now = Date.now();
       const profile = await ensureActiveProfile(db, fr.path.defaultChildName, now);
-      const [learner, settings, daily] = await Promise.all([
+      const [learner, settings, daily, stars] = await Promise.all([
         loadLearner(db, profile.id),
         getSettings(db),
         getDailyStatus(db, profile.id, dayKey(now)),
+        fixed ? Promise.resolve(undefined) : lessonStars(db, profile.id),
       ]);
       if (!alive) return;
+      const lesson = fixed ?? buildDailyReview(learner, new Set(stars?.keys()), profile.level, now, fr.dailyReview.title);
+      if (!lesson) {
+        setState({ missing: true });
+        return;
+      }
       setSoundsEnabled(settings.sounds);
       prepareSounds();
       setState({
+        lesson,
         ctx: {
           profile,
           streak: daily.streak.current,
@@ -125,7 +143,7 @@ function useLessonData(lesson: Lesson | undefined) {
     return () => {
       alive = false;
     };
-  }, [db, lesson]);
+  }, [db, id]);
   return state;
 }
 
@@ -154,8 +172,9 @@ function feedbackText_(run: LessonRun, last: { current: string | undefined }): s
 
 export default function LessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const lesson = useMemo(() => allLessons().find((l) => l.id === id), [id]);
-  const data = useLessonData(lesson);
+  const loaded = useLessonData(id);
+  const data = loaded && 'run' in loaded ? loaded : null;
+  const lesson = data?.lesson;
   const db = useDb();
   const speaking = useSpeaking();
   const insets = useSafeAreaInsets();
@@ -363,7 +382,7 @@ export default function LessonScreen() {
 
   // --- Render -----------------------------------------------------------------------------
 
-  if (!lesson) {
+  if (loaded && 'missing' in loaded) {
     return (
       <Screen style={styles.centered}>
         <Nour size={150} mood="gentle" />
@@ -375,7 +394,7 @@ export default function LessonScreen() {
     );
   }
 
-  if (!run || !ctx) {
+  if (!run || !ctx || !lesson) {
     return (
       <View style={[styles.root, styles.centered]} accessibilityLabel={fr.path.loading}>
         <Stack.Screen options={{ gestureEnabled: false }} />
