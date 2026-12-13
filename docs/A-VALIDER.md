@@ -119,6 +119,15 @@ Où regarder : `docs/tutorial-a16.png` (de gauche à droite : « C'est parti ! �
 - [ ] **Ce qui compte** : un choix guidé n'est pas compté (ni maîtrise, ni étoiles : la réponse a été montrée). Le tracé guidé compte normalement (l'enfant écrit vraiment la lettre).
 - [ ] **Une seule fois** : le tutoriel (et la salutation de Nour) ne revient pas quand l'enfant rejoue la leçon après l'avoir finie.
 
+## Objectif du jour et série après la leçon (A20)
+
+Où regarder : `docs/day-a20.png` (4e jour d'affilée, objectif de 2 leçons, 1 faite). Sur le téléphone : finir une leçon, puis « Continuer » sur l'écran des étoiles.
+
+- [ ] **Un écran de plus après les étoiles** : il vient seulement tant que la leçon compte pour l'objectif du jour (et sur celle qui l'atteint). Une fois l'objectif atteint, les leçons suivantes ramènent directement au chemin. Préfères-tu cet écran à chaque leçon, ou seulement à la première du jour ?
+- [ ] **Ce qu'on y voit** : Nour s'illumine davantage quand la série grandit, le nombre de jours passe de N à N+1, la semaine (lundi → dimanche) allume la pastille du jour, puis les étoiles de l'objectif se remplissent une à une. Aucun son, rien n'est dit ; une légère vibration à chaque étape.
+- [ ] **Jamais de perte brutale** : un jour passé sans leçon est un rond pâle (« repos »), jamais rouge ni barré ; un jour de pause (choisi par le parent) a un croissant de lune bleu et ne casse pas la série. Après une interruption : « Une nouvelle série commence ! ».
+- [ ] **Titres** (écrits) : « Objectif du jour atteint ! », « Ta plus longue série ! » (à partir de 2 jours), « Ta série grandit ! », « Ta série commence ! », « Encore une leçon de faite ! ». Le croissant de lune pour la pause te convient-il ?
+
 ## Progrès et rapport de la semaine (A31)
 
 Où regarder : `docs/report-a31.png` (semaine, conseil, lettres avec le détail de ج, lettres qui se mélangent). Sur le téléphone : espace parents → « Progrès et rapport » sous le profil d'un enfant.

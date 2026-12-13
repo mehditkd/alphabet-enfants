@@ -59,7 +59,7 @@ const TINTS: Record<EndTileKind, { tint: string; dark: string }> = {
 };
 
 /** Milliseconds since the screen appeared, refreshed every frame until `until`. */
-function useElapsed(until: number): number {
+export function useElapsed(until: number): number {
   const [elapsed, setElapsed] = useState(until <= 0 ? until : 0);
   useEffect(() => {
     if (until <= 0) return;
@@ -161,7 +161,7 @@ function Learned({ letters }: { letters: readonly string[] }) {
  * then three tiles rise and count their numbers up (points, accuracy, time), each popping on
  * its value with a light vibration — never a sound. The big button appears once everything is
  * counted (under 3 s), so a child does not skip the reward by tapping too early.
- * (A20 adds the daily goal and the streak to this screen.)
+ * The daily goal and the streak come on the next screen (A20, DayProgress).
  */
 export function LessonEnd({ stars, score, durationMs, streak, color, learned = [], haptics = true, onContinue }: Props) {
   const t = fr.lessonScreen;

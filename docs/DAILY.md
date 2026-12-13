@@ -1,18 +1,19 @@
-# Résumé du jour — 12 décembre 2026
+# Résumé du jour — 13 décembre 2026
 
 ## Nouveau aujourd'hui
-- Fusionné dans l'app : charte visuelle et polices, Nour la lanterne, voix, base locale, programme des leçons, tracés des lettres seules, noms de lettres corrigés.
-- Prêt mais pas encore fusionné (4 PR en relecture) : chemin des leçons (#8), moteur de leçon (#9), moins de voix + sons de réponse + ta voix pour les 28 lettres + premier style Duolingo (#10), tracés des formes attachées (#11).
-- Pour tester : sur un ordinateur, `npx expo start --tunnel` dans le dossier, puis scanner le QR code avec Expo Go. Pour voir les nouveautés non fusionnées, se placer d'abord sur la branche `task/A08-less-voice-answer-sounds` (elle contient #8, #9 et #10).
+- Fusionné dans l'app (9 PR) : chemin vivant style Duolingo, boutons qui s'enfoncent et transitions, écrans de début et de fin de leçon, son des lettres instantané, exercices de reconnaissance (points en orange, indice), tracé au doigt avec démonstration par la lumière de Nour, révision du jour, tutoriel de la première leçon, petits correctifs.
+- Prêt mais pas encore fusionné (3 PR en relecture) : objectif du jour et série après la leçon (#22), progrès et rapport de la semaine pour les parents (#23), écran crédits et sources (#24).
+- Pour tester : sur un ordinateur, `git pull` puis `npx expo start --tunnel` dans le dossier, et scanner le QR code avec Expo Go. Essaie : première leçon (tutoriel), une leçon avec tracé de ب, le bouton de révision en haut du chemin.
 
 ## Avancement
-- **9 tâches terminées sur 33** (4 en relecture, 20 à faire).
-- `main` est sain : 246 tests OK, export web OK.
-- La tâche « trop fade » (A09) a été découpée en 3 : chemin vivant (A09a), animations et toucher (A09b), écrans de début et de fin de leçon (A09c). Elles attendent la fusion de #10.
-- Ajout de A17 : petits correctifs signalés par le relecteur.
+- **23 tâches terminées sur 41** (3 en relecture, 15 à faire). Le total monte car la grosse tâche des sections 2 à 8 (A40) a été découpée en 7 (une par section).
+- `main` est sain : 821 tests OK, export web OK.
+- Ajout de A19 : deux petits suivis du relecteur (bandeau d'unité qui ne réagit pas hors section 1 ; écrans `/programme` et `/charte` sans porte parentale).
 
 ## Tes décisions
-1. Le blocage principal, c'est la relecture : 4 PR attendent (#8 → #9 → #10 à fusionner dans cet ordre, et #11). **Reco :** lancer le relecteur en premier demain matin.
-2. Quels bugs as-tu vus en testant (« buggée ») ? **Reco :** une ligne par bug dans le journal ou à Claude ; ils deviendront des tâches prioritaires.
-3. Valider les tracés des formes attachées (A13b, `docs/A-VALIDER.md`), surtout « monter puis redescendre sans lever le doigt » et ـا de bas en haut. **Reco :** regarder les captures `docs/strokes-*.png` sur téléphone.
-4. Supprimer à la main sur GitHub les branches déjà fusionnées (le proxy refuse aux agents). **Reco :** faire quand tu as 2 min, sans urgence.
+1. 3 PR attendent la relecture ; #22 bloque 3 tâches (A21, A22, A51). **Reco :** lancer le relecteur en premier demain.
+2. Beaucoup de choix pédagogiques t'attendent dans `docs/A-VALIDER.md` (A12, A13b, A14, A15, A16, A20, A31, A32). **Reco :** commencer par A16 (lumière de Nour ou main dessinée sans visage ?) et A20 (écran de série à chaque leçon ou seulement la première du jour ?), puis montrer A12/A14 à ton enseignant.
+3. Crédits : peux-tu confirmer les conditions d'usage du texte du Complexe du Roi Fahd et comment te citer pour ta voix ? **Reco :** confirmer, pour que « À confirmer » disparaisse de l'écran crédits.
+4. Ajouter un « mode test » dans l'espace parents (derrière la porte) pour débloquer toutes les leçons ? **Reco :** oui, petite tâche qui t'aide à tester ; dis-le et je l'ajoute au backlog.
+5. As-tu vu des bugs en testant ? **Reco :** une ligne par bug à Claude ; ils deviennent des tâches prioritaires.
+6. Supprimer sur GitHub les branches déjà fusionnées (le proxy refuse aux agents). **Reco :** quand tu as 2 min, sans urgence.
