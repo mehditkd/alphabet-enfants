@@ -16,6 +16,7 @@ import { fr } from '../../i18n/fr';
 import { DottedLetter } from '../DottedLetter';
 import { Nour } from '../Nour';
 import { Sink } from '../Sink';
+import { GuideLight } from './GuideLight';
 import { SpeakerButton } from '../SpeakerButton';
 import { arabicLineHeight, colors, radius, space } from '../theme';
 import { AppText, ArabicText } from '../Typography';
@@ -36,6 +37,8 @@ type Props = {
   clue?: boolean;
   /** Discover: the child has not touched the big letter yet (it invites to be touched). */
   inviteTouch?: boolean;
+  /** A16 tutorial: Nour's light shows the big letter to touch. */
+  guide?: boolean;
 };
 
 const POSITIONS: readonly Position[] = ['isolated', 'initial', 'medial', 'final'];
@@ -119,7 +122,7 @@ function DotsChip({ letterId, showText }: { letterId: string; showText: boolean 
   );
 }
 
-export function ExercisePrompt({ step, showText, speaking, invite, onSpeaker, onLetter, compact, clue, inviteTouch }: Props) {
+export function ExercisePrompt({ step, showText, speaking, invite, onSpeaker, onLetter, compact, clue, inviteTouch, guide }: Props) {
   const t = fr.lessonScreen;
   const letter = getLetter(step.target);
   // The written instruction is now the ExerciseHeading above the exercise (A08).
@@ -144,6 +147,7 @@ export function ExercisePrompt({ step, showText, speaking, invite, onSpeaker, on
           >
             <DottedLetter letterId={letter.id} size={Math.round(side * 0.62)} />
           </Sink>
+          {guide && <GuideLight x={0.74} y={0.78} />}
         </View>
         <AppText variant="display" center color={colors.primary}>
           {letter.nameFr}

@@ -8,6 +8,7 @@ import { fr } from '../../i18n/fr';
 import { BigButton } from '../BigButton';
 import { DottedLetter } from '../DottedLetter';
 import { Icon } from '../Icon';
+import { Guided } from './GuideLight';
 import { colors, radius, space } from '../theme';
 import { AppText, ArabicText } from '../Typography';
 
@@ -24,13 +25,15 @@ type Props = {
   /** Match the forms: the forms of the right letter, the one asked marked (A12). */
   forms?: readonly { pos: string; text: string; asked: boolean }[];
   onContinue: () => void;
+  /** A16 tutorial: Nour's light shows « Continuer ». */
+  guide?: boolean;
 };
 
 /**
  * Slides up from the bottom after "Vérifier": mint when right, soft apricot when "not yet"
  * (never red, never a cross), with the big "Continuer" button in the same place as "Vérifier".
  */
-export function FeedbackBar({ correct, message, answerId, dotted, hint, forms, onContinue }: Props) {
+export function FeedbackBar({ correct, message, answerId, dotted, hint, forms, onContinue, guide }: Props) {
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
   const y = useSharedValue(reduceMotion ? 0 : 160);
@@ -86,7 +89,9 @@ export function FeedbackBar({ correct, message, answerId, dotted, hint, forms, o
             ))}
           </View>
         )}
-        <BigButton size="big" variant={correct ? 'success' : 'primary'} label={fr.lessonScreen.continue} onPress={onContinue} />
+        <Guided active={!!guide} x={0.84} y={0.7}>
+          <BigButton size="big" variant={correct ? 'success' : 'primary'} label={fr.lessonScreen.continue} onPress={onContinue} />
+        </Guided>
       </View>
     </Animated.View>
   );

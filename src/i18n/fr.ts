@@ -112,6 +112,8 @@ export const fr = {
       review: () => 'Révision',
     } as Record<'learn' | 'practice' | 'review', (n: number) => string>,
     tutorial: 'Ta toute première leçon',
+    // A16 — Nour's light that shows the gesture in the tutorial (accessibility label)
+    guide: 'La lumière de Nour te montre où toucher',
     exercises: (n: number) => `${n} exercice${n > 1 ? 's' : ''}`,
     hear: (name: string) => `Écouter ${name}`,
   },
@@ -419,9 +421,9 @@ export const fr = {
     'path.start': 'Touche le bouton pour commencer.',
     'path.parents': 'Ce bouton est pour les grandes personnes.',
 
-    // First lesson tutorial (animated hand).
+    // First lesson tutorial (A16): Nour's light shows where to touch (no hand: rule 10).
     'tuto.hello': 'As-salâmou ʿalaykoum ! Je suis Nour, la lanterne. Je vais t’apprendre à lire.',
-    'tuto.touch_hand': 'Touche là où la main te montre.',
+    'tuto.touch_light': 'Touche là où la lumière te montre.',
     'tuto.speaker': 'Ce bouton répète la consigne.',
     'tuto.your_turn': 'À toi maintenant !',
 

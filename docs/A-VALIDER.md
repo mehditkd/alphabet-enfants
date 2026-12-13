@@ -98,3 +98,13 @@ Où regarder : `docs/trace-a14.png` (de gauche à droite : début du tracé de �
 - [ ] **Tolérance** : un Petit peut s'écarter en moyenne d'environ 16 % de la zone d'écriture, un Grand d'environ 15 %, et 21 % après la démonstration. Un toucher très court là où un trait est attendu n'est pas compté comme une erreur. Trop facile, trop dur ?
 - [ ] **Ce qui compte comme réussi** : la lettre écrite **sans démonstration** compte comme une bonne réponse (maîtrise, série, étoiles), même avec quelques essais ratés. Avec la démonstration, le bandeau reste vert (« Tu l'as écrite, bravo ! ») mais la compétence « tracer » ne progresse pas autant. Un tracé n'est jamais reposé en fin de leçon.
 - [ ] **Ligne d'écriture** en pointillés sous la lettre, comme dans un cahier ; toutes les lettres à la même échelle (alif grand, dal petit, ra qui descend sous la ligne).
+
+## Tutoriel de la première leçon (A16)
+
+Où regarder : `docs/tutorial-a16.png` (de gauche à droite : « C'est parti ! », toucher la grande lettre, toucher la bonne carte, « Continuer » du bandeau, tracé guidé). Sur le téléphone : un nouvel enfant, leçon « Découvre Alif ».
+
+- [ ] **La lumière de Nour au lieu d'une main** : le cahier des charges parle d'une « main animée » ; pour respecter la règle « aucune image d'être vivant », c'est une petite lumière dorée qui arrive, appuie (un anneau s'élargit) et se relève là où il faut toucher, et qui glisse le long du trait à écrire. Une main (dessin simple, sans visage) serait-elle acceptable, ou garde-t-on la lumière ?
+- [ ] **Quand elle guide** : la première fois que chaque geste arrive dans la leçon (toucher la lettre puis « Continuer », choisir une carte, écrire au doigt), plus « C'est parti ! ». Les exercices suivants sont libres ; Nour dit alors « À toi maintenant ! » (Petits). Au début : « Touche là où la lumière te montre. » (Petits).
+- [ ] **On ne peut pas se tromper** : pendant un choix guidé, les autres cartes sont pâles et ne réagissent pas ; toucher ailleurs fait revenir la lumière.
+- [ ] **Ce qui compte** : un choix guidé n'est pas compté (ni maîtrise, ni étoiles : la réponse a été montrée). Le tracé guidé compte normalement (l'enfant écrit vraiment la lettre).
+- [ ] **Une seule fois** : le tutoriel (et la salutation de Nour) ne revient pas quand l'enfant rejoue la leçon après l'avoir finie.
