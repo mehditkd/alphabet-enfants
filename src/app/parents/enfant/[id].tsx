@@ -160,6 +160,14 @@ export default function ChildScreen() {
         <Nour size={130} color={form.lanternColor} mood={saved ? 'success' : 'idle'} playKey={saved ? 1 : 0} />
       </View>
 
+      {!isNew && (
+        <BigButton
+          label={fr.parents.report.open}
+          variant="secondary"
+          onPress={() => router.push({ pathname: '/parents/progres/[id]', params: { id } })}
+        />
+      )}
+
       <Card title={t.name}>
         <TextInput
           value={form.name}

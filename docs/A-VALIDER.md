@@ -118,3 +118,12 @@ Où regarder : `docs/tutorial-a16.png` (de gauche à droite : « C'est parti ! �
 - [ ] **On ne peut pas se tromper** : pendant un choix guidé, les autres cartes sont pâles et ne réagissent pas ; toucher ailleurs fait revenir la lumière.
 - [ ] **Ce qui compte** : un choix guidé n'est pas compté (ni maîtrise, ni étoiles : la réponse a été montrée). Le tracé guidé compte normalement (l'enfant écrit vraiment la lettre).
 - [ ] **Une seule fois** : le tutoriel (et la salutation de Nour) ne revient pas quand l'enfant rejoue la leçon après l'avoir finie.
+
+## Progrès et rapport de la semaine (A31)
+
+Où regarder : `docs/report-a31.png` (semaine, conseil, lettres avec le détail de ج, lettres qui se mélangent). Sur le téléphone : espace parents → « Progrès et rapport » sous le profil d'un enfant.
+
+- [ ] **Lettre « maîtrisée »** : reconnaître la lettre et associer son son sont maîtrisés (estimation ≥ 0,9), ainsi que toute autre compétence déjà travaillée (tracé, formes). Sinon « en cours » dès la première réponse. Faut-il exiger aussi le tracé ?
+- [ ] **Semaine** : du lundi au dimanche (comme l'écran de la journée), avec « semaine dernière » en choix. Leçons, temps, part de bonnes réponses, jours de lecture, lettres travaillées.
+- [ ] **Confusions** : les deux sens sont regroupés (ب prise pour ت et ت pour ب) ; « réglé » quand les deux lettres sont reconnues de façon sûre. Trois au plus, celles à travailler d'abord.
+- [ ] **Le conseil (un seul, dans cet ordre)** : première leçon pas encore faite → s'asseoir à côté ; aucune leçon cette semaine → moment fixe, 3 minutes ; deux lettres mélangées au moins 2 fois → les écrire côte à côte et compter les points (ou comparer la forme si les points sont pareils) ; moins de 60 % de bonnes réponses sur 10 réponses ou plus → refaire une leçon réussie ; tracé faible (< 0,5 après 2 essais) → tracer du doigt dans l'air, le sable, une feuille ; moins de 3 jours de lecture → la régularité ; 4 révisions ou plus en attente → le bouton de révision ; 5 jours ou plus et 85 % ou plus → proposer une leçon de plus par jour ; sinon → félicitations et « montre-moi une lettre ». Textes dans `src/i18n/fr.ts` (`parents.report.advice`) : à relire et corriger librement.

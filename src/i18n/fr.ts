@@ -253,6 +253,81 @@ export const fr = {
       notifBodyNone: 'C’est un bon moment pour une petite leçon avec Nour.',
       and: 'et',
     },
+    // A31: progress and weekly report. Advice texts are pedagogical content « à valider ».
+    report: {
+      open: 'Progrès et rapport de la semaine',
+      openShort: 'Progrès et rapport',
+      title: (name: string) => `Progrès de ${name}`,
+      back: 'Retour',
+      weeks: { this: 'Cette semaine', last: 'Semaine dernière' },
+      weekChoice: 'Semaine affichée',
+      range: (fromDay: number, fromMonth: string, toDay: number, toMonth: string) =>
+        fromMonth === toMonth
+          ? `Du lundi ${fromDay} au dimanche ${toDay} ${toMonth}`
+          : `Du lundi ${fromDay} ${fromMonth} au dimanche ${toDay} ${toMonth}`,
+      months: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] as readonly string[],
+      weekTitle: 'La semaine',
+      lessons: 'Leçons',
+      time: 'Temps',
+      accuracy: 'Bonnes réponses',
+      none: '—',
+      duration: (min: number) => (min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')}`),
+      dayLetters: ['L', 'M', 'M', 'J', 'V', 'S', 'D'] as readonly string[],
+      dayNames: ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'] as readonly string[],
+      dayA11y: (name: string, lessons: number, time: string, paused: boolean) =>
+        paused && lessons === 0
+          ? `${name} : pause`
+          : lessons === 0
+            ? `${name} : pas de leçon`
+            : `${name} : ${lessons} leçon${lessons > 1 ? 's' : ''}, ${time}`,
+      pause: 'pause',
+      activeDays: (n: number) => `${n} jour${n > 1 ? 's' : ''} de lecture sur 7`,
+      previous: (lessons: number, time: string) =>
+        lessons === 0 ? 'Semaine précédente : pas de leçon' : `Semaine précédente : ${lessons} leçon${lessons > 1 ? 's' : ''}, ${time}`,
+      worked: (n: number) => (n === 0 ? 'Aucune lettre travaillée' : `${n} lettre${n > 1 ? 's' : ''} travaillée${n > 1 ? 's' : ''} :`),
+      adviceTitle: 'Conseil de la semaine',
+      lettersTitle: 'Les 28 lettres',
+      lettersLead: (mastered: number, learning: number) =>
+        `${mastered} maîtrisée${mastered > 1 ? 's' : ''} · ${learning} en cours. Touchez une lettre pour le détail.`,
+      status: { mastered: 'Maîtrisée', learning: 'En cours', notYet: 'Pas encore vue' },
+      skills: { recognize: 'Reconnaître la lettre', sound: 'Associer le son', trace: 'L’écrire au doigt', forms: 'Ses formes attachées' },
+      skillA11y: (skill: string, percent: number, mastered: boolean) => `${skill} : ${mastered ? 'maîtrisé' : `${percent} %`}`,
+      skillMastered: 'Maîtrisé',
+      skillHint: 'Estimation de l’application, mise à jour à chaque réponse. Barre pleine : maîtrisé.',
+      lastSeen: (days: number) =>
+        days <= 0 ? 'Travaillée aujourd’hui' : days === 1 ? 'Travaillée hier' : `Travaillée il y a ${days} jours`,
+      notStarted: 'Pas encore rencontrée dans les leçons.',
+      letterA11y: (name: string, status: string) => `${name}, ${status}`,
+      confusionsTitle: 'Lettres qui se mélangent',
+      confusionsLead: 'Elles reviennent plus souvent dans les révisions, jusqu’à ce que la différence soit claire.',
+      confusionCount: (n: number) => `${n} fois`,
+      confusionA11y: (a: string, b: string, n: number, settled: boolean) =>
+        `${a} et ${b}, mélangées ${n} fois, ${settled ? 'c’est réglé' : 'à travailler'}`,
+      settled: 'Réglé',
+      active: 'À travailler',
+      noConfusion: 'Aucune confusion pour l’instant.',
+      privacy: 'Calculé sur ce téléphone. Rien n’est envoyé sur internet.',
+      dots: (n: number, position: 'none' | 'above' | 'below') =>
+        n === 0 ? 'aucun point' : `${n} point${n > 1 ? 's' : ''} ${position === 'below' ? 'en dessous' : 'au-dessus'}`,
+      advice: {
+        start: 'Asseyez-vous à côté de votre enfant pour sa première leçon : 3 minutes suffisent. Ensuite, laissez-le toucher seul, Nour lui montre quoi faire.',
+        comeBack: 'Pas de leçon cette semaine. Choisissez un moment fixe de la journée (après le goûter, avant le coucher) : une leçon de 3 minutes suffit pour reprendre l’habitude.',
+        confusionDots: (a: string, b: string, dotsA: string, dotsB: string) =>
+          `${a} et ${b} se mélangent encore. Écrivez-les côte à côte sur une feuille et comptez les points ensemble : ${a} a ${dotsA}, ${b} a ${dotsB}.`,
+        confusionShape: (a: string, b: string) =>
+          `${a} et ${b} se mélangent encore. Écrivez-les côte à côte sur une feuille et cherchez ensemble ce qui change dans leur forme.`,
+        regular: (n: number) =>
+          `${n === 1 ? 'Une seule journée' : `${n} journées`} de lecture cette semaine. Quelques minutes chaque jour valent mieux qu’une longue séance : les lettres reviennent alors au bon moment dans les révisions.`,
+        trace: (letter: string) =>
+          `Écrire aide à retenir. Faites tracer ${letter} du doigt dans l’air, dans le sable ou sur une feuille, en commençant comme Nour le montre et en ajoutant les points à la fin.`,
+        slowDown: 'Beaucoup d’hésitations cette semaine. Refaites ensemble une leçon déjà réussie (touchez-la sur le chemin) : réussir redonne confiance avant d’avancer.',
+        review: (n: number) =>
+          `${n} révisions attendent votre enfant. Proposez-lui le bouton aux flèches en haut du chemin : la révision du jour est courte et choisie pour lui.`,
+        goalUp: (goal: number) =>
+          `Belle régularité et de bonnes réponses ! Si votre enfant en redemande, vous pouvez passer son objectif à ${goal} leçons par jour (dans son profil).`,
+        praise: 'Belle semaine ! Demandez à votre enfant de vous montrer une lettre qu’il connaît : l’expliquer à quelqu’un aide à la retenir.',
+      },
+    },
   },
   charter: {
     title: 'Charte visuelle',
