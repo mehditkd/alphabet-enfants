@@ -199,7 +199,7 @@ export const fr = {
     cardsHint: 'Touche une carte, puis « Vérifier ».',
     progress: 'Barre de progression',
     speaker: 'Bouton haut-parleur',
-    speakerHint: 'Touche-le pour entendre la consigne.',
+    speakerHint: 'Touche-le pour entendre la lettre.',
     reset: 'Recommencer',
     back: 'Retour',
     nour: 'Nour la lanterne',

@@ -4,6 +4,7 @@ import { CURRICULUM, planLesson, seededRandom, type Lesson, type Level } from '.
 import { getLetter } from '../core/letters';
 import { getSurah } from '../core/quran';
 import { fr } from '../i18n/fr';
+import { useParentGuard } from '../parents/useParentGuard';
 
 // Review screen for Mehdi (not for children): browse the whole programme on the phone and
 // open any lesson to see its exercises and answer choices. The parent space (A30) will link here.
@@ -31,6 +32,11 @@ function LessonDetail({ lesson, level }: { lesson: Lesson; level: Level }) {
 }
 
 export default function Programme() {
+  const allowed = useParentGuard();
+  return allowed ? <ProgrammeContent /> : null;
+}
+
+function ProgrammeContent() {
   const [level, setLevel] = useState<Level>('petits');
   const [open, setOpen] = useState<string | null>(null);
   return (
