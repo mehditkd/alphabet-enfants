@@ -40,6 +40,9 @@ export const colors = {
   goldSoft: '#FFF0C9',
   goldInk: '#5A3A00', // text on gold
 
+  // Dots of the letters (A12, find by the dots): one strong colour, distinct from the ink
+  dots: '#C2410C',
+
   // Feedback
   success: '#1F8353',
   successDark: '#16623F',
@@ -91,6 +94,11 @@ export const CONTRAST_PAIRS: readonly { fg: ColorName; bg: ColorName; min: numbe
   { fg: 'successDark', bg: 'successSoft', min: 4.5, use: 'feedback banner text (right)' },
   { fg: 'gentleDark', bg: 'gentleSoft', min: 3, use: 'feedback icon (not yet)' },
   { fg: 'goldInk', bg: 'gold', min: 4.5, use: 'text on gold reward button' },
+  { fg: 'dots', bg: 'surface', min: 3, use: 'coloured dots of a letter on a card (A12)' },
+  { fg: 'dots', bg: 'background', min: 3, use: 'coloured dots of the find-by-dots clue (A12)' },
+  { fg: 'dots', bg: 'primarySoft', min: 3, use: 'coloured dots on a selected card (A12)' },
+  { fg: 'dots', bg: 'successSoft', min: 3, use: 'coloured dots on a right card (A12)' },
+  { fg: 'dots', bg: 'gentleSoft', min: 3, use: 'coloured dots on a "not yet" card (A12)' },
   { fg: 'disabledInk', bg: 'disabled', min: 2, use: 'disabled button (intentionally faint)' },
 ];
 

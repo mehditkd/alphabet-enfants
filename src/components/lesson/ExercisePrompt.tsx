@@ -1,7 +1,19 @@
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, {
+  cancelAnimation,
+  Easing,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from 'react-native-reanimated';
 import type { Step } from '../../core/lesson';
 import { form, getLetter, type Position } from '../../core/letters';
+import { dotsKey, hasDots } from '../../core/recognition';
 import { fr } from '../../i18n/fr';
+import { DottedLetter } from '../DottedLetter';
 import { Nour } from '../Nour';
 import { Sink } from '../Sink';
 import { SpeakerButton } from '../SpeakerButton';
@@ -20,6 +32,10 @@ type Props = {
   /** Says a letter's name and sound (discover screens). */
   onLetter: (letterId: string) => void;
   compact?: boolean;
+  /** Find by the dots: show the clue (the body with the dots to find, A12). */
+  clue?: boolean;
+  /** Discover: the child has not touched the big letter yet (it invites to be touched). */
+  inviteTouch?: boolean;
 };
 
 const POSITIONS: readonly Position[] = ['isolated', 'initial', 'medial', 'final'];
@@ -36,6 +52,7 @@ export function distinctForms(letterId: string): { pos: Position; text: string }
  * Duolingo »). Never spoken: the voice only says the Arabic content.
  */
 export function ExerciseHeading({ kind, isNew }: { kind: string; isNew?: boolean }) {
+  // `kind` is a heading key (recognition.ts headingKey), usually the exercise kind.
   const t = fr.lessonScreen;
   return (
     <View style={styles.heading}>
@@ -54,7 +71,55 @@ export function ExerciseHeading({ kind, isNew }: { kind: string; isNew?: boolean
 }
 
 /** The top of an exercise: what to look at or listen to. One clear thing per screen. */
-export function ExercisePrompt({ step, showText, speaking, invite, onSpeaker, onLetter, compact }: Props) {
+/** A ring that breathes around something to touch (the discover letter until it is touched). */
+function TouchHalo({ active, size, radiusPx }: { active: boolean; size: number; radiusPx: number }) {
+  const reduceMotion = useReducedMotion();
+  const halo = useSharedValue(0);
+  useEffect(() => {
+    if (active && !reduceMotion) {
+      halo.value = 0;
+      halo.value = withRepeat(withTiming(1, { duration: 1400, easing: Easing.out(Easing.quad) }), -1, false);
+    } else {
+      cancelAnimation(halo);
+      halo.value = withTiming(0, { duration: 200 });
+    }
+  }, [active, reduceMotion, halo]);
+  const style = useAnimatedStyle(() => ({
+    opacity: active ? (reduceMotion ? 0.5 : 0.55 * (1 - halo.value)) : 0,
+    transform: [{ scale: 1 + 0.16 * halo.value }],
+  }));
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[styles.touchHalo, { width: size, height: size, borderRadius: radiusPx }, style]}
+    />
+  );
+}
+
+/** The written dots of a letter, with small coloured dots (Grands read the words). */
+function DotsChip({ letterId, showText }: { letterId: string; showText: boolean }) {
+  const key = dotsKey(letterId);
+  const count = key === 'none' ? 0 : Number(key[0]);
+  const label = fr.recognition.dots[key];
+  return (
+    <View style={styles.dotsChip} accessible accessibilityLabel={label}>
+      <View style={styles.dotsRow}>
+        {count === 0 ? (
+          <View style={[styles.dot, styles.dotEmpty]} />
+        ) : (
+          Array.from({ length: count }, (_, i) => <View key={i} style={styles.dot} />)
+        )}
+      </View>
+      {showText && (
+        <AppText variant="caption" bold color={colors.ink}>
+          {label}
+        </AppText>
+      )}
+    </View>
+  );
+}
+
+export function ExercisePrompt({ step, showText, speaking, invite, onSpeaker, onLetter, compact, clue, inviteTouch }: Props) {
   const t = fr.lessonScreen;
   const letter = getLetter(step.target);
   // The written instruction is now the ExerciseHeading above the exercise (A08).
@@ -65,22 +130,33 @@ export function ExercisePrompt({ step, showText, speaking, invite, onSpeaker, on
     return (
       <View style={styles.center}>
         {written}
-        <Sink
-          accessibilityLabel={`${letter.nameFr}, ${t.touchToHear}`}
-          onPress={() => onLetter(letter.id)}
-          edgeColor={colors.gold}
-          edge={7}
-          height={side}
-          borderRadius={radius.l}
-          style={{ width: side }}
-          faceStyle={styles.hero}
-        >
-          <ArabicText size={Math.round(side * 0.62)}>{letter.char}</ArabicText>
-        </Sink>
+        <View>
+          <TouchHalo active={!!inviteTouch} size={side} radiusPx={radius.l} />
+          <Sink
+            accessibilityLabel={`${letter.nameFr}, ${t.touchToHear}`}
+            onPress={() => onLetter(letter.id)}
+            edgeColor={colors.gold}
+            edge={7}
+            height={side}
+            borderRadius={radius.l}
+            style={{ width: side }}
+            faceStyle={styles.hero}
+          >
+            <DottedLetter letterId={letter.id} size={Math.round(side * 0.62)} />
+          </Sink>
+        </View>
         <AppText variant="display" center color={colors.primary}>
           {letter.nameFr}
         </AppText>
-        <SpeakerButton speaking={speaking} invite={invite} onPress={onSpeaker} />
+        <View style={styles.row}>
+          <SpeakerButton size={72} speaking={speaking} invite={invite && !inviteTouch} onPress={onSpeaker} />
+          {hasDots(letter.id) || showText ? <DotsChip letterId={letter.id} showText={showText} /> : null}
+        </View>
+        {inviteTouch && showText && (
+          <AppText variant="body" bold center color={colors.inkSoft}>
+            {fr.recognition.touchLetter}
+          </AppText>
+        )}
       </View>
     );
   }
@@ -127,10 +203,34 @@ export function ExercisePrompt({ step, showText, speaking, invite, onSpeaker, on
         {written}
         <View style={styles.row}>
           <SpeakerButton size={64} speaking={speaking} invite={invite} onPress={onSpeaker} />
-          <View style={styles.shown} accessible accessibilityLabel={t.shownForm}>
-            <ArabicText size={compact ? 76 : 96}>{form(letter, step.position)}</ArabicText>
+          <View style={styles.shownCol}>
+            <View style={styles.shown} accessible accessibilityLabel={`${t.shownForm}, ${t.formLabel[step.position]}`}>
+              <ArabicText size={compact ? 76 : 96}>{form(letter, step.position)}</ArabicText>
+            </View>
+            {showText && (
+              <AppText variant="caption" bold center color={colors.inkSoft}>
+                {t.formLabel[step.position]}
+              </AppText>
+            )}
           </View>
         </View>
+      </View>
+    );
+  }
+
+  // Find by the dots, with its clue: the shared body, faint, and the dots to find, bright.
+  if (step.kind === 'find-by-dots' && clue) {
+    const label = fr.recognition.clue(fr.recognition.dots[dotsKey(letter.id)]);
+    const side = compact ? 120 : 140;
+    return (
+      <View style={styles.center}>
+        <View style={styles.row}>
+          <SpeakerButton size={compact ? 64 : 72} speaking={speaking} invite={invite} onPress={onSpeaker} accessibilityLabel={t.listen} />
+          <View style={[styles.clue, { width: side, height: side }]} accessible accessibilityLabel={label}>
+            <DottedLetter letterId={letter.id} size={Math.round(side * 0.6)} color={colors.borderStrong} />
+          </View>
+        </View>
+        {showText && <DotsChip letterId={letter.id} showText />}
       </View>
     );
   }
@@ -167,6 +267,19 @@ const styles = StyleSheet.create({
   },
   center: { alignItems: 'center', gap: space.m },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.l },
+  touchHalo: { position: 'absolute', left: 0, top: 0, backgroundColor: colors.gold },
+  dotsChip: {
+    flexDirection: 'row', alignItems: 'center', gap: space.s, backgroundColor: colors.surface,
+    borderRadius: radius.round, borderWidth: 2, borderColor: colors.border, paddingHorizontal: space.m, minHeight: 48,
+  },
+  dotsRow: { flexDirection: 'row', gap: 4 },
+  dot: { width: 14, height: 14, borderRadius: 7, backgroundColor: colors.dots },
+  dotEmpty: { backgroundColor: 'transparent', borderWidth: 2, borderColor: colors.borderStrong },
+  clue: {
+    borderRadius: radius.l, backgroundColor: colors.surface, borderWidth: 3, borderColor: colors.border, borderStyle: 'dashed',
+    alignItems: 'center', justifyContent: 'center',
+  },
+  shownCol: { alignItems: 'center', gap: space.xs },
   hero: { backgroundColor: colors.surface, borderWidth: 3, borderColor: colors.gold },
   forms: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', gap: space.s },
   formOuter: { minWidth: 76 },
