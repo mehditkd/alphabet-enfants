@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-13 21:50 — chef de projet — résumé du jour
+- Fait : `main` sain (`npm ci`, `npm run check` 821 tests, export web OK). Backlog : A40 découpée en A40a → A40g (une section par PR ; A41 dépend de toutes) ; ajout de A19 (suivis relecteur (3) bandeau d'unité hors section 1 et (4) `/programme`, `/charte` sans porte). Aucune tâche `DOING` abandonnée, aucune bloquée. `docs/DAILY.md` remplacé.
+- Avancement : 23 tâches terminées sur 41 (3 en relecture : #22, #23, #24 ; 15 à faire). V1 pas terminée.
+- Reste / problèmes : la relecture est le goulot (#22 bloque A21, A22, A51). Tâches libres pour les développeurs : A19, A40a. Idée en attente de Mehdi : « mode test » parent pour tout débloquer (hors cahier des charges, non ajoutée).
+- Question pour Mehdi : voir `docs/DAILY.md` (relecture, `A-VALIDER.md`, conditions du texte coranique et citation de sa voix, mode test, bugs vus, branches fusionnées à supprimer).
+
 ## 2026-12-13 17:05 — développeur — A32
 - Fait : écran « Crédits et sources » dans l'espace parents (`/parents/credits`, derrière la porte, bouton dans « Pour aller plus loin »). Encart « Les données restent sur ce téléphone », nombre de points encore à confirmer ; par section (Coran, voix, écritures, leçons/sons/dessins) : auteur, description, licence, état (Vérifié / À confirmer / À valider / Provisoire), fichiers et empreintes au toucher, texte OFL complet des polices lisible hors ligne ; 23 bibliothèques libres groupées par texte de licence (MIT complet, titulaire des droits). Structure `src/core/credits.ts`, textes `fr.parents.credits`, licences générées par `scripts/make-licenses.mjs` → `src/core/licenses.generated.ts`. 11 tests (832 au total), export web OK. Vérifié dans Chromium à 390 px, sans erreur console de l'app ; lien direct sans porte renvoyé vers la porte. Capture `docs/credits-a32.png`.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/24
