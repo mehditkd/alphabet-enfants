@@ -73,6 +73,24 @@ export const MIGRATIONS: readonly string[] = [
     value TEXT NOT NULL
   );
   `,
+  // v2 — A21: where each treasure stands in the child's house, and treasures already seen.
+  // What a child owns is not stored: it comes from the lessons done (src/core/treasures.ts).
+  `
+  CREATE TABLE house_slots (
+    child_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+    slot TEXT NOT NULL,
+    treasure_id TEXT NOT NULL,
+    PRIMARY KEY (child_id, slot),
+    UNIQUE (child_id, treasure_id)
+  );
+
+  CREATE TABLE treasures_seen (
+    child_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+    treasure_id TEXT NOT NULL,
+    seen_at INTEGER NOT NULL,
+    PRIMARY KEY (child_id, treasure_id)
+  );
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;
