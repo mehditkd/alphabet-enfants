@@ -226,3 +226,28 @@ export function nodeSpeech(row: LessonRow): NodeSpeech {
       return 'path.practice';
   }
 }
+
+/**
+ * What touching a unit banner does (A19, reviewer follow-up 3: a banner must never « do
+ * nothing »).
+ * - locked unit → `locked`: the banner wobbles softly and the path goes back to the lesson to
+ *   play (`scrollTo`, like a locked lesson);
+ * - open or finished unit → `open`: the path goes to the unit's lesson to play and opens its
+ *   « Commencer » bubble. That lesson is the current one if it is in this unit, else the first
+ *   one that can be played and is not finished yet, else (all finished) the first one, to replay.
+ */
+export type UnitTap = { kind: 'locked'; scrollTo?: string } | { kind: 'open'; lessonId: string };
+
+export function unitTapTarget(view: PathView, unitId: string): UnitTap {
+  const unit = view.rows.find((r): r is UnitRow => r.type === 'unit' && r.unitId === unitId);
+  const lessons = view.rows.filter((r): r is LessonRow => r.type === 'lesson' && r.unitId === unitId);
+  const playable = lessons.filter((l) => isPlayable(l.status));
+  if (!unit || unit.status === 'locked' || playable.length === 0) {
+    return view.current ? { kind: 'locked', scrollTo: view.current } : { kind: 'locked' };
+  }
+  const target =
+    playable.find((l) => l.status === 'current') ??
+    playable.find((l) => l.status !== 'done') ??
+    playable[0];
+  return { kind: 'open', lessonId: target.lessonId };
+}

@@ -1,5 +1,7 @@
-import { memo } from 'react';
+import { memo, useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
+import { MOTION, shakeOffsets } from '../core/motion';
 import Svg, { G, Rect } from 'react-native-svg';
 import { ringProgress, type UnitStatus } from '../core/path';
 import { Icon } from './Icon';
@@ -21,6 +23,10 @@ type Props = {
   total: number;
   tint: number;
   accessibilityLabel: string;
+  /** Spoken by screen readers after the label: what touching the banner does. */
+  accessibilityHint?: string;
+  /** Each new value makes the banner wobble softly once (touching a locked unit, A19). */
+  wobble?: number;
   onPressIn?: () => void;
   onPress: () => void;
 };
@@ -50,8 +56,17 @@ function Pattern({ color }: { color: string }) {
 }
 
 export const UnitBanner = memo(function UnitBanner({
-  kicker, title, letters, status, done, total, tint, accessibilityLabel, onPressIn, onPress,
+  kicker, title, letters, status, done, total, tint, accessibilityLabel, accessibilityHint, wobble = 0, onPressIn, onPress,
 }: Props) {
+  const reduceMotion = useReducedMotion();
+  const shiftX = useSharedValue(0);
+  useEffect(() => {
+    if (wobble === 0) return;
+    // A small soft wobble, like a « not yet » answer card: never an angry shake.
+    const steps = shakeOffsets(reduceMotion, 6);
+    if (steps.length > 0) shiftX.value = withSequence(...steps.map((x) => withTiming(x, { duration: MOTION.shakeSwing })));
+  }, [wobble, reduceMotion, shiftX]);
+  const wobbleStyle = useAnimatedStyle(() => ({ transform: [{ translateX: shiftX.value }] }));
   const locked = status === 'locked';
   const t = pathTint(tint);
   const face = locked ? colors.surfaceSunk : t.face;
@@ -59,12 +74,14 @@ export const UnitBanner = memo(function UnitBanner({
   const ink = locked ? colors.disabledInk : colors.onColor;
   const progress = ringProgress(done, total);
   return (
+    <Animated.View style={[styles.wrap, wobbleStyle]}>
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
+      accessibilityHint={accessibilityHint}
+      accessibilityState={{ disabled: locked }}
       onPressIn={onPressIn}
       onPress={onPress}
-      style={styles.wrap}
     >
       {({ pressed }) => (
         <View style={[styles.edge, { backgroundColor: edge }]}>
@@ -110,6 +127,7 @@ export const UnitBanner = memo(function UnitBanner({
         </View>
       )}
     </Pressable>
+    </Animated.View>
   );
 });
 
