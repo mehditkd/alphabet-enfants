@@ -2,6 +2,15 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-13 23:30 — relecteur — PR #22 à #25
+- Fusionnées (squash), de la plus ancienne à la plus récente : #22 A20 objectif du jour et série, #23 A31 progrès et rapport parent, #24 A32 crédits et sources, #25 A19 suivis du relecteur (bandeau d'unité, porte sur `/charte` et `/programme`) → `DONE`. Pour chaque branche : `main` fusionné, `npm ci`, `npm run check`, export web OK. `main` final : 879 tests, export web OK ; chemin vérifié dans Chromium à 390 px (bandeau fermé → retour à la leçon, bandeau ouvert → bulle « Commencer »), `/charte` et `/parents/credits` en lien direct renvoyés vers la porte, aucune erreur console.
+- Contrôles : aucun fichier protégé touché, aucun texte coranique tapé, aucune musique ni son ajouté, aucun être vivant (croissant de lune géométrique pour la pause), aucun envoi réseau ; rapport et crédits derrière la porte parentale ; licences des bibliothèques et polices documentées dans `DATA-SOURCES.md` et lisibles hors ligne.
+- Ajustements du relecteur : conflits dans `docs/A-VALIDER.md` (#23, #24) résolus en gardant toutes les sections (A20, A31, A32) ; #24 : l'écran crédits utilise `useParentGuard` (rien n'est affiché avant la porte) au lieu d'un `useEffect`.
+- Refusées : aucune.
+- Suivis non bloquants (A51) : écran de la journée écrit seulement (un Petit s'appuie sur les étoiles et Nour) ; bandeau d'unité fermé annoncé « désactivé » aux lecteurs d'écran alors qu'il reste touchable.
+- Reste / problèmes : le proxy refuse toujours la suppression des branches fusionnées (`task/A20-daily-goal-streak`, `task/A31-parent-report`, `task/A32-credits`, `task/A19-reviewer-followups`). A21, A22 et A51 sont débloquées ; A40a reste libre.
+- Question pour Mehdi : supprimer les branches fusionnées sur GitHub ; valider dans `docs/A-VALIDER.md` les sections A20, A31 et A32.
+
 ## 2026-12-13 19:05 — développeur — A19
 - Fait : suivi (3) du relecteur — toucher un bandeau d'unité répond toujours, dans toutes les parties. Unité fermée : léger tremblement du bandeau, vibration douce, retour à la leçon à faire (comme une leçon fermée). Unité ouverte ou terminée : le chemin va à sa leçon (en cours, sinon première ouverte non finie, sinon la première pour la refaire) et ouvre la bulle « Commencer » ; lettres de la partie 1 toujours dites. Logique pure `unitTapTarget()` (`src/core/path.ts`), 6 tests (827 au total), indices pour lecteurs d'écran dans `fr.ts`, « Réduire les animations » respecté. Suivi (4) déjà fait par A17 (`useParentGuard`), vérifié. Export web OK ; vérifié dans Chromium à 390 px sans erreur console. Capture `docs/unit-tap-a19.png`.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/25

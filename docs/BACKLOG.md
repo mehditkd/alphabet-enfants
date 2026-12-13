@@ -20,7 +20,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A09c | **Prioritaire — Duolingo, suite** : écran de début de leçon ; écran de fin qui compte les points (tuiles qui s'animent). A20 garde l'objectif du jour et la série. Vérifier sur téléphone 390 px | A08 | DONE (PR #15) |
 | A17 | Petits correctifs signalés par le relecteur (journal 12/12 15:30 et 11:30) : sur `/charte`, boutons − / + qui débordent de la carte à 420 px ; `spin` de Nour animé en `idle` sans rayons ; `MOOD_MOTION.hops` inutilisé ; `/charte` doit passer par `voice` et non `expo-speech` directement (vérifier si encore vrai après A08) | A08 | DONE (PR #16) |
 | A18 | Son des lettres instantané au toucher (retour de Mehdi, 13/12) | A08 | DONE (PR #17) |
-| A19 | Suivis du relecteur encore ouverts (ajoutés par le chef de projet le 13/12) : (3) toucher un bandeau d'unité hors section 1 ne fait rien (donner un retour clair, ex. « bientôt » visuel, ou désactiver) ; (4) `/programme` et `/charte` accessibles sans porte parentale (les mettre derrière la porte ou les réserver au mode développement) | A10, A30 | REVIEW (PR #25) |
+| A19 | Suivis du relecteur encore ouverts (ajoutés par le chef de projet le 13/12) : (3) toucher un bandeau d'unité hors section 1 ne fait rien (donner un retour clair, ex. « bientôt » visuel, ou désactiver) ; (4) `/programme` et `/charte` accessibles sans porte parentale (les mettre derrière la porte ou les réserver au mode développement) | A10, A30 | DONE (PR #25) |
 
 ## Moteur de leçon
 
@@ -39,7 +39,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 
 | ID | Tâche | Dépend de | Statut |
 |---|---|---|---|
-| A20 | Objectif du jour, série avec pause, sur l'écran de fin de leçon (l'écran lui-même est fait en A09c ; pas de voix de félicitation, décision du 12/12 19:15) | A11, A09c | REVIEW (PR #22) |
+| A20 | Objectif du jour, série avec pause, sur l'écran de fin de leçon (l'écran lui-même est fait en A09c ; pas de voix de félicitation, décision du 12/12 19:15) | A11, A09c | DONE (PR #22) |
 | A21 | Collection de motifs géométriques et lanternes, « maison des lettres » à décorer | A20 | TODO |
 | A22 | Célébrations de fin d'unité et de section | A20 | TODO |
 
@@ -48,8 +48,8 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | ID | Tâche | Dépend de | Statut |
 |---|---|---|---|
 | A30 | Porte parentale + espace parent : profils, niveau Petits/Grands, objectif, rappel (notification locale) | A04 | DONE (PR #12) |
-| A31 | Progrès et rapport hebdomadaire (lettres maîtrisées, confusions, conseil) | A30, A15 | REVIEW (PR #23) |
-| A32 | Écran crédits et sources des données | A30 | REVIEW (PR #24) |
+| A31 | Progrès et rapport hebdomadaire (lettres maîtrisées, confusions, conseil) | A30, A15 | DONE (PR #23) |
+| A32 | Écran crédits et sources des données | A30 | DONE (PR #24) |
 
 ## Lecture et Coran
 
