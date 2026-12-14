@@ -59,7 +59,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A40a | Section 2 — lettres attachées : exercices de formes début/milieu/fin (reconnaître la lettre dans un mot de lettres, tracer avec les modèles d'A13b) | A12, A14, A13b | DONE (PR #28) |
 | A40b | Section 3 — lettres détachées qui ouvrent certaines sourates (ex. début d'Al-Baqarah) : texte pris uniquement par `getVerse()`, jamais tapé | A40a | REVIEW (PR #31) |
 | A40c | Section 4 — voyelles courtes (fatha, kasra, damma) : syllabes à écouter, toucher, lire | A40a | DONE (PR #32) |
-| A40d | Section 5 — tanwin | A40c | TODO |
+| A40d | Section 5 — tanwin | A40c | DOING (dev, 2026-12-14) |
 | A40e | Section 6 — voyelles longues (madd naturel seulement) | A40c | TODO |
 | A40f | Section 7 — soukoun | A40c | TODO |
 | A40g | Section 8 — chadda | A40f | TODO |
