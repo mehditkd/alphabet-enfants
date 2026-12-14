@@ -2,7 +2,7 @@
 
 Entrées les plus récentes en haut.
 
-## 2026-12-14 13:05 — développeur — A40d
+## 2026-12-14 16:05 — développeur — A40d
 - Fait : partie 5 jouable, le tanwin. `syllables.ts` : une syllabe porte une voyelle courte ou un tanwin (`ba.fathatan`), texte et enregistrement de `phrases.tanwin` (rien de tapé) ; le signe en couleur garde le alif du tanwin fath attaché. Construction de la partie 4 factorisée en `buildMarkSection` (partie 4 vérifiée identique avant/après) ; partie 5 = 4 unités (fath, kasr, damm, les trois), 18 leçons (P 8 / G 12), verrous `rule:fathatan` → `rule:kasratan` → `rule:dammatan` → les trois. Le tanwin est toujours montré à côté de sa voyelle courte (« ba » ou « bane » ?). « Écoute le tanwin », écran de début « Le tanwin », 3 phrases de Nour. 19 tests (996 au total), export web OK ; leçons jouées dans Chromium à 390 et 360 px, chemin vérifié, sans erreur console. Capture `docs/tanwin-a40d.png`.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/33
 - Décisions : #31 (A40b) a déjà ses corrections (entrée de 15:25), en attente de relecture : pas d'autre PR à corriger ; A40d était la première tâche libre. Branche partie de `main` (sans A40b). Cartes latines « bane / bine / boune » (« ban, bin » se lisent nasal en français). Nour n'épelle pas le son en français (voix de synthèse), il nomme le tanwin puis dit la syllabe arabe. Unité de mélange ajoutée (comme en partie 4).
