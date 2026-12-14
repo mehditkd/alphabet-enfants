@@ -145,3 +145,11 @@ Où regarder : `docs/credits-a32.png`. Sur le téléphone : espace parents → �
 - [ ] **Votre voix** : « Voix de Mehdi, enregistrée pour Alif ». Voulez-vous être cité ainsi, autrement, ou pas nommé ?
 - [ ] **Encart « Les données restent sur ce téléphone »** : « pas de publicité, pas de traceur, pas de compte, rien n'est envoyé ». C'est vrai aujourd'hui ; à garder vrai (et à relire avant la publication, avec la politique de confidentialité des stores, A52).
 - [ ] **États affichés aux parents** (« Vérifié », « À confirmer », « À valider », « Provisoire ») : utiles pendant la V1 ; à mettre à jour avant la publication (A53), ou à masquer ?
+
+## Accessibilité et « sans adulte » (A51)
+
+Où regarder : `docs/SANS-ADULTE.md` (grille écran par écran). Sur le téléphone, avec un profil Petits : touchez le bouton « Révision du jour » (flèches en rond, en haut du chemin) quand il apparaît.
+
+- [ ] **Feuille « Révision du jour »** : Nour dit « On révise ! Touche le bouton pour commencer. » aux Petits, les 2 premières fois seulement (comme les consignes des exercices, A08). Rien n'est dit aux Grands ni quand la révision est faite. D'accord ?
+- [ ] **Conseils de l'écriture au doigt** (« Commence par la droite », « N'oublie pas les points »…) : écrits seulement, donc invisibles pour un Petit, qui s'appuie sur le point qui clignote puis la démonstration de Nour. Faut-il les **dire** aux Petits (phrases déjà dans `RECORDING-LIST.md`) ou garder le silence (A08) ?
+- [ ] **Croix pour quitter une leçon** : gardée un peu plus petite que les autres boutons (56 dp, 76 au doigt avec la marge), comme Duolingo, pour éviter les sorties par erreur ; une confirmation suit. D'accord ?

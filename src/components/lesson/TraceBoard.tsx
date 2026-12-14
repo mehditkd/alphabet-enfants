@@ -145,14 +145,17 @@ export function TraceBoard({ letterId, level, side, haptics, speaking, invite, o
   }, [missed, missClock]);
 
   // The whole letter is written: it glows a moment, then the lesson shows its result.
+  const doneTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => {
     if (trace.phase !== 'done' || finished.current) return;
     finished.current = true;
     if (haptics) successHaptic();
     const alone = tracedAlone(trace);
     // Not cancelled by a re-render: the letter is written, the lesson must move on.
-    setTimeout(() => onDoneRef.current(alone), reduceMotion ? 250 : 650);
+    doneTimer.current = setTimeout(() => onDoneRef.current(alone), reduceMotion ? 250 : 650);
   }, [trace, haptics, reduceMotion]);
+  // A51: …but cancelled if the board goes away first (the child left the lesson meanwhile).
+  useEffect(() => () => clearTimeout(doneTimer.current), []);
 
   // --- Finger ------------------------------------------------------------------------------
   const sizeRef = useRef(side);
@@ -242,6 +245,53 @@ export function TraceBoard({ letterId, level, side, haptics, speaking, invite, o
 
   const baseline = fittedBaseline(trace.form);
 
+  // A51 (performance): the clocks above redraw the board about 30 times a second, and every
+  // finger move redraws it too. The layers that do not move (writing line, roads, written
+  // strokes, dotted guide) are built once per stroke, so React skips them on those redraws.
+  const written = trace.index;
+  const staticLayers = useMemo(
+    () => (
+      <G>
+        {/* Writing line, like in a notebook */}
+        <Line x1={S * 0.06} x2={S * 0.94} y1={baseline * S} y2={baseline * S} stroke={colors.border} strokeWidth={2} strokeDasharray="10 8" />
+
+        {/* The road of every stroke */}
+        <G opacity={done ? 0.5 : 1}>
+          {strokes.map((s, i) =>
+            isDot(s) ? (
+              <Circle key={`l${i}`} cx={s[0][0] * S} cy={s[0][1] * S} r={LANE * 0.55 * S} fill={colors.surfaceSunk} />
+            ) : (
+              <Path key={`l${i}`} d={svgPath(s, S)} stroke={colors.surfaceSunk} strokeWidth={LANE * S} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            ),
+          )}
+        </G>
+
+        {/* Strokes already written: neat ink */}
+        {strokes.slice(0, written).map((s, i) =>
+          isDot(s) ? (
+            <Circle key={`d${i}`} cx={s[0][0] * S} cy={s[0][1] * S} r={INK * 0.75 * S} fill={inkColor} />
+          ) : (
+            <Path key={`d${i}`} d={svgPath(s, S)} stroke={inkColor} strokeWidth={INK * S} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          ),
+        )}
+
+        {/* The stroke to write now: dotted guide */}
+        {current && !isDot(current) && !demoing && (
+          <Path
+            d={svgPath(current, S)}
+            stroke={colors.borderStrong}
+            strokeWidth={GUIDE_DOT * S}
+            strokeDasharray={`0.1 ${GUIDE_GAP * S}`}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+        )}
+      </G>
+    ),
+    [S, baseline, done, strokes, written, inkColor, current, demoing],
+  );
+
   return (
     <View style={styles.root}>
       <View style={styles.head}>
@@ -270,41 +320,8 @@ export function TraceBoard({ letterId, level, side, haptics, speaking, invite, o
           accessibilityLabel={t.board(letter.nameFr)}
         >
           <Svg width={S} height={S} pointerEvents="none">
-            {/* Writing line, like in a notebook */}
-            <Line x1={S * 0.06} x2={S * 0.94} y1={baseline * S} y2={baseline * S} stroke={colors.border} strokeWidth={2} strokeDasharray="10 8" />
-
-            {/* The road of every stroke */}
-            <G opacity={done ? 0.5 : 1}>
-              {strokes.map((s, i) =>
-                isDot(s) ? (
-                  <Circle key={`l${i}`} cx={s[0][0] * S} cy={s[0][1] * S} r={LANE * 0.55 * S} fill={colors.surfaceSunk} />
-                ) : (
-                  <Path key={`l${i}`} d={svgPath(s, S)} stroke={colors.surfaceSunk} strokeWidth={LANE * S} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                ),
-              )}
-            </G>
-
-            {/* Strokes already written: neat ink */}
-            {strokes.slice(0, trace.index).map((s, i) =>
-              isDot(s) ? (
-                <Circle key={`d${i}`} cx={s[0][0] * S} cy={s[0][1] * S} r={INK * 0.75 * S} fill={inkColor} />
-              ) : (
-                <Path key={`d${i}`} d={svgPath(s, S)} stroke={inkColor} strokeWidth={INK * S} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-              ),
-            )}
-
-            {/* The stroke to write now: dotted guide */}
-            {current && !isDot(current) && !demoing && (
-              <Path
-                d={svgPath(current, S)}
-                stroke={colors.borderStrong}
-                strokeWidth={GUIDE_DOT * S}
-                strokeDasharray={`0.1 ${GUIDE_GAP * S}`}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fill="none"
-              />
-            )}
+            {/* Writing line, roads, written strokes, dotted guide (memoised, see above) */}
+            {staticLayers}
 
             {/* Blinking start point and its arrow */}
             {arrow && !demoing && !drawing && (

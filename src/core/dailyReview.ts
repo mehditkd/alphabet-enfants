@@ -19,6 +19,7 @@
 // Pedagogical choices here (sizes, thresholds, one tracing at most for Petits) are « à valider ».
 
 import { allLessons, confusablesKnown, type ExerciseSpec, type Lesson, type Level, type Section, CURRICULUM, skillId } from './curriculum';
+import { SPOKEN_INSTRUCTION_TIMES } from './lesson';
 import { pickPractice, skill, topConfusions, type Learner } from './mastery';
 
 /** Id of the daily review in the child's progress (lessons_done). Never rename it. */
@@ -228,4 +229,20 @@ export function buildDailyReview(
 export function previewLetters(learner: Learner, done: ReadonlySet<string>, level: Level, now: number, c: readonly Section[] = CURRICULUM): string[] {
   const lesson = buildDailyReview(learner, done, level, now, '', c);
   return (lesson?.focus ?? []).slice(0, REVIEW_SHOWN_LETTERS);
+}
+
+// --- A51: the sheet must be understood without an adult ---------------------------------------
+
+/** Key of the review sheet in the « spoken instructions » counters (with the exercise kinds). */
+export const REVIEW_SHEET_KIND = 'review-sheet';
+
+/**
+ * What Nour says when the review sheet opens (A51, reviewer follow-up of A15: the sheet was
+ * written only). Like the exercise instructions (A08): only to Petits, who cannot read, only the
+ * first SPOKEN_INSTRUCTION_TIMES times, and only when there is something to do. The finished
+ * sheet stays silent: Nour celebrating and the gold check say it.
+ */
+export function reviewSheetSpeech(state: DailyReviewState, level: Level, heardCount: number): 'path.review' | undefined {
+  if (state !== 'ready' || level !== 'petits') return undefined;
+  return heardCount < SPOKEN_INSTRUCTION_TIMES ? 'path.review' : undefined;
 }

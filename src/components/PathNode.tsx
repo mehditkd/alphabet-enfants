@@ -167,7 +167,9 @@ export function PathNode({ status, glyph, stars, tint, selected, size = touch.bi
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={accessibilityLabel}
-          accessibilityState={{ disabled: status === 'locked', selected }}
+          // A51: a closed lesson still answers a touch (wobble, back to the lesson to play): not
+          // « disabled » for screen readers; its label already says « pas encore ouverte ».
+          accessibilityState={{ selected }}
           onPress={onPress}
           hitSlop={10}
           style={{ width: size, height: size + NODE_EDGE, position: 'absolute', top: RING_GAP + RING_WIDTH - NODE_EDGE / 2 }}
