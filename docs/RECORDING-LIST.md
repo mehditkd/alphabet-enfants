@@ -10,9 +10,9 @@ Tout ce que l’enseignant devra enregistrer pour remplacer la voix de synthèse
 - 0,2 s de silence au début et à la fin, aucun fond sonore ni musique ;
 - même voix et même distance du micro pour toute une section.
 
-Total : **345 enregistrements**. Les sections 7 et 8 (soukoun, chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
+Total : **346 enregistrements**. Les sections 7 et 8 (soukoun, chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
 
-## Consignes et encouragements (français) (68)
+## Consignes et encouragements (français) (69)
 
 Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phrase par fichier.
 
@@ -83,6 +83,7 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.tuto.touch_light` | Touche là où la lumière te montre. |
 | `fr.tuto.speaker` | Ce bouton répète la consigne. |
 | `fr.tuto.your_turn` | À toi maintenant ! |
+| `fr.house.touch` | Touche un trésor pour décorer ta maison. |
 | `fr.vowel.fatha` | La fatha, le petit trait au-dessus, fait « a ». |
 | `fr.vowel.kasra` | La kasra, le petit trait en dessous, fait « i ». |
 | `fr.vowel.damma` | La damma, le petit waw au-dessus, fait « ou ». |

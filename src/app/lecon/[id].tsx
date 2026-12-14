@@ -26,6 +26,8 @@ import { FeedbackBar } from '../../components/lesson/FeedbackBar';
 import { Guided } from '../../components/lesson/GuideLight';
 import { DayProgress } from '../../components/lesson/DayProgress';
 import { LessonEnd } from '../../components/lesson/LessonEnd';
+import { TreasureReveal } from '../../components/lesson/TreasureReveal';
+import { newlyUnlocked, progressAfter, type Treasure, type TreasureProgress } from '../../core/treasures';
 import { LessonIntro } from '../../components/lesson/LessonIntro';
 import { QuitSheet } from '../../components/lesson/QuitSheet';
 import { StepTransition } from '../../components/lesson/StepTransition';
@@ -41,6 +43,7 @@ import {
   markInstructionsHeard,
   recordLesson,
   dayHistory,
+  treasureProgress,
   type DayHistory,
   saveLearner,
   type Profile,
@@ -112,10 +115,12 @@ type Ctx = {
   tutorial: boolean;
   /** A20: lessons per day and paused days, for the day screen after the lesson. */
   history: DayHistory;
+  /** A21: stars and best streak before this lesson, to see which treasures it wins. */
+  treasures: TreasureProgress;
 };
 
 /** A20: what this lesson did for the day (streak, goal), computed without reading the db again. */
-function dayAfter(ctx: Ctx, now: number): { celebration: DayCelebration; week: WeekDay[] } {
+function dayAfter(ctx: Ctx, now: number): { celebration: DayCelebration; week: WeekDay[]; bestStreak: number } {
   const today = dayKey(now);
   const { lessonsByDay, paused } = ctx.history;
   const active = Object.keys(lessonsByDay);
@@ -126,7 +131,11 @@ function dayAfter(ctx: Ctx, now: number): { celebration: DayCelebration; week: W
   };
   const after = afterLesson(active, paused, today, todayBefore, ctx.profile.dailyGoal);
   const celebration = dayCelebration(before, after);
-  return { celebration, week: weekStrip([...active, today], paused, today, { freshToday: celebration.streakUp }) };
+  return {
+    celebration,
+    week: weekStrip([...active, today], paused, today, { freshToday: celebration.streakUp }),
+    bestStreak: after.streak.best,
+  };
 }
 
 /**
@@ -147,13 +156,14 @@ function useLessonData(id: string | undefined) {
     (async () => {
       const now = Date.now();
       const profile = await ensureActiveProfile(db, fr.path.defaultChildName, now);
-      const [learner, settings, daily, stars, history] = await Promise.all([
+      const [learner, settings, daily, stars, history, treasures] = await Promise.all([
         loadLearner(db, profile.id),
         getSettings(db),
         getDailyStatus(db, profile.id, dayKey(now)),
         // Finished lessons: the tutorial (A16) and the daily review (A15) both need them.
         lessonStars(db, profile.id),
         dayHistory(db, profile.id),
+        treasureProgress(db, profile.id, dayKey(now)),
       ]);
       if (!alive) return;
       const lesson = fixed ?? buildDailyReview(learner, new Set(stars.keys()), profile.level, now, fr.dailyReview.title);
@@ -172,6 +182,7 @@ function useLessonData(id: string | undefined) {
           spoken: settings.spokenInstructions,
           tutorial: tutorialActive(lesson, stars),
           history,
+          treasures,
         },
         run: startLesson(lesson, profile.level, learner, now),
       });
@@ -225,6 +236,9 @@ export default function LessonScreen() {
   const [final, setFinal] = useState<RunResult | null>(null);
   const [day, setDay] = useState<{ celebration: DayCelebration; week: WeekDay[] } | null>(null);
   const [showDay, setShowDay] = useState(false);
+  // A21: treasures won by this lesson, shown after the stars and the day screens.
+  const [won, setWon] = useState<Treasure[]>([]);
+  const [showTreasure, setShowTreasure] = useState(false);
   const [leaving, setLeaving] = useState(false);
   // Touches of the big letter on the current discover screen (A12).
   const [letterTouches, setLetterTouches] = useState(0);
@@ -359,7 +373,11 @@ export default function LessonScreen() {
       const now = Date.now();
       const r = result(done, now);
       setFinal(r);
-      if (ctx) setDay(dayAfter(ctx, now));
+      if (ctx) {
+        const d = dayAfter(ctx, now);
+        setDay(d);
+        setWon(newlyUnlocked(ctx.treasures, progressAfter(ctx.treasures, r.stars, d.bestStreak)));
+      }
       voice.stop();
       playSound('complete');
       const kinds = [...spokenKinds.current];
@@ -475,6 +493,25 @@ export default function LessonScreen() {
     );
   }
 
+  /** Back to the path once everything is saved. */
+  const leave = () => save(async () => undefined).then(back);
+  /** After the stars (and the day screen): the new treasures, if this lesson won any (A21). */
+  const afterDay = () => (won.length > 0 ? setShowTreasure(true) : leave());
+
+  if ((run.phase === 'done' || !step) && showTreasure && won.length > 0) {
+    return (
+      <>
+        <Stack.Screen options={{ gestureEnabled: false }} />
+        <TreasureReveal
+          treasures={won.slice(0, 3)}
+          haptics={ctx.haptics}
+          onHouse={() => save(async () => undefined).then(() => router.replace({ pathname: '/maison', params: { new: won[0].id } }))}
+          onLater={leave}
+        />
+      </>
+    );
+  }
+
   if ((run.phase === 'done' || !step) && showDay && day) {
     return (
       <>
@@ -484,7 +521,7 @@ export default function LessonScreen() {
           week={day.week}
           color={ctx.profile.lanternColor}
           haptics={ctx.haptics}
-          onContinue={() => save(async () => undefined).then(back)}
+          onContinue={afterDay}
         />
       </>
     );
@@ -503,7 +540,7 @@ export default function LessonScreen() {
           color={ctx.profile.lanternColor}
           learned={lesson.newLetters}
           haptics={ctx.haptics}
-          onContinue={() => (day?.celebration.show ? setShowDay(true) : save(async () => undefined).then(back))}
+          onContinue={() => (day?.celebration.show ? setShowDay(true) : afterDay())}
         />
       </>
     );

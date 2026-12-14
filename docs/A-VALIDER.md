@@ -145,3 +145,13 @@ Où regarder : `docs/credits-a32.png`. Sur le téléphone : espace parents → �
 - [ ] **Votre voix** : « Voix de Mehdi, enregistrée pour Alif ». Voulez-vous être cité ainsi, autrement, ou pas nommé ?
 - [ ] **Encart « Les données restent sur ce téléphone »** : « pas de publicité, pas de traceur, pas de compte, rien n'est envoyé ». C'est vrai aujourd'hui ; à garder vrai (et à relire avant la publication, avec la politique de confidentialité des stores, A52).
 - [ ] **États affichés aux parents** (« Vérifié », « À confirmer », « À valider », « Provisoire ») : utiles pendant la V1 ; à mettre à jour avant la publication (A53), ou à masquer ?
+
+## Trésors et maison des lettres (A21)
+
+Où regarder : `docs/house-a21.png` (bouton maison sur le chemin, écran « Nouveau trésor ! », maison décorée). Sur le téléphone : bouton doré rond en bas à gauche du chemin ; après une leçon qui gagne un trésor, écran « Nouveau trésor ! ».
+
+- [ ] **Ce qu'on gagne** : 12 motifs géométriques (étoile à 8 branches, rosace, zellige, arche) avec les étoiles des leçons (3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91 étoiles au total, révisions et leçons refaites comprises) ; 8 lanternes avec la plus longue série de jours (1, 2, 3, 5, 7, 10, 14, 21 jours). La première leçon bien faite donne déjà un motif et une lanterne. Ces paliers te conviennent-ils ?
+- [ ] **Rien ne se perd** : un trésor gagné reste pour toujours (la lanterne dépend de la *meilleure* série, pas de la série en cours). Rien ne s'achète, pas de monnaie.
+- [ ] **La maison** : 3 crochets pour des lanternes, 6 niches pour des motifs, une frise « Mes lettres » avec les lettres apprises (touchées, elles sont dites en arabe) et Nour à la porte. L'enfant touche un trésor : il va à la place qui brille ; il touche une place pour la choisir ; il retouche le trésor pour l'enlever. Faut-il plus de places (pièces à débloquer) plus tard ?
+- [ ] **Voix** : seule la consigne « Touche un trésor pour décorer ta maison. » est dite, aux Petits, les 2 premières visites (comme les consignes des leçons, A08) ; le haut-parleur la répète. Aucun son, aucune musique.
+- [ ] **Écran « Nouveau trésor ! »** après les étoiles et l'écran de la journée, avec deux boutons : « Dans ma maison » (grand, doré) et « Plus tard ». Deux boutons pour un Petit, ou un seul ?
