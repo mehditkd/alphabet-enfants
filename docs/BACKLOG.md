@@ -61,7 +61,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A40c | Section 4 — voyelles courtes (fatha, kasra, damma) : syllabes à écouter, toucher, lire | A40a | DONE (PR #32) |
 | A40d | Section 5 — tanwin | A40c | REVIEW (PR #33) |
 | A40e | Section 6 — voyelles longues (madd naturel seulement) | A40c | REVIEW (PR #34, empilée sur #33) |
-| A40f | Section 7 — soukoun | A40c | TODO |
+| A40f | Section 7 — soukoun | A40c | DOING (dev, 2026-12-14) |
 | A40g | Section 8 — chadda | A40f | TODO |
 | A41 | Section 9 : lire Al-Fatiha et les courtes sourates depuis les données officielles, avec audio d'un récitateur verset par verset (source et licence documentées) | A40a → A40g | TODO |
 
