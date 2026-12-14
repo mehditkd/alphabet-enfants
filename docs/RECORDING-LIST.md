@@ -10,9 +10,9 @@ Tout ce que l’enseignant devra enregistrer pour remplacer la voix de synthèse
 - 0,2 s de silence au début et à la fin, aucun fond sonore ni musique ;
 - même voix et même distance du micro pour toute une section.
 
-Total : **353 enregistrements**. Les sections 7 et 8 (soukoun, chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
+Total : **356 enregistrements**. Les sections 7 et 8 (soukoun, chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
 
-## Consignes et encouragements (français) (76)
+## Consignes et encouragements (français) (79)
 
 Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phrase par fichier.
 
@@ -94,6 +94,9 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.vowel.fathatan` | Le tanwin fath, deux petits traits au-dessus. Le alif ne se lit pas. Écoute : |
 | `fr.vowel.kasratan` | Le tanwin kasr, deux petits traits en dessous. Écoute : |
 | `fr.vowel.dammatan` | Le tanwin damm, deux petits waws au-dessus. Écoute : |
+| `fr.vowel.madd-alif` | Le madd avec alif : une fatha, puis un alif. Le son dure deux temps. Écoute : |
+| `fr.vowel.madd-ya` | Le madd avec ya : une kasra, puis un ya. Le son dure deux temps. Écoute : |
+| `fr.vowel.madd-waw` | Le madd avec waw : une damma, puis un waw. Le son dure deux temps. Écoute : |
 
 ## Noms des lettres (arabe) (28)
 

@@ -24,9 +24,9 @@ function masterAll(): Learner {
 }
 
 describe('curriculum structure', () => {
-  it('has the 9 sections in order, 1, 2, 4 and 5 detailed, the others skeleton, all « à valider »', () => {
+  it('has the 9 sections in order, 1, 2, 4, 5 and 6 detailed, the others skeleton, all « à valider »', () => {
     expect(CURRICULUM.map((s) => s.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    expect(CURRICULUM.map((s) => s.detail)).toEqual(['detailed', 'detailed', 'skeleton', 'detailed', 'detailed', ...Array(4).fill('skeleton')]);
+    expect(CURRICULUM.map((s) => s.detail)).toEqual(['detailed', 'detailed', 'skeleton', 'detailed', 'detailed', 'detailed', ...Array(3).fill('skeleton')]);
     for (const s of CURRICULUM) {
       expect(s.pedagogy).toBe(PEDAGOGY_STATUS);
       expect(s.title.length).toBeGreaterThan(0);
@@ -53,9 +53,9 @@ describe('curriculum structure', () => {
   it('only references real letters and well-formed skills', () => {
     for (const u of allUnits()) {
       for (const id of u.letters) expect(ALL).toContain(id);
-      for (const s of u.gate) expect(s).toMatch(/^([a-z]+:(recognize|sound|forms|trace)|rule:(fatha|kasra|damma|fathatan|kasratan|dammatan))$/);
+      for (const s of u.gate) expect(s).toMatch(/^([a-z]+:(recognize|sound|forms|trace)|rule:(fatha|kasra|damma|fathatan|kasratan|dammatan|madd-alif|madd-ya|madd-waw))$/);
       for (const l of u.lessons) for (const e of l.exercises) {
-        // A40c/A40d: sections 4–5 targets are syllables "<letter>.<vowel or tanwin>", trained as "rule:<mark>".
+        // A40c/A40d/A40e: sections 4–6 targets are syllables "<letter>.<vowel, tanwin or madd>", trained as "rule:<mark>".
         if (SYLLABLE_KINDS.has(e.kind)) {
           expect(isSyllableId(e.target), e.target).toBe(true);
           for (const s of e.skills) expect(s).toBe(`rule:${parseSyllable(e.target).vowel}`);

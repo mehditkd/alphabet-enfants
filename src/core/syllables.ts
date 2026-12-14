@@ -11,21 +11,36 @@
 //
 // Section 5 (A40d): the « vowel » of a syllable can also be a tanwin ("ba.fathatan", recording
 // `ar.tanwin.ba.fathatan`): same exercises, same screens. `Mark` = a short vowel or a tanwin.
+//
+// Section 6 (A40e): or a long vowel (madd): "ba.madd-alif" = the letter, its short vowel and the
+// madd letter (بَا, recording `ar.madd.ba.fatha`). Never on alif itself (phrases.ts `madd`).
 
 import { getLetter, LETTERS } from './letters';
-import { SHORT_VOWELS, syllable, tanwin, TANWINS, type ShortVowel, type Tanwin } from './phrases';
+import { madd, SHORT_VOWELS, syllable, tanwin, TANWINS, type ShortVowel, type Tanwin } from './phrases';
 import type { Utterance } from './voice';
 
 export { SHORT_VOWELS, TANWINS, type ShortVowel, type Tanwin };
 
-/** The sign that gives a letter its sound in sections 4 and 5: a short vowel or a tanwin. */
-export type Mark = ShortVowel | Tanwin;
-export const MARKS: readonly Mark[] = [...SHORT_VOWELS, ...TANWINS];
+/** A40e — the long vowels: the short vowel followed by its madd letter (alif, ya, waw). */
+export type Madd = 'madd-alif' | 'madd-ya' | 'madd-waw';
+/** In the order of the Qaida (and of the section 6 units): alif, ya, waw. */
+export const MADDS: readonly Madd[] = ['madd-alif', 'madd-ya', 'madd-waw'];
+/** The short vowel each madd lengthens. */
+const MADD_VOWEL: Readonly<Record<Madd, ShortVowel>> = { 'madd-alif': 'fatha', 'madd-ya': 'kasra', 'madd-waw': 'damma' };
+
+/** The sign that gives a letter its sound in sections 4 to 6: a short vowel, a tanwin or a madd. */
+export type Mark = ShortVowel | Tanwin | Madd;
+export const MARKS: readonly Mark[] = [...SHORT_VOWELS, ...TANWINS, ...MADDS];
 
 export const isTanwin = (m: Mark): m is Tanwin => (TANWINS as readonly string[]).includes(m);
+export const isMadd = (m: Mark): m is Madd => (MADDS as readonly string[]).includes(m);
 
-/** The short vowel a tanwin doubles (fathatan → fatha): the one it is most easily mixed up with. */
-export const shortOf = (m: Mark): ShortVowel => SHORT_VOWELS[TANWINS.indexOf(m as Tanwin)] ?? (m as ShortVowel);
+/**
+ * The short vowel a tanwin doubles (fathatan → fatha) or a madd lengthens (madd-ya → kasra): the
+ * one it is most easily mixed up with.
+ */
+export const shortOf = (m: Mark): ShortVowel =>
+  isMadd(m) ? MADD_VOWEL[m] : SHORT_VOWELS[TANWINS.indexOf(m as Tanwin)] ?? (m as ShortVowel);
 
 export type SyllableId = string;
 
@@ -36,6 +51,7 @@ export function parseSyllable(id: SyllableId): { letterId: string; vowel: Mark }
   const [letterId, vowel] = parts;
   if (parts.length !== 2 || !MARKS.includes(vowel as Mark)) throw new RangeError(`Unknown syllable ${id}`);
   getLetter(letterId); // throws on an unknown letter
+  if (letterId === 'alif' && isMadd(vowel as Mark)) throw new RangeError(`No madd on alif: ${id}`);
   return { letterId, vowel: vowel as Mark };
 }
 
@@ -51,6 +67,7 @@ export function isSyllableId(id: string): boolean {
 /** What the syllable sounds like (synthetic voice now, the teacher's recording later). */
 export function syllableSpeech(id: SyllableId): Utterance {
   const { letterId, vowel } = parseSyllable(id);
+  if (isMadd(vowel)) return madd(letterId, shortOf(vowel));
   return isTanwin(vowel) ? tanwin(letterId, vowel) : syllable(letterId, vowel);
 }
 
@@ -71,7 +88,27 @@ export function syllableBase(id: SyllableId): string {
   return syllableText(id).replace(MARK_CHARS, '');
 }
 
-/** Skill of a short vowel or a tanwin, e.g. "rule:fatha", "rule:fathatan" (unit rules, mastery). */
+const ZWJ = '\u200D';
+
+/**
+ * What VowelSyllable draws on top of the whole syllable in the letter colour, so that only what
+ * changes the sound stays in the mark colour. `ink` is drawn, `hidden` is laid out but invisible.
+ * - Short vowel, tanwin: the letters without the mark (`syllableBase`), nothing hidden.
+ * - Madd (A40e): only the letter; the vowel AND the madd letter stay coloured (بَا: ب in ink, the
+ *   fatha and the alif in colour). A zero width joiner on both sides of the cut keeps the letter
+ *   joined to its madd letter, as in A40a's coloured letter in a word.
+ */
+export function syllableOverlay(id: SyllableId): { ink: string; hidden: string } {
+  const { letterId, vowel } = parseSyllable(id);
+  if (!isMadd(vowel)) return { ink: syllableBase(id), hidden: '' };
+  const base = syllableBase(id); // letter + madd letter, e.g. با
+  const letter = getLetter(letterId);
+  const head = base.slice(0, letter.char.length);
+  const tail = base.slice(letter.char.length);
+  return letter.joinsNext ? { ink: head + ZWJ, hidden: ZWJ + tail } : { ink: head, hidden: tail };
+}
+
+/** Skill of a mark, e.g. "rule:fatha", "rule:fathatan", "rule:madd-alif" (unit rules, mastery). */
 export const vowelSkill = (vowel: Mark) => `rule:${vowel}`;
 
 /**
@@ -79,6 +116,12 @@ export const vowelSkill = (vowel: Mark) => `rule:${vowel}`;
  * vowel unit, so every letter is read with every vowel (« à valider »).
  */
 export const S4_GROUPS: readonly (readonly string[])[] = [0, 1, 2, 3].map((g) => LETTERS.slice(g * 7, g * 7 + 7).map((l) => l.id));
+
+/**
+ * Section 6 (A40e): the same groups without alif, which cannot carry a madd itself (6, 7, 7, 7
+ * letters, « à valider »).
+ */
+export const S6_GROUPS: readonly (readonly string[])[] = S4_GROUPS.map((g) => g.filter((id) => id !== 'alif'));
 
 /**
  * Letters that sound alike to a French ear, especially with a synthetic voice (ء/ع, ح/ه, ت/ط,
@@ -135,12 +178,14 @@ export function syllableChoices(input: ChoiceInput, rnd: () => number): Syllable
   const vowels = input.vowels.includes(vowel) ? input.vowels : [...input.vowels, vowel];
   if (input.contrast === 'vowel' && vowels.length >= 2) {
     // A40d: a tanwin is always shown beside its short vowel when both are met (« ba » or « bane »?).
-    const partner = isTanwin(vowel) && vowels.includes(shortOf(vowel)) ? [shortOf(vowel)] : [];
+    // A40e: a madd too (« ba » or « baa »?): long against short is what section 6 teaches.
+    const partner = (isTanwin(vowel) || isMadd(vowel)) && vowels.includes(shortOf(vowel)) ? [shortOf(vowel)] : [];
     const rest = shuffle(vowels.filter((v) => v !== vowel && !partner.includes(v as ShortVowel)), rnd);
     const others = [...partner, ...rest].slice(0, Math.max(1, input.count - 1));
     return shuffle([input.target, ...others.map((v) => syllableId(letterId, v))], rnd);
   }
-  const ok = (id: string) => !soundsAlike(id, letterId);
+  // A40e: no madd on alif, so a madd card never shows alif.
+  const ok = (id: string) => !soundsAlike(id, letterId) && !(id === 'alif' && isMadd(vowel));
   const fromPool = shuffle(input.pool.filter(ok), rnd);
   const rest = shuffle(LETTERS.map((l) => l.id).filter((id) => ok(id) && !input.pool.includes(id)), rnd);
   const others: string[] = [];

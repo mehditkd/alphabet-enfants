@@ -16,7 +16,7 @@
 import type { ExerciseKind } from './curriculum';
 import { form, getLetter, type DotPosition, type Position } from './letters';
 import { skill, type Learner } from './mastery';
-import { isSyllableId, isTanwin, parseSyllable } from './syllables';
+import { isMadd, isSyllableId, isTanwin, parseSyllable } from './syllables';
 
 /**
  * The body of a letter without its dots, as the Unicode "dotless" letter of the same shape.
@@ -90,6 +90,8 @@ export function headingKey(step: StepLike, clue: boolean): string {
   if (step.kind === 'find-by-dots' && !clue) return 'listen-tap';
   // A40d: a tanwin is not « a vowel »: « Écoute le tanwin ».
   if (step.kind === 'discover-vowel' && isSyllableId(step.target) && isTanwin(parseSyllable(step.target).vowel)) return 'discover-tanwin';
+  // A40e: « Écoute le son long ».
+  if (step.kind === 'discover-vowel' && isSyllableId(step.target) && isMadd(parseSyllable(step.target).vowel)) return 'discover-madd';
   return step.kind;
 }
 

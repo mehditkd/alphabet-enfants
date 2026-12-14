@@ -26,7 +26,7 @@ describe('tanwin syllables', () => {
     expect(parseSyllable('ba.fathatan')).toEqual({ letterId: 'ba', vowel: 'fathatan' });
     for (const l of LETTERS) for (const tw of TANWINS) expect(isSyllableId(syllableId(l.id, tw))).toBe(true);
     for (const bad of ['ba.tanwin', 'ba.fathatan.x', 'xx.kasratan']) expect(isSyllableId(bad)).toBe(false);
-    expect(MARKS).toEqual([...SHORT_VOWELS, ...TANWINS]);
+    expect(MARKS.slice(0, 6)).toEqual([...SHORT_VOWELS, ...TANWINS]); // then the madds (A40e)
     expect(TANWINS.map(shortOf)).toEqual(SHORT_VOWELS);
     expect(SHORT_VOWELS.map(shortOf)).toEqual(SHORT_VOWELS);
     expect(SHORT_VOWELS.some(isTanwin)).toBe(false);
@@ -55,7 +55,7 @@ describe('tanwin syllables', () => {
 
   it('Latin cards: « bane bine boune », never a French nasal « an / in »', () => {
     expect(['ba.fathatan', 'ba.kasratan', 'ba.dammatan'].map(latin)).toEqual(['bane', 'bine', 'boune']);
-    for (const l of LETTERS) expect(new Set(MARKS.map((m) => latin(syllableId(l.id, m)))).size).toBe(6);
+    for (const l of LETTERS) expect(new Set([...SHORT_VOWELS, ...TANWINS].map((m) => latin(syllableId(l.id, m)))).size).toBe(6);
   });
 
   it('a tanwin is always shown beside its own short vowel when both are told apart', () => {
