@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-14 03:10 — développeur — A50
+- Fait : icône, écran de démarrage et propositions de nom. `src/core/brand.ts` dessine en SVG l'icône (Nour la lanterne dorée allumée, ciel indigo, treillis d'étoiles à huit branches, rayons ; aucun texte ni être vivant), l'icône adaptative Android (fond + lanterne dans le cercle sûr de 66 %), l'icône à thème d'Android 13, l'image de démarrage et le favicon ; mêmes tracés que le composant (`NOUR_PATHS` déplacés dans `nour.ts`). `scripts/make-icons.mjs` les rend en PNG (`assets/brand/` + manifeste, rendu stable). `expo-splash-screen` installé (nuit `#22234F`) ; `LaunchLight` reprend la même lanterne, qui grandit pendant que la nuit s'efface vers le chemin (≈ 0,7 s, fondu seul si « Réduire les animations »). Crédits : icônes « propriété du projet » avec empreintes. 10 tests (889 au total), export web OK, vérifié dans Chromium à 390 px sans erreur console. Capture `docs/icon-a50.png`.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/29
+- Décisions : aucune PR avec corrections demandées (#26, #27, #28 attendent la revue) ; A40b à A41 attendent A40a, A50 était la première tâche libre. Pas de texte sur l'icône (un enfant de 4 ans reconnaît la lanterne). Nom affiché inchangé (« Alif ») en attendant le choix de Mehdi. Doc Expo non joignable (permission non accordée) : API vérifiée dans `node_modules/expo-splash-screen` (SDK 58).
+- Reste / problèmes : icône et écran natif visibles seulement dans une version installée (Expo Go garde les siens). A51 est la prochaine tâche libre ; A52 dépend d'A50.
+- Question pour Mehdi : voir `docs/A-VALIDER.md`, section A50 — choisir le nom (Alif · Les lettres de Nour · Alif et Nour) et vérifier qu'il est libre sur les stores ; lettre ا sur l'icône ou non ?
+
 ## 2026-12-14 01:20 — développeur — A40a
 - Fait : partie 2, lettres attachées. Nouvel exercice « Quelle est la lettre en couleur ? » (`find-in-word`) : chaîne de 3 lettres attachées sans voyelles, la lettre à trouver en bleu (les autres pâles), trois petits traits qui montrent sa place, réponse parmi les lettres seules, formes montrées après la réponse. Logique pure `src/core/joinedWords.ts` (`positionIn`, `wordParts` avec « zero width joiner » pour garder les liaisons, `wordFor` stable). Écriture des formes attachées (`TraceBoard` `form`, modèles A13b). Leçons de formes : Petits 7 / Grands 10 avec mot et écriture ; entraînements mélangés ; « J'assemble » commence par des lettres à trouver. Écran de début d'une leçon de formes : « Lettres attachées » + les formes. 20 tests (899 au total), export web OK, vérifié dans Chromium à 390 px sans erreur console. Capture `docs/joined-a40a.png`.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/28
