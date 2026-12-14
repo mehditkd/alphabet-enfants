@@ -6,6 +6,9 @@
 // and positive; mistakes are never called "wrong" (docs/SPEC.md, intuitivité).
 // Wording is « à valider » with Mehdi's teacher.
 
+/** A short vowel (A40c) or a tanwin (A40d): same keys as core/syllables.ts `Mark`. */
+type Mark = 'fatha' | 'kasra' | 'damma' | 'fathatan' | 'kasratan' | 'dammatan';
+
 export const fr = {
   common: {
     check: 'Vérifier',
@@ -117,16 +120,24 @@ export const fr = {
       assemble: 'Assemble les lettres',
       // A40c — short vowels
       'discover-vowel': 'Écoute la voyelle',
+      'discover-tanwin': 'Écoute le tanwin', // A40d
       'listen-syllable': 'Touche ce que tu entends',
       'read-syllable': 'Comment ça se lit ?',
     } as Record<string, string>,
     // A40c — short vowels (written, never spoken)
-    vowelName: { fatha: 'La fatha', kasra: 'La kasra', damma: 'La damma' } as Record<'fatha' | 'kasra' | 'damma', string>,
+    vowelName: {
+      fatha: 'La fatha', kasra: 'La kasra', damma: 'La damma',
+      // A40d — tanwin
+      fathatan: 'Le tanwin fath', kasratan: 'Le tanwin kasr', dammatan: 'Le tanwin damm',
+    } as Record<Mark, string>,
     vowelHint: {
       fatha: 'Un petit trait au-dessus : « a »',
       kasra: 'Un petit trait en dessous : « i »',
       damma: 'Un petit waw au-dessus : « ou »',
-    } as Record<'fatha' | 'kasra' | 'damma', string>,
+      fathatan: 'Deux traits au-dessus : « ane ». Le alif ne se lit pas.',
+      kasratan: 'Deux traits en dessous : « ine »',
+      dammatan: 'Deux petits waws au-dessus : « oune »',
+    } as Record<Mark, string>,
     touchSyllable: 'Touche une lettre pour l’entendre',
     syllable: (latin: string) => `Syllabe ${latin}`,
     shownSyllable: (latin: string) => `Syllabe à lire, ${latin}`,
@@ -237,6 +248,7 @@ export const fr = {
     kickerForms: 'Lettres attachées',
     kickerOpenings: 'Lettres détachées', // A40b
     kickerVowel: 'Voyelles courtes',
+    kickerTanwin: 'Le tanwin',
     tutorial: 'Ta toute première leçon',
     // A16 — Nour's light that shows the gesture in the tutorial (accessibility label)
     guide: 'La lumière de Nour te montre où toucher',
@@ -577,7 +589,8 @@ export const fr = {
   // A40c — how a syllable is written in Latin letters on the Grands' reading cards (« bi »,
   // « kou »). French-friendly transcription, same as the letter names. « À valider ».
   vowels: {
-    sounds: { fatha: 'a', kasra: 'i', damma: 'ou' } as Record<'fatha' | 'kasra' | 'damma', string>,
+    // A40d: tanwin « ane, ine, oune » (not « an, in », which French reads as nasal sounds).
+    sounds: { fatha: 'a', kasra: 'i', damma: 'ou', fathatan: 'ane', kasratan: 'ine', dammatan: 'oune' } as Record<Mark, string>,
     consonants: {
       alif: '', ba: 'b', ta: 't', tha: 'th', jim: 'j', ha: 'ḥ', kha: 'kh', dal: 'd', dhal: 'dh', ra: 'r',
       zay: 'z', sin: 's', shin: 'sh', sad: 'ṣ', dad: 'ḍ', taa: 'ṭ', zaa: 'ẓ', ayn: 'ʿ', ghayn: 'gh', fa: 'f',
@@ -612,6 +625,7 @@ export const fr = {
       fathatan: 'Tanwin fath (an)',
       kasratan: 'Tanwin kasr (in)',
       dammatan: 'Tanwin damm (oun)',
+      tanwinMix: 'Les trois tanwins ensemble',
       maddAlif: 'Le son long avec alif',
       maddYa: 'Le son long avec ya',
       maddWaw: 'Le son long avec waw',
@@ -637,6 +651,8 @@ export const fr = {
       // A40c: « La fatha · Alif à Kha », « Les 3 voyelles · Alif à Sad »
       vowel: (vowel: string, from: string, to: string) => `${vowel} · ${from} à ${to}`,
       vowelMix: (from: string, to: string) => `Les 3 voyelles · ${from} à ${to}`,
+      // A40d: « Les 3 tanwins · Alif à Sad »
+      tanwinMix: (from: string, to: string) => `Les 3 tanwins · ${from} à ${to}`,
     },
 
     /** Review screen for Mehdi (src/app/programme.tsx), not shown to children. */
@@ -768,6 +784,11 @@ export const fr = {
     'vowel.fatha': 'La fatha, le petit trait au-dessus, fait « a ».',
     'vowel.kasra': 'La kasra, le petit trait en dessous, fait « i ».',
     'vowel.damma': 'La damma, le petit waw au-dessus, fait « ou ».',
+    // A40d — tanwin names, said when a tanwin lesson introduces them, just before the Arabic
+    // syllable: the sound itself is not spelt in French (a voice reads « an » nasal, « ane » as a word).
+    'vowel.fathatan': 'Le tanwin fath, deux petits traits au-dessus. Le alif ne se lit pas. Écoute :',
+    'vowel.kasratan': 'Le tanwin kasr, deux petits traits en dessous. Écoute :',
+    'vowel.dammatan': 'Le tanwin damm, deux petits waws au-dessus. Écoute :',
   },
 } as const;
 

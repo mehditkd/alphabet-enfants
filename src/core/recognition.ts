@@ -16,6 +16,7 @@
 import type { ExerciseKind } from './curriculum';
 import { form, getLetter, type DotPosition, type Position } from './letters';
 import { skill, type Learner } from './mastery';
+import { isSyllableId, isTanwin, parseSyllable } from './syllables';
 
 /**
  * The body of a letter without its dots, as the Unicode "dotless" letter of the same shape.
@@ -87,6 +88,8 @@ export function showDotsClue(step: StepLike, learner: Learner): boolean {
 export function headingKey(step: StepLike, clue: boolean): string {
   // Without its clue, find-by-dots is a listening exercise among look-alikes.
   if (step.kind === 'find-by-dots' && !clue) return 'listen-tap';
+  // A40d: a tanwin is not « a vowel »: « Écoute le tanwin ».
+  if (step.kind === 'discover-vowel' && isSyllableId(step.target) && isTanwin(parseSyllable(step.target).vowel)) return 'discover-tanwin';
   return step.kind;
 }
 
