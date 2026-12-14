@@ -12,6 +12,7 @@ import Animated, {
 import type { Step } from '../../core/lesson';
 import { form, getLetter, type Position } from '../../core/letters';
 import { wordParts } from '../../core/joinedWords';
+import { getOpening, letterNamesFr, openingText, surahNameLatin } from '../../core/openings';
 import { dotsKey, hasDots } from '../../core/recognition';
 import { fr } from '../../i18n/fr';
 import { DottedLetter } from '../DottedLetter';
@@ -20,7 +21,7 @@ import { Sink } from '../Sink';
 import { GuideLight } from './GuideLight';
 import { SpeakerButton } from '../SpeakerButton';
 import { arabicLineHeight, colors, radius, space } from '../theme';
-import { AppText, ArabicText } from '../Typography';
+import { AppText, ArabicText, QuranText } from '../Typography';
 
 type Props = {
   step: Step;
@@ -40,6 +41,8 @@ type Props = {
   inviteTouch?: boolean;
   /** A16 tutorial: Nour's light shows the big letter to touch. */
   guide?: boolean;
+  /** A40b: the opening (all its letters) or one of its letters was touched: say their names. */
+  onOpening?: (openingId: string, letterId?: string) => void;
 };
 
 const POSITIONS: readonly Position[] = ['isolated', 'initial', 'medial', 'final'];
@@ -76,7 +79,7 @@ export function ExerciseHeading({ kind, isNew }: { kind: string; isNew?: boolean
 
 /** The top of an exercise: what to look at or listen to. One clear thing per screen. */
 /** A ring that breathes around something to touch (the discover letter until it is touched). */
-export function TouchHalo({ active, size, radiusPx }: { active: boolean; size: number; radiusPx: number }) {
+export function TouchHalo({ active, size, height = size, radiusPx }: { active: boolean; size: number; height?: number; radiusPx: number }) {
   const reduceMotion = useReducedMotion();
   const halo = useSharedValue(0);
   useEffect(() => {
@@ -95,7 +98,7 @@ export function TouchHalo({ active, size, radiusPx }: { active: boolean; size: n
   return (
     <Animated.View
       pointerEvents="none"
-      style={[styles.touchHalo, { width: size, height: size, borderRadius: radiusPx }, style]}
+      style={[styles.touchHalo, { width: size, height, borderRadius: radiusPx }, style]}
     />
   );
 }
@@ -123,7 +126,107 @@ function DotsChip({ letterId, showText }: { letterId: string; showText: boolean 
   );
 }
 
-export function ExercisePrompt({ step, showText, speaking, invite, onSpeaker, onLetter, compact, clue, inviteTouch, guide }: Props) {
+export function ExercisePrompt(props: Props) {
+  const { step } = props;
+  if (step.kind === 'discover-opening' || step.kind === 'read-opening') return <OpeningPrompt {...props} />;
+  // find-opening: Nour says the letters, like the listening exercises below.
+  if (step.kind === 'find-opening') return <ListenPrompt {...props} />;
+  return <LetterPrompt {...props} />;
+}
+
+function ListenPrompt({ speaking, invite, onSpeaker, compact }: Props) {
+  const t = fr.lessonScreen;
+  return (
+    <View style={styles.speakRow}>
+      <Nour size={compact ? 96 : 120} mood={speaking ? 'success' : 'idle'} />
+      <View style={styles.speech}>
+        <View style={styles.speechTip} />
+        <SpeakerButton size={compact ? 80 : 96} speaking={speaking} invite={invite} onPress={onSpeaker} accessibilityLabel={t.listen} />
+      </View>
+    </View>
+  );
+}
+
+/**
+ * A40b: the opening of a surah, as written in the mushaf (official KFGQPC text, never typed).
+ * Discover: the opening and its letters, each one touchable (its name is said). Read: the
+ * opening alone; the child finds its letters among the cards below (nothing is said, that
+ * would give the answer).
+ */
+function OpeningPrompt({ step, showText, speaking, invite, onSpeaker, compact, inviteTouch, onOpening }: Props) {
+  const o = getOpening(step.target);
+  const t = fr.lessonScreen;
+  const discover = step.kind === 'discover-opening';
+  const w = compact ? 220 : 260;
+  const h = compact ? 128 : 150;
+  const text = (
+    <QuranText size={Math.round(h * 0.48)} style={{ lineHeight: Math.round(h * 0.92) }} numberOfLines={1}>
+      {openingText(o.ref)}
+    </QuranText>
+  );
+  return (
+    <View style={styles.center}>
+      <View style={styles.row}>
+        <SpeakerButton size={64} speaking={speaking} invite={invite && !inviteTouch} onPress={onSpeaker} />
+        {discover ? (
+          <View>
+            <TouchHalo active={!!inviteTouch} size={w} height={h + 7} radiusPx={radius.l} />
+            <Sink
+              accessibilityLabel={`${t.openingOf(surahNameLatin(o.ref.surah))}, ${t.touchToHear}`}
+              onPress={() => onOpening?.(o.id)}
+              edgeColor={colors.gold}
+              edge={7}
+              height={h}
+              borderRadius={radius.l}
+              style={{ width: w }}
+              faceStyle={styles.hero}
+            >
+              {text}
+            </Sink>
+          </View>
+        ) : (
+          <View style={[styles.shown, { minWidth: w - 40, height: h }]} accessible accessibilityLabel={t.openingOf(surahNameLatin(o.ref.surah))}>
+            {text}
+          </View>
+        )}
+      </View>
+      {showText && (
+        <AppText variant="caption" bold center color={colors.inkSoft}>
+          {t.openingOf(surahNameLatin(o.ref.surah))}
+        </AppText>
+      )}
+      {discover && (
+        <View style={[styles.openingLetters, o.letters.length > 4 && { gap: 6 }]}>
+          {o.letters.map((id, i) => (
+            <Sink
+              key={i}
+              accessibilityLabel={`${getLetter(id).nameFr}, ${t.touchToHear}`}
+              onPress={() => onOpening?.(o.id, id)}
+              edgeColor={colors.border}
+              height={compact ? 96 : 108}
+              borderRadius={radius.m}
+              // Up to 5 letters on one row at 360 dp.
+              style={[styles.formOuter, o.letters.length > 4 && { minWidth: 58, width: 58 }]}
+              faceStyle={styles.formCard}
+            >
+              <ArabicText size={compact ? 38 : 44} style={{ lineHeight: compact ? 60 : 68 }}>{getLetter(id).char}</ArabicText>
+              <AppText variant="caption" bold color={colors.inkSoft}>
+                {getLetter(id).nameFr}
+              </AppText>
+            </Sink>
+          ))}
+        </View>
+      )}
+      {discover && inviteTouch && showText && (
+        <AppText variant="body" bold center color={colors.inkSoft}>
+          {t.touchOpening}
+        </AppText>
+      )}
+    </View>
+  );
+}
+
+function LetterPrompt({ step, showText, speaking, invite, onSpeaker, onLetter, compact, clue, inviteTouch, guide }: Props) {
   const t = fr.lessonScreen;
   const letter = getLetter(step.target);
   // The written instruction is now the ExerciseHeading above the exercise (A08).
@@ -279,15 +382,7 @@ export function ExercisePrompt({ step, showText, speaking, invite, onSpeaker, on
 
   // Listen and touch, find by the dots, sound → letter: Nour "speaks" in a bubble, like
   // Duolingo's character, and the big speaker replays the sound.
-  return (
-    <View style={styles.speakRow}>
-      <Nour size={compact ? 96 : 120} mood={speaking ? 'success' : 'idle'} />
-      <View style={styles.speech}>
-        <View style={styles.speechTip} />
-        <SpeakerButton size={compact ? 80 : 96} speaking={speaking} invite={invite} onPress={onSpeaker} accessibilityLabel={t.listen} />
-      </View>
-    </View>
-  );
+  return <ListenPrompt step={step} showText={showText} speaking={speaking} invite={invite} onSpeaker={onSpeaker} onLetter={onLetter} compact={compact} />;
 }
 
 const styles = StyleSheet.create({
@@ -329,6 +424,8 @@ const styles = StyleSheet.create({
   slotOn: { width: 40, backgroundColor: colors.primary, borderColor: colors.primaryDark },
   hero: { backgroundColor: colors.surface, borderWidth: 3, borderColor: colors.gold },
   forms: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', gap: space.s },
+  // A40b: the letters of an opening, in reading order (right to left).
+  openingLetters: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', gap: space.s },
   formOuter: { minWidth: 76 },
   formCard: { paddingHorizontal: space.s, backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.border },
   shown: {

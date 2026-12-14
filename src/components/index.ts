@@ -6,7 +6,7 @@ export { Nour } from './Nour';
 export { ProgressBar } from './ProgressBar';
 export { Screen } from './Screen';
 export { SpeakerButton } from './SpeakerButton';
-export { AppText, ArabicText } from './Typography';
+export { AppText, ArabicText, QuranText } from './Typography';
 export { useAppFonts } from './fonts';
 export { tapHaptic, successHaptic, gentleHaptic } from './haptics';
 export { PathNode, pathTint } from './PathNode';

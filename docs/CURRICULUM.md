@@ -274,25 +274,53 @@ Verrou : forms des lettres ا د ذ ر ز و
 - **J’assemble 3** `s2-assemble-3` — P 8 · G 12
   Lettre dans un mot ا (fin) dans باب ; Lettre dans un mot و (fin) dans نور ; Lettre dans un mot م (fin) dans قلم ; Lettre dans un mot ت (fin) dans بيت ; Forme attachée → lettre ب (début) ; Forme attachée → lettre ن (début) ; Forme attachée → lettre ق (début) ; Forme attachée → lettre ب (début) ; Assembler ب ا ب *(G)* ; Assembler ن و ر *(G)* ; Assembler ق ل م *(G)* ; Assembler ب ي ت *(G)*
 
-## Section 3 — Les lettres détachées (squelette, à valider)
+## Section 3 — Les lettres détachées (détaillée, à valider)
 
 Lire les lettres détachées qui ouvrent certaines sourates (comme Alif Lâm Mîm).
 
-### s3-u1 — Alif Lâm Mîm et Alif Lâm Râ
+### s3-u1 — Alif Lâm Mîm et Alif Lâm Râ — ا ل م ر ص
+
+Verrou : lire chaque ouverture (2:1, 10:1, 7:1, 13:1)
 
 - Sourate 2 (Al-Baqarah), verset 1 : ا ل م
 - Sourate 10 (Yūnus), verset 1 : ا ل ر
 - Sourate 7 (Al-A‘rāf), verset 1 : ا ل م ص
 - Sourate 13 (Ar-Ra‘d), verset 1 : ا ل م ر
 
-### s3-u2 — Tâ Hâ, Tâ Sîn, Yâ Sîn
+- **Alif Lam Mim** `s3-open-2-1` — P 7 · G 10
+  Découvrir l’ouverture ا ل م (2:1) ; Écouter et toucher ا ; Lire l’ouverture ا ل م (2:1) ; Écouter et toucher م ; Retrouver l’ouverture à l’oreille ا ل م (2:1) ; Lire l’ouverture ا ل م (2:1) ; Retrouver l’ouverture à l’oreille ا ل م (2:1) ; Écouter et toucher ل *(G)* ; Lire l’ouverture ا ل م (2:1) *(G)* ; Retrouver l’ouverture à l’oreille ا ل م (2:1) *(G)*
+- **Alif Lam Ra** `s3-open-10-1` — P 7 · G 10
+  Découvrir l’ouverture ا ل ر (10:1) ; Écouter et toucher ا ; Lire l’ouverture ا ل ر (10:1) ; Écouter et toucher ر ; Retrouver l’ouverture à l’oreille ا ل ر (10:1) ; Lire l’ouverture ا ل ر (10:1) ; Retrouver l’ouverture à l’oreille ا ل ر (10:1) ; Écouter et toucher ل *(G)* ; Lire l’ouverture ا ل ر (10:1) *(G)* ; Retrouver l’ouverture à l’oreille ا ل ر (10:1) *(G)*
+- **Alif Lam Mim Sad** `s3-open-7-1` — P 7 · G 10
+  Découvrir l’ouverture ا ل م ص (7:1) ; Écouter et toucher ا ; Lire l’ouverture ا ل م ص (7:1) ; Écouter et toucher ص ; Retrouver l’ouverture à l’oreille ا ل م ص (7:1) ; Lire l’ouverture ا ل م ص (7:1) ; Retrouver l’ouverture à l’oreille ا ل م ص (7:1) ; Écouter et toucher ل *(G)* ; Lire l’ouverture ا ل م ص (7:1) *(G)* ; Retrouver l’ouverture à l’oreille ا ل م ص (7:1) *(G)*
+- **Alif Lam Mim Ra** `s3-open-13-1` — P 7 · G 10
+  Découvrir l’ouverture ا ل م ر (13:1) ; Écouter et toucher ا ; Lire l’ouverture ا ل م ر (13:1) ; Écouter et toucher ر ; Retrouver l’ouverture à l’oreille ا ل م ر (13:1) ; Lire l’ouverture ا ل م ر (13:1) ; Retrouver l’ouverture à l’oreille ا ل م ر (13:1) ; Écouter et toucher ل *(G)* ; Lire l’ouverture ا ل م ر (13:1) *(G)* ; Retrouver l’ouverture à l’oreille ا ل م ر (13:1) *(G)*
+- **Entraînement** `s3-u1-practice` — P 8 · G 8
+  Lire l’ouverture ا ل م (2:1) ; Retrouver l’ouverture à l’oreille ا ل ر (10:1) ; Lire l’ouverture ا ل م ص (7:1) ; Retrouver l’ouverture à l’oreille ا ل م ر (13:1) ; Retrouver l’ouverture à l’oreille ا ل م (2:1) ; Lire l’ouverture ا ل ر (10:1) ; Retrouver l’ouverture à l’oreille ا ل م ص (7:1) ; Lire l’ouverture ا ل م ر (13:1)
+
+### s3-u2 — Tâ Hâ, Tâ Sîn, Yâ Sîn — ط ه س م ي
+
+Verrou : lire chaque ouverture (20:1, 27:1, 26:1, 36:1)
 
 - Sourate 20 (Ṭā-Hā), verset 1 : ط ه
 - Sourate 27 (An-Naml), verset 1 : ط س
 - Sourate 26 (Ash-Shu‘arā’), verset 1 : ط س م
 - Sourate 36 (Yā-Sīn), verset 1 : ي س
 
-### s3-u3 — Les autres lettres détachées
+- **Ṭa Ha** `s3-open-20-1` — P 7 · G 10
+  Découvrir l’ouverture ط ه (20:1) ; Écouter et toucher ط ; Lire l’ouverture ط ه (20:1) ; Écouter et toucher ه ; Retrouver l’ouverture à l’oreille ط ه (20:1) ; Lire l’ouverture ط ه (20:1) ; Retrouver l’ouverture à l’oreille ط ه (20:1) ; Écouter et toucher ط *(G)* ; Lire l’ouverture ط ه (20:1) *(G)* ; Retrouver l’ouverture à l’oreille ط ه (20:1) *(G)*
+- **Ṭa Sin** `s3-open-27-1` — P 7 · G 10
+  Découvrir l’ouverture ط س (27:1) ; Écouter et toucher ط ; Lire l’ouverture ط س (27:1) ; Écouter et toucher س ; Retrouver l’ouverture à l’oreille ط س (27:1) ; Lire l’ouverture ط س (27:1) ; Retrouver l’ouverture à l’oreille ط س (27:1) ; Écouter et toucher ط *(G)* ; Lire l’ouverture ط س (27:1) *(G)* ; Retrouver l’ouverture à l’oreille ط س (27:1) *(G)*
+- **Ṭa Sin Mim** `s3-open-26-1` — P 7 · G 10
+  Découvrir l’ouverture ط س م (26:1) ; Écouter et toucher ط ; Lire l’ouverture ط س م (26:1) ; Écouter et toucher م ; Retrouver l’ouverture à l’oreille ط س م (26:1) ; Lire l’ouverture ط س م (26:1) ; Retrouver l’ouverture à l’oreille ط س م (26:1) ; Écouter et toucher س *(G)* ; Lire l’ouverture ط س م (26:1) *(G)* ; Retrouver l’ouverture à l’oreille ط س م (26:1) *(G)*
+- **Ya Sin** `s3-open-36-1` — P 7 · G 10
+  Découvrir l’ouverture ي س (36:1) ; Écouter et toucher ي ; Lire l’ouverture ي س (36:1) ; Écouter et toucher س ; Retrouver l’ouverture à l’oreille ي س (36:1) ; Lire l’ouverture ي س (36:1) ; Retrouver l’ouverture à l’oreille ي س (36:1) ; Écouter et toucher ي *(G)* ; Lire l’ouverture ي س (36:1) *(G)* ; Retrouver l’ouverture à l’oreille ي س (36:1) *(G)*
+- **Entraînement** `s3-u2-practice` — P 8 · G 8
+  Lire l’ouverture ط ه (20:1) ; Retrouver l’ouverture à l’oreille ط س (27:1) ; Lire l’ouverture ط س م (26:1) ; Retrouver l’ouverture à l’oreille ي س (36:1) ; Retrouver l’ouverture à l’oreille ط ه (20:1) ; Lire l’ouverture ط س (27:1) ; Retrouver l’ouverture à l’oreille ط س م (26:1) ; Lire l’ouverture ي س (36:1)
+
+### s3-u3 — Les autres lettres détachées — ص ق ن ح م ع س ك ه ي
+
+Verrou : lire chaque ouverture (38:1, 50:1, 68:1, 40:1, 42:2, 19:1)
 
 - Sourate 38 (Ṣād), verset 1 : ص
 - Sourate 50 (Qāf), verset 1 : ق
@@ -300,6 +328,21 @@ Lire les lettres détachées qui ouvrent certaines sourates (comme Alif Lâm Mî
 - Sourate 40 (Ghāfir), verset 1 : ح م
 - Sourate 42 (Ash-Shūra), verset 2 : ع س ق
 - Sourate 19 (Maryam), verset 1 : ك ه ي ع ص
+
+- **Sad** `s3-open-38-1` — P 7 · G 10
+  Découvrir l’ouverture ص (38:1) ; Écouter et toucher ص ; Lire l’ouverture ص (38:1) ; Son → lettre ص ; Retrouver l’ouverture à l’oreille ص (38:1) ; Lire l’ouverture ص (38:1) ; Retrouver l’ouverture à l’oreille ص (38:1) ; Écouter et toucher ص *(G)* ; Lire l’ouverture ص (38:1) *(G)* ; Retrouver l’ouverture à l’oreille ص (38:1) *(G)*
+- **Qaf** `s3-open-50-1` — P 7 · G 10
+  Découvrir l’ouverture ق (50:1) ; Écouter et toucher ق ; Lire l’ouverture ق (50:1) ; Son → lettre ق ; Retrouver l’ouverture à l’oreille ق (50:1) ; Lire l’ouverture ق (50:1) ; Retrouver l’ouverture à l’oreille ق (50:1) ; Écouter et toucher ق *(G)* ; Lire l’ouverture ق (50:1) *(G)* ; Retrouver l’ouverture à l’oreille ق (50:1) *(G)*
+- **Nun** `s3-open-68-1` — P 7 · G 10
+  Découvrir l’ouverture ن (68:1) ; Écouter et toucher ن ; Lire l’ouverture ن (68:1) ; Son → lettre ن ; Retrouver l’ouverture à l’oreille ن (68:1) ; Lire l’ouverture ن (68:1) ; Retrouver l’ouverture à l’oreille ن (68:1) ; Écouter et toucher ن *(G)* ; Lire l’ouverture ن (68:1) *(G)* ; Retrouver l’ouverture à l’oreille ن (68:1) *(G)*
+- **Ḥa Mim** `s3-open-40-1` — P 7 · G 10
+  Découvrir l’ouverture ح م (40:1) ; Écouter et toucher ح ; Lire l’ouverture ح م (40:1) ; Écouter et toucher م ; Retrouver l’ouverture à l’oreille ح م (40:1) ; Lire l’ouverture ح م (40:1) ; Retrouver l’ouverture à l’oreille ح م (40:1) ; Écouter et toucher ح *(G)* ; Lire l’ouverture ح م (40:1) *(G)* ; Retrouver l’ouverture à l’oreille ح م (40:1) *(G)*
+- **ʿAyn Sin Qaf** `s3-open-42-2` — P 7 · G 10
+  Découvrir l’ouverture ع س ق (42:2) ; Écouter et toucher ع ; Lire l’ouverture ع س ق (42:2) ; Écouter et toucher ق ; Retrouver l’ouverture à l’oreille ع س ق (42:2) ; Lire l’ouverture ع س ق (42:2) ; Retrouver l’ouverture à l’oreille ع س ق (42:2) ; Écouter et toucher س *(G)* ; Lire l’ouverture ع س ق (42:2) *(G)* ; Retrouver l’ouverture à l’oreille ع س ق (42:2) *(G)*
+- **Kaf Ha Ya ʿAyn Sad** `s3-open-19-1` — P 7 · G 10
+  Découvrir l’ouverture ك ه ي ع ص (19:1) ; Écouter et toucher ك ; Lire l’ouverture ك ه ي ع ص (19:1) ; Écouter et toucher ص ; Retrouver l’ouverture à l’oreille ك ه ي ع ص (19:1) ; Lire l’ouverture ك ه ي ع ص (19:1) ; Retrouver l’ouverture à l’oreille ك ه ي ع ص (19:1) ; Écouter et toucher ه *(G)* ; Lire l’ouverture ك ه ي ع ص (19:1) *(G)* ; Retrouver l’ouverture à l’oreille ك ه ي ع ص (19:1) *(G)*
+- **Entraînement** `s3-u3-practice` — P 8 · G 12
+  Lire l’ouverture ص (38:1) ; Retrouver l’ouverture à l’oreille ق (50:1) ; Lire l’ouverture ن (68:1) ; Retrouver l’ouverture à l’oreille ح م (40:1) ; Lire l’ouverture ع س ق (42:2) ; Retrouver l’ouverture à l’oreille ك ه ي ع ص (19:1) ; Retrouver l’ouverture à l’oreille ص (38:1) ; Lire l’ouverture ق (50:1) ; Retrouver l’ouverture à l’oreille ن (68:1) *(G)* ; Lire l’ouverture ح م (40:1) *(G)* ; Retrouver l’ouverture à l’oreille ع س ق (42:2) *(G)* ; Lire l’ouverture ك ه ي ع ص (19:1) *(G)*
 
 ## Section 4 — Les voyelles courtes (détaillée, à valider)
 

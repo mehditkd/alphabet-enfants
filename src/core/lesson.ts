@@ -22,6 +22,7 @@ import {
   type Level,
 } from './curriculum';
 import { getLetter } from './letters';
+import { getOpening } from './openings';
 import { record, type Learner } from './mastery';
 import { letterName, letterSound, phrase, randomGentle, randomPraise, withLetter } from './phrases';
 import { parseSyllable, syllableSpeech } from './syllables';
@@ -40,6 +41,9 @@ export const SUPPORTED_KINDS: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>(
   'discover-forms',
   'match-forms',
   'find-in-word',
+  'discover-opening',
+  'read-opening',
+  'find-opening',
   'discover-vowel',
   'listen-syllable',
   'read-syllable',
@@ -289,6 +293,13 @@ export function instructionFor(step: Step): Utterance[] {
       return withLetter('instr.trace', t);
     case 'assemble':
       return [phrase('instr.listen')];
+    // A40b: the letters of an opening are said by their names, one after the other (« à valider »).
+    case 'discover-opening':
+      return [phrase('instr.opening'), ...openingNames(t)];
+    case 'read-opening':
+      return [phrase('instr.read_opening')]; // nothing in Arabic: saying it would give the answer
+    case 'find-opening':
+      return [phrase('instr.find_opening'), ...openingNames(t)];
     // A40c: the vowel is named in French (« La fatha, le petit trait au-dessus, fait a »), then
     // the syllable is said. Reading says nothing in Arabic: it would give the answer.
     case 'discover-vowel':
@@ -298,6 +309,11 @@ export function instructionFor(step: Step): Utterance[] {
     case 'read-syllable':
       return [phrase('instr.read_syllable')];
   }
+}
+
+/** A40b: the names of the letters of an opening, in reading order. */
+export function openingNames(openingId: string): Utterance[] {
+  return getOpening(openingId).letters.map(letterName);
 }
 
 // --- A08: less voice (Mehdi's feedback, « comme Duolingo ») ---------------------------------
@@ -336,7 +352,12 @@ export function answerSound(run: LessonRun): AnswerSound | undefined {
 export function afterAnswerSpeech(run: LessonRun): Utterance[] {
   const step = currentStep(run);
   if (!step || run.phase !== 'feedback' || run.lastCorrect) return [];
-  return [answerSpeech(step)];
+  return answerSpeechAll(step);
+}
+
+/** The right answer as said after a mistake: the letters of the opening for section 3 (A40b). */
+export function answerSpeechAll(step: Step): Utterance[] {
+  return step.kind === 'read-opening' || step.kind === 'find-opening' ? openingNames(step.target) : [answerSpeech(step)];
 }
 
 /** What the right answer sounds like (said after a mistake, and when a card is touched). */
@@ -356,7 +377,7 @@ export function feedbackSpeech(run: LessonRun, rnd: () => number = Math.random, 
     if (run.correctStreak > 0 && run.correctStreak % STREAK_CHEER === 0) return [phrase('praise.streak')];
     return [randomPraise(rnd, lastId)];
   }
-  return [randomGentle(rnd, lastId), answerSpeech(step)];
+  return [randomGentle(rnd, lastId), ...answerSpeechAll(step)];
 }
 
 /** Said at the end of the lesson. */

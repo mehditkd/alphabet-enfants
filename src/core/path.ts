@@ -23,6 +23,7 @@ export type NodeGlyph =
   | { kind: 'practice' } // practice lesson: eight-pointed star
   | { kind: 'review' } // review lesson: circular arrows
   | { kind: 'assemble' } // assemble letters (section 2)
+  | { kind: 'opening'; openingId: string } // A40b: the opening of a surah (official text), section 3
   | { kind: 'syllable'; syllableId: string }; // A40c: a letter with its short vowel (section 4)
 
 /** Geometric motifs drawn beside the path (A09a). Never a living being. */
@@ -133,6 +134,7 @@ export function nodeGlyph(lesson: Lesson): NodeGlyph {
     // Section 1: the new letter; section 2: the letter whose forms are learnt (`s2-forms-<id>`).
     const letterId = lesson.newLetters[0] ?? lesson.exercises.find((e) => e.kind === 'discover-forms')?.target;
     if (letterId) return { kind: 'letter', letterId };
+    if (lesson.openings?.length === 1) return { kind: 'opening', openingId: lesson.openings[0] };
     if (lesson.syllables?.length) return { kind: 'syllable', syllableId: lesson.syllables[0] };
   }
   if (lesson.exercises.some((e) => e.kind === 'assemble')) return { kind: 'assemble' };
@@ -212,7 +214,7 @@ export function greeting(view: PathView): PathGreeting {
 }
 
 /** What Nour says when a node is touched (before the letter name, for a new letter). */
-export type NodeSpeech = 'path.locked' | 'path.replay' | 'path.new_letter' | 'path.forms' | 'path.practice' | 'path.review' | 'path.assemble' | 'path.syllables';
+export type NodeSpeech = 'path.locked' | 'path.replay' | 'path.new_letter' | 'path.forms' | 'path.practice' | 'path.review' | 'path.assemble' | 'path.opening' | 'path.syllables';
 
 export function nodeSpeech(row: LessonRow): NodeSpeech {
   if (row.status === 'locked') return 'path.locked';
@@ -222,6 +224,8 @@ export function nodeSpeech(row: LessonRow): NodeSpeech {
       return row.lessonId.startsWith('s2-') ? 'path.forms' : 'path.new_letter';
     case 'assemble':
       return 'path.assemble';
+    case 'opening':
+      return 'path.opening';
     case 'syllable':
       return 'path.syllables';
     case 'review':

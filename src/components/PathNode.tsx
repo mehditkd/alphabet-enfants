@@ -13,11 +13,12 @@ import Animated, {
 } from 'react-native-reanimated';
 import type { LessonStatus } from '../core/curriculum';
 import { getLetter } from '../core/letters';
+import { getOpening, openingText } from '../core/openings';
 import { syllableText } from '../core/syllables';
 import type { NodeGlyph } from '../core/path';
 import { Icon } from './Icon';
 import { colors, motion, PATH_TINTS, radius, touch } from './theme';
-import { AppText, ArabicText } from './Typography';
+import { AppText, ArabicText, QuranText } from './Typography';
 
 /** Resolved colours of a unit on the path (they change in turn, see PATH_TINTS in theme.ts). */
 export function pathTint(tint: number): { face: string; edge: string } {
@@ -71,6 +72,16 @@ function Glyph({ glyph, color, size }: { glyph: NodeGlyph; color: string; size: 
       return <Icon name="review" size={size * 0.46} color={color} />;
     case 'assemble':
       return <Icon name="assemble" size={size * 0.5} color={color} />;
+    case 'opening': {
+      // A40b: the official opening (KFGQPC text), smaller when it has more letters.
+      const n = getOpening(glyph.openingId).letters.length;
+      const fs = size * (n <= 2 ? 0.44 : n === 3 ? 0.38 : n === 4 ? 0.3 : 0.25);
+      return (
+        <QuranText size={fs} color={color} style={{ lineHeight: size * 0.9 }} numberOfLines={1}>
+          {openingText(getOpening(glyph.openingId).ref)}
+        </QuranText>
+      );
+    }
     case 'syllable':
       // A40c: the letter with its vowel, all in the node colour (the mark is not coloured here).
       return (
