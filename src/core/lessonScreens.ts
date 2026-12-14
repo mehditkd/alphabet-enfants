@@ -5,6 +5,7 @@
 
 import { getUnit, type Lesson, type LessonKind, type Section, CURRICULUM } from './curriculum';
 import type { RunResult } from './lesson';
+import { formsStrip } from './recognition';
 
 // ---------------------------------------------------------------------------------------------
 // Start screen
@@ -25,6 +26,8 @@ export type LessonIntro = {
   exercises: number;
   /** First lesson of the app. */
   tutorial: boolean;
+  /** Section 2 (A40a): the forms of the letter of the lesson, shown instead of letter tiles. */
+  forms?: readonly string[];
 };
 
 /** At most this many letter tiles on the start screen (more would be too small for a child). */
@@ -49,6 +52,7 @@ export function lessonIntro(lesson: Lesson, exercises: number, c: readonly Secti
     isNew,
     exercises: Math.max(0, Math.floor(exercises)),
     tutorial: !!lesson.tutorial,
+    ...(lesson.formsOf ? { letters: [lesson.formsOf], forms: formsStrip(lesson.formsOf, 'isolated').map((f) => f.text) } : {}),
   };
 }
 

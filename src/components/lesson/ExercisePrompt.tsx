@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import Animated, {
   cancelAnimation,
   Easing,
@@ -11,6 +11,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import type { Step } from '../../core/lesson';
 import { form, getLetter, type Position } from '../../core/letters';
+import { wordParts } from '../../core/joinedWords';
 import { dotsKey, hasDots } from '../../core/recognition';
 import { fr } from '../../i18n/fr';
 import { DottedLetter } from '../DottedLetter';
@@ -222,6 +223,43 @@ export function ExercisePrompt({ step, showText, speaking, invite, onSpeaker, on
     );
   }
 
+  // A40a: a chain of joined letters, the one to find in colour, and where it sits (début,
+  // milieu, fin) as a row of little marks that a child who cannot read still understands.
+  if (step.kind === 'find-in-word' && step.letters && step.index !== undefined && step.position) {
+    const parts = wordParts(step.letters, step.index);
+    const size = compact ? 80 : 96;
+    return (
+      <View style={styles.center}>
+        <View style={styles.row}>
+          <SpeakerButton size={64} speaking={speaking} invite={invite} onPress={onSpeaker} />
+          <View style={styles.shownCol}>
+            <View
+              style={[styles.shown, styles.word]}
+              accessible
+              accessibilityLabel={t.shownWord(t.formLabel[step.position])}
+            >
+              <ArabicText size={size} color={colors.borderStrong}>
+                {parts.before}
+                <Text style={{ color: colors.primary }}>{parts.target}</Text>
+                {parts.after}
+              </ArabicText>
+            </View>
+            <View style={styles.slots} importantForAccessibility="no-hide-descendants">
+              {step.letters.map((_, i) => (
+                <View key={i} style={[styles.slot, i === step.index && styles.slotOn]} />
+              ))}
+            </View>
+            {showText && (
+              <AppText variant="caption" bold center color={colors.inkSoft}>
+                {t.formLabel[step.position]}
+              </AppText>
+            )}
+          </View>
+        </View>
+      </View>
+    );
+  }
+
   // Find by the dots, with its clue: the shared body, faint, and the dots to find, bright.
   if (step.kind === 'find-by-dots' && clue) {
     const label = fr.recognition.clue(fr.recognition.dots[dotsKey(letter.id)]);
@@ -284,6 +322,11 @@ const styles = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center',
   },
   shownCol: { alignItems: 'center', gap: space.xs },
+  word: { backgroundColor: colors.surface, borderColor: colors.border, paddingHorizontal: space.m },
+  // Right to left, like the letters: the first mark is under the first letter read.
+  slots: { flexDirection: 'row-reverse', gap: 8 },
+  slot: { width: 28, height: 10, borderRadius: 5, backgroundColor: colors.surfaceSunk, borderWidth: 2, borderColor: colors.border },
+  slotOn: { width: 40, backgroundColor: colors.primary, borderColor: colors.primaryDark },
   hero: { backgroundColor: colors.surface, borderWidth: 3, borderColor: colors.gold },
   forms: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', gap: space.s },
   formOuter: { minWidth: 76 },

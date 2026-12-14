@@ -54,7 +54,7 @@ function Rise({ delay, children, style }: { delay: number; children: React.React
 }
 
 /** A big letter tile that pops in; touching it says the letter. */
-function LetterTile({ id, size, index, isNew, onPress }: { id: string; size: number; index: number; isNew: boolean; onPress: () => void }) {
+function LetterTile({ id, size, index, isNew, onPress, text }: { id: string; size: number; index: number; isNew: boolean; onPress: () => void; text?: string }) {
   const reduce = useReducedMotion();
   const s = useSharedValue(reduce ? 1 : CARD_START_SCALE);
   const o = useSharedValue(reduce ? 1 : 0);
@@ -81,7 +81,7 @@ function LetterTile({ id, size, index, isNew, onPress }: { id: string; size: num
         accessibilityLabel={t.hear(letter.nameFr)}
       >
         <ArabicText size={Math.round(size * 0.58)} style={{ lineHeight: Math.round(size * 0.95) }}>
-          {letter.char}
+          {text ?? letter.char}
         </ArabicText>
         <View style={styles.tileSpeaker} pointerEvents="none">
           <Icon name="speaker" size={18} color={isNew ? colors.goldInk : colors.inkSoft} />
@@ -128,8 +128,8 @@ export function LessonIntro({ intro, color, streak, onLetter, onStart, onClose, 
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const compact = height < 720;
-  const size = Math.round(introTileSize(intro.letters.length, width) * (compact ? 0.82 : 1));
-  const kicker = intro.tutorial ? t.tutorial : t.kicker[intro.kind](intro.letters.length);
+  const size = Math.round(introTileSize(intro.forms?.length ?? intro.letters.length, width) * (compact ? 0.82 : 1));
+  const kicker = intro.tutorial ? t.tutorial : intro.forms ? t.kickerForms : t.kicker[intro.kind](intro.letters.length);
   const kickerTone = intro.isNew ? styles.kickerNew : intro.kind === 'review' ? styles.kickerReview : styles.kickerPractice;
   const kickerInk = intro.isNew ? colors.goldInk : colors.onColor;
   // « Entraînement » / « Révision » are already the lesson title: no need to write them twice.
@@ -171,9 +171,13 @@ export function LessonIntro({ intro, color, streak, onLetter, onStart, onClose, 
           </AppText>
         </Rise>
         <View style={styles.tiles}>
-          {intro.letters.map((id, i) => (
-            <LetterTile key={id} id={id} index={i} size={size} isNew={intro.isNew} onPress={() => onLetter(id)} />
-          ))}
+          {intro.forms
+            ? intro.forms.map((text, i) => (
+              <LetterTile key={text} id={intro.letters[0]} text={text} index={i} size={size} isNew={false} onPress={() => onLetter(intro.letters[0])} />
+            ))
+            : intro.letters.map((id, i) => (
+              <LetterTile key={id} id={id} index={i} size={size} isNew={intro.isNew} onPress={() => onLetter(id)} />
+            ))}
         </View>
         {intro.exercises > 0 && (
           <Rise delay={520}>

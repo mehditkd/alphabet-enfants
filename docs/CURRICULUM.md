@@ -164,115 +164,115 @@ Reconnaître chaque lettre au début, au milieu et à la fin d’un mot ; savoir
 
 Verrou : forms des lettres ب ت ث ن ي
 
-- **Les formes de Ba** `s2-forms-ba` — P 6 · G 9
-  Voir les 4 formes ب ; Forme attachée → lettre ب (début) ; Forme attachée → lettre ب (fin) ; Forme attachée → lettre ب (milieu) ; Forme attachée → lettre ب (début) ; Forme attachée → lettre ب (fin) ; Forme attachée → lettre ب (milieu) *(G)* ; Forme attachée → lettre ب (début) *(G)* ; Forme attachée → lettre ب (fin) *(G)*
-- **Les formes de Ta** `s2-forms-ta` — P 6 · G 9
-  Voir les 4 formes ت ; Forme attachée → lettre ت (début) ; Forme attachée → lettre ت (fin) ; Forme attachée → lettre ت (milieu) ; Forme attachée → lettre ت (début) ; Forme attachée → lettre ت (fin) ; Forme attachée → lettre ت (milieu) *(G)* ; Forme attachée → lettre ت (début) *(G)* ; Forme attachée → lettre ت (fin) *(G)*
-- **Les formes de Tha** `s2-forms-tha` — P 6 · G 9
-  Voir les 4 formes ث ; Forme attachée → lettre ث (début) ; Forme attachée → lettre ث (fin) ; Forme attachée → lettre ث (milieu) ; Forme attachée → lettre ث (début) ; Forme attachée → lettre ث (fin) ; Forme attachée → lettre ث (milieu) *(G)* ; Forme attachée → lettre ث (début) *(G)* ; Forme attachée → lettre ث (fin) *(G)*
-- **Les formes de Nun** `s2-forms-nun` — P 6 · G 9
-  Voir les 4 formes ن ; Forme attachée → lettre ن (début) ; Forme attachée → lettre ن (fin) ; Forme attachée → lettre ن (milieu) ; Forme attachée → lettre ن (début) ; Forme attachée → lettre ن (fin) ; Forme attachée → lettre ن (milieu) *(G)* ; Forme attachée → lettre ن (début) *(G)* ; Forme attachée → lettre ن (fin) *(G)*
-- **Les formes de Ya** `s2-forms-ya` — P 6 · G 9
-  Voir les 4 formes ي ; Forme attachée → lettre ي (début) ; Forme attachée → lettre ي (fin) ; Forme attachée → lettre ي (milieu) ; Forme attachée → lettre ي (début) ; Forme attachée → lettre ي (fin) ; Forme attachée → lettre ي (milieu) *(G)* ; Forme attachée → lettre ي (début) *(G)* ; Forme attachée → lettre ي (fin) *(G)*
+- **Les formes de Ba** `s2-forms-ba` — P 7 · G 10
+  Voir les 4 formes ب ; Forme attachée → lettre ب (début) ; Lettre dans un mot ب (début) dans بمط ; Forme attachée → lettre ب (fin) ; Tracer ب (début) ; Forme attachée → lettre ب (milieu) ; Lettre dans un mot ب (fin) dans كفب ; Lettre dans un mot ب (milieu) dans جبق *(G)* ; Tracer ب (fin) *(G)* ; Forme attachée → lettre ب (milieu) *(G)*
+- **Les formes de Ta** `s2-forms-ta` — P 7 · G 10
+  Voir les 4 formes ت ; Forme attachée → lettre ت (début) ; Lettre dans un mot ت (début) dans تفم ; Forme attachée → lettre ت (fin) ; Tracer ت (début) ; Forme attachée → lettre ت (milieu) ; Lettre dans un mot ت (fin) dans جفت ; Lettre dans un mot ت (milieu) dans ستل *(G)* ; Tracer ت (fin) *(G)* ; Forme attachée → lettre ت (milieu) *(G)*
+- **Les formes de Tha** `s2-forms-tha` — P 7 · G 10
+  Voir les 4 formes ث ; Forme attachée → lettre ث (début) ; Lettre dans un mot ث (début) dans ثلم ; Forme attachée → lettre ث (fin) ; Tracer ث (début) ; Forme attachée → lettre ث (milieu) ; Lettre dans un mot ث (fin) dans مفث ; Lettre dans un mot ث (milieu) dans هثع *(G)* ; Tracer ث (fin) *(G)* ; Forme attachée → lettre ث (milieu) *(G)*
+- **Les formes de Nun** `s2-forms-nun` — P 7 · G 10
+  Voir les 4 formes ن ; Forme attachée → lettre ن (début) ; Lettre dans un mot ن (début) dans نقه ; Forme attachée → lettre ن (fin) ; Tracer ن (début) ; Forme attachée → lettre ن (milieu) ; Lettre dans un mot ن (fin) dans كلن ; Lettre dans un mot ن (milieu) dans صنف *(G)* ; Tracer ن (fin) *(G)* ; Forme attachée → lettre ن (milieu) *(G)*
+- **Les formes de Ya** `s2-forms-ya` — P 7 · G 10
+  Voir les 4 formes ي ; Forme attachée → lettre ي (début) ; Lettre dans un mot ي (début) dans يهص ; Forme attachée → lettre ي (fin) ; Tracer ي (début) ; Forme attachée → lettre ي (milieu) ; Lettre dans un mot ي (fin) dans هكي ; Lettre dans un mot ي (milieu) dans قيص *(G)* ; Tracer ي (fin) *(G)* ; Forme attachée → lettre ي (milieu) *(G)*
 - **Entraînement** `s2-u1-practice` — P 8 · G 12
-  Forme attachée → lettre ب (début) ; Forme attachée → lettre ت (milieu) ; Forme attachée → lettre ث (fin) ; Forme attachée → lettre ن (début) ; Forme attachée → lettre ي (milieu) ; Forme attachée → lettre ب (milieu) ; Forme attachée → lettre ت (fin) ; Forme attachée → lettre ث (début) ; Forme attachée → lettre ن (milieu) *(G)* ; Forme attachée → lettre ي (fin) *(G)* ; Forme attachée → lettre ب (fin) *(G)* ; Forme attachée → lettre ت (début) *(G)*
+  Forme attachée → lettre ب (début) ; Lettre dans un mot ت (fin) dans صفت ; Forme attachée → lettre ث (milieu) ; Tracer ن (milieu) ; Forme attachée → lettre ي (milieu) ; Lettre dans un mot ب (milieu) dans صبق ; Forme attachée → lettre ت (début) ; Tracer ث (début) ; Forme attachée → lettre ن (début) *(G)* ; Lettre dans un mot ي (fin) dans فكي *(G)* ; Forme attachée → lettre ب (fin) *(G)* ; Tracer ت (fin) *(G)*
 
 ### s2-u2 — Jim · Ḥa · Kha — ج ح خ
 
 Verrou : forms des lettres ج ح خ
 
-- **Les formes de Jim** `s2-forms-jim` — P 6 · G 9
-  Voir les 4 formes ج ; Forme attachée → lettre ج (début) ; Forme attachée → lettre ج (fin) ; Forme attachée → lettre ج (milieu) ; Forme attachée → lettre ج (début) ; Forme attachée → lettre ج (fin) ; Forme attachée → lettre ج (milieu) *(G)* ; Forme attachée → lettre ج (début) *(G)* ; Forme attachée → lettre ج (fin) *(G)*
-- **Les formes de Ḥa** `s2-forms-ha` — P 6 · G 9
-  Voir les 4 formes ح ; Forme attachée → lettre ح (début) ; Forme attachée → lettre ح (fin) ; Forme attachée → lettre ح (milieu) ; Forme attachée → lettre ح (début) ; Forme attachée → lettre ح (fin) ; Forme attachée → lettre ح (milieu) *(G)* ; Forme attachée → lettre ح (début) *(G)* ; Forme attachée → lettre ح (fin) *(G)*
-- **Les formes de Kha** `s2-forms-kha` — P 6 · G 9
-  Voir les 4 formes خ ; Forme attachée → lettre خ (début) ; Forme attachée → lettre خ (fin) ; Forme attachée → lettre خ (milieu) ; Forme attachée → lettre خ (début) ; Forme attachée → lettre خ (fin) ; Forme attachée → lettre خ (milieu) *(G)* ; Forme attachée → lettre خ (début) *(G)* ; Forme attachée → lettre خ (fin) *(G)*
-- **Entraînement** `s2-u2-practice` — P 8 · G 9
-  Forme attachée → lettre ج (début) ; Forme attachée → lettre ح (milieu) ; Forme attachée → lettre خ (fin) ; Forme attachée → lettre ج (milieu) ; Forme attachée → lettre ح (fin) ; Forme attachée → lettre خ (début) ; Forme attachée → lettre ج (fin) ; Forme attachée → lettre ح (début) ; Forme attachée → lettre خ (milieu) *(G)*
+- **Les formes de Jim** `s2-forms-jim` — P 7 · G 10
+  Voir les 4 formes ج ; Forme attachée → lettre ج (début) ; Lettre dans un mot ج (début) dans جسل ; Forme attachée → lettre ج (fin) ; Tracer ج (début) ; Forme attachée → lettre ج (milieu) ; Lettre dans un mot ج (fin) dans بصج ; Lettre dans un mot ج (milieu) dans صجك *(G)* ; Tracer ج (fin) *(G)* ; Forme attachée → lettre ج (milieu) *(G)*
+- **Les formes de Ḥa** `s2-forms-ha` — P 7 · G 10
+  Voir les 4 formes ح ; Forme attachée → lettre ح (début) ; Lettre dans un mot ح (début) dans حصس ; Forme attachée → lettre ح (fin) ; Tracer ح (début) ; Forme attachée → lettre ح (milieu) ; Lettre dans un mot ح (fin) dans سطح ; Lettre dans un mot ح (milieu) dans بحس *(G)* ; Tracer ح (fin) *(G)* ; Forme attachée → lettre ح (milieu) *(G)*
+- **Les formes de Kha** `s2-forms-kha` — P 7 · G 10
+  Voir les 4 formes خ ; Forme attachée → lettre خ (début) ; Lettre dans un mot خ (début) dans خعص ; Forme attachée → lettre خ (fin) ; Tracer خ (début) ; Forme attachée → lettre خ (milieu) ; Lettre dans un mot خ (fin) dans مبخ ; Lettre dans un mot خ (milieu) dans مخه *(G)* ; Tracer خ (fin) *(G)* ; Forme attachée → lettre خ (milieu) *(G)*
+- **Entraînement** `s2-u2-practice` — P 8 · G 12
+  Forme attachée → lettre ج (début) ; Lettre dans un mot ح (fin) dans عطح ; Forme attachée → lettre خ (milieu) ; Lettre dans un mot ج (milieu) dans طجق ; Forme attachée → lettre ح (début) ; Tracer خ (début) ; Forme attachée → lettre ج (fin) ; Tracer ح (fin) ; Forme attachée → lettre خ (fin) *(G)* ; Tracer ج (milieu) *(G)* ; Forme attachée → lettre ح (milieu) *(G)* ; Lettre dans un mot خ (début) dans خسص *(G)*
 
 ### s2-u3 — Sin · Shin · Sad · Dad — س ش ص ض
 
 Verrou : forms des lettres س ش ص ض
 
-- **Les formes de Sin** `s2-forms-sin` — P 6 · G 9
-  Voir les 4 formes س ; Forme attachée → lettre س (début) ; Forme attachée → lettre س (fin) ; Forme attachée → lettre س (milieu) ; Forme attachée → lettre س (début) ; Forme attachée → lettre س (fin) ; Forme attachée → lettre س (milieu) *(G)* ; Forme attachée → lettre س (début) *(G)* ; Forme attachée → lettre س (fin) *(G)*
-- **Les formes de Shin** `s2-forms-shin` — P 6 · G 9
-  Voir les 4 formes ش ; Forme attachée → lettre ش (début) ; Forme attachée → lettre ش (fin) ; Forme attachée → lettre ش (milieu) ; Forme attachée → lettre ش (début) ; Forme attachée → lettre ش (fin) ; Forme attachée → lettre ش (milieu) *(G)* ; Forme attachée → lettre ش (début) *(G)* ; Forme attachée → lettre ش (fin) *(G)*
-- **Les formes de Sad** `s2-forms-sad` — P 6 · G 9
-  Voir les 4 formes ص ; Forme attachée → lettre ص (début) ; Forme attachée → lettre ص (fin) ; Forme attachée → lettre ص (milieu) ; Forme attachée → lettre ص (début) ; Forme attachée → lettre ص (fin) ; Forme attachée → lettre ص (milieu) *(G)* ; Forme attachée → lettre ص (début) *(G)* ; Forme attachée → lettre ص (fin) *(G)*
-- **Les formes de Dad** `s2-forms-dad` — P 6 · G 9
-  Voir les 4 formes ض ; Forme attachée → lettre ض (début) ; Forme attachée → lettre ض (fin) ; Forme attachée → lettre ض (milieu) ; Forme attachée → lettre ض (début) ; Forme attachée → lettre ض (fin) ; Forme attachée → lettre ض (milieu) *(G)* ; Forme attachée → lettre ض (début) *(G)* ; Forme attachée → lettre ض (fin) *(G)*
+- **Les formes de Sin** `s2-forms-sin` — P 7 · G 10
+  Voir les 4 formes س ; Forme attachée → lettre س (début) ; Lettre dans un mot س (début) dans سكج ; Forme attachée → lettre س (fin) ; Tracer س (début) ; Forme attachée → lettre س (milieu) ; Lettre dans un mot س (fin) dans صلس ; Lettre dans un mot س (milieu) dans فسم *(G)* ; Tracer س (fin) *(G)* ; Forme attachée → lettre س (milieu) *(G)*
+- **Les formes de Shin** `s2-forms-shin` — P 7 · G 10
+  Voir les 4 formes ش ; Forme attachée → lettre ش (début) ; Lettre dans un mot ش (début) dans شطع ; Forme attachée → lettre ش (fin) ; Tracer ش (début) ; Forme attachée → lettre ش (milieu) ; Lettre dans un mot ش (fin) dans صلش ; Lettre dans un mot ش (milieu) dans بشل *(G)* ; Tracer ش (fin) *(G)* ; Forme attachée → lettre ش (milieu) *(G)*
+- **Les formes de Sad** `s2-forms-sad` — P 7 · G 10
+  Voir les 4 formes ص ; Forme attachée → lettre ص (début) ; Lettre dans un mot ص (début) dans صجب ; Forme attachée → lettre ص (fin) ; Tracer ص (début) ; Forme attachée → lettre ص (milieu) ; Lettre dans un mot ص (fin) dans طعص ; Lettre dans un mot ص (milieu) dans لصك *(G)* ; Tracer ص (fin) *(G)* ; Forme attachée → lettre ص (milieu) *(G)*
+- **Les formes de Dad** `s2-forms-dad` — P 7 · G 10
+  Voir les 4 formes ض ; Forme attachée → lettre ض (début) ; Lettre dans un mot ض (début) dans ضعق ; Forme attachée → lettre ض (fin) ; Tracer ض (début) ; Forme attachée → lettre ض (milieu) ; Lettre dans un mot ض (fin) dans هجض ; Lettre dans un mot ض (milieu) dans كضم *(G)* ; Tracer ض (fin) *(G)* ; Forme attachée → lettre ض (milieu) *(G)*
 - **Entraînement** `s2-u3-practice` — P 8 · G 12
-  Forme attachée → lettre س (début) ; Forme attachée → lettre ش (milieu) ; Forme attachée → lettre ص (fin) ; Forme attachée → lettre ض (début) ; Forme attachée → lettre س (milieu) ; Forme attachée → lettre ش (fin) ; Forme attachée → lettre ص (début) ; Forme attachée → lettre ض (milieu) ; Forme attachée → lettre س (fin) *(G)* ; Forme attachée → lettre ش (début) *(G)* ; Forme attachée → lettre ص (milieu) *(G)* ; Forme attachée → lettre ض (fin) *(G)*
+  Forme attachée → lettre س (début) ; Lettre dans un mot ش (fin) dans جلش ; Forme attachée → lettre ص (milieu) ; Tracer ض (milieu) ; Lettre dans un mot س (milieu) dans عسم ; Forme attachée → lettre ش (début) ; Tracer ص (début) ; Forme attachée → lettre ض (début) ; Forme attachée → lettre س (fin) *(G)* ; Tracer ش (fin) *(G)* ; Forme attachée → lettre ص (fin) *(G)* ; Lettre dans un mot ض (milieu) dans كضه *(G)*
 
 ### s2-u4 — Ṭa · Ẓa · ʿAyn · Ghayn — ط ظ ع غ
 
 Verrou : forms des lettres ط ظ ع غ
 
-- **Les formes de Ṭa** `s2-forms-taa` — P 6 · G 9
-  Voir les 4 formes ط ; Forme attachée → lettre ط (début) ; Forme attachée → lettre ط (fin) ; Forme attachée → lettre ط (milieu) ; Forme attachée → lettre ط (début) ; Forme attachée → lettre ط (fin) ; Forme attachée → lettre ط (milieu) *(G)* ; Forme attachée → lettre ط (début) *(G)* ; Forme attachée → lettre ط (fin) *(G)*
-- **Les formes de Ẓa** `s2-forms-zaa` — P 6 · G 9
-  Voir les 4 formes ظ ; Forme attachée → lettre ظ (début) ; Forme attachée → lettre ظ (fin) ; Forme attachée → lettre ظ (milieu) ; Forme attachée → lettre ظ (début) ; Forme attachée → lettre ظ (fin) ; Forme attachée → lettre ظ (milieu) *(G)* ; Forme attachée → lettre ظ (début) *(G)* ; Forme attachée → lettre ظ (fin) *(G)*
-- **Les formes de ʿAyn** `s2-forms-ayn` — P 6 · G 9
-  Voir les 4 formes ع ; Forme attachée → lettre ع (début) ; Forme attachée → lettre ع (fin) ; Forme attachée → lettre ع (milieu) ; Forme attachée → lettre ع (début) ; Forme attachée → lettre ع (fin) ; Forme attachée → lettre ع (milieu) *(G)* ; Forme attachée → lettre ع (début) *(G)* ; Forme attachée → lettre ع (fin) *(G)*
-- **Les formes de Ghayn** `s2-forms-ghayn` — P 6 · G 9
-  Voir les 4 formes غ ; Forme attachée → lettre غ (début) ; Forme attachée → lettre غ (fin) ; Forme attachée → lettre غ (milieu) ; Forme attachée → lettre غ (début) ; Forme attachée → lettre غ (fin) ; Forme attachée → lettre غ (milieu) *(G)* ; Forme attachée → lettre غ (début) *(G)* ; Forme attachée → lettre غ (fin) *(G)*
+- **Les formes de Ṭa** `s2-forms-taa` — P 7 · G 10
+  Voir les 4 formes ط ; Forme attachée → lettre ط (début) ; Lettre dans un mot ط (début) dans طعل ; Forme attachée → lettre ط (fin) ; Tracer ط (début) ; Forme attachée → lettre ط (milieu) ; Lettre dans un mot ط (fin) dans عكط ; Lettre dans un mot ط (milieu) dans كطص *(G)* ; Tracer ط (fin) *(G)* ; Forme attachée → lettre ط (milieu) *(G)*
+- **Les formes de Ẓa** `s2-forms-zaa` — P 7 · G 10
+  Voir les 4 formes ظ ; Forme attachée → lettre ظ (début) ; Lettre dans un mot ظ (début) dans ظمس ; Forme attachée → lettre ظ (fin) ; Tracer ظ (début) ; Forme attachée → lettre ظ (milieu) ; Lettre dans un mot ظ (fin) dans عسظ ; Lettre dans un mot ظ (milieu) dans قظع *(G)* ; Tracer ظ (fin) *(G)* ; Forme attachée → lettre ظ (milieu) *(G)*
+- **Les formes de ʿAyn** `s2-forms-ayn` — P 7 · G 10
+  Voir les 4 formes ع ; Forme attachée → lettre ع (début) ; Lettre dans un mot ع (début) dans علج ; Forme attachée → lettre ع (fin) ; Tracer ع (début) ; Forme attachée → lettre ع (milieu) ; Lettre dans un mot ع (fin) dans جمع ; Lettre dans un mot ع (milieu) dans سعك *(G)* ; Tracer ع (fin) *(G)* ; Forme attachée → lettre ع (milieu) *(G)*
+- **Les formes de Ghayn** `s2-forms-ghayn` — P 7 · G 10
+  Voir les 4 formes غ ; Forme attachée → lettre غ (début) ; Lettre dans un mot غ (début) dans غمج ; Forme attachée → lettre غ (fin) ; Tracer غ (début) ; Forme attachée → lettre غ (milieu) ; Lettre dans un mot غ (fin) dans لفغ ; Lettre dans un mot غ (milieu) dans بغس *(G)* ; Tracer غ (fin) *(G)* ; Forme attachée → lettre غ (milieu) *(G)*
 - **Entraînement** `s2-u4-practice` — P 8 · G 12
-  Forme attachée → lettre ط (début) ; Forme attachée → lettre ظ (milieu) ; Forme attachée → lettre ع (fin) ; Forme attachée → lettre غ (début) ; Forme attachée → lettre ط (milieu) ; Forme attachée → lettre ظ (fin) ; Forme attachée → lettre ع (début) ; Forme attachée → lettre غ (milieu) ; Forme attachée → lettre ط (fin) *(G)* ; Forme attachée → lettre ظ (début) *(G)* ; Forme attachée → lettre ع (milieu) *(G)* ; Forme attachée → lettre غ (fin) *(G)*
+  Forme attachée → lettre ط (début) ; Lettre dans un mot ظ (fin) dans بلظ ; Forme attachée → lettre ع (milieu) ; Tracer غ (milieu) ; Lettre dans un mot ط (milieu) dans هطص ; Forme attachée → lettre ظ (début) ; Tracer ع (début) ; Forme attachée → lettre غ (début) ; Forme attachée → lettre ط (fin) *(G)* ; Tracer ظ (fin) *(G)* ; Forme attachée → lettre ع (fin) *(G)* ; Lettre dans un mot غ (milieu) dans طغس *(G)*
 
 ### s2-u5 — Fa · Qaf · Kaf · Lam — ف ق ك ل
 
 Verrou : forms des lettres ف ق ك ل
 
-- **Les formes de Fa** `s2-forms-fa` — P 6 · G 9
-  Voir les 4 formes ف ; Forme attachée → lettre ف (début) ; Forme attachée → lettre ف (fin) ; Forme attachée → lettre ف (milieu) ; Forme attachée → lettre ف (début) ; Forme attachée → lettre ف (fin) ; Forme attachée → lettre ف (milieu) *(G)* ; Forme attachée → lettre ف (début) *(G)* ; Forme attachée → lettre ف (fin) *(G)*
-- **Les formes de Qaf** `s2-forms-qaf` — P 6 · G 9
-  Voir les 4 formes ق ; Forme attachée → lettre ق (début) ; Forme attachée → lettre ق (fin) ; Forme attachée → lettre ق (milieu) ; Forme attachée → lettre ق (début) ; Forme attachée → lettre ق (fin) ; Forme attachée → lettre ق (milieu) *(G)* ; Forme attachée → lettre ق (début) *(G)* ; Forme attachée → lettre ق (fin) *(G)*
-- **Les formes de Kaf** `s2-forms-kaf` — P 6 · G 9
-  Voir les 4 formes ك ; Forme attachée → lettre ك (début) ; Forme attachée → lettre ك (fin) ; Forme attachée → lettre ك (milieu) ; Forme attachée → lettre ك (début) ; Forme attachée → lettre ك (fin) ; Forme attachée → lettre ك (milieu) *(G)* ; Forme attachée → lettre ك (début) *(G)* ; Forme attachée → lettre ك (fin) *(G)*
-- **Les formes de Lam** `s2-forms-lam` — P 6 · G 9
-  Voir les 4 formes ل ; Forme attachée → lettre ل (début) ; Forme attachée → lettre ل (fin) ; Forme attachée → lettre ل (milieu) ; Forme attachée → lettre ل (début) ; Forme attachée → lettre ل (fin) ; Forme attachée → lettre ل (milieu) *(G)* ; Forme attachée → lettre ل (début) *(G)* ; Forme attachée → lettre ل (fin) *(G)*
+- **Les formes de Fa** `s2-forms-fa` — P 7 · G 10
+  Voir les 4 formes ف ; Forme attachée → lettre ف (début) ; Lettre dans un mot ف (début) dans فعج ; Forme attachée → lettre ف (fin) ; Tracer ف (début) ; Forme attachée → lettre ف (milieu) ; Lettre dans un mot ف (fin) dans صبف ; Lettre dans un mot ف (milieu) dans صفط *(G)* ; Tracer ف (fin) *(G)* ; Forme attachée → lettre ف (milieu) *(G)*
+- **Les formes de Qaf** `s2-forms-qaf` — P 7 · G 10
+  Voir les 4 formes ق ; Forme attachée → lettre ق (début) ; Lettre dans un mot ق (début) dans قهب ; Forme attachée → lettre ق (fin) ; Tracer ق (début) ; Forme attachée → lettre ق (milieu) ; Lettre dans un mot ق (fin) dans طهق ; Lettre dans un mot ق (milieu) dans لقط *(G)* ; Tracer ق (fin) *(G)* ; Forme attachée → lettre ق (milieu) *(G)*
+- **Les formes de Kaf** `s2-forms-kaf` — P 7 · G 10
+  Voir les 4 formes ك ; Forme attachée → lettre ك (début) ; Lettre dans un mot ك (début) dans كصه ; Forme attachée → lettre ك (fin) ; Tracer ك (début) ; Forme attachée → lettre ك (milieu) ; Lettre dans un mot ك (fin) dans صطك ; Lettre dans un mot ك (milieu) dans عكب *(G)* ; Tracer ك (fin) *(G)* ; Forme attachée → lettre ك (milieu) *(G)*
+- **Les formes de Lam** `s2-forms-lam` — P 7 · G 10
+  Voir les 4 formes ل ; Forme attachée → lettre ل (début) ; Lettre dans un mot ل (début) dans لكع ; Forme attachée → lettre ل (fin) ; Tracer ل (début) ; Forme attachée → lettre ل (milieu) ; Lettre dans un mot ل (fin) dans جمل ; Lettre dans un mot ل (milieu) dans علص *(G)* ; Tracer ل (fin) *(G)* ; Forme attachée → lettre ل (milieu) *(G)*
 - **Entraînement** `s2-u5-practice` — P 8 · G 12
-  Forme attachée → lettre ف (début) ; Forme attachée → lettre ق (milieu) ; Forme attachée → lettre ك (fin) ; Forme attachée → lettre ل (début) ; Forme attachée → lettre ف (milieu) ; Forme attachée → lettre ق (fin) ; Forme attachée → lettre ك (début) ; Forme attachée → lettre ل (milieu) ; Forme attachée → lettre ف (fin) *(G)* ; Forme attachée → lettre ق (début) *(G)* ; Forme attachée → lettre ك (milieu) *(G)* ; Forme attachée → lettre ل (fin) *(G)*
+  Forme attachée → lettre ف (début) ; Lettre dans un mot ق (fin) dans معق ; Forme attachée → lettre ك (milieu) ; Tracer ل (milieu) ; Lettre dans un mot ف (milieu) dans جفس ; Forme attachée → lettre ق (début) ; Tracer ك (début) ; Forme attachée → lettre ل (début) ; Forme attachée → lettre ف (fin) *(G)* ; Tracer ق (fin) *(G)* ; Forme attachée → lettre ك (fin) *(G)* ; Lettre dans un mot ل (milieu) dans سلص *(G)*
 
 ### s2-u6 — Mim · Ha — م ه
 
 Verrou : forms des lettres م ه
 
-- **Les formes de Mim** `s2-forms-mim` — P 6 · G 9
-  Voir les 4 formes م ; Forme attachée → lettre م (début) ; Forme attachée → lettre م (fin) ; Forme attachée → lettre م (milieu) ; Forme attachée → lettre م (début) ; Forme attachée → lettre م (fin) ; Forme attachée → lettre م (milieu) *(G)* ; Forme attachée → lettre م (début) *(G)* ; Forme attachée → lettre م (fin) *(G)*
-- **Les formes de Ha** `s2-forms-haa` — P 6 · G 9
-  Voir les 4 formes ه ; Forme attachée → lettre ه (début) ; Forme attachée → lettre ه (fin) ; Forme attachée → lettre ه (milieu) ; Forme attachée → lettre ه (début) ; Forme attachée → lettre ه (fin) ; Forme attachée → lettre ه (milieu) *(G)* ; Forme attachée → lettre ه (début) *(G)* ; Forme attachée → lettre ه (fin) *(G)*
-- **Entraînement** `s2-u6-practice` — P 6 · G 6
-  Forme attachée → lettre م (début) ; Forme attachée → lettre ه (milieu) ; Forme attachée → lettre م (milieu) ; Forme attachée → lettre ه (fin) ; Forme attachée → lettre م (fin) ; Forme attachée → lettre ه (début)
+- **Les formes de Mim** `s2-forms-mim` — P 7 · G 10
+  Voir les 4 formes م ; Forme attachée → lettre م (début) ; Lettre dans un mot م (début) dans مصك ; Forme attachée → lettre م (fin) ; Tracer م (début) ; Forme attachée → lettre م (milieu) ; Lettre dans un mot م (fin) dans قلم ; Lettre dans un mot م (milieu) dans فمب *(G)* ; Tracer م (fin) *(G)* ; Forme attachée → lettre م (milieu) *(G)*
+- **Les formes de Ha** `s2-forms-haa` — P 7 · G 10
+  Voir les 4 formes ه ; Forme attachée → lettre ه (début) ; Lettre dans un mot ه (début) dans هصف ; Forme attachée → lettre ه (fin) ; Tracer ه (début) ; Forme attachée → lettre ه (milieu) ; Lettre dans un mot ه (fin) dans عطه ; Lettre dans un mot ه (milieu) dans لهص *(G)* ; Tracer ه (fin) *(G)* ; Forme attachée → lettre ه (milieu) *(G)*
+- **Entraînement** `s2-u6-practice` — P 8 · G 8
+  Forme attachée → lettre م (début) ; Lettre dans un mot ه (fin) dans سطه ; Lettre dans un mot م (milieu) dans همب ; Forme attachée → lettre ه (début) ; Forme attachée → lettre م (fin) ; Tracer ه (fin) ; Tracer م (milieu) ; Forme attachée → lettre ه (milieu)
 
 ### s2-u7 — Les lettres qui ne s’attachent pas — ا د ذ ر ز و
 
 Verrou : forms des lettres ا د ذ ر ز و
 
-- **Les formes de Alif** `s2-forms-alif` — P 6 · G 8
-  Voir les 4 formes ا ; Forme attachée → lettre ا (fin) ; Écouter et toucher ا ; Forme attachée → lettre ا (fin) ; Son → lettre ا ; Forme attachée → lettre ا (fin) ; Écouter et toucher ا *(G)* ; Forme attachée → lettre ا (fin) *(G)*
-- **Les formes de Dal** `s2-forms-dal` — P 6 · G 8
-  Voir les 4 formes د ; Forme attachée → lettre د (fin) ; Écouter et toucher د ; Forme attachée → lettre د (fin) ; Son → lettre د ; Forme attachée → lettre د (fin) ; Trouver par les points د *(G)* ; Forme attachée → lettre د (fin) *(G)*
-- **Les formes de Dhal** `s2-forms-dhal` — P 6 · G 8
-  Voir les 4 formes ذ ; Forme attachée → lettre ذ (fin) ; Écouter et toucher ذ ; Forme attachée → lettre ذ (fin) ; Son → lettre ذ ; Forme attachée → lettre ذ (fin) ; Trouver par les points ذ *(G)* ; Forme attachée → lettre ذ (fin) *(G)*
-- **Les formes de Ra** `s2-forms-ra` — P 6 · G 8
-  Voir les 4 formes ر ; Forme attachée → lettre ر (fin) ; Écouter et toucher ر ; Forme attachée → lettre ر (fin) ; Son → lettre ر ; Forme attachée → lettre ر (fin) ; Trouver par les points ر *(G)* ; Forme attachée → lettre ر (fin) *(G)*
-- **Les formes de Zay** `s2-forms-zay` — P 6 · G 8
-  Voir les 4 formes ز ; Forme attachée → lettre ز (fin) ; Écouter et toucher ز ; Forme attachée → lettre ز (fin) ; Son → lettre ز ; Forme attachée → lettre ز (fin) ; Trouver par les points ز *(G)* ; Forme attachée → lettre ز (fin) *(G)*
-- **Les formes de Waw** `s2-forms-waw` — P 6 · G 8
-  Voir les 4 formes و ; Forme attachée → lettre و (fin) ; Écouter et toucher و ; Forme attachée → lettre و (fin) ; Son → lettre و ; Forme attachée → lettre و (fin) ; Écouter et toucher و *(G)* ; Forme attachée → lettre و (fin) *(G)*
+- **Les formes de Alif** `s2-forms-alif` — P 7 · G 10
+  Voir les 4 formes ا ; Forme attachée → lettre ا (fin) ; Lettre dans un mot ا (fin) dans قفا ; Écouter et toucher ا ; Tracer ا (fin) ; Son → lettre ا ; Forme attachée → lettre ا (fin) ; Écouter et toucher ا *(G)* ; Lettre dans un mot ا (fin) dans مسا *(G)* ; Forme attachée → lettre ا (fin) *(G)*
+- **Les formes de Dal** `s2-forms-dal` — P 7 · G 10
+  Voir les 4 formes د ; Forme attachée → lettre د (fin) ; Lettre dans un mot د (fin) dans طصد ; Écouter et toucher د ; Tracer د (fin) ; Son → lettre د ; Forme attachée → lettre د (fin) ; Trouver par les points د *(G)* ; Lettre dans un mot د (fin) dans بطد *(G)* ; Forme attachée → lettre د (fin) *(G)*
+- **Les formes de Dhal** `s2-forms-dhal` — P 7 · G 10
+  Voir les 4 formes ذ ; Forme attachée → lettre ذ (fin) ; Lettre dans un mot ذ (fin) dans لفذ ; Écouter et toucher ذ ; Tracer ذ (fin) ; Son → lettre ذ ; Forme attachée → lettre ذ (fin) ; Trouver par les points ذ *(G)* ; Lettre dans un mot ذ (fin) dans صجذ *(G)* ; Forme attachée → lettre ذ (fin) *(G)*
+- **Les formes de Ra** `s2-forms-ra` — P 7 · G 10
+  Voir les 4 formes ر ; Forme attachée → lettre ر (fin) ; Lettre dans un mot ر (fin) dans لسر ; Écouter et toucher ر ; Tracer ر (fin) ; Son → lettre ر ; Forme attachée → lettre ر (fin) ; Trouver par les points ر *(G)* ; Lettre dans un mot ر (fin) dans صهر *(G)* ; Forme attachée → lettre ر (fin) *(G)*
+- **Les formes de Zay** `s2-forms-zay` — P 7 · G 10
+  Voir les 4 formes ز ; Forme attachée → lettre ز (fin) ; Lettre dans un mot ز (fin) dans مكز ; Écouter et toucher ز ; Tracer ز (fin) ; Son → lettre ز ; Forme attachée → lettre ز (fin) ; Trouver par les points ز *(G)* ; Lettre dans un mot ز (fin) dans مبز *(G)* ; Forme attachée → lettre ز (fin) *(G)*
+- **Les formes de Waw** `s2-forms-waw` — P 7 · G 10
+  Voir les 4 formes و ; Forme attachée → lettre و (fin) ; Lettre dans un mot و (fin) dans عفو ; Écouter et toucher و ; Tracer و (fin) ; Son → lettre و ; Forme attachée → lettre و (fin) ; Écouter et toucher و *(G)* ; Lettre dans un mot و (fin) dans سجو *(G)* ; Forme attachée → lettre و (fin) *(G)*
 - **Entraînement** `s2-u7-practice` — P 8 · G 12
-  Forme attachée → lettre ا (fin) ; Forme attachée → lettre د (fin) ; Forme attachée → lettre ذ (fin) ; Forme attachée → lettre ر (fin) ; Forme attachée → lettre ز (fin) ; Forme attachée → lettre و (fin) ; Écouter et toucher ا ; Écouter et toucher د ; Écouter et toucher ذ *(G)* ; Écouter et toucher ر *(G)* ; Écouter et toucher ز *(G)* ; Écouter et toucher و *(G)*
+  Forme attachée → lettre ا (fin) ; Lettre dans un mot د (fin) dans معد ; Écouter et toucher ذ ; Tracer ر (fin) ; Forme attachée → lettre ز (fin) ; Lettre dans un mot و (fin) dans هبو ; Lettre dans un mot ا (fin) dans جعا ; Écouter et toucher د ; Tracer ذ (fin) *(G)* ; Forme attachée → lettre ر (fin) *(G)* ; Lettre dans un mot ز (fin) dans بكز *(G)* ; Écouter et toucher و *(G)*
 
 ### s2-u8 — J’assemble les lettres — ب ا ت ج د س ر م ن ف ي ك ع و ق ل
 
-- **J’assemble 1** `s2-assemble-1` — P 8 · G 8
-  Assembler ب ا ; Assembler ت ب ; Assembler ج د ; Assembler س ر ; Forme attachée → lettre ب (début) ; Forme attachée → lettre ت (début) ; Forme attachée → lettre ج (début) ; Forme attachée → lettre س (début)
-- **J’assemble 2** `s2-assemble-2` — P 8 · G 8
-  Assembler م ن ; Assembler ف ي ; Assembler ك ت ; Assembler ع ب ; Forme attachée → lettre م (début) ; Forme attachée → lettre ف (début) ; Forme attachée → lettre ك (début) ; Forme attachée → lettre ع (début)
-- **J’assemble 3** `s2-assemble-3` — P 8 · G 8
-  Assembler ب ا ب ; Assembler ن و ر ; Assembler ق ل م ; Assembler ب ي ت ; Forme attachée → lettre ب (début) ; Forme attachée → lettre ن (début) ; Forme attachée → lettre ق (début) ; Forme attachée → lettre ب (début)
+- **J’assemble 1** `s2-assemble-1` — P 8 · G 12
+  Lettre dans un mot ا (fin) dans با ; Lettre dans un mot ب (fin) dans تب ; Lettre dans un mot د (fin) dans جد ; Lettre dans un mot ر (fin) dans سر ; Forme attachée → lettre ب (début) ; Forme attachée → lettre ت (début) ; Forme attachée → lettre ج (début) ; Forme attachée → lettre س (début) ; Assembler ب ا *(G)* ; Assembler ت ب *(G)* ; Assembler ج د *(G)* ; Assembler س ر *(G)*
+- **J’assemble 2** `s2-assemble-2` — P 8 · G 12
+  Lettre dans un mot ن (fin) dans من ; Lettre dans un mot ي (fin) dans في ; Lettre dans un mot ت (fin) dans كت ; Lettre dans un mot ب (fin) dans عب ; Forme attachée → lettre م (début) ; Forme attachée → lettre ف (début) ; Forme attachée → lettre ك (début) ; Forme attachée → lettre ع (début) ; Assembler م ن *(G)* ; Assembler ف ي *(G)* ; Assembler ك ت *(G)* ; Assembler ع ب *(G)*
+- **J’assemble 3** `s2-assemble-3` — P 8 · G 12
+  Lettre dans un mot ا (fin) dans باب ; Lettre dans un mot و (fin) dans نور ; Lettre dans un mot م (fin) dans قلم ; Lettre dans un mot ت (fin) dans بيت ; Forme attachée → lettre ب (début) ; Forme attachée → lettre ن (début) ; Forme attachée → lettre ق (début) ; Forme attachée → lettre ب (début) ; Assembler ب ا ب *(G)* ; Assembler ن و ر *(G)* ; Assembler ق ل م *(G)* ; Assembler ب ي ت *(G)*
 
 ## Section 3 — Les lettres détachées (squelette, à valider)
 

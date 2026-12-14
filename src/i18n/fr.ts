@@ -91,6 +91,8 @@ export const fr = {
     listen: 'Écouter',
     touchToHear: 'Touche la lettre pour l’entendre',
     shownForm: 'Forme de la lettre à retrouver',
+    // A40a — find-in-word
+    shownWord: (pos: string) => `Mot de lettres attachées, la lettre en couleur est ${pos}`,
     retry: 'On revoit',
     done: 'Leçon terminée !',
     stars: (n: number) => `${n} étoile${n > 1 ? 's' : ''} sur 3`,
@@ -104,6 +106,7 @@ export const fr = {
       'find-by-dots': 'Trouve la lettre avec ces points',
       'sound-pair': 'Quelle lettre fait ce son ?',
       'match-forms': 'Cette forme, c’est quelle lettre ?',
+      'find-in-word': 'Quelle est la lettre en couleur ?',
       trace: 'Écris la lettre',
       assemble: 'Assemble les lettres',
     } as Record<string, string>,
@@ -142,6 +145,64 @@ export const fr = {
     goalLabel: (done: number, goal: number) => `Objectif du jour : ${done} leçon${done > 1 ? 's' : ''} sur ${goal}`,
     continue: 'Continuer',
   },
+  // A22 — end of unit / end of section celebration (written, never spoken: the voice only says
+  // the Arabic letters, on touch)
+  celebration: {
+    unitTitle: 'Unité terminée !',
+    sectionTitle: (n: number) => `Partie ${n} terminée !`,
+    unitKicker: (section: number, unit: number) => `Partie ${section} · Unité ${unit}`,
+    learnt: 'Tes lettres',
+    learntSection: (n: number) => `Tu connais ces ${n} lettres !`,
+    stars: (n: number, max: number) => `${n} étoiles sur ${max}`,
+    nextUnit: 'Nouvelle unité ouverte',
+    nextSection: (n: number) => `La partie ${n} s’ouvre`,
+    medal: (title: string) => `Médaille : ${title}`,
+    hear: (name: string) => `Écouter ${name}`,
+    continue: 'Continuer',
+  },
+  // A21 — treasures and the house of letters (written; only `voice['house.touch']` is spoken).
+  house: {
+    title: 'Ma maison',
+    a11yTitle: 'Ma maison des lettres',
+    back: 'Revenir au chemin',
+    button: 'Ma maison',
+    buttonNew: 'Ma maison : un nouveau trésor t’attend',
+    hint: 'Touche un trésor pour le mettre dans ta maison.',
+    hintLantern: 'Choisis une lanterne',
+    hintMotif: 'Choisis un motif',
+    empty: 'Finis une leçon pour gagner ton premier trésor !',
+    letters: 'Mes lettres',
+    lettersEmpty: 'Tes lettres viendront ici.',
+    nouveau: 'Nouveau',
+    slotEmpty: (kind: 'lantern' | 'motif', n: number) => (kind === 'lantern' ? `Crochet ${n}, vide` : `Niche ${n}, vide`),
+    slotFull: (kind: 'lantern' | 'motif', n: number, name: string) => `${kind === 'lantern' ? 'Crochet' : 'Niche'} ${n} : ${name}`,
+    slotHint: 'Touche pour choisir cette place',
+    treasureHint: 'Touche pour le mettre à la place choisie',
+    treasureHere: 'déjà à cette place, touche pour l’enlever',
+    treasureElsewhere: 'déjà dans ta maison',
+    lockedStars: (n: number) => `Encore ${n} étoile${n > 1 ? 's' : ''}`,
+    lockedDays: (n: number) => `Encore ${n} jour${n > 1 ? 's' : ''} de lecture`,
+    /** Names for screen readers and the reveal screen. */
+    motifNames: { khatam: 'Étoile à huit branches', rosette: 'Rosace', zellige: 'Zellige', arch: 'Arche' } as Record<
+      'khatam' | 'rosette' | 'zellige' | 'arch',
+      string
+    >,
+    lanternNames: { round: 'Lanterne ronde', tall: 'Grande lanterne', dome: 'Lanterne à coupole', hex: 'Lanterne à six côtés' } as Record<
+      'round' | 'tall' | 'dome' | 'hex',
+      string
+    >,
+    tintNames: { primary: 'indigo', teal: 'canard', plum: 'prune', clay: 'argile', ocean: 'océan', success: 'menthe' } as Record<string, string>,
+    lanternColors: { gold: 'dorée', indigo: 'indigo', mint: 'menthe', apricot: 'abricot', sky: 'ciel', rose: 'rose' } as Record<string, string>,
+  },
+  // A21 — after a lesson that won a treasure.
+  treasure: {
+    title: 'Nouveau trésor !',
+    titleMany: (n: number) => `${n} nouveaux trésors !`,
+    whyStars: 'Grâce à tes étoiles',
+    whyDays: (n: number) => (n <= 1 ? 'Pour ton premier jour de lecture' : `Pour tes ${n} jours de lecture`),
+    toHouse: 'Dans ma maison',
+    later: 'Plus tard',
+  },
   // A09c — start screen of a lesson (written, never spoken: the voice only says Arabic letters)
   lessonIntro: {
     part: (n: number) => `Partie ${n}`,
@@ -152,6 +213,7 @@ export const fr = {
       practice: () => 'Entraînement',
       review: () => 'Révision',
     } as Record<'learn' | 'practice' | 'review', (n: number) => string>,
+    kickerForms: 'Lettres attachées',
     tutorial: 'Ta toute première leçon',
     // A16 — Nour's light that shows the gesture in the tutorial (accessibility label)
     guide: 'La lumière de Nour te montre où toucher',
@@ -558,6 +620,7 @@ export const fr = {
         trace: 'Tracer',
         'discover-forms': 'Voir les 4 formes',
         'match-forms': 'Forme attachée → lettre',
+        'find-in-word': 'Lettre dans un mot',
         assemble: 'Assembler',
       },
       positions: { initial: 'début', medial: 'milieu', final: 'fin' },
@@ -580,6 +643,7 @@ export const fr = {
     'instr.listen_again': 'Touche le haut-parleur pour écouter encore.',
     'instr.forms': 'Voici les formes de la lettre', // + letter name
     'instr.which_letter': 'Cette forme, c’est quelle lettre ? Touche-la.',
+    'instr.letter_in_word': 'Regarde la lettre en couleur. C’est quelle lettre ? Touche-la.',
 
     // Tracing hints (from src/core/trace.ts results).
     'hint.start_right': 'Commence par la droite.',
@@ -642,6 +706,9 @@ export const fr = {
     'tuto.touch_light': 'Touche là où la lumière te montre.',
     'tuto.speaker': 'Ce bouton répète la consigne.',
     'tuto.your_turn': 'À toi maintenant !',
+
+    // A21 — the house of letters: said to Petits the first times only (A08).
+    'house.touch': 'Touche un trésor pour décorer ta maison.',
 
     // Vowel names, said when a short-vowel lesson introduces them.
     'vowel.fatha': 'La fatha, le petit trait au-dessus, fait « a ».',

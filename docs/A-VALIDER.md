@@ -146,6 +146,36 @@ Où regarder : `docs/credits-a32.png`. Sur le téléphone : espace parents → �
 - [ ] **Encart « Les données restent sur ce téléphone »** : « pas de publicité, pas de traceur, pas de compte, rien n'est envoyé ». C'est vrai aujourd'hui ; à garder vrai (et à relire avant la publication, avec la politique de confidentialité des stores, A52).
 - [ ] **États affichés aux parents** (« Vérifié », « À confirmer », « À valider », « Provisoire ») : utiles pendant la V1 ; à mettre à jour avant la publication (A53), ou à masquer ?
 
+## Trésors et maison des lettres (A21)
+
+Où regarder : `docs/house-a21.png` (bouton maison sur le chemin, écran « Nouveau trésor ! », maison décorée). Sur le téléphone : bouton doré rond en bas à gauche du chemin ; après une leçon qui gagne un trésor, écran « Nouveau trésor ! ».
+
+- [ ] **Ce qu'on gagne** : 12 motifs géométriques (étoile à 8 branches, rosace, zellige, arche) avec les étoiles des leçons (3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91 étoiles au total, révisions et leçons refaites comprises) ; 8 lanternes avec la plus longue série de jours (1, 2, 3, 5, 7, 10, 14, 21 jours). La première leçon bien faite donne déjà un motif et une lanterne. Ces paliers te conviennent-ils ?
+- [ ] **Rien ne se perd** : un trésor gagné reste pour toujours (la lanterne dépend de la *meilleure* série, pas de la série en cours). Rien ne s'achète, pas de monnaie.
+- [ ] **La maison** : 3 crochets pour des lanternes, 6 niches pour des motifs, une frise « Mes lettres » avec les lettres apprises (touchées, elles sont dites en arabe) et Nour à la porte. L'enfant touche un trésor : il va à la place qui brille ; il touche une place pour la choisir ; il retouche le trésor pour l'enlever. Faut-il plus de places (pièces à débloquer) plus tard ?
+- [ ] **Voix** : seule la consigne « Touche un trésor pour décorer ta maison. » est dite, aux Petits, les 2 premières visites (comme les consignes des leçons, A08) ; le haut-parleur la répète. Aucun son, aucune musique.
+- [ ] **Écran « Nouveau trésor ! »** après les étoiles et l'écran de la journée, avec deux boutons : « Dans ma maison » (grand, doré) et « Plus tard ». Deux boutons pour un Petit, ou un seul ?
+
+## Célébrations de fin d'unité et de partie (A22)
+
+Où regarder : `docs/celebration-a22.png` (unité 4 de la partie 1, unité 7 de la partie 2, fin de la partie 2). Sur le téléphone : finir la dernière leçon d'une unité, quand ses lettres sont maîtrisées.
+
+- [ ] **Quand fêter une unité** : au moment exact où l'unité suivante s'ouvre sur le chemin (toutes les leçons faites **et** les lettres maîtrisées). Si les lettres ne sont pas encore sûres, pas de fête : le chemin propose de refaire la dernière leçon, et la fête vient quand c'est acquis (même pendant une révision du jour). Faut-il plutôt fêter dès la dernière leçon finie ?
+- [ ] **Fin de partie** : une seule grande fête (médaille dorée, toutes les lettres de la partie qui s'allument une à une) à la place de celle de l'unité. Pour la partie 2 (lettres attachées), les lettres sont montrées seules : faut-il montrer leurs formes attachées ?
+- [ ] **Voix** : rien n'est dit automatiquement (pas de félicitations parlées, décision du 12/12) ; toucher une lettre dit son nom et son son. Le cahier des charges parle d'« animation et voix » : faut-il dire les lettres de l'unité une fois, ou une phrase enregistrée par vous ?
+- [ ] **Ordre des écrans** après une leçon : étoiles → journée (objectif, série) → fête de l'unité → (trésors, A21) → chemin. Trop d'écrans d'affilée pour un petit ?
+- [ ] La « grande fête de la première sourate lue » viendra avec la partie 9 (A41).
+
+## Partie 2 — lettres attachées : la lettre dans un mot, écrire les formes attachées (A40a)
+
+Où regarder : `docs/joined-a40a.png` et `docs/CURRICULUM.md` (partie 2 : chaque exercice « Lettre dans un mot » montre la chaîne de lettres). Sur le téléphone : leçons de la partie 2.
+
+- [ ] **« Quelle est la lettre en couleur ? »** : une chaîne de 3 lettres attachées, sans voyelles, la lettre à trouver en couleur (les autres en pâle), trois petits traits dessous montrent sa place (début, milieu, fin) ; l'enfant touche la lettre seule parmi 3 (Petits) ou 4 (Grands) cartes. Est-ce un bon exercice pour cette étape de la Qaida ?
+- [ ] **Les chaînes de lettres** : choisies automatiquement (toujours les mêmes) parmi 12 lettres aux formes bien différentes, jamais de la famille de la lettre cherchée, sans لا. Ce ne sont pas des mots voulus ; certaines forment par hasard un mot (ex. قلم, نور, من). Merci de vérifier la liste complète dans `docs/CURRICULUM.md` (aucune ne doit gêner) ; une chaîne peut être remplacée sur demande.
+- [ ] **Écrire les formes attachées** : chaque leçon « Les formes de … » fait écrire la forme du début (Petits) et de la fin (Grands) ; ا د ذ ر ز و : la forme de fin. Les entraînements font écrire une forme par lettre (parfois celle du milieu, plus difficile pour un Petit : à garder ?). L'écriture ne bloque pas le passage à l'unité suivante, comme en partie 1.
+- [ ] **Leçons « J'assemble »** : en attendant l'exercice « assembler » (pas encore jouable), l'enfant y trouve les lettres en couleur dans les combinaisons de la leçon (ex. ا dans با).
+- [ ] **Ordre d'une leçon de formes** (Petits 7, Grands 10) : voir les formes → forme du début → la trouver dans un mot → forme de la fin → l'écrire → forme du milieu → la fin dans un mot ; Grands : le milieu dans un mot, écrire la fin, encore le milieu.
+
 ## Icône, écran de démarrage et nom de l'app (A50)
 
 Où regarder : `docs/icon-a50.png` (icône iPhone, icône Android ronde, icône à thème d'Android 13, petites tailles, écran de démarrage). Sur le téléphone, ce n'est visible qu'avec une version installée (Expo Go garde sa propre icône) : sur le web, l'onglet montre la petite icône et l'app s'ouvre sur Nour qui s'illumine.
