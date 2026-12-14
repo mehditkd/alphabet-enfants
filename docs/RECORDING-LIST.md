@@ -10,9 +10,9 @@ Tout ce que l’enseignant devra enregistrer pour remplacer la voix de synthèse
 - 0,2 s de silence au début et à la fin, aucun fond sonore ni musique ;
 - même voix et même distance du micro pour toute une section.
 
-Total : **438 enregistrements**. La section 8 (chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
+Total : **439 enregistrements**. La section 8 (chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
 
-## Consignes et encouragements (français) (86)
+## Consignes et encouragements (français) (87)
 
 Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phrase par fichier.
 
@@ -39,6 +39,7 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.instr.find_opening` | Écoute, puis touche le bon début de sourate : |
 | `fr.instr.touch_syllable` | Touche ce que tu entends : |
 | `fr.instr.read_syllable` | Regarde bien la voyelle. Comment ça se lit ? Touche le bon son. |
+| `fr.instr.assemble` | Touche les lettres dans l’ordre, en commençant par la droite : |
 | `fr.hint.start_right` | Commence par la droite. |
 | `fr.hint.start_here` | Commence là où la flèche clignote. |
 | `fr.hint.order` | Fais d’abord le grand trait, les points à la fin. |

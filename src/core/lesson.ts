@@ -29,11 +29,12 @@ import { parseSyllable, syllableSpeech } from './syllables';
 import type { Utterance } from './voice';
 
 /**
- * Exercise kinds the lesson screen can show today. `assemble` comes with A40: until then it is
- * left out of the lesson (its skills do not gate any unit). `trace` arrived with A14.
+ * Exercise kinds the lesson screen can show (all of them since A40a2 `assemble`; a kind left out
+ * here is skipped by the lesson). `trace` arrived with A14.
  */
 export const SUPPORTED_KINDS: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>([
   'discover',
+  'assemble',
   'trace',
   'listen-tap',
   'find-by-dots',
@@ -194,6 +195,37 @@ export function traceDone(run: LessonRun, alone: boolean, now: number): LessonRu
   };
 }
 
+/**
+ * A40a2: the child has assembled the whole chain. `missed` = letters of the chain for which a
+ * wrong card was touched first (assemble.ts missedLetters): their « forms » skill is recorded as
+ * not yet known, the others as known. Right (stars, streak) only without any wrong touch. Like a
+ * tracing, it is not asked again at the end: the child already built the whole chain.
+ */
+export function assembleDone(run: LessonRun, missed: readonly string[], now: number): LessonRun {
+  const step = currentStep(run);
+  if (!step || run.phase !== 'answer' || step.kind !== 'assemble') return run;
+  const letters = step.letters ?? [step.target];
+  let learner = run.learner;
+  for (const id of [...new Set(letters)]) {
+    const skill = step.skills.find((s) => s.startsWith(`${id}:`));
+    if (skill) learner = record(learner, skill, !missed.includes(id), now);
+  }
+  const alone = missed.length === 0;
+  return {
+    ...run,
+    phase: 'feedback',
+    lastCorrect: alone,
+    learner,
+    resolved: addOnce(run.resolved, step.origin),
+    attempts: [...run.attempts, { origin: step.origin, retry: step.retry, given: alone ? step.target : ASSEMBLE_MISSED, expected: step.target, correct: alone, at: now }],
+    correctStreak: alone ? run.correctStreak + 1 : 0,
+    touched: [...new Set([...run.touched, ...step.skills])],
+  };
+}
+
+/** `given` of the attempt of a chain assembled after a wrong card. */
+export const ASSEMBLE_MISSED = '(missed)';
+
 /** `given` of the attempt of a tracing finished with Nour's help. */
 export const TRACE_HELPED = '(help)';
 
@@ -208,6 +240,7 @@ export function next(run: LessonRun): LessonRun {
   if (!step) return run;
   if (run.phase === 'answer' && hasChoices(step)) return run; // must answer first
   if (run.phase === 'answer' && step.kind === 'trace') return run; // must write the letter first
+  if (run.phase === 'answer' && step.kind === 'assemble') return run; // must build the chain first
   const resolved = hasChoices(step) ? run.resolved : addOnce(run.resolved, step.origin);
   const index = run.index + 1;
   return {
@@ -291,8 +324,9 @@ export function instructionFor(step: Step): Utterance[] {
       return [phrase('instr.letter_in_word')];
     case 'trace':
       return withLetter('instr.trace', t);
+    // A40a2: the letters of the chain are named in reading order (the child hears and sees them).
     case 'assemble':
-      return [phrase('instr.listen')];
+      return [phrase('instr.assemble'), ...(step.letters ?? [t]).map((id) => letterName(id))];
     // A40b: the letters of an opening are said by their names, one after the other (« à valider »).
     case 'discover-opening':
       return [phrase('instr.opening'), ...openingNames(t)];
@@ -343,15 +377,22 @@ export type AnswerSound = 'correct' | 'wrong' | 'streak';
 /** The sound after an answer: a bigger one every STREAK_CHEER right answers in a row. */
 export function answerSound(run: LessonRun): AnswerSound | undefined {
   if (run.phase !== 'feedback') return undefined;
-  // A finished tracing always sounds right: the child wrote the whole letter (with help or not).
-  if (!run.lastCorrect) return currentStep(run)?.kind === 'trace' ? 'correct' : 'wrong';
+  // A finished tracing (or assembled chain) always sounds right: the child did it all, with help or not.
+  if (!run.lastCorrect) return isFinishedWork(currentStep(run)?.kind) ? 'correct' : 'wrong';
   return run.correctStreak > 0 && run.correctStreak % STREAK_CHEER === 0 ? 'streak' : 'correct';
+}
+
+/** Exercises the child finishes whatever happens (no wrong answer at the end): tracing, assembling. */
+export function isFinishedWork(kind: ExerciseKind | undefined): boolean {
+  return kind === 'trace' || kind === 'assemble';
 }
 
 /** After a mistake, only the right answer is said (in Arabic), never a comment. */
 export function afterAnswerSpeech(run: LessonRun): Utterance[] {
   const step = currentStep(run);
   if (!step || run.phase !== 'feedback' || run.lastCorrect) return [];
+  // A40a2: each letter was said when placed; the finished chain needs no correction.
+  if (step.kind === 'assemble') return [];
   return answerSpeechAll(step);
 }
 

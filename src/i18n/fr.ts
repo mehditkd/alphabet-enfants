@@ -305,6 +305,15 @@ export const fr = {
     doneAlone: 'Belle écriture !',
     doneHelped: 'Tu l’as écrite, bravo !',
   },
+  // A40a2 — « J'assemble » (written, never spoken: Nour only names the letters).
+  assemble: {
+    word: (done: number, total: number) => `Mot à assembler, ${done} lettre${done > 1 ? 's' : ''} sur ${total}`,
+    tile: (name: string) => `Lettre ${name}`,
+    placed: 'déjà placée',
+    next: 'Commence par la droite',
+    doneAlone: 'Bien assemblé !',
+    doneHelped: 'Le mot est assemblé, bravo !',
+  },
   // Parent area (A30): read by adults only, never spoken by Nour.
   parents: {
     title: 'Espace parents',
@@ -741,6 +750,8 @@ export const fr = {
     // A40c — short vowels
     'instr.touch_syllable': 'Touche ce que tu entends :', // + syllable
     'instr.read_syllable': 'Regarde bien la voyelle. Comment ça se lit ? Touche le bon son.',
+    // A40a2 — assemble (+ the names of the letters, in reading order)
+    'instr.assemble': 'Touche les lettres dans l’ordre, en commençant par la droite :',
 
     // Tracing hints (from src/core/trace.ts results).
     'hint.start_right': 'Commence par la droite.',
