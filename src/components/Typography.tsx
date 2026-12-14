@@ -47,3 +47,18 @@ export function ArabicText({ size = type.arabic, bold, color = colors.ink, style
 const styles = StyleSheet.create({
   arabic: { writingDirection: 'rtl', textAlign: 'center', includeFontPadding: false },
 });
+
+type QuranTextProps = TextProps & { size?: number; color?: string };
+
+/**
+ * Quran text in the official KFGQPC Uthmanic Hafs font (A40b). `children` must come from
+ * src/core/quran.ts (getVerse) or src/core/openings.ts (openingText): never typed by hand.
+ */
+export function QuranText({ size = type.arabic, color = colors.ink, style, ...rest }: QuranTextProps) {
+  return (
+    <Text
+      {...rest}
+      style={[styles.arabic, { fontFamily: fonts.quran, fontSize: size, lineHeight: Math.round(size * 1.7), color }, style]}
+    />
+  );
+}

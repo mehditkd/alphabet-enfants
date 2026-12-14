@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  CURRICULUM, PEDAGOGY_STATUS, READING_SURAHS, allLessons, allUnits, choiceCount, exercisesFor, getLesson,
+  CURRICULUM, OPENING_CHOICES, OPENING_KINDS, PEDAGOGY_STATUS, READING_SURAHS, allLessons, allUnits, choiceCount, exercisesFor, getLesson,
   getUnit, lessonSkills, pathState, pickDistractors, planLesson, seededRandom, skillId, type Lesson,
 } from '../src/core/curriculum';
 import { renderCurriculumDoc } from '../src/core/curriculumDoc';
@@ -10,6 +10,7 @@ import { SYLLABLE_KINDS } from '../src/core/curriculum';
 import { isSyllableId, parseSyllable } from '../src/core/syllables';
 import { LETTERS, confusables, getLetter } from '../src/core/letters';
 import { emptyLearner, record, type Learner } from '../src/core/mastery';
+import { getOpening } from '../src/core/openings';
 import { getSurah, getVerse } from '../src/core/quran';
 
 const ALL = LETTERS.map((l) => l.id);
@@ -24,9 +25,9 @@ function masterAll(): Learner {
 }
 
 describe('curriculum structure', () => {
-  it('has the 9 sections in order, 1, 2 and 4 detailed, the others skeleton, all « à valider »', () => {
+  it('has the 9 sections in order, 1–4 detailed, 5–9 skeleton, all « à valider »', () => {
     expect(CURRICULUM.map((s) => s.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    expect(CURRICULUM.map((s) => s.detail)).toEqual(['detailed', 'detailed', 'skeleton', 'detailed', ...Array(5).fill('skeleton')]);
+    expect(CURRICULUM.map((s) => s.detail)).toEqual(['detailed', 'detailed', 'detailed', 'detailed', ...Array(5).fill('skeleton')]);
     for (const s of CURRICULUM) {
       expect(s.pedagogy).toBe(PEDAGOGY_STATUS);
       expect(s.title.length).toBeGreaterThan(0);
@@ -53,8 +54,14 @@ describe('curriculum structure', () => {
   it('only references real letters and well-formed skills', () => {
     for (const u of allUnits()) {
       for (const id of u.letters) expect(ALL).toContain(id);
-      for (const s of u.gate) expect(s).toMatch(/^([a-z]+:(recognize|sound|forms|trace)|rule:(fatha|kasra|damma))$/);
+      for (const s of u.gate) expect(s).toMatch(/^([a-z]+:(recognize|sound|forms|trace)|rule:(fatha|kasra|damma)|opening:\d+-\d+)$/);
       for (const l of u.lessons) for (const e of l.exercises) {
+        // A40b: the opening exercises aim at an opening ("2-1") and train its own skill.
+        if (OPENING_KINDS.has(e.kind)) {
+          expect(e.target).toMatch(/^\d+-\d+$/);
+          expect(e.skills).toEqual(e.kind === 'discover-opening' ? [] : [`opening:${e.target}`]);
+          continue;
+        }
         // A40c: section 4 targets are syllables "<letter>.<vowel>", trained as "rule:<vowel>".
         if (SYLLABLE_KINDS.has(e.kind)) {
           expect(isSyllableId(e.target), e.target).toBe(true);
@@ -227,8 +234,15 @@ describe('planLesson', () => {
     expect(plan.length).toBe(exercisesFor(l, level).length);
     plan.forEach((e, i) => {
       expect(e.id).toBe(`${l.id}.${i}`);
-      if (['discover', 'trace', 'discover-forms', 'assemble', 'discover-vowel'].includes(e.kind)) {
+      if (['discover', 'trace', 'discover-forms', 'assemble', 'discover-opening', 'discover-vowel'].includes(e.kind)) {
         expect(e.choices).toEqual([]);
+        return;
+      }
+      if (OPENING_KINDS.has(e.kind)) {
+        // A40b: 2 openings for Petits, 3 for Grands, all different, never the same letters.
+        expect(e.choices, e.id).toContain(e.target);
+        expect(e.choices.length, e.id).toBe(OPENING_CHOICES[level]);
+        expect(new Set(e.choices.map((c) => getOpening(c).letters.join(' '))).size, e.id).toBe(e.choices.length);
         return;
       }
       expect(new Set(e.choices).size, e.id).toBe(e.choices.length);
