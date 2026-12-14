@@ -208,3 +208,16 @@ Où regarder : `docs/vowels-a40c.png` et `docs/CURRICULUM.md` (partie 4 : chaque
 - [ ] **Transcription en lettres latines** des cartes « Comment ça se lit ? » (Grands) : a / i / ou, et la consonne comme dans le nom des lettres (ḥ, ṣ, ḍ, ṭ, ẓ, ʿ, kh, gh, sh, th, dh). Lisible par un enfant de 6–10 ans ?
 - [ ] **Couleur de la voyelle** : le signe est toujours dessiné en violet (la lettre en bleu nuit). Le garder, ou une couleur par voyelle ?
 - [ ] **Verrou** : une unité s'ouvre quand la voyelle précédente est maîtrisée (fatha, puis kasra, puis damma ; les trois pour finir la partie).
+
+## Partie 5 — le tanwin (A40d)
+
+Où regarder : `docs/tanwin-a40d.png` et `docs/CURRICULUM.md` (partie 5). Sur le téléphone : leçons de la partie 5, ouvertes quand les trois voyelles courtes de la partie 4 sont maîtrisées. Les syllabes sont construites par le code (lettre de `letters.ts` + tanwin, `phrases.ts`), les mêmes que dans `RECORDING-LIST.md` (section « Tanwin »).
+
+- [ ] **Ordre** (comme la Qaida) : tanwin fath, puis tanwin kasr, puis tanwin damm, puis les trois mélangés. Dans chaque unité, 4 leçons de 7 lettres + un entraînement ; puis 2 leçons et un entraînement pour le mélange (18 leçons, même forme que la partie 4). D'accord ?
+- [ ] **Ce que l'enfant distingue** : surtout le tanwin et sa voyelle courte sur la même lettre (« ba » ou « bane » ?), puis aussi les tanwins déjà vus (unité kasr : kasra, tanwin kasr, tanwin fath ; unité damm : damma, tanwin damm, tanwin fath, tanwin kasr). La voyelle courte est toujours parmi les cartes. Bon choix ?
+- [ ] **Le alif du tanwin fath** : écrit après la lettre (comme dans la Qaida) ; Nour dit « Le alif ne se lit pas » et la phrase écrite des Grands le répète. Faut-il parler de l'arrêt (où l'on prononce le alif) ou le garder pour plus tard ?
+- [ ] **Alif avec tanwin** : écrit sur une hamza (hamza avec tanwin fath au-dessus, avec tanwin kasr en dessous, avec tanwin damm au-dessus), sans alif de support pour le tanwin fath. Correct pour la Qaida ?
+- [ ] **Forme du tanwin damm** : celle de la police (deux petits waws) ; Nour dit « deux petits waws au-dessus ». À reformuler ?
+- [ ] **Ce que dit Nour** à la découverte : le nom du tanwin et où il est écrit, puis la syllabe en arabe. Le son n'est pas épelé en français (une voix de synthèse lit « an » comme un son nasal et « ane » comme un mot). À l'enregistrement, l'enseignant pourra dire « fait -an » directement : nouvelle phrase à écrire ?
+- [ ] **Transcription latine** des cartes des Grands : « bane, bine, boune » (et « ane, ine, oune » pour alif) plutôt que « ban, bin, boun », que des enfants francophones liraient comme des sons nasals. Lisible ?
+- [ ] **Verrou** : un tanwin s'ouvre quand le précédent est maîtrisé ; les trois pour finir la partie.

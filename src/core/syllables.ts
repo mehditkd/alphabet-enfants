@@ -8,22 +8,35 @@
 //
 // A syllable id is "<letterId>.<vowel>", e.g. "ba.kasra" (same as its recording id
 // `ar.syl.ba.kasra`, docs/RECORDING-LIST.md). Pure TypeScript, no React Native.
+//
+// Section 5 (A40d): the « vowel » of a syllable can also be a tanwin ("ba.fathatan", recording
+// `ar.tanwin.ba.fathatan`): same exercises, same screens. `Mark` = a short vowel or a tanwin.
 
 import { getLetter, LETTERS } from './letters';
-import { SHORT_VOWELS, syllable, type ShortVowel } from './phrases';
+import { SHORT_VOWELS, syllable, tanwin, TANWINS, type ShortVowel, type Tanwin } from './phrases';
 import type { Utterance } from './voice';
 
-export { SHORT_VOWELS, type ShortVowel };
+export { SHORT_VOWELS, TANWINS, type ShortVowel, type Tanwin };
+
+/** The sign that gives a letter its sound in sections 4 and 5: a short vowel or a tanwin. */
+export type Mark = ShortVowel | Tanwin;
+export const MARKS: readonly Mark[] = [...SHORT_VOWELS, ...TANWINS];
+
+export const isTanwin = (m: Mark): m is Tanwin => (TANWINS as readonly string[]).includes(m);
+
+/** The short vowel a tanwin doubles (fathatan → fatha): the one it is most easily mixed up with. */
+export const shortOf = (m: Mark): ShortVowel => SHORT_VOWELS[TANWINS.indexOf(m as Tanwin)] ?? (m as ShortVowel);
 
 export type SyllableId = string;
 
-export const syllableId = (letterId: string, vowel: ShortVowel): SyllableId => `${letterId}.${vowel}`;
+export const syllableId = (letterId: string, vowel: Mark): SyllableId => `${letterId}.${vowel}`;
 
-export function parseSyllable(id: SyllableId): { letterId: string; vowel: ShortVowel } {
-  const [letterId, vowel] = id.split('.');
-  if (!SHORT_VOWELS.includes(vowel as ShortVowel)) throw new RangeError(`Unknown syllable ${id}`);
+export function parseSyllable(id: SyllableId): { letterId: string; vowel: Mark } {
+  const parts = id.split('.');
+  const [letterId, vowel] = parts;
+  if (parts.length !== 2 || !MARKS.includes(vowel as Mark)) throw new RangeError(`Unknown syllable ${id}`);
   getLetter(letterId); // throws on an unknown letter
-  return { letterId, vowel: vowel as ShortVowel };
+  return { letterId, vowel: vowel as Mark };
 }
 
 export function isSyllableId(id: string): boolean {
@@ -38,7 +51,7 @@ export function isSyllableId(id: string): boolean {
 /** What the syllable sounds like (synthetic voice now, the teacher's recording later). */
 export function syllableSpeech(id: SyllableId): Utterance {
   const { letterId, vowel } = parseSyllable(id);
-  return syllable(letterId, vowel);
+  return isTanwin(vowel) ? tanwin(letterId, vowel) : syllable(letterId, vowel);
 }
 
 /** The written syllable: letter (alif carries a hamza) + its vowel mark, e.g. بِ. */
@@ -46,17 +59,20 @@ export function syllableText(id: SyllableId): string {
   return syllableSpeech(id).text;
 }
 
+/** Arabic vowel marks (fathatan … sukun), combining: they have no width of their own. */
+const MARK_CHARS = /[\u064B-\u0652]/g;
+
 /**
  * The syllable without its vowel mark (the base the mark sits on). Drawn on top of the whole
  * syllable in another colour, it leaves only the mark coloured (components/VowelSyllable).
+ * A40d: the tanwin fath keeps its alif support (بًا → با), so the letters still join the same way.
  */
 export function syllableBase(id: SyllableId): string {
-  const text = syllableText(id);
-  return text.slice(0, -1);
+  return syllableText(id).replace(MARK_CHARS, '');
 }
 
-/** Skill of a short vowel, e.g. "rule:fatha" (curriculum unit rules, mastery). */
-export const vowelSkill = (vowel: ShortVowel) => `rule:${vowel}`;
+/** Skill of a short vowel or a tanwin, e.g. "rule:fatha", "rule:fathatan" (unit rules, mastery). */
+export const vowelSkill = (vowel: Mark) => `rule:${vowel}`;
 
 /**
  * The 28 letters in four groups of seven, in the Qaida order: one lesson per group in each
@@ -98,8 +114,8 @@ function shuffle<T>(xs: readonly T[], rnd: () => number): T[] {
 export type ChoiceInput = {
   target: SyllableId;
   contrast: Contrast;
-  /** Vowels the child has met so far in the section (choices of a vowel contrast). */
-  vowels: readonly ShortVowel[];
+  /** Vowels (or tanwins) the child tells apart in this unit (choices of a vowel contrast). */
+  vowels: readonly Mark[];
   /** Letters of the lesson (other letters of a letter contrast come from here first). */
   pool: readonly string[];
   /** Number of cards wanted, target included. */
@@ -110,6 +126,7 @@ export type ChoiceInput = {
  * The cards of a syllable exercise, target included, shuffled.
  * - Vowel contrast: the same letter with each vowel met (2 or 3 cards: never more, so the child
  *   only has to look at the mark). With a single vowel met, falls back to a letter contrast.
+ *   A tanwin target always comes with its short vowel when it is in `vowels` (A40d).
  * - Letter contrast: the same vowel on other letters of the lesson (then of the alphabet),
  *   never a sound-alike letter.
  */
@@ -117,7 +134,10 @@ export function syllableChoices(input: ChoiceInput, rnd: () => number): Syllable
   const { letterId, vowel } = parseSyllable(input.target);
   const vowels = input.vowels.includes(vowel) ? input.vowels : [...input.vowels, vowel];
   if (input.contrast === 'vowel' && vowels.length >= 2) {
-    const others = shuffle(vowels.filter((v) => v !== vowel), rnd).slice(0, Math.max(1, input.count - 1));
+    // A40d: a tanwin is always shown beside its short vowel when both are met (« ba » or « bane »?).
+    const partner = isTanwin(vowel) && vowels.includes(shortOf(vowel)) ? [shortOf(vowel)] : [];
+    const rest = shuffle(vowels.filter((v) => v !== vowel && !partner.includes(v as ShortVowel)), rnd);
+    const others = [...partner, ...rest].slice(0, Math.max(1, input.count - 1));
     return shuffle([input.target, ...others.map((v) => syllableId(letterId, v))], rnd);
   }
   const ok = (id: string) => !soundsAlike(id, letterId);
@@ -136,7 +156,7 @@ export function syllableChoices(input: ChoiceInput, rnd: () => number): Syllable
  * How a syllable is written in Latin letters for the reading cards (Grands), e.g. « bi »,
  * « kou ». `consonants` = the French transcription of each letter (fr.vowels.consonants).
  */
-export function syllableLatin(id: SyllableId, consonants: Readonly<Record<string, string>>, vowelSounds: Readonly<Record<ShortVowel, string>>): string {
+export function syllableLatin(id: SyllableId, consonants: Readonly<Record<string, string>>, vowelSounds: Readonly<Record<Mark, string>>): string {
   const { letterId, vowel } = parseSyllable(id);
   return `${consonants[letterId] ?? ''}${vowelSounds[vowel]}`;
 }
