@@ -7,6 +7,7 @@ import { fr } from '../i18n/fr';
 const curriculumFr = fr.curriculum;
 import { CURRICULUM, exercisesFor, type Section } from './curriculum';
 import { getLetter } from './letters';
+import { getOpening } from './openings';
 import { getSurah } from './quran';
 
 const KIND_FR = curriculumFr.review.kinds;
@@ -32,7 +33,10 @@ export function renderCurriculumDoc(c: readonly Section[] = CURRICULUM): string 
     out.push(`## Section ${s.id} — ${s.title} (${s.detail === 'detailed' ? 'détaillée' : 'squelette'}, ${s.pedagogy})`, '', s.goal, '');
     for (const u of s.units) {
       out.push(`### ${u.id} — ${u.title}${u.letters.length ? ` — ${letters(u.letters)}` : ''}`, '');
-      if (u.gate.length) {
+      if (u.gate.length && u.gate.every((g) => g.startsWith('opening:'))) {
+        // A40b: section 3 gates on reading each opening.
+        out.push(`Verrou : lire chaque ouverture (${u.gate.map((g) => g.slice('opening:'.length).replace('-', ':')).join(', ')})`, '');
+      } else if (u.gate.length) {
         const kinds = [...new Set(u.gate.map((g) => g.split(':')[1]))].join(', ');
         out.push(`Verrou : ${kinds} des lettres ${letters([...new Set(u.gate.map((g) => g.split(':')[0]))])}`, '');
       }
@@ -46,7 +50,9 @@ export function renderCurriculumDoc(c: readonly Section[] = CURRICULUM): string 
         const p = exercisesFor(l, 'petits').length;
         const g = exercisesFor(l, 'grands').length;
         const steps = l.exercises.map((e) => {
-          const what = e.kind === 'assemble' ? letters(e.letters ?? [])
+          const op = e.kind.endsWith('-opening') ? getOpening(e.target) : undefined;
+          const what = op ? `${letters(op.letters)} (${op.ref.surah}:${op.ref.ayah})`
+            : e.kind === 'assemble' ? letters(e.letters ?? [])
             : e.kind === 'find-in-word' ? `${getLetter(e.target).char} (${POS_FR[e.position!]}) dans ${wordText(e.letters ?? [])}`
             : `${getLetter(e.target).char}${e.position ? ` (${POS_FR[e.position]})` : ''}`;
           return `${KIND_FR[e.kind]} ${what}${e.grandsOnly ? ' *(G)*' : ''}`;

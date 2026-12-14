@@ -1,5 +1,5 @@
 // The curriculum as data: sections → units → lessons → exercises, following the order of the
-// Qaida Nourania (docs/SPEC.md). Sections 1–2 are detailed, 3–9 are a skeleton (units only).
+// Qaida Nourania (docs/SPEC.md). Sections 1–3 are detailed, 4–9 are a skeleton (units only).
 //
 // EVERYTHING HERE IS PEDAGOGICAL CONTENT « À VALIDER » (order, grouping, gates, exercise mix)
 // until Mehdi validates it: see docs/CURRICULUM.md (generated) and docs/A-VALIDER.md.
@@ -16,6 +16,7 @@ const t = fr.curriculum;
 import { positionIn, wordFor, type JoinedPosition } from './joinedWords';
 import { LETTERS, confusables, getLetter, type Position } from './letters';
 import { isMastered, topConfusions, type Learner } from './mastery';
+import { getOpening, openingDistractors, openingId, openingSkill, registerOpenings, type Opening } from './openings';
 
 export type Level = 'petits' | 'grands';
 export type SkillKind = 'recognize' | 'sound' | 'forms' | 'trace';
@@ -35,14 +36,20 @@ export type ExerciseKind =
   | 'discover-forms' // see the 4 forms of a letter side by side, hear its name
   | 'match-forms' // see one joined form, touch the isolated letter it belongs to
   | 'find-in-word' // see a chain of joined letters with one in colour, touch that letter (A40a)
-  | 'assemble'; // put the letters of a short combination in order (right to left)
+  | 'assemble' // put the letters of a short combination in order (right to left)
+  | 'discover-opening' // A40b: see a surah's opening (official text), hear and touch its letters
+  | 'read-opening' // A40b: see the opening, touch the card with its letters one by one
+  | 'find-opening'; // A40b: hear the letters of an opening, touch the opening among others
 
 /** Exercises without answer choices. */
-const NO_CHOICES: ReadonlySet<ExerciseKind> = new Set(['discover', 'trace', 'discover-forms', 'assemble']);
+const NO_CHOICES: ReadonlySet<ExerciseKind> = new Set(['discover', 'trace', 'discover-forms', 'assemble', 'discover-opening']);
+
+/** A40b: exercises whose target and choices are openings ("2-1"), not letters. */
+export const OPENING_KINDS: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>(['discover-opening', 'read-opening', 'find-opening']);
 
 export type ExerciseSpec = {
   kind: ExerciseKind;
-  target: string; // letter id
+  target: string; // letter id, or opening id ("2-1") for the OPENING_KINDS (A40b)
   skills: readonly SkillId[]; // updated in mastery.ts when the child answers (empty for discover*)
   position?: Exclude<Position, 'isolated'>; // match-forms, find-in-word, trace: which joined form
   letters?: readonly string[]; // assemble, find-in-word: letter ids in reading order (right to left)
@@ -63,6 +70,7 @@ export type Lesson = {
   tutorial?: boolean; // first lesson of the app: the animated hand shows each gesture (A16)
   focus?: readonly string[]; // daily review (A15): the letters reviewed, shown on the start screen
   formsOf?: string; // section 2 (A40a): the letter whose joined forms this lesson teaches
+  openings?: readonly string[]; // section 3 (A40b): the openings of this lesson (start screen)
 };
 
 export type VerseRef = { surah: number; ayah: number };
@@ -337,13 +345,75 @@ function buildSection2(): Section {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Sections 3–9 — skeleton: units, goals and references only. Lessons come with A40/A41.
+// Section 3 (A40b) — the « lettres détachées » that open some surahs. Every letter is known.
+// The child sees the official opening (getVerse, never typed), hears its letters by their
+// names, reads it (which letters?) and finds it by ear among other openings.
+
+/** Openings by unit: verse reference and letter ids in reading order (checked against the text). */
+const S3_OPENINGS: readonly (readonly [number, number, readonly string[]][])[] = [
+  [[2, 1, ['alif', 'lam', 'mim']], [10, 1, ['alif', 'lam', 'ra']], [7, 1, ['alif', 'lam', 'mim', 'sad']], [13, 1, ['alif', 'lam', 'mim', 'ra']]],
+  [[20, 1, ['taa', 'haa']], [27, 1, ['taa', 'sin']], [26, 1, ['taa', 'sin', 'mim']], [36, 1, ['ya', 'sin']]],
+  [[38, 1, ['sad']], [50, 1, ['qaf']], [68, 1, ['nun']], [40, 1, ['ha', 'mim']], [42, 2, ['ayn', 'sin', 'qaf']], [19, 1, ['kaf', 'haa', 'ya', 'ayn', 'sad']]],
+];
+
+const openingEx = (kind: ExerciseKind, o: Opening): ExerciseSpec =>
+  ex(kind, o.id, kind === 'discover-opening' ? [] : [openingSkill(o.id)]);
+const readO = (o: Opening) => openingEx('read-opening', o);
+const findO = (o: Opening) => openingEx('find-opening', o);
+
+/**
+ * Lesson on one opening: see it and hear its letters, touch two of its letters by ear, then read
+ * it and find it twice each (enough to master it when right). Petits 7, Grands 10 (« à valider »).
+ */
+function openingLessonExercises(o: Opening): ExerciseSpec[] {
+  const [first, ...rest] = o.letters;
+  const last = rest.length ? rest[rest.length - 1] : undefined;
+  const middle = rest.length > 1 ? rest[0] : undefined;
+  return [
+    openingEx('discover-opening', o),
+    recog(first),
+    readO(o),
+    last ? recog(last) : sound(first),
+    findO(o),
+    readO(o),
+    findO(o),
+    grands(middle ? recog(middle) : recog(first)),
+    grands(readO(o)),
+    grands(findO(o)),
+  ];
+}
+
+function buildSection3(): Section {
+  const units: Unit[] = S3_OPENINGS.map((defs, u) => {
+    const unitId = `s3-u${u + 1}`;
+    const openings: Opening[] = defs.map(([surah, ayah, letters]) => ({ id: openingId({ surah, ayah }), ref: { surah, ayah }, letters, unitId }));
+    registerOpenings(openings);
+    const lessons: Lesson[] = openings.map((o) => ({
+      ...lesson(unitId, `s3-open-${o.id}`, 'learn', t.lessons.opening(o.letters.map((x) => getLetter(x).nameFr)), [], ALL_IDS, openingLessonExercises(o)),
+      openings: [o.id],
+    }));
+    // Every opening of the unit: read it, then find it by ear, mixed.
+    lessons.push({
+      ...lesson(unitId, `${unitId}-practice`, 'practice', t.lessons.practice, [], ALL_IDS,
+        capByLevel(staggered(openings.map((o) => [readO(o), findO(o)])))),
+      openings: openings.map((o) => o.id),
+    });
+    return {
+      id: unitId, sectionId: 3, title: [t.units.muqattaat1, t.units.muqattaat2, t.units.muqattaat3][u],
+      letters: [...new Set(openings.flatMap((o) => o.letters))], lessons,
+      gate: openings.map((o) => openingSkill(o.id)),
+      muqattaat: openings.map((o) => ({ ref: o.ref, letters: o.letters })),
+    };
+  });
+  return { id: 3, ...t.sections[3], detail: 'detailed', pedagogy: PEDAGOGY_STATUS, units };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Sections 4–9 — skeleton: units, goals and references only. Lessons come with A40/A41.
 
 function skeletonUnit(sectionId: number, n: number, title: string, extra: Partial<Unit> = {}): Unit {
   return { id: `s${sectionId}-u${n}`, sectionId, title, letters: [], lessons: [], gate: [], ...extra };
 }
-
-const m = (surah: number, ayah: number, letters: string[]) => ({ ref: { surah, ayah }, letters });
 
 function skeleton(id: number, units: Unit[]): Section {
   return { id, ...t.sections[id], detail: 'skeleton', pedagogy: PEDAGOGY_STATUS, units };
@@ -357,11 +427,6 @@ function buildSkeletons(): Section[] {
     defs.map(([title, r], i) => skeletonUnit(sectionId, i + 1, title, { rules: r.map((x) => `rule:${x}`) }));
   const u = t.units;
   return [
-    skeleton(3, [
-      skeletonUnit(3, 1, u.muqattaat1, { muqattaat: [m(2, 1, ['alif', 'lam', 'mim']), m(10, 1, ['alif', 'lam', 'ra']), m(7, 1, ['alif', 'lam', 'mim', 'sad']), m(13, 1, ['alif', 'lam', 'mim', 'ra'])] }),
-      skeletonUnit(3, 2, u.muqattaat2, { muqattaat: [m(20, 1, ['taa', 'haa']), m(27, 1, ['taa', 'sin']), m(26, 1, ['taa', 'sin', 'mim']), m(36, 1, ['ya', 'sin'])] }),
-      skeletonUnit(3, 3, u.muqattaat3, { muqattaat: [m(38, 1, ['sad']), m(50, 1, ['qaf']), m(68, 1, ['nun']), m(40, 1, ['ha', 'mim']), m(42, 2, ['ayn', 'sin', 'qaf']), m(19, 1, ['kaf', 'haa', 'ya', 'ayn', 'sad'])] }),
-    ]),
     skeleton(4, rules(4, [[u.fatha, ['fatha']], [u.kasra, ['kasra']], [u.damma, ['damma']], [u.shortMix, ['fatha', 'kasra', 'damma']]])),
     skeleton(5, rules(5, [[u.fathatan, ['fathatan']], [u.kasratan, ['kasratan']], [u.dammatan, ['dammatan']]])),
     skeleton(6, rules(6, [[u.maddAlif, ['madd-alif']], [u.maddYa, ['madd-ya']], [u.maddWaw, ['madd-waw']]])),
@@ -371,7 +436,7 @@ function buildSkeletons(): Section[] {
   ];
 }
 
-export const CURRICULUM: readonly Section[] = [buildSection1(), buildSection2(), ...buildSkeletons()];
+export const CURRICULUM: readonly Section[] = [buildSection1(), buildSection2(), buildSection3(), ...buildSkeletons()];
 
 // ---------------------------------------------------------------------------------------------
 // Queries
@@ -514,6 +579,13 @@ export function planLesson(lesson: Lesson, level: Level, rnd: () => number = Mat
   return exercisesFor(lesson, level).map((spec, i) => {
     const id = `${lesson.id}.${i}`;
     if (NO_CHOICES.has(spec.kind)) return { ...spec, id, choices: [] };
+    if (OPENING_KINDS.has(spec.kind)) {
+      // A40b: whole openings are long to read: Petits choose between 2, Grands between 3.
+      const unitId = getOpening(spec.target).unitId;
+      const sameUnit = allOpeningIdsOf(unitId);
+      const others = openingDistractors(spec.target, sameUnit, OPENING_CHOICES[level] - 1, rnd);
+      return { ...spec, id, choices: shuffle([spec.target, ...others], rnd) };
+    }
     const distractors = pickDistractors(spec, lesson.known, n - 1, rnd, learner);
     const choices = shuffle([spec.target, ...distractors], rnd);
     // Mehdi's feedback: « quelle lettre fait ce son ? » must not always have the same answer.
@@ -527,6 +599,14 @@ export function planLesson(lesson: Lesson, level: Level, rnd: () => number = Mat
     }
     return { ...spec, id, choices };
   });
+}
+
+/** A40b: number of openings to choose from (« à valider »). */
+export const OPENING_CHOICES: Record<Level, number> = { petits: 2, grands: 3 };
+
+function allOpeningIdsOf(unitId: string | undefined): string[] {
+  const u = unitId ? allUnits().find((x) => x.id === unitId) : undefined;
+  return (u?.muqattaat ?? []).map((m) => openingId(m.ref));
 }
 
 /** Listening exercises whose answer may be another letter on the cards (variety). */

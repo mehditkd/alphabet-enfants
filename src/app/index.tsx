@@ -77,6 +77,7 @@ import { unlockedTreasures, unseenTreasures } from '../core/treasures';
 import { fr } from '../i18n/fr';
 import { useDb } from '../storage/database';
 import { letterName, phrase, speechBackend, useSpeaking, voice } from '../voice';
+import { openingNames } from '../core/lesson';
 
 // The child's home screen (A10): the lesson path. No menu (SPEC §1): one thing to do — touch
 // the lesson that shines. Everything for adults is behind a long press at the very bottom,
@@ -349,6 +350,7 @@ export default function PathScreen() {
   // Touching a lesson only says its Arabic content (the letter), never a French comment.
   const sayNode = useCallback((row: LessonRow) => {
     if (row.glyph.kind === 'letter') voice.say(letterName(row.glyph.letterId));
+    else if (row.glyph.kind === 'opening') voice.say(openingNames(row.glyph.openingId));
   }, []);
 
   const currentY = useCallback(() => (view?.current ? rowY.current.get(view.current) : undefined), [view]);

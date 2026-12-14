@@ -93,6 +93,9 @@ export const fr = {
     shownForm: 'Forme de la lettre à retrouver',
     // A40a — find-in-word
     shownWord: (pos: string) => `Mot de lettres attachées, la lettre en couleur est ${pos}`,
+    // A40b — openings of surahs (section 3)
+    openingOf: (surah: string) => `Début de la sourate ${surah}`,
+    touchOpening: 'Touche les lettres pour les entendre',
     retry: 'On revoit',
     done: 'Leçon terminée !',
     stars: (n: number) => `${n} étoile${n > 1 ? 's' : ''} sur 3`,
@@ -107,6 +110,9 @@ export const fr = {
       'sound-pair': 'Quelle lettre fait ce son ?',
       'match-forms': 'Cette forme, c’est quelle lettre ?',
       'find-in-word': 'Quelle est la lettre en couleur ?',
+      'discover-opening': 'Le début d’une sourate',
+      'read-opening': 'Quelles lettres vois-tu ?',
+      'find-opening': 'Quel début de sourate entends-tu ?',
       trace: 'Écris la lettre',
       assemble: 'Assemble les lettres',
     } as Record<string, string>,
@@ -214,6 +220,7 @@ export const fr = {
       review: () => 'Révision',
     } as Record<'learn' | 'practice' | 'review', (n: number) => string>,
     kickerForms: 'Lettres attachées',
+    kickerOpenings: 'Lettres détachées', // A40b
     tutorial: 'Ta toute première leçon',
     // A16 — Nour's light that shows the gesture in the tutorial (accessibility label)
     guide: 'La lumière de Nour te montre où toucher',
@@ -599,6 +606,8 @@ export const fr = {
       review: 'Révision',
       familyReview: (names: readonly string[]) => `Ne pas confondre : ${names.join(', ')}`,
       assemble: (n: number) => `J’assemble ${n}`,
+      // A40b — one lesson per opening, titled with its letters: « Alif Lam Mim »
+      opening: (names: readonly string[]) => names.join(' '),
     },
 
     /** Review screen for Mehdi (src/app/programme.tsx), not shown to children. */
@@ -622,6 +631,9 @@ export const fr = {
         'match-forms': 'Forme attachée → lettre',
         'find-in-word': 'Lettre dans un mot',
         assemble: 'Assembler',
+        'discover-opening': 'Découvrir l’ouverture',
+        'read-opening': 'Lire l’ouverture',
+        'find-opening': 'Retrouver l’ouverture à l’oreille',
       },
       positions: { initial: 'début', medial: 'milieu', final: 'fin' },
     },
@@ -644,6 +656,10 @@ export const fr = {
     'instr.forms': 'Voici les formes de la lettre', // + letter name
     'instr.which_letter': 'Cette forme, c’est quelle lettre ? Touche-la.',
     'instr.letter_in_word': 'Regarde la lettre en couleur. C’est quelle lettre ? Touche-la.',
+    // A40b — the « lettres détachées » that open some surahs
+    'instr.opening': 'Voici le début d’une sourate. Écoute ses lettres :', // + letter names
+    'instr.read_opening': 'Regarde bien. Quelles lettres vois-tu ? Touche la bonne carte.',
+    'instr.find_opening': 'Écoute, puis touche le bon début de sourate :', // + letter names
 
     // Tracing hints (from src/core/trace.ts results).
     'hint.start_right': 'Commence par la droite.',
@@ -698,6 +714,7 @@ export const fr = {
     'path.practice': 'On s’entraîne ! Touche le bouton pour commencer.',
     'path.review': 'On révise ! Touche le bouton pour commencer.',
     'path.assemble': 'On assemble des lettres ! Touche le bouton pour commencer.',
+    'path.opening': 'Le début d’une sourate :', // + letter names (A40b)
     'path.start': 'Touche le bouton pour commencer.',
     'path.parents': 'Ce bouton est pour les grandes personnes.',
 

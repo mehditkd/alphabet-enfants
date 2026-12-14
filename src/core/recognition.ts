@@ -100,7 +100,8 @@ export const DISCOVER_TOUCHES = 1;
 
 /** Whether « Continuer » can be pressed on an exercise without an answer. */
 export function canContinue(kind: ExerciseKind, letterTouches: number): boolean {
-  return kind !== 'discover' || letterTouches >= DISCOVER_TOUCHES;
+  // A40b: an opening is touched (heard) once too before going on.
+  return (kind !== 'discover' && kind !== 'discover-opening') || letterTouches >= DISCOVER_TOUCHES;
 }
 
 /**
