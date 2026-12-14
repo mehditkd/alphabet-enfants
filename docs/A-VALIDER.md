@@ -173,7 +173,7 @@ Où regarder : `docs/joined-a40a.png` et `docs/CURRICULUM.md` (partie 2 : chaque
 - [ ] **« Quelle est la lettre en couleur ? »** : une chaîne de 3 lettres attachées, sans voyelles, la lettre à trouver en couleur (les autres en pâle), trois petits traits dessous montrent sa place (début, milieu, fin) ; l'enfant touche la lettre seule parmi 3 (Petits) ou 4 (Grands) cartes. Est-ce un bon exercice pour cette étape de la Qaida ?
 - [ ] **Les chaînes de lettres** : choisies automatiquement (toujours les mêmes) parmi 12 lettres aux formes bien différentes, jamais de la famille de la lettre cherchée, sans لا. Ce ne sont pas des mots voulus ; certaines forment par hasard un mot (ex. قلم, نور, من). Merci de vérifier la liste complète dans `docs/CURRICULUM.md` (aucune ne doit gêner) ; une chaîne peut être remplacée sur demande.
 - [ ] **Écrire les formes attachées** : chaque leçon « Les formes de … » fait écrire la forme du début (Petits) et de la fin (Grands) ; ا د ذ ر ز و : la forme de fin. Les entraînements font écrire une forme par lettre (parfois celle du milieu, plus difficile pour un Petit : à garder ?). L'écriture ne bloque pas le passage à l'unité suivante, comme en partie 1.
-- [ ] **Leçons « J'assemble »** : en attendant l'exercice « assembler » (pas encore jouable), l'enfant y trouve les lettres en couleur dans les combinaisons de la leçon (ex. ا dans با).
+- [ ] **Leçons « J'assemble »** : l'exercice « assembler » est jouable depuis A40a2 (voir la section A40a2 plus bas) ; chaque chaîne est d'abord vue avec une lettre en couleur, puis assemblée.
 - [ ] **Ordre d'une leçon de formes** (Petits 7, Grands 10) : voir les formes → forme du début → la trouver dans un mot → forme de la fin → l'écrire → forme du milieu → la fin dans un mot ; Grands : le milieu dans un mot, écrire la fin, encore le milieu.
 
 ## Icône, écran de démarrage et nom de l'app (A50)
@@ -208,3 +208,14 @@ Où regarder : `docs/vowels-a40c.png` et `docs/CURRICULUM.md` (partie 4 : chaque
 - [ ] **Transcription en lettres latines** des cartes « Comment ça se lit ? » (Grands) : a / i / ou, et la consonne comme dans le nom des lettres (ḥ, ṣ, ḍ, ṭ, ẓ, ʿ, kh, gh, sh, th, dh). Lisible par un enfant de 6–10 ans ?
 - [ ] **Couleur de la voyelle** : le signe est toujours dessiné en violet (la lettre en bleu nuit). Le garder, ou une couleur par voyelle ?
 - [ ] **Verrou** : une unité s'ouvre quand la voyelle précédente est maîtrisée (fatha, puis kasra, puis damma ; les trois pour finir la partie).
+
+## Partie 2 — l'exercice « J'assemble » (A40a2)
+
+Où regarder : `docs/assemble-a40a2.png` et `docs/CURRICULUM.md` (unité « J'assemble les lettres », 3 leçons, 12 chaînes de 2 à 3 lettres, inchangées depuis A05). Sur le téléphone : partie 2, dernière unité.
+
+- [ ] **Le geste** : la chaîne est dessinée en pâle (le modèle), les lettres seules sont sur des cartes dans le désordre (la carte de droite n'est jamais la première lettre). L'enfant touche les cartes dans l'ordre de lecture, de droite à gauche : chaque bonne carte remplit la lettre suivante de la chaîne en couleur, dans sa forme attachée, et Nour dit son nom. Est-ce le bon exercice pour « assembler un mot » à cette étape ?
+- [ ] **Erreur** : une mauvaise carte bouge doucement (orange, jamais rouge), Nour dit son nom, la chaîne attend. Après 2 erreurs au même endroit, la lumière de Nour montre la bonne carte. L'exercice n'est pas redemandé à la fin de la leçon (comme l'écriture) ; une étoile compte seulement sans erreur, et la lettre manquée compte comme « pas encore sue ».
+- [ ] **Consigne dite** (Petits, les 2 premières fois) : « Touche les lettres dans l'ordre, en commençant par la droite : » puis les noms des lettres de la chaîne dans l'ordre. Dire les noms aide l'enfant mais donne l'ordre : à garder ?
+- [ ] **Grands** : une carte de plus, une lettre de la même forme qu'une lettre de la chaîne mais avec d'autres points (ex. ta pour une chaîne avec ba), pour regarder les points. Les Grands lisent aussi « Commence par la droite ».
+- [ ] **Ordre d'une leçon** : Petits 8 exercices = pour chacune des 4 chaînes, trouver la lettre en couleur puis assembler ; Grands 12 = en plus, 4 formes du début seules ou lettres en couleur.
+

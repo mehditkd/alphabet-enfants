@@ -335,14 +335,16 @@ function buildSection2(): Section {
   units.push({
     id: asmId, sectionId: 2, title: t.units.assemble, letters: [...new Set(S2_COMBOS.flat(2))],
     lessons: S2_COMBOS.map((combos, i) => lesson(asmId, `s2-assemble-${i + 1}`, 'practice', t.lessons.assemble(i + 1),
-      [], ALL_IDS, capByLevel(interleave(combos.map((c) => [
-        // A40a: the child first finds letters of the chain (the assemble screen comes later:
-        // it is skipped by the lesson until then, so it is not among the Petits' first ones).
-        inChain(c, joinedIndexes(c)[joinedIndexes(c).length - 1]),
-        ...c.filter((id) => getLetter(id).joinsNext).slice(0, 1).map((id) => match(id, 'initial')),
-        ex('assemble', c[0], [...new Set(c)].map(forms), { letters: c }),
-        ...joinedIndexes(c).slice(-2, -1).map((i) => inChain(c, i)),
-      ]))))),
+      [], ALL_IDS, capByLevel([
+        // A40a2: for each chain, the child first finds its last joined letter in it, then
+        // assembles it (Petits: 4 of each, alternated). Grands then match a form alone and find
+        // another letter of the chains.
+        ...combos.flatMap((c) => [inChain(c, joinedIndexes(c)[joinedIndexes(c).length - 1]), ex('assemble', c[0], [...new Set(c)].map(forms), { letters: c })]),
+        ...interleave(combos.map((c) => [
+          ...c.filter((id) => getLetter(id).joinsNext).slice(0, 1).map((id) => match(id, 'initial')),
+          ...joinedIndexes(c).slice(-2, -1).map((i) => inChain(c, i)),
+        ])),
+      ]))),
     gate: [],
   });
   return { id: 2, ...t.sections[2], detail: 'detailed', pedagogy: PEDAGOGY_STATUS, units };

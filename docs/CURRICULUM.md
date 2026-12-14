@@ -268,11 +268,11 @@ Verrou : forms des lettres ا د ذ ر ز و
 ### s2-u8 — J’assemble les lettres — ب ا ت ج د س ر م ن ف ي ك ع و ق ل
 
 - **J’assemble 1** `s2-assemble-1` — P 8 · G 12
-  Lettre dans un mot ا (fin) dans با ; Lettre dans un mot ب (fin) dans تب ; Lettre dans un mot د (fin) dans جد ; Lettre dans un mot ر (fin) dans سر ; Forme attachée → lettre ب (début) ; Forme attachée → lettre ت (début) ; Forme attachée → lettre ج (début) ; Forme attachée → lettre س (début) ; Assembler ب ا *(G)* ; Assembler ت ب *(G)* ; Assembler ج د *(G)* ; Assembler س ر *(G)*
+  Lettre dans un mot ا (fin) dans با ; Assembler ب ا ; Lettre dans un mot ب (fin) dans تب ; Assembler ت ب ; Lettre dans un mot د (fin) dans جد ; Assembler ج د ; Lettre dans un mot ر (fin) dans سر ; Assembler س ر ; Forme attachée → lettre ب (début) *(G)* ; Forme attachée → lettre ت (début) *(G)* ; Forme attachée → lettre ج (début) *(G)* ; Forme attachée → lettre س (début) *(G)*
 - **J’assemble 2** `s2-assemble-2` — P 8 · G 12
-  Lettre dans un mot ن (fin) dans من ; Lettre dans un mot ي (fin) dans في ; Lettre dans un mot ت (fin) dans كت ; Lettre dans un mot ب (fin) dans عب ; Forme attachée → lettre م (début) ; Forme attachée → lettre ف (début) ; Forme attachée → lettre ك (début) ; Forme attachée → lettre ع (début) ; Assembler م ن *(G)* ; Assembler ف ي *(G)* ; Assembler ك ت *(G)* ; Assembler ع ب *(G)*
+  Lettre dans un mot ن (fin) dans من ; Assembler م ن ; Lettre dans un mot ي (fin) dans في ; Assembler ف ي ; Lettre dans un mot ت (fin) dans كت ; Assembler ك ت ; Lettre dans un mot ب (fin) dans عب ; Assembler ع ب ; Forme attachée → lettre م (début) *(G)* ; Forme attachée → lettre ف (début) *(G)* ; Forme attachée → lettre ك (début) *(G)* ; Forme attachée → lettre ع (début) *(G)*
 - **J’assemble 3** `s2-assemble-3` — P 8 · G 12
-  Lettre dans un mot ا (fin) dans باب ; Lettre dans un mot و (fin) dans نور ; Lettre dans un mot م (fin) dans قلم ; Lettre dans un mot ت (fin) dans بيت ; Forme attachée → lettre ب (début) ; Forme attachée → lettre ن (début) ; Forme attachée → lettre ق (début) ; Forme attachée → lettre ب (début) ; Assembler ب ا ب *(G)* ; Assembler ن و ر *(G)* ; Assembler ق ل م *(G)* ; Assembler ب ي ت *(G)*
+  Lettre dans un mot ا (fin) dans باب ; Assembler ب ا ب ; Lettre dans un mot و (fin) dans نور ; Assembler ن و ر ; Lettre dans un mot م (fin) dans قلم ; Assembler ق ل م ; Lettre dans un mot ت (fin) dans بيت ; Assembler ب ي ت ; Forme attachée → lettre ب (début) *(G)* ; Forme attachée → lettre ن (début) *(G)* ; Forme attachée → lettre ق (début) *(G)* ; Forme attachée → lettre ب (début) *(G)*
 
 ## Section 3 — Les lettres détachées (squelette, à valider)
 

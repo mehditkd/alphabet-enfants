@@ -35,6 +35,7 @@ import { LessonIntro } from '../../components/lesson/LessonIntro';
 import { QuitSheet } from '../../components/lesson/QuitSheet';
 import { StepTransition } from '../../components/lesson/StepTransition';
 import { TraceBoard } from '../../components/lesson/TraceBoard';
+import { AssembleBoard } from '../../components/lesson/AssembleBoard';
 import { latinOf, SyllablePrompt } from '../../components/lesson/SyllablePrompt';
 import { VowelSyllable } from '../../components/VowelSyllable';
 import { allLessons, SYLLABLE_KINDS, type Lesson } from '../../core/curriculum';
@@ -58,6 +59,7 @@ import {
 import {
   afterAnswerSpeech,
   answer,
+  assembleDone,
   answerSound,
   autoPrompt,
   check,
@@ -66,6 +68,7 @@ import {
   feedbackSpeech,
   hasChoices,
   instructionFor,
+  isFinishedWork,
   isFirstRetry,
   next,
   progress,
@@ -114,6 +117,8 @@ import { playSound, prepareSounds, setSoundsEnabled } from '../../sound';
 // and writes the joined forms (TraceBoard `form`, templates of A13b).
 // A40c: section 4 reads letters with a short vowel (SyllablePrompt, core/syllables.ts): the cards
 // show syllables (mark in its own colour) or, for Grands' reading, how they sound in Latin letters.
+// A40a2: « J'assemble » (AssembleBoard, core/assemble.ts): the child touches the letters of a
+// chain in reading order; like a tracing, the result banner comes when the chain is complete.
 // A22: a lesson that finishes a unit (or a section) ends on its celebration (src/core/celebration.ts),
 // after the stars and the day screen.
 
@@ -445,6 +450,23 @@ export default function LessonScreen() {
     [run, afterCheck, answerGate],
   );
 
+  const onAssembled = useCallback(
+    (missed: string[]) => {
+      if (!run || run.phase !== 'answer') return;
+      if (!answerGate.enter(`a:${run.index}`)) return;
+      const checked = assembleDone(run, missed, Date.now());
+      setRun(checked);
+      afterCheck(checked);
+      setFeedbackText(missed.length === 0 ? fr.assemble.doneAlone : fr.assemble.doneHelped);
+    },
+    [run, afterCheck, answerGate],
+  );
+
+  // A40a2: a card of the chain touched says the letter's name.
+  const onLetterName = useCallback((letterId: string) => {
+    voice.say(letterName(letterId));
+  }, []);
+
   const onLetter = useCallback((letterId: string) => {
     setLetterTouches((n) => n + 1);
     voice.say([letterName(letterId), letterSound(letterId)]);
@@ -618,8 +640,9 @@ export default function LessonScreen() {
       ? fr.lessonScreen.vowelHint[parseSyllable(step.target).vowel]
       : undefined;
   const tracing = step.kind === 'trace';
-  // A finished tracing is always shown as a success: the whole letter is written.
-  const shownCorrect = !!run.lastCorrect || tracing;
+  const assembling = step.kind === 'assemble';
+  // A finished tracing (or chain) is always shown as a success: the whole thing is done.
+  const shownCorrect = !!run.lastCorrect || isFinishedWork(step.kind);
   const nourMood = inFeedback ? (shownCorrect ? 'success' : 'gentle') : 'idle';
   // The writing area: as big as the screen allows, under the heading and the model.
   const syllables = SYLLABLE_KINDS.has(step.kind);
@@ -677,6 +700,18 @@ export default function LessonScreen() {
               onDone={onTraced}
               guided={guide.at === 'board'}
             />
+          ) : assembling ? (
+            <AssembleBoard
+              step={step}
+              level={level}
+              speaking={speaking}
+              invite={!heard && !speaking}
+              onSpeaker={() => sayInstruction(run)}
+              onLetter={onLetterName}
+              haptics={ctx.haptics}
+              compact={compact}
+              onDone={onAssembled}
+            />
           ) : syllables ? (
             <SyllablePrompt
               step={step}
@@ -717,7 +752,7 @@ export default function LessonScreen() {
         </StepTransition>
       </ScrollView>
 
-      {!inFeedback && !tracing && (!choiceStep || !oneTouch) && (
+      {!inFeedback && !tracing && !assembling && (!choiceStep || !oneTouch) && (
         <View style={[styles.bottom, { paddingBottom: insets.bottom + space.m }]}>
           <View style={styles.bottomInner}>
             <Guided active={guide.at === 'continue' || guide.at === 'check'} x={0.84} y={0.7}>
