@@ -187,3 +187,11 @@ Où regarder : `docs/icon-a50.png` (icône iPhone, icône Android ronde, icône 
   2. **Les lettres de Nour** — met en avant la mascotte que l'enfant connaît, en français, facile à dire pour un enfant et à retrouver pour un parent. « Nour » (la lumière) rappelle la lanterne.
   3. **Alif et Nour** — garde « Alif » (le sujet : l'alphabet) et ajoute la mascotte, ce qui le rend plus facile à distinguer des autres « Alif ».
   Recommandation de l'équipe : 2 ou 3, plus faciles à distinguer sur les stores. Les stores n'ont pas pu être consultés depuis le cloud : vérifier sur l'App Store et Google Play que le nom choisi est libre (A52).
+
+## Accessibilité et « sans adulte » (A51)
+
+Où regarder : `docs/SANS-ADULTE.md` (grille écran par écran). Sur le téléphone, avec un profil Petits : touchez le bouton « Révision du jour » (flèches en rond, en haut du chemin) quand il apparaît.
+
+- [ ] **Feuille « Révision du jour »** : Nour dit « On révise ! Touche le bouton pour commencer. » aux Petits, les 2 premières fois seulement (comme les consignes des exercices, A08). Rien n'est dit aux Grands ni quand la révision est faite. D'accord ?
+- [ ] **Conseils de l'écriture au doigt** (« Commence par la droite », « N'oublie pas les points »…) : écrits seulement, donc invisibles pour un Petit, qui s'appuie sur le point qui clignote puis la démonstration de Nour. Faut-il les **dire** aux Petits (phrases déjà dans `RECORDING-LIST.md`) ou garder le silence (A08) ?
+- [ ] **Croix pour quitter une leçon** : gardée un peu plus petite que les autres boutons (56 dp, 76 au doigt avec la marge), comme Duolingo, pour éviter les sorties par erreur ; une confirmation suit. D'accord ?

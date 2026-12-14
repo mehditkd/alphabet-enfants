@@ -29,7 +29,7 @@ export function QuitSheet({ color, onStay, onQuit }: Props) {
   const sheetAnim = useAnimatedStyle(() => ({ opacity: shade.value, transform: [{ translateY: rise.value }] }));
   return (
     <Animated.View style={[styles.backdrop, shadeAnim]}>
-      <Pressable style={StyleSheet.absoluteFill} accessibilityLabel={t.keepGoing} onPress={onStay} />
+      <Pressable style={StyleSheet.absoluteFill} accessibilityRole="button" accessibilityLabel={t.keepGoing} onPress={onStay} />
       <Animated.View style={[styles.sheet, sheetAnim]} accessibilityViewIsModal>
         <Nour size={130} color={color} mood="gentle" />
         <AppText variant="title" center>

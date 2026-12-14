@@ -43,7 +43,7 @@ import {
 import { ReviewButton, ReviewSheet } from '../components/DailyReview';
 import { Sink } from '../components/Sink';
 import { getLesson, getUnit } from '../core/curriculum';
-import { DAILY_REVIEW_ID, dailyReviewState, previewLetters, type DailyReviewState } from '../core/dailyReview';
+import { DAILY_REVIEW_ID, dailyReviewState, previewLetters, REVIEW_SHEET_KIND, reviewSheetSpeech, type DailyReviewState } from '../core/dailyReview';
 import {
   ensureActiveProfile,
   getDailyStatus,
@@ -51,6 +51,7 @@ import {
   lessonsBetween,
   lessonStars,
   loadLearner,
+  markInstructionsHeard,
   seenTreasures,
   treasureProgress,
   type DailyStatus,
@@ -109,8 +110,9 @@ function nourCenterX(offset: number, swing: number): number {
 /** A15: today's review (state of the top bar button, letters shown in its sheet). */
 type Review = { state: DailyReviewState; letters: readonly string[] };
 
-/** A21: treasures the child owns but never saw (gold dot on the house button). */
-type Data = { profile: Profile; view: PathView; daily: DailyStatus; review: Review; newTreasures: number };
+/** `reviewHeard`: how many times this child already heard the review sheet explained (A51).
+ * `newTreasures` (A21): treasures the child owns but never saw (gold dot on the house button). */
+type Data = { profile: Profile; view: PathView; daily: DailyStatus; review: Review; reviewHeard: number; newTreasures: number };
 
 /** Loads the active child's progress each time the path comes back on screen. */
 function usePathData() {
@@ -123,7 +125,9 @@ function usePathData() {
         const now = Date.now();
         const profile = await ensureActiveProfile(db, p.defaultChildName, now);
         // Voice speed chosen in the parent area (A30), applied to the synthetic voice.
-        speechBackend.rate = speechMultiplier((await getSettings(db)).voiceRate);
+        const settings = await getSettings(db);
+        speechBackend.rate = speechMultiplier(settings.voiceRate);
+        const reviewHeard = settings.spokenInstructions[`${profile.id}:${REVIEW_SHEET_KIND}`] ?? 0;
         const today = dayKey(now);
         const [learner, stars, daily, todays, treasures, seen] = await Promise.all([
           loadLearner(db, profile.id),
@@ -137,7 +141,7 @@ function usePathData() {
         const done = new Set(stars.keys());
         const state = dailyReviewState(learner, done, now, todays.some((r) => r.lessonId === DAILY_REVIEW_ID));
         const review: Review = { state, letters: state === 'ready' ? previewLetters(learner, done, profile.level, now) : [] };
-        if (alive) setData({ profile, view: buildPath(stars, learner), daily, review, newTreasures });
+        if (alive) setData({ profile, view: buildPath(stars, learner), daily, review, reviewHeard, newTreasures });
       })().catch((e) => console.warn('path: load failed', e));
       return () => {
         alive = false;
@@ -232,7 +236,7 @@ function StartBubble({ row, speaking, onReplay, onStart }: { row: LessonRow; spe
     <View style={[styles.bubble, { borderColor: done ? colors.goldDark : t.face }]}>
       <View style={[styles.bubbleTip, { borderBottomColor: done ? colors.goldDark : t.face }]} />
       <View style={styles.bubbleHead}>
-        <SpeakerButton size={56} speaking={speaking} onPress={onReplay} />
+        <SpeakerButton size={touch.min} speaking={speaking} onPress={onReplay} />
         <AppText variant="title" style={{ flex: 1 }} numberOfLines={2}>
           {lesson.title}
         </AppText>
@@ -268,7 +272,7 @@ function TopBar({ data, speaking, onSpeaker, onReview }: { data: Data; speaking:
       </View>
       <View style={styles.topRight}>
         {review !== 'none' && <ReviewButton state={review} onPress={onReview} />}
-        <SpeakerButton size={60} speaking={speaking} invite={false} onPress={onSpeaker} />
+        <SpeakerButton size={touch.min} speaking={speaking} invite={false} onPress={onSpeaker} />
       </View>
     </View>
   );
@@ -453,10 +457,20 @@ export default function PathScreen() {
     router.push({ pathname: '/lecon/[id]', params: { id: lessonId } });
   }, []);
 
+  // A51: Petits cannot read the sheet: Nour says what to do the first times (like A08).
+  const db = useDb();
+  const heardHere = useRef<{ data: Data | null; count: number }>({ data: null, count: 0 });
   const openReview = useCallback(() => {
     setSelected(null);
     setReviewOpen(true);
-  }, []);
+    if (!data) return;
+    if (heardHere.current.data !== data) heardHere.current = { data, count: 0 };
+    const said = reviewSheetSpeech(data.review.state, data.profile.level, data.reviewHeard + heardHere.current.count);
+    if (!said) return;
+    heardHere.current.count++;
+    voice.say(phrase(said));
+    markInstructionsHeard(db, data.profile.id, [REVIEW_SHEET_KIND]).catch((e) => console.warn('path: save failed', e));
+  }, [data, db]);
 
   if (!data || !view) {
     return (

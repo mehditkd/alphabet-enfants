@@ -262,9 +262,9 @@ export default function HouseScreen() {
           accessibilityLabel={h.back}
           onPress={back}
           edgeColor={colors.borderStrong}
-          height={60}
+          height={touch.min}
           borderRadius={radius.round}
-          style={{ width: 60 }}
+          style={{ width: touch.min }}
           faceStyle={styles.backFace}
         >
           <Icon name="arrow" size={30} color={colors.primary} />
@@ -272,7 +272,7 @@ export default function HouseScreen() {
         <AppText variant="title" accessibilityRole="header" style={styles.title} numberOfLines={1}>
           {h.title}
         </AppText>
-        <SpeakerButton size={60} speaking={speaking} invite={false} onPress={() => voice.say(phrase('house.touch'))} />
+        <SpeakerButton size={touch.min} speaking={speaking} invite={false} onPress={() => voice.say(phrase('house.touch'))} />
       </View>
 
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: space.l }]} accessibilityLabel={h.a11yTitle}>

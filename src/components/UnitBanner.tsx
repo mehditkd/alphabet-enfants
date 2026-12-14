@@ -79,7 +79,8 @@ export const UnitBanner = memo(function UnitBanner({
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityHint={accessibilityHint}
-      accessibilityState={{ disabled: locked }}
+      // A51: a closed unit still answers a touch (A19: back to the lesson to play), so it is not
+      // announced « disabled »; its label already says « pas encore ouverte ».
       onPressIn={onPressIn}
       onPress={onPress}
     >

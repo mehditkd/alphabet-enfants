@@ -19,7 +19,7 @@ import { BigButton } from './BigButton';
 import { Icon } from './Icon';
 import { Nour } from './Nour';
 import { Sink } from './Sink';
-import { colors, motion, radius, space } from './theme';
+import { colors, motion, radius, space, touch } from './theme';
 import { AppText, ArabicText } from './Typography';
 
 // A15 — the daily review on the path: a round button in the top bar (circular arrows, a gold
@@ -28,7 +28,8 @@ import { AppText, ArabicText } from './Typography';
 // Nothing is said automatically (A08): touching a letter says it, in Arabic.
 
 const t = fr.dailyReview;
-const SIZE = 60;
+/** Same size as the speaker beside it: at least `touch.min` (A51). */
+const SIZE = touch.min;
 const EDGE = 5;
 /** Letter tiles of the sheet: 4 fit on one line of a 390 px phone, still ≥ 64 dp to touch. */
 const TILE = 64;
@@ -97,7 +98,7 @@ export function ReviewSheet({ state, letters, color, streak, onLetter, onStart, 
   const ready = state === 'ready';
   return (
     <Animated.View style={[styles.backdrop, shadeAnim]}>
-      <Pressable style={StyleSheet.absoluteFill} accessibilityLabel={t.close} onPress={onClose} />
+      <Pressable style={StyleSheet.absoluteFill} accessibilityRole="button" accessibilityLabel={t.close} onPress={onClose} />
       <Animated.View style={[styles.sheet, sheetAnim]} accessibilityViewIsModal>
         <Nour size={ready ? 110 : 130} color={color} streak={streak} mood={ready ? 'idle' : 'celebrate'} playKey={ready ? 0 : 1} />
         <View style={[styles.kicker, ready ? styles.kickerReady : styles.kickerDone]}>
