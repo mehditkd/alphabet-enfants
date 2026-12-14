@@ -24,6 +24,7 @@ import {
 import { getLetter } from './letters';
 import { record, type Learner } from './mastery';
 import { letterName, letterSound, phrase, randomGentle, randomPraise, withLetter } from './phrases';
+import { parseSyllable, syllableSpeech } from './syllables';
 import type { Utterance } from './voice';
 
 /**
@@ -39,6 +40,9 @@ export const SUPPORTED_KINDS: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>(
   'discover-forms',
   'match-forms',
   'find-in-word',
+  'discover-vowel',
+  'listen-syllable',
+  'read-syllable',
 ]);
 
 /** How many times a missed exercise comes back at the end of the lesson. */
@@ -285,6 +289,14 @@ export function instructionFor(step: Step): Utterance[] {
       return withLetter('instr.trace', t);
     case 'assemble':
       return [phrase('instr.listen')];
+    // A40c: the vowel is named in French (« La fatha, le petit trait au-dessus, fait a »), then
+    // the syllable is said. Reading says nothing in Arabic: it would give the answer.
+    case 'discover-vowel':
+      return [phrase(`vowel.${parseSyllable(t).vowel}`), syllableSpeech(t)];
+    case 'listen-syllable':
+      return [phrase('instr.touch_syllable'), syllableSpeech(t)];
+    case 'read-syllable':
+      return [phrase('instr.read_syllable')];
   }
 }
 
@@ -329,6 +341,7 @@ export function afterAnswerSpeech(run: LessonRun): Utterance[] {
 
 /** What the right answer sounds like (said after a mistake, and when a card is touched). */
 export function answerSpeech(step: Step, letterId = step.target): Utterance {
+  if (step.kind === 'listen-syllable' || step.kind === 'read-syllable' || step.kind === 'discover-vowel') return syllableSpeech(letterId);
   return step.kind === 'sound-pair' ? letterSound(letterId) : letterName(letterId);
 }
 

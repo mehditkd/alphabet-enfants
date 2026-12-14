@@ -5,6 +5,7 @@ import { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   AppText,
+  cardArabicSize,
   BigButton,
   colors,
   gentleHaptic,
@@ -34,7 +35,10 @@ import { LessonIntro } from '../../components/lesson/LessonIntro';
 import { QuitSheet } from '../../components/lesson/QuitSheet';
 import { StepTransition } from '../../components/lesson/StepTransition';
 import { TraceBoard } from '../../components/lesson/TraceBoard';
-import { allLessons, type Lesson } from '../../core/curriculum';
+import { latinOf, SyllablePrompt } from '../../components/lesson/SyllablePrompt';
+import { VowelSyllable } from '../../components/VowelSyllable';
+import { allLessons, SYLLABLE_KINDS, type Lesson } from '../../core/curriculum';
+import { parseSyllable, syllableSpeech } from '../../core/syllables';
 import type { Learner } from '../../core/mastery';
 import { buildDailyReview, DAILY_REVIEW_ID } from '../../core/dailyReview';
 import {
@@ -108,6 +112,8 @@ import { playSound, prepareSounds, setSoundsEnabled } from '../../sound';
 // Nour's light shows it (GuideLight) and only that gesture works; then « À toi maintenant ! ».
 // A40a: section 2 also finds a letter coloured inside a chain of joined letters (find-in-word)
 // and writes the joined forms (TraceBoard `form`, templates of A13b).
+// A40c: section 4 reads letters with a short vowel (SyllablePrompt, core/syllables.ts): the cards
+// show syllables (mark in its own colour) or, for Grands' reading, how they sound in Latin letters.
 // A22: a lesson that finishes a unit (or a section) ends on its celebration (src/core/celebration.ts),
 // after the stars and the day screen.
 
@@ -366,7 +372,9 @@ export default function LessonScreen() {
         setRun(checked);
         afterCheck(checked);
       } else {
-        voice.stop();
+        // A40c: a Latin reading card says its sound when touched (the child compares, then checks).
+        if (currentStep(run)?.kind === 'read-syllable') voice.say(syllableSpeech(choice));
+        else voice.stop();
         setRun(select(run, choice));
       }
     },
@@ -442,6 +450,12 @@ export default function LessonScreen() {
     voice.say([letterName(letterId), letterSound(letterId)]);
   }, []);
 
+  // A40c: a syllable touched (discover screen, start screen) says itself.
+  const onSyllable = useCallback((syllableId: string) => {
+    setLetterTouches((n) => n + 1);
+    voice.say(syllableSpeech(syllableId));
+  }, []);
+
   // Back arrow and Android back button: ask first.
   const askQuit = useCallback(() => {
     tapHaptic();
@@ -501,6 +515,7 @@ export default function LessonScreen() {
           color={ctx.profile.lanternColor}
           streak={ctx.streak}
           onLetter={onLetter}
+          onSyllable={onSyllable}
           onStart={start}
           onClose={back}
           guide={tutorial}
@@ -596,12 +611,30 @@ export default function LessonScreen() {
   const clue = clueFor.current.clue;
   const dotted = colourDots(step.kind);
   const hintKeys = inFeedback && !run.lastCorrect && level === 'grands' ? dotsHint(step.kind, step.target, run.selected) : undefined;
-  const hint = hintKeys ? fr.recognition.hint(getLetter(step.target).nameFr, fr.recognition.dots[hintKeys.expected]) : undefined;
+  const hint = hintKeys
+    ? fr.recognition.hint(getLetter(step.target).nameFr, fr.recognition.dots[hintKeys.expected])
+    // A40c: after a mistake on a syllable, Grands read what the right mark is and how it sounds.
+    : inFeedback && !run.lastCorrect && level === 'grands' && SYLLABLE_KINDS.has(step.kind)
+      ? fr.lessonScreen.vowelHint[parseSyllable(step.target).vowel]
+      : undefined;
   const tracing = step.kind === 'trace';
   // A finished tracing is always shown as a success: the whole letter is written.
   const shownCorrect = !!run.lastCorrect || tracing;
   const nourMood = inFeedback ? (shownCorrect ? 'success' : 'gentle') : 'idle';
   // The writing area: as big as the screen allows, under the heading and the model.
+  const syllables = SYLLABLE_KINDS.has(step.kind);
+  // A40c: syllable cards (listen) or how they sound in Latin letters (read, Grands).
+  const syllableCard = (id: string, side: number) =>
+    step.kind === 'read-syllable'
+      ? {
+        label: latinOf(id),
+        content: (
+          <AppText variant="display" style={{ fontSize: Math.round(side * 0.3), lineHeight: Math.round(side * 0.4) }}>
+            {latinOf(id)}
+          </AppText>
+        ),
+      }
+      : { label: fr.lessonScreen.syllable(latinOf(id)), content: <VowelSyllable id={id} size={cardArabicSize(side)} /> };
   const boardSide = Math.round(Math.max(220, Math.min(Math.min(windowWidth, 640) - 2 * space.m - 12, 360, height - 360)));
 
   return (
@@ -627,7 +660,10 @@ export default function LessonScreen() {
         key={step.key}
       >
         <StepTransition leaving={leaving}>
-          <ExerciseHeading kind={headingKey(step, clue)} isNew={step.kind === 'discover'} />
+          <ExerciseHeading
+            kind={headingKey(step, clue)}
+            isNew={step.kind === 'discover' || (step.kind === 'discover-vowel' && lesson.id.endsWith('-1'))}
+          />
           {tracing ? (
             <TraceBoard
               letterId={step.target}
@@ -640,6 +676,17 @@ export default function LessonScreen() {
               onSpeaker={() => sayInstruction(run)}
               onDone={onTraced}
               guided={guide.at === 'board'}
+            />
+          ) : syllables ? (
+            <SyllablePrompt
+              step={step}
+              showText={level === 'grands'}
+              speaking={speaking}
+              invite={!heard && !speaking}
+              onSpeaker={() => sayInstruction(run)}
+              onSyllable={onSyllable}
+              compact={compact}
+              inviteTouch={!canContinue(step.kind, letterTouches)}
             />
           ) : (
           <ExercisePrompt
@@ -664,6 +711,7 @@ export default function LessonScreen() {
               dotted={dotted}
               guide={guide.at === 'card' ? guide.card : undefined}
               guideKey={guideReplay}
+              cardFor={syllables ? syllableCard : undefined}
             />
           )}
         </StepTransition>
@@ -699,6 +747,7 @@ export default function LessonScreen() {
           correct={shownCorrect}
           message={feedbackText}
           answerId={shownCorrect ? undefined : step.target}
+          answer={syllables ? { content: <VowelSyllable id={step.target} size={44} />, caption: latinOf(step.target), label: latinOf(step.target) } : undefined}
           dotted={dotted}
           hint={hint}
           forms={(step.kind === 'match-forms' || step.kind === 'find-in-word') && step.position ? formsStrip(step.target, step.position) : undefined}

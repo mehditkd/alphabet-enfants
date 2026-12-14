@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { CURRICULUM, planLesson, seededRandom, type Lesson, type Level } from '../core/curriculum';
 import { getLetter } from '../core/letters';
+import { isSyllableId, syllableText } from '../core/syllables';
 import { getSurah } from '../core/quran';
 import { fr } from '../i18n/fr';
 import { useParentGuard } from '../parents/useParentGuard';
@@ -11,7 +12,9 @@ import { useParentGuard } from '../parents/useParentGuard';
 
 const r = fr.curriculum.review;
 
-const chars = (ids: readonly string[]) => ids.map((id) => getLetter(id).char).join(' ');
+/** A letter, or a syllable of section 4 (A40c). */
+const glyph = (id: string) => (isSyllableId(id) ? syllableText(id) : getLetter(id).char);
+const chars = (ids: readonly string[]) => ids.map(glyph).join(' ');
 
 function LessonDetail({ lesson, level }: { lesson: Lesson; level: Level }) {
   const plan = useMemo(() => planLesson(lesson, level, seededRandom(1)), [lesson, level]);
@@ -23,7 +26,7 @@ function LessonDetail({ lesson, level }: { lesson: Lesson; level: Level }) {
           <Text style={styles.exKind}>
             {r.kinds[e.kind]}{e.position ? ` (${r.positions[e.position]})` : ''}
           </Text>
-          <Text style={styles.exAr}>{e.kind === 'assemble' ? chars(e.letters ?? []) : getLetter(e.target).char}</Text>
+          <Text style={styles.exAr}>{e.kind === 'assemble' ? chars(e.letters ?? []) : glyph(e.target)}</Text>
           {e.choices.length > 0 && <Text style={styles.exChoices}>{chars(e.choices)}</Text>}
         </View>
       ))}

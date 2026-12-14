@@ -195,3 +195,16 @@ Où regarder : `docs/SANS-ADULTE.md` (grille écran par écran). Sur le téléph
 - [ ] **Feuille « Révision du jour »** : Nour dit « On révise ! Touche le bouton pour commencer. » aux Petits, les 2 premières fois seulement (comme les consignes des exercices, A08). Rien n'est dit aux Grands ni quand la révision est faite. D'accord ?
 - [ ] **Conseils de l'écriture au doigt** (« Commence par la droite », « N'oublie pas les points »…) : écrits seulement, donc invisibles pour un Petit, qui s'appuie sur le point qui clignote puis la démonstration de Nour. Faut-il les **dire** aux Petits (phrases déjà dans `RECORDING-LIST.md`) ou garder le silence (A08) ?
 - [ ] **Croix pour quitter une leçon** : gardée un peu plus petite que les autres boutons (56 dp, 76 au doigt avec la marge), comme Duolingo, pour éviter les sorties par erreur ; une confirmation suit. D'accord ?
+
+## Partie 4 — les voyelles courtes : fatha, kasra, damma (A40c)
+
+Où regarder : `docs/vowels-a40c.png` et `docs/CURRICULUM.md` (partie 4 : chaque exercice montre la syllabe et ce que l'enfant doit distinguer, « voyelles » ou « lettres »). Sur le téléphone : leçons de la partie 4 (ouvertes après les parties 1 et 2 tant que la partie 3 n'est pas jouable).
+
+- [ ] **Ordre** (comme la Qaida) : une unité fatha, puis kasra, puis damma, puis les trois mélangées. Dans chaque unité, 4 leçons de 7 lettres (alphabet dans l'ordre) + un entraînement ; puis 2 leçons et un entraînement pour le mélange (18 leçons). D'accord ?
+- [ ] **Exercices** : « Écoute la voyelle » (la voyelle en couleur sur une grande lettre et 4 petites, à toucher pour entendre ; Nour dit « La fatha, le petit trait au-dessus, fait a » aux Petits les 2 premières fois), « Touche ce que tu entends » (Nour dit une syllabe, l'enfant la touche), et pour les Grands « Comment ça se lit ? » (une syllabe écrite, trois cartes « ba / bi / bou » qui se disent quand on les touche). Est-ce un bon système pour cette étape ?
+- [ ] **Distinguer les voyelles** : dès la kasra, la plupart des exercices montrent la même lettre avec les voyelles déjà vues (بَ / بِ, puis بَ / بِ / بُ) ; de temps en temps, la même voyelle sur d'autres lettres. Pour la fatha (seule voyelle connue), l'enfant distingue les lettres.
+- [ ] **Lettres qui se ressemblent à l'oreille** jamais mises côte à côte quand l'enfant doit reconnaître la lettre au son : ء/ع, ح/ه, ت/ط, د/ض, ذ/ز/ظ, س/ص/ث, ك/ق (surtout avec la voix de synthèse). Liste à compléter ou à réduire ?
+- [ ] **Alif** : la voyelle est écrite sur une hamza (أَ إِ أُ, comme dans `RECORDING-LIST.md`). La grande lettre de la première leçon est ب, pas أ, pour ne pas expliquer deux signes à la fois. D'accord, ou faut-il une explication de la hamza ?
+- [ ] **Transcription en lettres latines** des cartes « Comment ça se lit ? » (Grands) : a / i / ou, et la consonne comme dans le nom des lettres (ḥ, ṣ, ḍ, ṭ, ẓ, ʿ, kh, gh, sh, th, dh). Lisible par un enfant de 6–10 ans ?
+- [ ] **Couleur de la voyelle** : le signe est toujours dessiné en violet (la lettre en bleu nuit). Le garder, ou une couleur par voyelle ?
+- [ ] **Verrou** : une unité s'ouvre quand la voyelle précédente est maîtrisée (fatha, puis kasra, puis damma ; les trois pour finir la partie).
