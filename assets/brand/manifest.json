@@ -1,0 +1,32 @@
+{
+  "assets/icon.png": {
+    "svg": "assets/brand/icon.svg",
+    "svgSha256": "259630659835eb545c6f3e43e5926dd7028e3a5554b3bf0c02f46b12f3fb2727",
+    "size": 1024
+  },
+  "assets/favicon.png": {
+    "svg": "assets/brand/favicon.svg",
+    "svgSha256": "ada5abad5c4ea88c64e54b5757cbcf46a5f26d1ced0e4df78cd17a3dc9a7c590",
+    "size": 48
+  },
+  "assets/android-icon-foreground.png": {
+    "svg": "assets/brand/android-foreground.svg",
+    "svgSha256": "f0f4ba6902f5c10cd9ce0055d5421d7ed1bd4ee7a0346f3f4308984876f91ddf",
+    "size": 1024
+  },
+  "assets/android-icon-background.png": {
+    "svg": "assets/brand/android-background.svg",
+    "svgSha256": "b65faae3546bdb04f27560114bddea705c11cc6d33539dfab43b8a1891b08676",
+    "size": 1024
+  },
+  "assets/android-icon-monochrome.png": {
+    "svg": "assets/brand/android-monochrome.svg",
+    "svgSha256": "c8e72cc3539a0f5ac7d5d380df9c175d379c93c227b7422ec96c945d0b58edde",
+    "size": 1024
+  },
+  "assets/splash-icon.png": {
+    "svg": "assets/brand/splash.svg",
+    "svgSha256": "5f27c099b470567f345e90245e1feaa7deb058a415b6ce24c9cc8b36b880ea45",
+    "size": 1024
+  }
+}

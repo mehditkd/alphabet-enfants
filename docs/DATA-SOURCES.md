@@ -54,4 +54,13 @@ Copiées sans modification depuis les paquets npm `@expo-google-fonts/andika@0.4
 - L'espace parents affiche toutes les sources ci-dessus (`src/core/credits.ts`, textes dans `fr.parents.credits`) avec les empreintes, vérifiées par `tests/credits.test.ts` contre les fichiers et contre ce document. Tout fichier ajouté dans `assets/` doit y être crédité (le test échoue sinon).
 - Bibliothèques utilisées par l'app (dépendances de `package.json`), toutes sous licence **MIT** : nom, version et texte complet de la licence copiés depuis `node_modules/<paquet>/LICENSE` dans `src/core/licenses.generated.ts` par `node scripts/make-licenses.mjs` (`--check` pour vérifier ; le test échoue si le fichier n'est plus à jour). `expo-router` est publié sans fichier LICENSE : licence MIT d'après son `package.json`, texte commun du dépôt Expo (celui du paquet `expo`).
 - Les textes OFL 1.1 des polices sont aussi copiés dans ce fichier pour être lisibles sans internet.
-- Icônes et écran de démarrage (`assets/icon.png`, `splash-icon.png`, `favicon.png`, `android-icon-*.png`) : provisoires, issus du modèle de projet Expo (licence MIT du dépôt Expo) ; à remplacer (A50).
+
+## Icône de l'app et écran de démarrage (A50, 2026-12-14)
+- Création originale du projet (remplace les icônes provisoires du modèle Expo) : Nour la lanterne (mêmes tracés que le composant animé, `NOUR_PATHS` dans `src/core/nour.ts`) sur un ciel indigo de nuit à étoiles géométriques à huit branches. Aucun être vivant, aucun visage, aucun texte. Licence : propriété du projet.
+- Sources SVG écrites par `src/core/brand.ts` dans `assets/brand/` (`UPDATE_ICONS=1 npx vitest run tests/brand.test.ts`), rendues en PNG par `node scripts/make-icons.mjs` (Chromium de Playwright + Pillow, outils de développement seulement) ; `assets/brand/manifest.json` dit de quelle source vient chaque PNG (vérifié par le test).
+- `assets/icon.png` (1024 px, opaque, iOS) SHA-256 `174bad870c83b78e7b422e96e466a20f0cf4844c57153abdba782480d20fba2a`
+- `assets/splash-icon.png` (1024 px, transparent, sur fond `#22234F`) SHA-256 `1ce88a683239a34edf8e340f961ff587f14cb4c21e63b2e24daf4bb20cc0b53f`
+- `assets/favicon.png` (48 px, web) SHA-256 `2dc218149daf6061dea9989bd554f18e9fd20dae21ee0db3f4d660dddc713127`
+- `assets/android-icon-background.png` (1024 px, ciel) SHA-256 `3febbec549c34742301aef7b83f2e7b86bd2a46d104e2bf763f35def98368e86`
+- `assets/android-icon-foreground.png` (1024 px, lanterne dans le cercle sûr de 66 %) SHA-256 `9efc0792a129c63f6ba1d6e40ec6e503847956bcd8c3f33e63fa8ca7ea84b87b`
+- `assets/android-icon-monochrome.png` (1024 px, icône à thème d'Android 13+) SHA-256 `9b8ae405c39a789a6b633e9c9b7ce49af5cd853e4cd23a3ae4311f981c229fdf`

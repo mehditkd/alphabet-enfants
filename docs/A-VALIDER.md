@@ -175,3 +175,15 @@ Où regarder : `docs/joined-a40a.png` et `docs/CURRICULUM.md` (partie 2 : chaque
 - [ ] **Écrire les formes attachées** : chaque leçon « Les formes de … » fait écrire la forme du début (Petits) et de la fin (Grands) ; ا د ذ ر ز و : la forme de fin. Les entraînements font écrire une forme par lettre (parfois celle du milieu, plus difficile pour un Petit : à garder ?). L'écriture ne bloque pas le passage à l'unité suivante, comme en partie 1.
 - [ ] **Leçons « J'assemble »** : en attendant l'exercice « assembler » (pas encore jouable), l'enfant y trouve les lettres en couleur dans les combinaisons de la leçon (ex. ا dans با).
 - [ ] **Ordre d'une leçon de formes** (Petits 7, Grands 10) : voir les formes → forme du début → la trouver dans un mot → forme de la fin → l'écrire → forme du milieu → la fin dans un mot ; Grands : le milieu dans un mot, écrire la fin, encore le milieu.
+
+## Icône, écran de démarrage et nom de l'app (A50)
+
+Où regarder : `docs/icon-a50.png` (icône iPhone, icône Android ronde, icône à thème d'Android 13, petites tailles, écran de démarrage). Sur le téléphone, ce n'est visible qu'avec une version installée (Expo Go garde sa propre icône) : sur le web, l'onglet montre la petite icône et l'app s'ouvre sur Nour qui s'illumine.
+
+- [ ] **Icône** : Nour la lanterne dorée, allumée (4 perles, étoile dorée, comme après une longue série), sur un ciel indigo de nuit avec un treillis d'étoiles à huit branches et des rayons. Aucun texte (un enfant de 4 ans reconnaît la lanterne, pas un mot). D'accord, ou préférez-vous une lettre ا sur l'icône ?
+- [ ] **Écran de démarrage** : la même lanterne sur la nuit (`#22234F`) ; dans l'app, elle grandit un peu comme si elle s'allumait puis la nuit s'efface vers le chemin (moins d'une seconde, simple fondu si « Réduire les animations »). Pas de son.
+- [ ] **Nom de l'app** — trois propositions (le nom affiché reste « Alif » tant que vous n'avez pas choisi ; il se change dans `app.json`, `name`) :
+  1. **Alif** — sous-titre sur les stores : « J'apprends à lire l'arabe ». Court, c'est la première lettre et le début de tout ; déjà le nom du projet. Risque : nom très courant, d'autres apps s'appellent déjà ainsi (le sous-titre aide à le trouver).
+  2. **Les lettres de Nour** — met en avant la mascotte que l'enfant connaît, en français, facile à dire pour un enfant et à retrouver pour un parent. « Nour » (la lumière) rappelle la lanterne.
+  3. **Alif et Nour** — garde « Alif » (le sujet : l'alphabet) et ajoute la mascotte, ce qui le rend plus facile à distinguer des autres « Alif ».
+  Recommandation de l'équipe : 2 ou 3, plus faciles à distinguer sur les stores. Les stores n'ont pas pu être consultés depuis le cloud : vérifier sur l'App Store et Google Play que le nom choisi est libre (A52).
