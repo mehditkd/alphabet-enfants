@@ -106,6 +106,8 @@ import { playSound, prepareSounds, setSoundsEnabled } from '../../sound';
 // it counts as right for mastery only without Nour's demonstration). No « Continuer » before.
 // A16: the first lesson is a tutorial (src/core/tutorial.ts): the first time each gesture comes,
 // Nour's light shows it (GuideLight) and only that gesture works; then « À toi maintenant ! ».
+// A40a: section 2 also finds a letter coloured inside a chain of joined letters (find-in-word)
+// and writes the joined forms (TraceBoard `form`, templates of A13b).
 // A22: a lesson that finishes a unit (or a section) ends on its celebration (src/core/celebration.ts),
 // after the stars and the day screen.
 
@@ -629,6 +631,7 @@ export default function LessonScreen() {
           {tracing ? (
             <TraceBoard
               letterId={step.target}
+              form={step.position ?? 'isolated'}
               level={level}
               side={boardSide}
               haptics={ctx.haptics}
@@ -698,7 +701,7 @@ export default function LessonScreen() {
           answerId={shownCorrect ? undefined : step.target}
           dotted={dotted}
           hint={hint}
-          forms={step.kind === 'match-forms' && step.position ? formsStrip(step.target, step.position) : undefined}
+          forms={(step.kind === 'match-forms' || step.kind === 'find-in-word') && step.position ? formsStrip(step.target, step.position) : undefined}
           onContinue={onContinue}
           guide={guide.at === 'continue'}
         />

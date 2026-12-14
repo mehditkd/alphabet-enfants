@@ -9,9 +9,9 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Circle, G, Line, Path } from 'react-native-svg';
 import type { Level } from '../../core/curriculum';
-import { getLetter } from '../../core/letters';
+import { form as formOf, getLetter } from '../../core/letters';
 import { fittedBaseline, isDot } from '../../core/strokes';
-import type { Point, Stroke } from '../../core/trace';
+import type { Point, Stroke, Template } from '../../core/trace';
 import {
   addPoint,
   demoDone,
@@ -34,6 +34,8 @@ import { AppText, ArabicText } from '../Typography';
 
 type Props = {
   letterId: string;
+  /** A40a: which form to write (joined forms come from the A13b templates). */
+  form?: Template['form'];
   level: Level;
   /** Side of the square writing area (dp). */
   side: number;
@@ -110,9 +112,9 @@ function arrowPath(x: number, y: number, angle: number, r: number): string {
  * - « réduire les animations »: no shake, no moving arrow, the demonstration shows the stroke
  *   at once.
  */
-export function TraceBoard({ letterId, level, side, haptics, speaking, invite, onSpeaker, onDone, guided = false }: Props) {
+export function TraceBoard({ letterId, form = 'isolated', level, side, haptics, speaking, invite, onSpeaker, onDone, guided = false }: Props) {
   const reduceMotion = useReducedMotion();
-  const [trace, setTrace] = useState<TraceState>(() => startTrace(letterId));
+  const [trace, setTrace] = useState<TraceState>(() => startTrace(letterId, form));
   const [live, setLive] = useState<Stroke | null>(null);
   const liveRef = useRef<Stroke | null>(null);
   const [missed, setMissed] = useState<{ stroke: Stroke; key: number } | null>(null);
@@ -246,8 +248,13 @@ export function TraceBoard({ letterId, level, side, haptics, speaking, invite, o
     <View style={styles.root}>
       <View style={styles.head}>
         <SpeakerButton size={64} speaking={speaking} invite={invite} onPress={onSpeaker} accessibilityLabel={fr.lessonScreen.listen} />
-        <View style={styles.model} accessible accessibilityLabel={`${t.model} : ${letter.nameFr}`}>
-          <ArabicText size={52}>{letter.char}</ArabicText>
+        <View style={styles.model} accessible accessibilityLabel={`${t.model} : ${letter.nameFr}${form === 'isolated' ? '' : `, ${fr.lessonScreen.formLabel[form]}`}`}>
+          <ArabicText size={52}>{formOf(letter, form)}</ArabicText>
+          {form !== 'isolated' && (
+            <AppText variant="caption" bold color={colors.goldInk} style={styles.modelLabel}>
+              {fr.lessonScreen.formLabel[form]}
+            </AppText>
+          )}
         </View>
         <View style={styles.pips} accessible accessibilityLabel={t.strokes(trace.index, total)}>
           {strokes.map((_, i) => (
@@ -411,9 +418,10 @@ const styles = StyleSheet.create({
   root: { alignItems: 'center', gap: space.m },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.m },
   model: {
-    minWidth: 84, height: 84, paddingHorizontal: space.s, borderRadius: radius.m, backgroundColor: colors.goldSoft,
+    minWidth: 84, minHeight: 84, paddingHorizontal: space.s, borderRadius: radius.m, backgroundColor: colors.goldSoft,
     borderWidth: 3, borderColor: colors.gold, alignItems: 'center', justifyContent: 'center',
   },
+  modelLabel: { marginTop: -10, marginBottom: 2 },
   pips: { flexDirection: 'row-reverse', gap: 6 },
   pip: { width: 16, height: 16, borderRadius: 8, backgroundColor: colors.surfaceSunk, borderWidth: 2, borderColor: colors.border },
   pipDone: { backgroundColor: colors.success, borderColor: colors.successDark },
