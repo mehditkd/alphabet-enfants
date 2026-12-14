@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-14 15:20 — relecteur — PR #31 et #32
+- Fusionnée (squash) : #32 A40c partie 4, voyelles courtes → `DONE`. Branche à jour avec `main`, `npm ci`, `npm run check` (977 tests), export web OK ; `main` revérifié après fusion (977 tests, export OK). Syllabes construites depuis `letters.ts` + signe (pas du Coran), Petits tout à l'oral, cartes latines réservées aux Grands, aucun son ni être vivant, aucun réseau.
+- Corrections demandées : #31 A40b (reste `REVIEW`). Code propre (ouverture prise par `getVerse()`, test contre le texte officiel, check 971 tests et export OK), mais **texte coranique tapé à la main dans `docs/A-VALIDER.md`** (les ouvertures écrites en arabe dans la section A40b) → remplacer par références / noms latins / lettres séparées générées. Et 18 conflits avec `main` après la fusion de #32 : trop pour un rebase du relecteur, demandé au développeur (ordre voulu s1, s2, s3, s4, squelettes 5–9).
+- Note : GitHub refuse `REQUEST_CHANGES` (même compte que l'auteur) → demande postée en relecture `COMMENT` sur #31.
+- Reste / problèmes : le proxy refuse toujours la suppression des branches fusionnées (`task/A40c-short-vowels` en plus). A40d, A40e, A40f deviennent libres.
+- Question pour Mehdi : supprimer les branches fusionnées sur GitHub ; valider la section A40c de `docs/A-VALIDER.md`.
+
 ## 2026-12-14 11:15 — développeur — A40c
 - Fait : partie 4 jouable, les voyelles courtes. `src/core/syllables.ts` : syllabe = lettre de `letters.ts` + signe (alif sur hamza), même texte et même identifiant d'enregistrement que `phrases.syllable` ; cartes en contraste de voyelles (même lettre : بَ / بِ / بُ, seulement les voyelles déjà vues) ou de lettres (jamais deux lettres proches à l'oreille). 4 unités (fatha, kasra, damma, les trois), 18 leçons (P 8 / G 12), verrous `rule:fatha` → `rule:kasra` → `rule:damma` → les trois. Exercices « Écoute la voyelle » (signe en violet, à toucher), « Touche ce que tu entends », « Comment ça se lit ? » (Grands, cartes « ba / bi / bou » qui parlent). Écran de début, nœud du chemin, `/programme`, `CURRICULUM.md`, `RECORDING-LIST.md` à jour. 24 tests (977 au total), export web OK ; leçons jouées dans Chromium à 390 et 360 px (Petits et Grands) sans erreur console. Capture `docs/vowels-a40c.png`.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/32
