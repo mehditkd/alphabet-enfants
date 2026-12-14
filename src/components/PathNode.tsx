@@ -13,6 +13,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import type { LessonStatus } from '../core/curriculum';
 import { getLetter } from '../core/letters';
+import { syllableText } from '../core/syllables';
 import type { NodeGlyph } from '../core/path';
 import { Icon } from './Icon';
 import { colors, motion, PATH_TINTS, radius, touch } from './theme';
@@ -70,6 +71,13 @@ function Glyph({ glyph, color, size }: { glyph: NodeGlyph; color: string; size: 
       return <Icon name="review" size={size * 0.46} color={color} />;
     case 'assemble':
       return <Icon name="assemble" size={size * 0.5} color={color} />;
+    case 'syllable':
+      // A40c: the letter with its vowel, all in the node colour (the mark is not coloured here).
+      return (
+        <ArabicText size={size * 0.4} bold color={color} style={{ lineHeight: size * 0.9 }}>
+          {syllableText(glyph.syllableId)}
+        </ArabicText>
+      );
   }
 }
 

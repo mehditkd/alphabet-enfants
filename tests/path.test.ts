@@ -134,7 +134,7 @@ describe('node glyphs and speech', () => {
     for (const row of lessons(v)) {
       const lesson = allLessons().find((l) => l.id === row.lessonId)!;
       expect(row.glyph).toEqual(nodeGlyph(lesson));
-      if (lesson.kind === 'learn') expect(row.glyph.kind).toBe('letter');
+      if (lesson.kind === 'learn') expect(row.glyph.kind).toBe(lesson.syllables ? 'syllable' : 'letter');
       if (lesson.id.startsWith('s2-assemble')) expect(row.glyph.kind).toBe('assemble');
     }
     expect(nodeGlyph(allLessons().find((l) => l.id === 's1-learn-ba')!)).toEqual({ kind: 'letter', letterId: 'ba' });

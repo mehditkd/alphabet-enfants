@@ -6,6 +6,8 @@ import {
   getUnit, lessonSkills, pathState, pickDistractors, planLesson, seededRandom, skillId, type Lesson,
 } from '../src/core/curriculum';
 import { renderCurriculumDoc } from '../src/core/curriculumDoc';
+import { SYLLABLE_KINDS } from '../src/core/curriculum';
+import { isSyllableId, parseSyllable } from '../src/core/syllables';
 import { LETTERS, confusables, getLetter } from '../src/core/letters';
 import { emptyLearner, record, type Learner } from '../src/core/mastery';
 import { getSurah, getVerse } from '../src/core/quran';
@@ -22,9 +24,9 @@ function masterAll(): Learner {
 }
 
 describe('curriculum structure', () => {
-  it('has the 9 sections in order, 1–2 detailed, 3–9 skeleton, all « à valider »', () => {
+  it('has the 9 sections in order, 1, 2 and 4 detailed, the others skeleton, all « à valider »', () => {
     expect(CURRICULUM.map((s) => s.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    expect(CURRICULUM.map((s) => s.detail)).toEqual(['detailed', 'detailed', ...Array(7).fill('skeleton')]);
+    expect(CURRICULUM.map((s) => s.detail)).toEqual(['detailed', 'detailed', 'skeleton', 'detailed', ...Array(5).fill('skeleton')]);
     for (const s of CURRICULUM) {
       expect(s.pedagogy).toBe(PEDAGOGY_STATUS);
       expect(s.title.length).toBeGreaterThan(0);
@@ -51,8 +53,16 @@ describe('curriculum structure', () => {
   it('only references real letters and well-formed skills', () => {
     for (const u of allUnits()) {
       for (const id of u.letters) expect(ALL).toContain(id);
-      for (const s of u.gate) expect(s).toMatch(/^[a-z]+:(recognize|sound|forms|trace)$/);
+      for (const s of u.gate) expect(s).toMatch(/^([a-z]+:(recognize|sound|forms|trace)|rule:(fatha|kasra|damma))$/);
       for (const l of u.lessons) for (const e of l.exercises) {
+        // A40c: section 4 targets are syllables "<letter>.<vowel>", trained as "rule:<vowel>".
+        if (SYLLABLE_KINDS.has(e.kind)) {
+          expect(isSyllableId(e.target), e.target).toBe(true);
+          for (const s of e.skills) expect(s).toBe(`rule:${parseSyllable(e.target).vowel}`);
+          if (e.kind === 'discover-vowel') expect(e.skills).toEqual([]);
+          else expect(e.skills.length).toBe(1);
+          continue;
+        }
         expect(ALL).toContain(e.target);
         for (const id of e.letters ?? []) expect(ALL).toContain(id);
         if (e.kind.startsWith('discover')) expect(e.skills).toEqual([]);
@@ -217,12 +227,17 @@ describe('planLesson', () => {
     expect(plan.length).toBe(exercisesFor(l, level).length);
     plan.forEach((e, i) => {
       expect(e.id).toBe(`${l.id}.${i}`);
-      if (['discover', 'trace', 'discover-forms', 'assemble'].includes(e.kind)) {
+      if (['discover', 'trace', 'discover-forms', 'assemble', 'discover-vowel'].includes(e.kind)) {
         expect(e.choices).toEqual([]);
         return;
       }
       expect(new Set(e.choices).size, e.id).toBe(e.choices.length);
       expect(e.choices, e.id).toContain(e.target);
+      if (SYLLABLE_KINDS.has(e.kind)) {
+        expect(e.choices.length, e.id).toBeGreaterThanOrEqual(2);
+        expect(e.choices.length, e.id).toBeLessThanOrEqual(e.kind === 'read-syllable' ? 3 : choiceCount(level, 28));
+        return; // syllables: tests/syllables.test.ts
+      }
       expect(e.choices.length, e.id).toBeGreaterThanOrEqual(2);
       expect(e.choices.length, e.id).toBeLessThanOrEqual(choiceCount(level, l.known.length));
       for (const c of e.choices) {
@@ -267,7 +282,7 @@ describe('planLesson', () => {
 });
 
 describe('pathState', () => {
-  const lessons = allLessons().filter((l) => l.unitId.startsWith('s1-') || l.unitId.startsWith('s2-'));
+  const lessons = allLessons();
 
   it('a new child starts on the tutorial, everything else locked', () => {
     const p = pathState(new Set(), emptyLearner());

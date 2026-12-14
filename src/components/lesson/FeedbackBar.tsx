@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import { MOTION, POP_SPRING } from '../../core/motion';
@@ -18,6 +18,8 @@ type Props = {
   message: string;
   /** After a mistake: the right letter, shown with its name. */
   answerId?: string;
+  /** A40c: after a mistake, the right answer when it is not a letter (a syllable and its sound). */
+  answer?: { content: ReactNode; caption: string; label: string };
   /** Draw the answer's dots in their own colour (find by the dots, A12). */
   dotted?: boolean;
   /** A short written explanation under the message (Grands, e.g. the dots of the right letter). */
@@ -33,7 +35,7 @@ type Props = {
  * Slides up from the bottom after "Vérifier": mint when right, soft apricot when "not yet"
  * (never red, never a cross), with the big "Continuer" button in the same place as "Vérifier".
  */
-export function FeedbackBar({ correct, message, answerId, dotted, hint, forms, onContinue, guide }: Props) {
+export function FeedbackBar({ correct, message, answerId, answer, dotted, hint, forms, onContinue, guide }: Props) {
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
   const y = useSharedValue(reduceMotion ? 0 : 160);
@@ -49,7 +51,7 @@ export function FeedbackBar({ correct, message, answerId, dotted, hint, forms, o
 
   const bg = correct ? colors.successSoft : colors.gentleSoft;
   const ink = correct ? colors.successDark : colors.gentleDark;
-  const letter = answerId ? getLetter(answerId) : undefined;
+  const letter = answerId && !answer ? getLetter(answerId) : undefined;
 
   return (
     <Animated.View
@@ -76,6 +78,14 @@ export function FeedbackBar({ correct, message, answerId, dotted, hint, forms, o
               {dotted ? <DottedLetter letterId={letter.id} size={44} /> : <ArabicText size={44}>{letter.char}</ArabicText>}
               <AppText variant="caption" bold color={ink}>
                 {letter.nameFr}
+              </AppText>
+            </View>
+          )}
+          {answer && !correct && (
+            <View style={styles.answer} accessible accessibilityLabel={`${fr.answer.shownAnswer} : ${answer.label}`}>
+              {answer.content}
+              <AppText variant="caption" bold color={ink}>
+                {answer.caption}
               </AppText>
             </View>
           )}

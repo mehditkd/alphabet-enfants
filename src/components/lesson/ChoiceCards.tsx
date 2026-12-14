@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { getLetter } from '../../core/letters';
 import { AnswerCard, cardArabicSize } from '../AnswerCard';
@@ -20,6 +21,8 @@ type Props = {
   guide?: string;
   /** Makes the light come again (a touch elsewhere). */
   guideKey?: number;
+  /** A40c: what a card shows when the choices are not letters (syllables, Latin sounds). */
+  cardFor?: (id: string, side: number) => { label: string; content: ReactNode };
 };
 
 /**
@@ -27,7 +30,7 @@ type Props = {
  * Cards are drawn in the reading order of Arabic (first choice on the right) and pop in in that
  * order when the exercise appears (A09b).
  */
-export function ChoiceCards({ choices, stateOf, onPress, maxWidth = 560, maxSide = 156, dotted = false, guide, guideKey }: Props) {
+export function ChoiceCards({ choices, stateOf, onPress, maxWidth = 560, maxSide = 156, dotted = false, guide, guideKey, cardFor }: Props) {
   const { width } = useWindowDimensions();
   const area = Math.min(width - space.m * 2, maxWidth);
   const perRow = choices.length === 4 ? 2 : choices.length;
@@ -37,20 +40,23 @@ export function ChoiceCards({ choices, stateOf, onPress, maxWidth = 560, maxSide
     <View style={styles.root}>
       {rows.map((row, i) => (
         <View key={i} style={styles.row}>
-          {row.map((id, j) => (
+          {row.map((id, j) => {
+            const custom = cardFor?.(id, side);
+            return (
             <Guided key={id} active={guide === id} replayKey={guideKey}>
             <AnswerCard
-              arabic={dotted ? undefined : getLetter(id).char}
+              arabic={custom || dotted ? undefined : getLetter(id).char}
               size={side}
               state={stateOf(id)}
-              accessibilityLabel={getLetter(id).nameFr}
+              accessibilityLabel={custom ? custom.label : getLetter(id).nameFr}
               onPress={() => onPress(id)}
               enterIndex={i * perRow + j}
             >
-              {dotted ? <DottedLetter letterId={id} size={cardArabicSize(side)} /> : undefined}
+              {custom ? custom.content : dotted ? <DottedLetter letterId={id} size={cardArabicSize(side)} /> : undefined}
             </AnswerCard>
             </Guided>
-          ))}
+            );
+          })}
         </View>
       ))}
     </View>
