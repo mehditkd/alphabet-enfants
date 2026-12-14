@@ -21,6 +21,7 @@ const ALIF = 'ا';
 const WAW = 'و';
 const YA = 'ي';
 const SUKUN = 'ْ';
+const SHADDA = 'ّ';
 
 export type ShortVowel = 'fatha' | 'kasra' | 'damma';
 export type Tanwin = 'fathatan' | 'kasratan' | 'dammatan';
@@ -93,6 +94,19 @@ export function sukun(letterId: string, vowel: ShortVowel): Utterance {
   return { id: `ar.sukun.${letterId}.${vowel}`, text: head + getLetter(letterId).char + SUKUN, lang: 'ar', rate: 0.7 };
 }
 
+/**
+ * A40g — the shadda (section 8), as in the first shadda lesson of the Qaida: alif with hamza and
+ * a short vowel, then the letter with a shadda and the same vowel, e.g. أَبَّ إِبِّ أُبُّ (« abba,
+ * ibbi, oubbou »): the letter is read twice, first closed (like the sukun of section 7), then
+ * with its vowel. Same letters as the sukun (not alif, waw, ya). « À valider ».
+ */
+export function shadda(letterId: string, vowel: ShortVowel): Utterance {
+  if (!SUKUN_LETTER_IDS.includes(letterId)) throw new RangeError(`No shadda syllable on ${letterId}`);
+  const head = syllable('alif', vowel).text;
+  const mark = { fatha: FATHA, kasra: KASRA, damma: DAMMA }[vowel];
+  return { id: `ar.shadda.${letterId}.${vowel}`, text: head + getLetter(letterId).char + SHADDA + mark, lang: 'ar', rate: 0.7 };
+}
+
 /** Instruction followed by a letter name: « Touche la lettre … bāʾ ». */
 export function withLetter(id: VoicePhraseId, letterId: string): Utterance[] {
   return [phrase(id), letterName(letterId)];
@@ -153,6 +167,11 @@ export function recordingList(): RecordingSection[] {
       note: 'Alif avec hamza et une voyelle courte, puis la lettre avec soukoun : « ab, ib, oub » (section 7). La dernière lettre s’entend nettement, sans voyelle ajoutée.',
       items: SUKUN_LETTER_IDS.flatMap((id) => SHORT_VOWELS.map((v) => sukun(id, v))),
     },
+    {
+      title: 'Chadda (arabe)',
+      note: 'Alif avec hamza et une voyelle courte, puis la lettre avec chadda et la même voyelle : « abba, ibbi, oubbou » (section 8). La lettre doublée s’entend deux fois : on s’appuie dessus, puis on lit sa voyelle.',
+      items: SUKUN_LETTER_IDS.flatMap((id) => SHORT_VOWELS.map((v) => shadda(id, v))),
+    },
   ];
 }
 
@@ -172,7 +191,7 @@ export function renderRecordingList(): string {
     '- 0,2 s de silence au début et à la fin, aucun fond sonore ni musique ;',
     '- même voix et même distance du micro pour toute une section.',
     '',
-    `Total : **${total} enregistrements**. La section 8 (chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).`,
+    `Total : **${total} enregistrements**. La lecture de mots sera ajoutée avec le curriculum. Les versets de la section 9 viennent d’un récitateur (A41).`,
   ];
   for (const s of sections) {
     lines.push('', `## ${s.title} (${s.items.length})`, '', s.note, '', '| Identifiant | Texte |', '|---|---|');

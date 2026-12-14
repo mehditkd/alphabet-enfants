@@ -11,7 +11,7 @@ import { emptyLearner, record } from '../src/core/mastery';
 import { nodeGlyph } from '../src/core/path';
 import { madd } from '../src/core/phrases';
 import {
-  isMadd, isSukun, isSyllableId, isTanwin, MADDS, MARKS, parseSyllable, S4_GROUPS, S6_GROUPS, shortOf, SHORT_VOWELS, syllableBase,
+  isMadd, isShadda, isSukun, isSyllableId, isTanwin, MADDS, MARKS, SHADDAS, parseSyllable, S4_GROUPS, S6_GROUPS, shortOf, SHORT_VOWELS, syllableBase,
   syllableChoices, syllableId, syllableLatin, syllableOverlay, syllableSpeech, syllableText, SUKUNS, TANWINS, vowelSkill,
 } from '../src/core/syllables';
 import { fr } from '../src/i18n/fr';
@@ -29,7 +29,7 @@ describe('madd syllables', () => {
     for (const l of NOT_ALIF) for (const md of MADDS) expect(isSyllableId(syllableId(l.id, md))).toBe(true);
     for (const md of MADDS) expect(isSyllableId(syllableId('alif', md))).toBe(false);
     expect(isSyllableId('ba.madd')).toBe(false);
-    expect(MARKS).toEqual([...SHORT_VOWELS, ...TANWINS, ...MADDS, ...SUKUNS]); // A40f: then the closed syllables
+    expect(MARKS).toEqual([...SHORT_VOWELS, ...TANWINS, ...MADDS, ...SUKUNS, ...SHADDAS]); // A40f: then the closed syllables, A40g: the shaddas
     expect(MADDS.map(shortOf)).toEqual(SHORT_VOWELS);
     expect(MADDS.every(isMadd)).toBe(true);
     expect([...SHORT_VOWELS, ...TANWINS].some(isMadd)).toBe(false);
@@ -62,7 +62,7 @@ describe('madd syllables', () => {
 
   it('Latin cards: « baa bii bouu », always different from the short and tanwin ones', () => {
     expect(MADDS.map((md) => latin(syllableId('ba', md)))).toEqual(['baa', 'bii', 'bouu']);
-    for (const l of NOT_ALIF) expect(new Set(MARKS.filter((m) => !isSukun(m)).map((m) => latin(syllableId(l.id, m)))).size).toBe(9);
+    for (const l of NOT_ALIF) expect(new Set(MARKS.filter((m) => !isSukun(m) && !isShadda(m)).map((m) => latin(syllableId(l.id, m)))).size).toBe(9);
   });
 
   it('a madd is always shown beside its own short vowel when both are told apart', () => {

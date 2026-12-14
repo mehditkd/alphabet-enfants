@@ -11,7 +11,7 @@ import { emptyLearner, record } from '../src/core/mastery';
 import { nodeGlyph } from '../src/core/path';
 import { recordingList, sukun, SUKUN_LETTER_IDS, syllable } from '../src/core/phrases';
 import {
-  canCarry, isMadd, isSukun, isSyllableId, isTanwin, MADDS, MARKS, parseSyllable, S4_GROUPS, S7_GROUPS, shortOf, SHORT_VOWELS,
+  canCarry, isMadd, isShadda, isSukun, isSyllableId, isTanwin, MADDS, MARKS, parseSyllable, S4_GROUPS, S7_GROUPS, shortOf, SHORT_VOWELS,
   SUKUNS, syllableBase, syllableChoices, syllableId, syllableLatin, syllableOverlay, syllableSpeech, syllableText, TANWINS, vowelSkill,
 } from '../src/core/syllables';
 import { fr } from '../src/i18n/fr';
@@ -65,7 +65,7 @@ describe('closed syllables', () => {
     expect(SUKUNS.map((sk) => latin(syllableId('nun', sk)))).toEqual(['ane', 'ine', 'oune']);
     expect(latin(syllableId('mim', 'sukun-fatha'))).toBe('ame');
     for (const l of CLOSING) {
-      const marks = MARKS.filter((m) => canCarry(l.id, m));
+      const marks = MARKS.filter((m) => canCarry(l.id, m) && !isShadda(m)); // A40g: shaddas in shadda.test.ts
       expect(new Set(marks.map((m) => latin(syllableId(l.id, m)))).size, l.id).toBe(12);
     }
   });
@@ -92,8 +92,9 @@ describe('closed syllables', () => {
 
   it('are in the recording list (75 closed syllables), after the long vowels', () => {
     const sections = recordingList();
-    const s = sections[sections.length - 1];
-    expect(s.title).toContain('soukoun');
+    const i = sections.findIndex((x) => x.title.includes('soukoun'));
+    const s = sections[i];
+    expect(sections[i - 1].title).toContain('madd');
     expect(s.items.length).toBe(75);
     expect(s.items.every((u) => u.id.startsWith('ar.sukun.') && u.lang === 'ar')).toBe(true);
   });
