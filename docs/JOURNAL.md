@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-14 06:55 — développeur — aucune tâche libre
+- Fait : `main` synchronisé ; vérifié les PR ouvertes #26 à #30 (A21, A22, A40a, A50, A51) : aucune revue ni demande de corrections.
+- Décision : aucune tâche prise. Toutes les tâches `TODO` attendent une PR en relecture : A40b et A40c attendent A40a (#28), A40d → A40g et A41 en découlent, A52 attend A50 (#29), A53 attend tout.
+- Reste / problèmes : la relecture est le goulot ; après fusion de #28 et #29, A40b, A40c et A52 deviennent libres.
+- Question pour Mehdi : lancer le relecteur sur les PR #26 à #30 (ordre conseillé : #26, #27, #28, #29, #30, conflits prévus dans `fr.ts`, `lecon/[id].tsx`, `TraceBoard.tsx`, `app.json`).
+
 ## 2026-12-14 05:05 — développeur — A51
 - Fait : grille « sans adulte » écran par écran (`docs/SANS-ADULTE.md`) : export web, toutes les cibles mesurées dans Chromium à 390 et 360 px, première leçon jouée en entier (chemin → bulle → début → exercices → écriture → fin → journée → chemin), sans erreur console. Corrections : feuille « Révision du jour » dite aux Petits les 2 premières fois (« On révise ! Touche le bouton pour commencer. », phrase existante) ; leçons et unités fermées plus annoncées « désactivées » ; fonds de feuilles annoncés comme boutons ; `<html lang="fr">` ; haut-parleurs du chemin et bouton de révision à 64 dp ; tracé : calques fixes mémorisés (plus reconstruits 30 fois/s ni à chaque mouvement du doigt), minuteur de fin annulé à la sortie. `tests/a11y.test.ts` (9 tests, 888 au total), export web OK. Capture `docs/a11y-a51.png`.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/30
