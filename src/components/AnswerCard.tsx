@@ -35,6 +35,8 @@ type Props = {
   accessibilityLabel: string;
   /** Square side in dp (min 96). */
   size?: number;
+  /** A40b: a wide card (dp) instead of a square, for an answer longer than one letter. */
+  width?: number;
   style?: StyleProp<ViewStyle>;
   /** Position among the cards of the exercise: they pop in one after the other. Omit = no entrance. */
   enterIndex?: number;
@@ -45,7 +47,7 @@ type Props = {
  * mint with a check when right, soft apricot when "not yet" (never red, never a cross),
  * and the right answer is then shown calmly.
  */
-export function AnswerCard({ arabic, children, state = 'idle', onPress, accessibilityLabel, size = 132, style, enterIndex }: Props) {
+export function AnswerCard({ arabic, children, state = 'idle', onPress, accessibilityLabel, size = 132, width, style, enterIndex }: Props) {
   const a = CARD_APPEARANCE[state];
   const side = Math.max(96, size);
   const pressable = isCardPressable(state) && !!onPress;
@@ -103,7 +105,7 @@ export function AnswerCard({ arabic, children, state = 'idle', onPress, accessib
     : undefined;
 
   return (
-    <Animated.View style={[{ width: side, height: side + touch.edge }, animated, style]}>
+    <Animated.View style={[{ width: width ?? side, height: side + touch.edge }, animated, style]}>
       <View style={{ flex: 1, opacity: a.opacity }}>
         <Sink
           accessibilityLabel={stateLabel ? `${accessibilityLabel}, ${stateLabel}` : accessibilityLabel}

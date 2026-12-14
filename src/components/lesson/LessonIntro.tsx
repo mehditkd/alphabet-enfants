@@ -15,6 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { LanternColor } from '../../core/db/repo';
 import { introTileSize, type LessonIntro as Intro } from '../../core/lessonScreens';
 import { getLetter } from '../../core/letters';
+import { getOpening, letterNamesFr, openingText } from '../../core/openings';
 import { isMadd, isTanwin, parseSyllable } from '../../core/syllables';
 import { CARD_START_SCALE, POP_SPRING } from '../../core/motion';
 import { fr } from '../../i18n/fr';
@@ -24,7 +25,7 @@ import { Icon } from '../Icon';
 import { Nour } from '../Nour';
 import { Sink } from '../Sink';
 import { colors, radius, space, touch } from '../theme';
-import { AppText, ArabicText } from '../Typography';
+import { AppText, ArabicText, QuranText } from '../Typography';
 import { VowelSyllable } from '../VowelSyllable';
 import { latinOf } from './SyllablePrompt';
 
@@ -34,6 +35,8 @@ type Props = {
   streak: number;
   /** A letter tile was touched: say its name and sound (Arabic content only). */
   onLetter: (letterId: string) => void;
+  /** A40b: an opening tile was touched: say the names of its letters. */
+  onOpening?: (openingId: string) => void;
   /** A40c: a syllable tile was touched: say the syllable. */
   onSyllable?: (syllableId: string) => void;
   onStart: () => void;
@@ -100,6 +103,43 @@ function LetterTile({ id, size, index, isNew, onPress, text, syllable }: { id: s
   );
 }
 
+/** A40b: a tile with the official opening of a surah (KFGQPC text); touching it says its letters. */
+function OpeningTile({ id, width, index, onPress }: { id: string; width: number; index: number; onPress: () => void }) {
+  const reduce = useReducedMotion();
+  const s = useSharedValue(reduce ? 1 : CARD_START_SCALE);
+  const o = useSharedValue(reduce ? 1 : 0);
+  useEffect(() => {
+    if (reduce) return;
+    const delay = 260 + index * 120;
+    s.value = withDelay(delay, withSpring(1, POP_SPRING));
+    o.value = withDelay(delay, withTiming(1, { duration: 160 }));
+  }, [index, o, s, reduce]);
+  const anim = useAnimatedStyle(() => ({ opacity: o.value, transform: [{ scale: s.value }] }));
+  const opening = getOpening(id);
+  const height = Math.round(width * 0.62);
+  return (
+    <Animated.View style={anim}>
+      <Sink
+        onPress={onPress}
+        edgeColor={colors.goldDark}
+        edge={6}
+        height={height}
+        borderRadius={radius.l}
+        style={{ width }}
+        faceStyle={[styles.tileFace, { backgroundColor: colors.goldSoft, borderColor: colors.gold }]}
+        accessibilityLabel={t.hear(letterNamesFr(opening.letters))}
+      >
+        <QuranText size={Math.round(height * 0.42)} style={{ lineHeight: Math.round(height * 0.9) }} numberOfLines={1}>
+          {openingText(opening.ref)}
+        </QuranText>
+        <View style={styles.tileSpeaker} pointerEvents="none">
+          <Icon name="speaker" size={18} color={colors.goldInk} />
+        </View>
+      </Sink>
+    </Animated.View>
+  );
+}
+
 /** One dot per exercise: a child sees how long the lesson is without reading. */
 function Dots({ count }: { count: number }) {
   const shown = Math.min(count, 14);
@@ -133,14 +173,18 @@ function Breathing({ children }: { children: React.ReactNode }) {
  * Nothing is said automatically: the first touch ("C'est parti !") also unlocks the sound on
  * phones and browsers that need a gesture before playing audio.
  */
-export function LessonIntro({ intro, color, streak, onLetter, onSyllable, onStart, onClose, guide }: Props) {
+export function LessonIntro({ intro, color, streak, onLetter, onOpening, onSyllable, onStart, onClose, guide }: Props) {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const compact = height < 720;
   const size = Math.round(introTileSize(intro.syllables?.length ?? intro.forms?.length ?? intro.letters.length, width) * (compact ? 0.82 : 1));
   const kicker = intro.tutorial ? t.tutorial : intro.forms ? t.kickerForms : intro.syllables && intro.isNew
     ? (isTanwin(parseSyllable(intro.syllables[0]).vowel) ? t.kickerTanwin : isMadd(parseSyllable(intro.syllables[0]).vowel) ? t.kickerMadd : t.kickerVowel) // A40d, A40e
-    : t.kicker[intro.kind](intro.letters.length);
+    : intro.openings ? t.kickerOpenings : t.kicker[intro.kind](intro.letters.length);
+  // A40b: one big opening, or two per row.
+  const openingWidth = intro.openings && intro.openings.length > 1
+    ? Math.min(170, Math.floor((Math.min(width, 640) - 2 * space.m - 12) / 2))
+    : Math.min(260, width - 2 * space.m);
   const kickerTone = intro.isNew ? styles.kickerNew : intro.kind === 'review' ? styles.kickerReview : styles.kickerPractice;
   const kickerInk = intro.isNew ? colors.goldInk : colors.onColor;
   // « Entraînement » / « Révision » are already the lesson title: no need to write them twice.
@@ -181,8 +225,12 @@ export function LessonIntro({ intro, color, streak, onLetter, onSyllable, onStar
             {intro.title}
           </AppText>
         </Rise>
-        <View style={styles.tiles}>
-          {intro.syllables
+        <View style={[styles.tiles, intro.openings && styles.tilesWrap]}>
+          {intro.openings
+            ? intro.openings.map((id, i) => (
+              <OpeningTile key={id} id={id} index={i} width={Math.round(openingWidth * (compact ? 0.85 : 1))} onPress={() => onOpening?.(id)} />
+            ))
+            : intro.syllables
             ? intro.syllables.map((id, i) => (
               <LetterTile key={id} id={id} syllable={id} index={i} size={size} isNew={intro.isNew} onPress={() => onSyllable?.(id)} />
             ))
@@ -235,6 +283,7 @@ const styles = StyleSheet.create({
   kickerPractice: { backgroundColor: colors.primary, borderColor: colors.primaryDark },
   kickerReview: { backgroundColor: colors.teal, borderColor: colors.tealDark },
   tiles: { flexDirection: 'row-reverse', justifyContent: 'center', gap: 12, marginTop: space.s },
+  tilesWrap: { flexWrap: 'wrap', maxWidth: 360 },
   tileFace: { borderWidth: 3, alignItems: 'center', justifyContent: 'center' },
   tileSpeaker: { position: 'absolute', right: 8, bottom: 6, opacity: 0.8 },
   dots: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6, maxWidth: 260 },

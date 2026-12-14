@@ -57,11 +57,12 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 |---|---|---|---|
 | A40 | Sections 2–8 (découpée par le chef de projet le 13/12 en A40a → A40g, une section par PR ; détailler dans `curriculum.ts` les sections en squelette, tout marqué `à valider`, sans inventer de règle de tajwid) | A12, A05 | TODO (voir sous-tâches) |
 | A40a | Section 2 — lettres attachées : exercices de formes début/milieu/fin (reconnaître la lettre dans un mot de lettres, tracer avec les modèles d'A13b) | A12, A14, A13b | DONE (PR #28) |
+| A40a2 | Section 2 — exercice « J'assemble » jouable (suivi du relecteur, 14/12) : remettre dans l'ordre, de droite à gauche, les lettres d'une courte chaîne (`S2_COMBOS`, type `assemble` déjà prévu dans `curriculum.ts`), retour immédiat, Petits sans lecture ; tout marqué `à valider` | A40a | REVIEW (PR #36) |
 | A40b | Section 3 — lettres détachées qui ouvrent certaines sourates (ex. début d'Al-Baqarah) : texte pris uniquement par `getVerse()`, jamais tapé | A40a | REVIEW (PR #31) |
 | A40c | Section 4 — voyelles courtes (fatha, kasra, damma) : syllabes à écouter, toucher, lire | A40a | DONE (PR #32) |
-| A40d | Section 5 — tanwin | A40c | DOING (dev, 2026-12-14) |
-| A40e | Section 6 — voyelles longues (madd naturel seulement) | A40c | TODO |
-| A40f | Section 7 — soukoun | A40c | TODO |
+| A40d | Section 5 — tanwin | A40c | REVIEW (PR #33) |
+| A40e | Section 6 — voyelles longues (madd naturel seulement) | A40c | REVIEW (PR #34, empilée sur #33) |
+| A40f | Section 7 — soukoun | A40c | REVIEW (PR #35, empilée sur #34) |
 | A40g | Section 8 — chadda | A40f | TODO |
 | A41 | Section 9 : lire Al-Fatiha et les courtes sourates depuis les données officielles, avec audio d'un récitateur verset par verset (source et licence documentées) | A40a → A40g | TODO |
 
