@@ -115,7 +115,22 @@ export const fr = {
       'find-opening': 'Quel début de sourate entends-tu ?',
       trace: 'Écris la lettre',
       assemble: 'Assemble les lettres',
+      // A40c — short vowels
+      'discover-vowel': 'Écoute la voyelle',
+      'listen-syllable': 'Touche ce que tu entends',
+      'read-syllable': 'Comment ça se lit ?',
     } as Record<string, string>,
+    // A40c — short vowels (written, never spoken)
+    vowelName: { fatha: 'La fatha', kasra: 'La kasra', damma: 'La damma' } as Record<'fatha' | 'kasra' | 'damma', string>,
+    vowelHint: {
+      fatha: 'Un petit trait au-dessus : « a »',
+      kasra: 'Un petit trait en dessous : « i »',
+      damma: 'Un petit waw au-dessus : « ou »',
+    } as Record<'fatha' | 'kasra' | 'damma', string>,
+    touchSyllable: 'Touche une lettre pour l’entendre',
+    syllable: (latin: string) => `Syllabe ${latin}`,
+    shownSyllable: (latin: string) => `Syllabe à lire, ${latin}`,
+    shownSyllableHidden: 'Syllabe à lire',
     newBadge: 'NOUVEAU',
     combo: (n: number) => `${n} d’affilée !`,
     statPoints: 'Points',
@@ -221,6 +236,7 @@ export const fr = {
     } as Record<'learn' | 'practice' | 'review', (n: number) => string>,
     kickerForms: 'Lettres attachées',
     kickerOpenings: 'Lettres détachées', // A40b
+    kickerVowel: 'Voyelles courtes',
     tutorial: 'Ta toute première leçon',
     // A16 — Nour's light that shows the gesture in the tutorial (accessibility label)
     guide: 'La lumière de Nour te montre où toucher',
@@ -558,6 +574,16 @@ export const fr = {
     nourLevels: 'Plus la série est longue, plus Nour brille (0, 1, 3, 7 et 14 jours).',
     nourColors: 'La lanterne de chaque enfant (couleur choisie dans son profil).',
   },
+  // A40c — how a syllable is written in Latin letters on the Grands' reading cards (« bi »,
+  // « kou »). French-friendly transcription, same as the letter names. « À valider ».
+  vowels: {
+    sounds: { fatha: 'a', kasra: 'i', damma: 'ou' } as Record<'fatha' | 'kasra' | 'damma', string>,
+    consonants: {
+      alif: '', ba: 'b', ta: 't', tha: 'th', jim: 'j', ha: 'ḥ', kha: 'kh', dal: 'd', dhal: 'dh', ra: 'r',
+      zay: 'z', sin: 's', shin: 'sh', sad: 'ṣ', dad: 'ḍ', taa: 'ṭ', zaa: 'ẓ', ayn: 'ʿ', ghayn: 'gh', fa: 'f',
+      qaf: 'q', kaf: 'k', lam: 'l', mim: 'm', nun: 'n', haa: 'h', waw: 'w', ya: 'y',
+    } as Record<string, string>,
+  },
   // Curriculum texts (A05): section, unit and lesson titles, goals. Pedagogical content « à valider ».
   curriculum: {
     sections: {
@@ -608,6 +634,9 @@ export const fr = {
       assemble: (n: number) => `J’assemble ${n}`,
       // A40b — one lesson per opening, titled with its letters: « Alif Lam Mim »
       opening: (names: readonly string[]) => names.join(' '),
+      // A40c: « La fatha · Alif à Kha », « Les 3 voyelles · Alif à Sad »
+      vowel: (vowel: string, from: string, to: string) => `${vowel} · ${from} à ${to}`,
+      vowelMix: (from: string, to: string) => `Les 3 voyelles · ${from} à ${to}`,
     },
 
     /** Review screen for Mehdi (src/app/programme.tsx), not shown to children. */
@@ -634,7 +663,11 @@ export const fr = {
         'discover-opening': 'Découvrir l’ouverture',
         'read-opening': 'Lire l’ouverture',
         'find-opening': 'Retrouver l’ouverture à l’oreille',
+        'discover-vowel': 'Découvrir la voyelle',
+        'listen-syllable': 'Syllabe entendue → syllabe',
+        'read-syllable': 'Lire la syllabe → son',
       },
+      contrast: { vowel: 'voyelles', letter: 'lettres' },
       positions: { initial: 'début', medial: 'milieu', final: 'fin' },
     },
   },
@@ -660,6 +693,9 @@ export const fr = {
     'instr.opening': 'Voici le début d’une sourate. Écoute ses lettres :', // + letter names
     'instr.read_opening': 'Regarde bien. Quelles lettres vois-tu ? Touche la bonne carte.',
     'instr.find_opening': 'Écoute, puis touche le bon début de sourate :', // + letter names
+    // A40c — short vowels
+    'instr.touch_syllable': 'Touche ce que tu entends :', // + syllable
+    'instr.read_syllable': 'Regarde bien la voyelle. Comment ça se lit ? Touche le bon son.',
 
     // Tracing hints (from src/core/trace.ts results).
     'hint.start_right': 'Commence par la droite.',
@@ -715,6 +751,7 @@ export const fr = {
     'path.review': 'On révise ! Touche le bouton pour commencer.',
     'path.assemble': 'On assemble des lettres ! Touche le bouton pour commencer.',
     'path.opening': 'Le début d’une sourate :', // + letter names (A40b)
+    'path.syllables': 'On lit les lettres avec leur voyelle ! Touche le bouton pour commencer.',
     'path.start': 'Touche le bouton pour commencer.',
     'path.parents': 'Ce bouton est pour les grandes personnes.',
 

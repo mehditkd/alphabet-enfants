@@ -9,6 +9,7 @@ import { CURRICULUM, exercisesFor, type Section } from './curriculum';
 import { getLetter } from './letters';
 import { getOpening } from './openings';
 import { getSurah } from './quran';
+import { isSyllableId, syllableText } from './syllables';
 
 const KIND_FR = curriculumFr.review.kinds;
 const POS_FR = curriculumFr.review.positions;
@@ -36,6 +37,9 @@ export function renderCurriculumDoc(c: readonly Section[] = CURRICULUM): string 
       if (u.gate.length && u.gate.every((g) => g.startsWith('opening:'))) {
         // A40b: section 3 gates on reading each opening.
         out.push(`Verrou : lire chaque ouverture (${u.gate.map((g) => g.slice('opening:'.length).replace('-', ':')).join(', ')})`, '');
+      } else if (u.gate.length && u.gate.every((g) => g.startsWith('rule:'))) {
+        // A40c: section 4 gates on reading each vowel.
+        out.push(`Verrou : ${u.gate.map((g) => g.slice('rule:'.length)).join(', ')}`, '');
       } else if (u.gate.length) {
         const kinds = [...new Set(u.gate.map((g) => g.split(':')[1]))].join(', ');
         out.push(`Verrou : ${kinds} des lettres ${letters([...new Set(u.gate.map((g) => g.split(':')[0]))])}`, '');
@@ -52,6 +56,8 @@ export function renderCurriculumDoc(c: readonly Section[] = CURRICULUM): string 
         const steps = l.exercises.map((e) => {
           const op = e.kind.endsWith('-opening') ? getOpening(e.target) : undefined;
           const what = op ? `${letters(op.letters)} (${op.ref.surah}:${op.ref.ayah})`
+            : isSyllableId(e.target)
+            ? `${syllableText(e.target)}${e.contrast ? ` (${curriculumFr.review.contrast[e.contrast]})` : ''}`
             : e.kind === 'assemble' ? letters(e.letters ?? [])
             : e.kind === 'find-in-word' ? `${getLetter(e.target).char} (${POS_FR[e.position!]}) dans ${wordText(e.letters ?? [])}`
             : `${getLetter(e.target).char}${e.position ? ` (${POS_FR[e.position]})` : ''}`;

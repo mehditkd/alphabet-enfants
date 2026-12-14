@@ -138,6 +138,22 @@ describe('section 3 lessons', () => {
     for (const s of getUnit('s3-u1').gate) for (let i = 0; i < 4; i++) learner = record(learner, s, true, i);
     expect(pathState(done, learner).current).toBe('s3-open-20-1');
   });
+
+  it('part 4 (short vowels) opens only once every opening of part 3 is read', () => {
+    let learner = emptyLearner();
+    const upTo3 = allUnits().filter((u) => u.sectionId <= 3);
+    const done = new Set(upTo3.flatMap((u) => u.lessons.map((l) => l.id)));
+    for (const u of upTo3.filter((x) => x.sectionId < 3)) for (const s of u.gate) for (let i = 0; i < 8; i++) learner = record(learner, s, true, i);
+    const firstS4 = allUnits().find((u) => u.sectionId === 4)!.lessons[0].id;
+    // Part 3 lessons done, its openings not mastered: part 4 stays locked.
+    const before = pathState(done, learner);
+    expect(before.status.get(firstS4)).toBe('locked');
+    expect(before.replay).toBe(true);
+    expect(before.current?.startsWith('s3-')).toBe(true);
+    for (const u of upTo3.filter((x) => x.sectionId === 3)) for (const s of u.gate) for (let i = 0; i < 8; i++) learner = record(learner, s, true, i);
+    expect(pathState(done, learner).current).toBe(firstS4);
+    expect(CURRICULUM.map((s) => s.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  });
 });
 
 describe('what Nour says', () => {

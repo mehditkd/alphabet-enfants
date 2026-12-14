@@ -58,6 +58,7 @@ import {
   type Profile,
 } from '../core/db/repo';
 import { getLetter } from '../core/letters';
+import { syllableSpeech } from '../core/syllables';
 import {
   besideSide,
   buildPath,
@@ -351,6 +352,7 @@ export default function PathScreen() {
   const sayNode = useCallback((row: LessonRow) => {
     if (row.glyph.kind === 'letter') voice.say(letterName(row.glyph.letterId));
     else if (row.glyph.kind === 'opening') voice.say(openingNames(row.glyph.openingId));
+    if (row.glyph.kind === 'syllable') voice.say(syllableSpeech(row.glyph.syllableId));
   }, []);
 
   const currentY = useCallback(() => (view?.current ? rowY.current.get(view.current) : undefined), [view]);

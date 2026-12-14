@@ -344,25 +344,73 @@ Verrou : lire chaque ouverture (38:1, 50:1, 68:1, 40:1, 42:2, 19:1)
 - **Entraînement** `s3-u3-practice` — P 8 · G 12
   Lire l’ouverture ص (38:1) ; Retrouver l’ouverture à l’oreille ق (50:1) ; Lire l’ouverture ن (68:1) ; Retrouver l’ouverture à l’oreille ح م (40:1) ; Lire l’ouverture ع س ق (42:2) ; Retrouver l’ouverture à l’oreille ك ه ي ع ص (19:1) ; Retrouver l’ouverture à l’oreille ص (38:1) ; Lire l’ouverture ق (50:1) ; Retrouver l’ouverture à l’oreille ن (68:1) *(G)* ; Lire l’ouverture ح م (40:1) *(G)* ; Retrouver l’ouverture à l’oreille ع س ق (42:2) *(G)* ; Lire l’ouverture ك ه ي ع ص (19:1) *(G)*
 
-## Section 4 — Les voyelles courtes (squelette, à valider)
+## Section 4 — Les voyelles courtes (détaillée, à valider)
 
 Lire une lettre avec fatha, kasra ou damma.
 
-### s4-u1 — La fatha (a)
+### s4-u1 — La fatha (a) — ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي
+
+Verrou : fatha
 
 - Règles : rule:fatha
 
-### s4-u2 — La kasra (i)
+- **La fatha · Alif à Kha** `s4-fatha-1` — P 8 · G 12
+  Découvrir la voyelle بَ ; Syllabe entendue → syllabe بَ (lettres) ; Syllabe entendue → syllabe تَ (lettres) ; Lire la syllabe → son بَ (lettres) *(G)* ; Syllabe entendue → syllabe ثَ (lettres) ; Syllabe entendue → syllabe جَ (lettres) ; Lire la syllabe → son ثَ (lettres) *(G)* ; Syllabe entendue → syllabe حَ (lettres) ; Lire la syllabe → son حَ (lettres) *(G)* ; Syllabe entendue → syllabe خَ (lettres) ; Lire la syllabe → son أَ (lettres) *(G)* ; Syllabe entendue → syllabe أَ (lettres)
+- **La fatha · Dal à Sad** `s4-fatha-2` — P 8 · G 12
+  Découvrir la voyelle دَ ; Syllabe entendue → syllabe ذَ (lettres) ; Syllabe entendue → syllabe رَ (lettres) ; Lire la syllabe → son ذَ (lettres) *(G)* ; Syllabe entendue → syllabe زَ (lettres) ; Syllabe entendue → syllabe سَ (lettres) ; Lire la syllabe → son زَ (lettres) *(G)* ; Syllabe entendue → syllabe شَ (lettres) ; Lire la syllabe → son شَ (lettres) *(G)* ; Syllabe entendue → syllabe صَ (lettres) ; Lire la syllabe → son دَ (lettres) *(G)* ; Syllabe entendue → syllabe دَ (lettres)
+- **La fatha · Dad à Qaf** `s4-fatha-3` — P 8 · G 12
+  Découvrir la voyelle ضَ ; Syllabe entendue → syllabe طَ (lettres) ; Syllabe entendue → syllabe ظَ (lettres) ; Lire la syllabe → son طَ (lettres) *(G)* ; Syllabe entendue → syllabe عَ (lettres) ; Syllabe entendue → syllabe غَ (lettres) ; Lire la syllabe → son عَ (lettres) *(G)* ; Syllabe entendue → syllabe فَ (lettres) ; Lire la syllabe → son فَ (lettres) *(G)* ; Syllabe entendue → syllabe قَ (lettres) ; Lire la syllabe → son ضَ (lettres) *(G)* ; Syllabe entendue → syllabe ضَ (lettres)
+- **La fatha · Kaf à Ya** `s4-fatha-4` — P 8 · G 12
+  Découvrir la voyelle كَ ; Syllabe entendue → syllabe لَ (lettres) ; Syllabe entendue → syllabe مَ (lettres) ; Lire la syllabe → son لَ (lettres) *(G)* ; Syllabe entendue → syllabe نَ (lettres) ; Syllabe entendue → syllabe هَ (lettres) ; Lire la syllabe → son نَ (lettres) *(G)* ; Syllabe entendue → syllabe وَ (lettres) ; Lire la syllabe → son وَ (lettres) *(G)* ; Syllabe entendue → syllabe يَ (lettres) ; Lire la syllabe → son كَ (lettres) *(G)* ; Syllabe entendue → syllabe كَ (lettres)
+- **Entraînement** `s4-u1-practice` — P 8 · G 12
+  Syllabe entendue → syllabe أَ (lettres) ; Syllabe entendue → syllabe ثَ (lettres) ; Lire la syllabe → son حَ (lettres) *(G)* ; Syllabe entendue → syllabe رَ (lettres) ; Syllabe entendue → syllabe شَ (lettres) ; Lire la syllabe → son دَ (lettres) *(G)* ; Syllabe entendue → syllabe غَ (lettres) ; Syllabe entendue → syllabe ضَ (lettres) ; Lire la syllabe → son ظَ (lettres) *(G)* ; Syllabe entendue → syllabe يَ (lettres) ; Syllabe entendue → syllabe مَ (lettres) ; Lire la syllabe → son هَ (lettres) *(G)*
+
+### s4-u2 — La kasra (i) — ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي
+
+Verrou : kasra
 
 - Règles : rule:kasra
 
-### s4-u3 — La damma (ou)
+- **La kasra · Alif à Kha** `s4-kasra-1` — P 8 · G 12
+  Découvrir la voyelle بِ ; Syllabe entendue → syllabe بِ (voyelles) ; Syllabe entendue → syllabe تِ (lettres) ; Lire la syllabe → son بِ (voyelles) *(G)* ; Syllabe entendue → syllabe ثِ (voyelles) ; Syllabe entendue → syllabe جِ (voyelles) ; Lire la syllabe → son ثِ (lettres) *(G)* ; Syllabe entendue → syllabe حِ (lettres) ; Lire la syllabe → son حِ (voyelles) *(G)* ; Syllabe entendue → syllabe خِ (voyelles) ; Lire la syllabe → son إِ (voyelles) *(G)* ; Syllabe entendue → syllabe إِ (voyelles)
+- **La kasra · Dal à Sad** `s4-kasra-2` — P 8 · G 12
+  Découvrir la voyelle دِ ; Syllabe entendue → syllabe ذِ (voyelles) ; Syllabe entendue → syllabe رِ (lettres) ; Lire la syllabe → son ذِ (voyelles) *(G)* ; Syllabe entendue → syllabe زِ (voyelles) ; Syllabe entendue → syllabe سِ (voyelles) ; Lire la syllabe → son زِ (lettres) *(G)* ; Syllabe entendue → syllabe شِ (lettres) ; Lire la syllabe → son شِ (voyelles) *(G)* ; Syllabe entendue → syllabe صِ (voyelles) ; Lire la syllabe → son دِ (voyelles) *(G)* ; Syllabe entendue → syllabe دِ (voyelles)
+- **La kasra · Dad à Qaf** `s4-kasra-3` — P 8 · G 12
+  Découvrir la voyelle ضِ ; Syllabe entendue → syllabe طِ (voyelles) ; Syllabe entendue → syllabe ظِ (lettres) ; Lire la syllabe → son طِ (voyelles) *(G)* ; Syllabe entendue → syllabe عِ (voyelles) ; Syllabe entendue → syllabe غِ (voyelles) ; Lire la syllabe → son عِ (lettres) *(G)* ; Syllabe entendue → syllabe فِ (lettres) ; Lire la syllabe → son فِ (voyelles) *(G)* ; Syllabe entendue → syllabe قِ (voyelles) ; Lire la syllabe → son ضِ (voyelles) *(G)* ; Syllabe entendue → syllabe ضِ (voyelles)
+- **La kasra · Kaf à Ya** `s4-kasra-4` — P 8 · G 12
+  Découvrir la voyelle كِ ; Syllabe entendue → syllabe لِ (voyelles) ; Syllabe entendue → syllabe مِ (lettres) ; Lire la syllabe → son لِ (voyelles) *(G)* ; Syllabe entendue → syllabe نِ (voyelles) ; Syllabe entendue → syllabe هِ (voyelles) ; Lire la syllabe → son نِ (lettres) *(G)* ; Syllabe entendue → syllabe وِ (lettres) ; Lire la syllabe → son وِ (voyelles) *(G)* ; Syllabe entendue → syllabe يِ (voyelles) ; Lire la syllabe → son كِ (voyelles) *(G)* ; Syllabe entendue → syllabe كِ (voyelles)
+- **Entraînement** `s4-u2-practice` — P 8 · G 12
+  Syllabe entendue → syllabe بِ (voyelles) ; Syllabe entendue → syllabe جَ (voyelles) ; Lire la syllabe → son خِ (voyelles) *(G)* ; Syllabe entendue → syllabe زِ (voyelles) ; Syllabe entendue → syllabe صِ (lettres) ; Lire la syllabe → son ذِ (voyelles) *(G)* ; Syllabe entendue → syllabe فِ (voyelles) ; Syllabe entendue → syllabe طَ (voyelles) ; Lire la syllabe → son عِ (voyelles) *(G)* ; Syllabe entendue → syllabe كِ (voyelles) ; Syllabe entendue → syllabe نِ (lettres) ; Lire la syllabe → son وِ (voyelles) *(G)*
+
+### s4-u3 — La damma (ou) — ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي
+
+Verrou : damma
 
 - Règles : rule:damma
 
-### s4-u4 — Les trois voyelles ensemble
+- **La damma · Alif à Kha** `s4-damma-1` — P 8 · G 12
+  Découvrir la voyelle بُ ; Syllabe entendue → syllabe بُ (voyelles) ; Syllabe entendue → syllabe تُ (lettres) ; Lire la syllabe → son بُ (voyelles) *(G)* ; Syllabe entendue → syllabe ثُ (voyelles) ; Syllabe entendue → syllabe جُ (voyelles) ; Lire la syllabe → son ثُ (lettres) *(G)* ; Syllabe entendue → syllabe حُ (lettres) ; Lire la syllabe → son حُ (voyelles) *(G)* ; Syllabe entendue → syllabe خُ (voyelles) ; Lire la syllabe → son أُ (voyelles) *(G)* ; Syllabe entendue → syllabe أُ (voyelles)
+- **La damma · Dal à Sad** `s4-damma-2` — P 8 · G 12
+  Découvrir la voyelle دُ ; Syllabe entendue → syllabe ذُ (voyelles) ; Syllabe entendue → syllabe رُ (lettres) ; Lire la syllabe → son ذُ (voyelles) *(G)* ; Syllabe entendue → syllabe زُ (voyelles) ; Syllabe entendue → syllabe سُ (voyelles) ; Lire la syllabe → son زُ (lettres) *(G)* ; Syllabe entendue → syllabe شُ (lettres) ; Lire la syllabe → son شُ (voyelles) *(G)* ; Syllabe entendue → syllabe صُ (voyelles) ; Lire la syllabe → son دُ (voyelles) *(G)* ; Syllabe entendue → syllabe دُ (voyelles)
+- **La damma · Dad à Qaf** `s4-damma-3` — P 8 · G 12
+  Découvrir la voyelle ضُ ; Syllabe entendue → syllabe طُ (voyelles) ; Syllabe entendue → syllabe ظُ (lettres) ; Lire la syllabe → son طُ (voyelles) *(G)* ; Syllabe entendue → syllabe عُ (voyelles) ; Syllabe entendue → syllabe غُ (voyelles) ; Lire la syllabe → son عُ (lettres) *(G)* ; Syllabe entendue → syllabe فُ (lettres) ; Lire la syllabe → son فُ (voyelles) *(G)* ; Syllabe entendue → syllabe قُ (voyelles) ; Lire la syllabe → son ضُ (voyelles) *(G)* ; Syllabe entendue → syllabe ضُ (voyelles)
+- **La damma · Kaf à Ya** `s4-damma-4` — P 8 · G 12
+  Découvrir la voyelle كُ ; Syllabe entendue → syllabe لُ (voyelles) ; Syllabe entendue → syllabe مُ (lettres) ; Lire la syllabe → son لُ (voyelles) *(G)* ; Syllabe entendue → syllabe نُ (voyelles) ; Syllabe entendue → syllabe هُ (voyelles) ; Lire la syllabe → son نُ (lettres) *(G)* ; Syllabe entendue → syllabe وُ (lettres) ; Lire la syllabe → son وُ (voyelles) *(G)* ; Syllabe entendue → syllabe يُ (voyelles) ; Lire la syllabe → son كُ (voyelles) *(G)* ; Syllabe entendue → syllabe كُ (voyelles)
+- **Entraînement** `s4-u3-practice` — P 8 · G 12
+  Syllabe entendue → syllabe تُ (voyelles) ; Syllabe entendue → syllabe حَ (voyelles) ; Lire la syllabe → son أُ (voyelles) *(G)* ; Syllabe entendue → syllabe سُ (voyelles) ; Syllabe entendue → syllabe دِ (lettres) ; Lire la syllabe → son رُ (voyelles) *(G)* ; Syllabe entendue → syllabe قُ (voyelles) ; Syllabe entendue → syllabe ظُ (voyelles) ; Lire la syllabe → son غُ (voyelles) *(G)* ; Syllabe entendue → syllabe لُ (voyelles) ; Syllabe entendue → syllabe هَ (lettres) ; Lire la syllabe → son يُ (voyelles) *(G)*
+
+### s4-u4 — Les trois voyelles ensemble — ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي
+
+Verrou : fatha, kasra, damma
 
 - Règles : rule:fatha, rule:kasra, rule:damma
+
+- **Les 3 voyelles · Alif à Sin** `s4-mix-1` — P 8 · G 12
+  Syllabe entendue → syllabe أَ (voyelles) ; Syllabe entendue → syllabe بُ (voyelles) ; Lire la syllabe → son تِ (voyelles) *(G)* ; Syllabe entendue → syllabe ثِ (voyelles) ; Syllabe entendue → syllabe جَ (lettres) ; Lire la syllabe → son حُ (voyelles) *(G)* ; Syllabe entendue → syllabe خَ (voyelles) ; Syllabe entendue → syllabe دِ (voyelles) ; Lire la syllabe → son ذُ (voyelles) *(G)* ; Syllabe entendue → syllabe رُ (lettres) ; Syllabe entendue → syllabe زِ (voyelles) ; Lire la syllabe → son سَ (voyelles) *(G)*
+- **Les 3 voyelles · Dad à Ha** `s4-mix-2` — P 8 · G 12
+  Syllabe entendue → syllabe ضُ (voyelles) ; Syllabe entendue → syllabe طَ (voyelles) ; Lire la syllabe → son ظِ (voyelles) *(G)* ; Syllabe entendue → syllabe عُ (voyelles) ; Syllabe entendue → syllabe غُ (lettres) ; Lire la syllabe → son فِ (voyelles) *(G)* ; Syllabe entendue → syllabe قَ (voyelles) ; Syllabe entendue → syllabe كَ (voyelles) ; Lire la syllabe → son لُ (voyelles) *(G)* ; Syllabe entendue → syllabe مِ (lettres) ; Syllabe entendue → syllabe نِ (voyelles) ; Lire la syllabe → son هَ (voyelles) *(G)*
+- **Entraînement** `s4-u4-practice` — P 8 · G 12
+  Syllabe entendue → syllabe بِ (voyelles) ; Syllabe entendue → syllabe ثَ (voyelles) ; Lire la syllabe → son حَ (voyelles) *(G)* ; Syllabe entendue → syllabe رُ (voyelles) ; Syllabe entendue → syllabe سِ (lettres) ; Lire la syllabe → son صِ (voyelles) *(G)* ; Syllabe entendue → syllabe عَ (voyelles) ; Syllabe entendue → syllabe فُ (voyelles) ; Lire la syllabe → son ضَ (voyelles) *(G)* ; Syllabe entendue → syllabe هِ (lettres) ; Syllabe entendue → syllabe يُ (voyelles) ; Lire la syllabe → son لُ (voyelles) *(G)*
 
 ## Section 5 — Le tanwin (squelette, à valider)
 

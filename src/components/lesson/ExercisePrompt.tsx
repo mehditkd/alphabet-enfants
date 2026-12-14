@@ -79,7 +79,7 @@ export function ExerciseHeading({ kind, isNew }: { kind: string; isNew?: boolean
 
 /** The top of an exercise: what to look at or listen to. One clear thing per screen. */
 /** A ring that breathes around something to touch (the discover letter until it is touched). */
-function TouchHalo({ active, size, height = size, radiusPx }: { active: boolean; size: number; height?: number; radiusPx: number }) {
+export function TouchHalo({ active, size, height = size, radiusPx }: { active: boolean; size: number; height?: number; radiusPx: number }) {
   const reduceMotion = useReducedMotion();
   const halo = useSharedValue(0);
   useEffect(() => {

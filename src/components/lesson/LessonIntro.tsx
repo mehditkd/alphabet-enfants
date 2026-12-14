@@ -16,6 +16,7 @@ import type { LanternColor } from '../../core/db/repo';
 import { introTileSize, type LessonIntro as Intro } from '../../core/lessonScreens';
 import { getLetter } from '../../core/letters';
 import { getOpening, letterNamesFr, openingText } from '../../core/openings';
+import { parseSyllable } from '../../core/syllables';
 import { CARD_START_SCALE, POP_SPRING } from '../../core/motion';
 import { fr } from '../../i18n/fr';
 import { BigButton } from '../BigButton';
@@ -25,6 +26,8 @@ import { Nour } from '../Nour';
 import { Sink } from '../Sink';
 import { colors, radius, space, touch } from '../theme';
 import { AppText, ArabicText, QuranText } from '../Typography';
+import { VowelSyllable } from '../VowelSyllable';
+import { latinOf } from './SyllablePrompt';
 
 type Props = {
   intro: Intro;
@@ -34,6 +37,8 @@ type Props = {
   onLetter: (letterId: string) => void;
   /** A40b: an opening tile was touched: say the names of its letters. */
   onOpening?: (openingId: string) => void;
+  /** A40c: a syllable tile was touched: say the syllable. */
+  onSyllable?: (syllableId: string) => void;
   onStart: () => void;
   /** A16 tutorial: Nour's light shows « C'est parti ! ». */
   guide?: boolean;
@@ -57,7 +62,7 @@ function Rise({ delay, children, style }: { delay: number; children: React.React
 }
 
 /** A big letter tile that pops in; touching it says the letter. */
-function LetterTile({ id, size, index, isNew, onPress, text }: { id: string; size: number; index: number; isNew: boolean; onPress: () => void; text?: string }) {
+function LetterTile({ id, size, index, isNew, onPress, text, syllable }: { id: string; size: number; index: number; isNew: boolean; onPress: () => void; text?: string; syllable?: string }) {
   const reduce = useReducedMotion();
   const s = useSharedValue(reduce ? 1 : CARD_START_SCALE);
   const o = useSharedValue(reduce ? 1 : 0);
@@ -68,7 +73,7 @@ function LetterTile({ id, size, index, isNew, onPress, text }: { id: string; siz
     o.value = withDelay(delay, withTiming(1, { duration: 160 }));
   }, [index, o, s, reduce]);
   const anim = useAnimatedStyle(() => ({ opacity: o.value, transform: [{ scale: s.value }] }));
-  const letter = getLetter(id);
+  const letter = getLetter(syllable ? parseSyllable(syllable).letterId : id);
   const face = isNew ? colors.goldSoft : colors.surface;
   const edge = isNew ? colors.goldDark : colors.borderStrong;
   return (
@@ -81,11 +86,15 @@ function LetterTile({ id, size, index, isNew, onPress, text }: { id: string; siz
         borderRadius={radius.l}
         style={{ width: size }}
         faceStyle={[styles.tileFace, { backgroundColor: face, borderColor: isNew ? colors.gold : colors.border }]}
-        accessibilityLabel={t.hear(letter.nameFr)}
+        accessibilityLabel={t.hear(syllable ? latinOf(syllable) : letter.nameFr)}
       >
-        <ArabicText size={Math.round(size * 0.58)} style={{ lineHeight: Math.round(size * 0.95) }}>
-          {text ?? letter.char}
-        </ArabicText>
+        {syllable ? (
+          <VowelSyllable id={syllable} size={Math.round(size * 0.5)} />
+        ) : (
+          <ArabicText size={Math.round(size * 0.58)} style={{ lineHeight: Math.round(size * 0.95) }}>
+            {text ?? letter.char}
+          </ArabicText>
+        )}
         <View style={styles.tileSpeaker} pointerEvents="none">
           <Icon name="speaker" size={18} color={isNew ? colors.goldInk : colors.inkSoft} />
         </View>
@@ -164,12 +173,12 @@ function Breathing({ children }: { children: React.ReactNode }) {
  * Nothing is said automatically: the first touch ("C'est parti !") also unlocks the sound on
  * phones and browsers that need a gesture before playing audio.
  */
-export function LessonIntro({ intro, color, streak, onLetter, onOpening, onStart, onClose, guide }: Props) {
+export function LessonIntro({ intro, color, streak, onLetter, onOpening, onSyllable, onStart, onClose, guide }: Props) {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const compact = height < 720;
-  const size = Math.round(introTileSize(intro.forms?.length ?? intro.letters.length, width) * (compact ? 0.82 : 1));
-  const kicker = intro.tutorial ? t.tutorial : intro.forms ? t.kickerForms : intro.openings ? t.kickerOpenings : t.kicker[intro.kind](intro.letters.length);
+  const size = Math.round(introTileSize(intro.syllables?.length ?? intro.forms?.length ?? intro.letters.length, width) * (compact ? 0.82 : 1));
+  const kicker = intro.tutorial ? t.tutorial : intro.forms ? t.kickerForms : intro.syllables && intro.isNew ? t.kickerVowel : intro.openings ? t.kickerOpenings : t.kicker[intro.kind](intro.letters.length);
   // A40b: one big opening, or two per row.
   const openingWidth = intro.openings && intro.openings.length > 1
     ? Math.min(170, Math.floor((Math.min(width, 640) - 2 * space.m - 12) / 2))
@@ -218,6 +227,10 @@ export function LessonIntro({ intro, color, streak, onLetter, onOpening, onStart
           {intro.openings
             ? intro.openings.map((id, i) => (
               <OpeningTile key={id} id={id} index={i} width={Math.round(openingWidth * (compact ? 0.85 : 1))} onPress={() => onOpening?.(id)} />
+            ))
+            : intro.syllables
+            ? intro.syllables.map((id, i) => (
+              <LetterTile key={id} id={id} syllable={id} index={i} size={size} isNew={intro.isNew} onPress={() => onSyllable?.(id)} />
             ))
             : intro.forms
             ? intro.forms.map((text, i) => (
