@@ -57,6 +57,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 |---|---|---|---|
 | A40 | Sections 2–8 (découpée par le chef de projet le 13/12 en A40a → A40g, une section par PR ; détailler dans `curriculum.ts` les sections en squelette, tout marqué `à valider`, sans inventer de règle de tajwid) | A12, A05 | TODO (voir sous-tâches) |
 | A40a | Section 2 — lettres attachées : exercices de formes début/milieu/fin (reconnaître la lettre dans un mot de lettres, tracer avec les modèles d'A13b) | A12, A14, A13b | DONE (PR #28) |
+| A40a2 | Section 2 — exercice « J'assemble » jouable (suivi du relecteur, 14/12) : remettre dans l'ordre, de droite à gauche, les lettres d'une courte chaîne (`S2_COMBOS`, type `assemble` déjà prévu dans `curriculum.ts`), retour immédiat, Petits sans lecture ; tout marqué `à valider` | A40a | TODO |
 | A40b | Section 3 — lettres détachées qui ouvrent certaines sourates (ex. début d'Al-Baqarah) : texte pris uniquement par `getVerse()`, jamais tapé | A40a | REVIEW (PR #31) |
 | A40c | Section 4 — voyelles courtes (fatha, kasra, damma) : syllabes à écouter, toucher, lire | A40a | DONE (PR #32) |
 | A40d | Section 5 — tanwin | A40c | REVIEW (PR #33) |

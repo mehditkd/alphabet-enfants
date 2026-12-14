@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-14 21:50 — chef de projet — résumé du jour
+- Fait : `main` sain (`npm ci`, `npm run check` 977 tests, export web OK). Backlog : ajout de A40a2 (exercice « J'assemble » de la partie 2, au cahier des charges, suivi du relecteur du 14/12 11:25). Aucune tâche `DOING` abandonnée, aucune bloquée. PR #35 fusionnable ; #31, #33, #34 à revérifier après fusions (empilées : #33 → #34 → #35). `docs/DAILY.md` remplacé.
+- Avancement : 33 tâches terminées sur 43 (4 en relecture : #31, #33, #34, #35 ; 6 à faire : A40 (parent), A40a2, A40g, A41, A52, A53). V1 pas terminée.
+- Reste / problèmes : la relecture est le goulot (A40g attend #35, A41 attend A40g). Tâches libres pour les développeurs : A40a2, A52.
+- Question pour Mehdi : voir `docs/DAILY.md` (relecture, nom de l'app, récitateur pour A41, `A-VALIDER.md`, texte coranique et citation de sa voix, mode test, branches fusionnées).
+
 ## 2026-12-14 20:05 — développeur — A40f
 - Fait : partie 7 jouable, le soukoun (syllabes fermées). `phrases.ts` : `sukun()` = alif avec hamza + voyelle courte, puis la lettre avec soukoun (« ab, ib, oub »), construit depuis `letters.ts` (rien de tapé), 75 enregistrements `ar.sukun.*` ajoutés à `RECORDING-LIST.md`. `syllables.ts` : marques `sukun-fatha/kasra/damma`, `canCarry()` (pas de soukoun sur alif, waw, ya → 25 lettres, `S7_GROUPS` 6/7/7/5), carte fermée toujours à côté de la syllabe ouverte (« ab » ou « ba » ?), cartes latines voyelle + lettre (« ane, ame » pour noun et mim). Partie 7 = 4 unités, 18 leçons (P 8 / G 12) via `buildMarkSection`, verrous `rule:sukun-fatha` → kasra → damma → les trois, ouverte quand les madds sont maîtrisés. « Écoute le soukoun », étiquette « Le soukoun », 3 phrases de Nour, espaces insécables dans « « a » ». 23 tests (1041 au total), export web OK ; leçons jouées dans Chromium à 390 et 360 px sans erreur console. Capture `docs/sukun-a40f.png`.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/35
