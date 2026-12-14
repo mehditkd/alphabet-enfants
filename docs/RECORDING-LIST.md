@@ -84,6 +84,7 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.tuto.touch_light` | Touche là où la lumière te montre. |
 | `fr.tuto.speaker` | Ce bouton répète la consigne. |
 | `fr.tuto.your_turn` | À toi maintenant ! |
+| `fr.house.touch` | Touche un trésor pour décorer ta maison. |
 | `fr.vowel.fatha` | La fatha, le petit trait au-dessus, fait « a ». |
 | `fr.vowel.kasra` | La kasra, le petit trait en dessous, fait « i ». |
 | `fr.vowel.damma` | La damma, le petit waw au-dessus, fait « ou ». |

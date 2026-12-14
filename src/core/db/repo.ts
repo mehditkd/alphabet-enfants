@@ -3,6 +3,7 @@
 
 import type { Learner, SkillState } from '../mastery';
 import { clampGoal, computeStreak, dayKey, goalProgress, isDayKey, type DayKey, type GoalProgress, type StreakInfo } from '../streak';
+import type { TreasureProgress } from '../treasures';
 import type { SqlDb } from './schema';
 
 // ---------- Profiles ----------
@@ -115,7 +116,7 @@ export async function updateProfile(db: SqlDb, id: string, patch: ProfilePatch):
 export async function deleteProfile(db: SqlDb, id: string): Promise<void> {
   await db.withTransactionAsync(async () => {
     // Explicit deletes: do not rely on foreign_keys being on for this connection.
-    for (const table of ['skills', 'confusions', 'lessons_done', 'streak_pauses']) {
+    for (const table of ['skills', 'confusions', 'lessons_done', 'streak_pauses', 'house_slots', 'treasures_seen']) {
       await db.runAsync(`DELETE FROM ${table} WHERE child_id = ?`, [id]);
     }
     await db.runAsync('DELETE FROM profiles WHERE id = ?', [id]);
@@ -358,6 +359,45 @@ export async function markInstructionsHeard(db: SqlDb, childId: string, kinds: r
     nextValue[key] = (nextValue[key] ?? 0) + 1;
   }
   await setSetting(db, 'spokenInstructions', nextValue);
+}
+
+// ---------- Treasures and house (A21) ----------
+
+/** What the treasures are computed from: all stars won, and the best streak ever. */
+export async function treasureProgress(db: SqlDb, childId: string, today: DayKey): Promise<TreasureProgress> {
+  const row = await db.getFirstAsync<{ n: number | null }>('SELECT SUM(stars) AS n FROM lessons_done WHERE child_id = ?', [childId]);
+  const streak = await getStreak(db, childId, today);
+  return { stars: row?.n ?? 0, bestStreak: streak.best };
+}
+
+/** Where each treasure stands in the house (raw: clean it with cleanPlacement before showing). */
+export async function loadHouse(db: SqlDb, childId: string): Promise<Record<string, string>> {
+  const rows = await db.getAllAsync<{ slot: string; treasure_id: string }>(
+    'SELECT slot, treasure_id FROM house_slots WHERE child_id = ?',
+    [childId],
+  );
+  return Object.fromEntries(rows.map((r) => [r.slot, r.treasure_id]));
+}
+
+/** Replaces the whole house of a child (a swap touches two rows: one transaction). */
+export async function saveHouse(db: SqlDb, childId: string, placement: Readonly<Record<string, string>>): Promise<void> {
+  await db.withTransactionAsync(async () => {
+    await db.runAsync('DELETE FROM house_slots WHERE child_id = ?', [childId]);
+    for (const [slot, treasureId] of Object.entries(placement)) {
+      await db.runAsync('INSERT INTO house_slots (child_id, slot, treasure_id) VALUES (?, ?, ?)', [childId, slot, treasureId]);
+    }
+  });
+}
+
+export async function seenTreasures(db: SqlDb, childId: string): Promise<Set<string>> {
+  const rows = await db.getAllAsync<{ treasure_id: string }>('SELECT treasure_id FROM treasures_seen WHERE child_id = ?', [childId]);
+  return new Set(rows.map((r) => r.treasure_id));
+}
+
+export async function markTreasuresSeen(db: SqlDb, childId: string, ids: readonly string[], now: number): Promise<void> {
+  for (const id of new Set(ids)) {
+    await db.runAsync('INSERT OR IGNORE INTO treasures_seen (child_id, treasure_id, seen_at) VALUES (?, ?, ?)', [childId, id, now]);
+  }
 }
 
 // ---------- Active child ----------
