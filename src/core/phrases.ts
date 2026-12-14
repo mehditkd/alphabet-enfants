@@ -20,6 +20,7 @@ const DAMMATAN = 'ٌ';
 const ALIF = 'ا';
 const WAW = 'و';
 const YA = 'ي';
+const SUKUN = 'ْ';
 
 export type ShortVowel = 'fatha' | 'kasra' | 'damma';
 export type Tanwin = 'fathatan' | 'kasratan' | 'dammatan';
@@ -73,6 +74,23 @@ export function madd(letterId: string, vowel: ShortVowel): Utterance {
     : vowel === 'kasra' ? l.char + KASRA + YA
     : l.char + DAMMA + WAW;
   return { id: `ar.madd.${letterId}.${vowel}`, text, lang: 'ar', rate: 0.7 };
+}
+
+/**
+ * A40f — the letters a closed syllable can end on (section 7): every letter but alif (no sukun
+ * on the hamza carrier here), waw and ya (with a sukun they make a long vowel or a « leen »
+ * sound, another lesson of the Qaida). « À valider ».
+ */
+export const SUKUN_LETTER_IDS: readonly string[] = LETTERS.filter((l) => !['alif', 'waw', 'ya'].includes(l.id)).map((l) => l.id);
+
+/**
+ * Closed syllable (A40f): alif with hamza and a short vowel, then the letter with a sukun, e.g.
+ * أَبْ إِبْ أُبْ (« ab, ib, oub »), as in the first sukun lesson of the Qaida.
+ */
+export function sukun(letterId: string, vowel: ShortVowel): Utterance {
+  if (!SUKUN_LETTER_IDS.includes(letterId)) throw new RangeError(`No closed syllable on ${letterId}`);
+  const head = syllable('alif', vowel).text;
+  return { id: `ar.sukun.${letterId}.${vowel}`, text: head + getLetter(letterId).char + SUKUN, lang: 'ar', rate: 0.7 };
 }
 
 /** Instruction followed by a letter name: « Touche la lettre … bāʾ ». */
@@ -130,6 +148,11 @@ export function recordingList(): RecordingSection[] {
       note: 'Allongement de deux temps (section 6).',
       items: others.flatMap((l) => SHORT_VOWELS.map((v) => madd(l.id, v))),
     },
+    {
+      title: 'Syllabes fermées — soukoun (arabe)',
+      note: 'Alif avec hamza et une voyelle courte, puis la lettre avec soukoun : « ab, ib, oub » (section 7). La dernière lettre s’entend nettement, sans voyelle ajoutée.',
+      items: SUKUN_LETTER_IDS.flatMap((id) => SHORT_VOWELS.map((v) => sukun(id, v))),
+    },
   ];
 }
 
@@ -149,7 +172,7 @@ export function renderRecordingList(): string {
     '- 0,2 s de silence au début et à la fin, aucun fond sonore ni musique ;',
     '- même voix et même distance du micro pour toute une section.',
     '',
-    `Total : **${total} enregistrements**. Les sections 7 et 8 (soukoun, chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).`,
+    `Total : **${total} enregistrements**. La section 8 (chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).`,
   ];
   for (const s of sections) {
     lines.push('', `## ${s.title} (${s.items.length})`, '', s.note, '', '| Identifiant | Texte |', '|---|---|');

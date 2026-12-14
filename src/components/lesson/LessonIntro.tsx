@@ -16,7 +16,7 @@ import type { LanternColor } from '../../core/db/repo';
 import { introTileSize, type LessonIntro as Intro } from '../../core/lessonScreens';
 import { getLetter } from '../../core/letters';
 import { getOpening, letterNamesFr, openingText } from '../../core/openings';
-import { isMadd, isTanwin, parseSyllable } from '../../core/syllables';
+import { isMadd, isSukun, isTanwin, parseSyllable, type Mark } from '../../core/syllables';
 import { CARD_START_SCALE, POP_SPRING } from '../../core/motion';
 import { fr } from '../../i18n/fr';
 import { BigButton } from '../BigButton';
@@ -173,13 +173,21 @@ function Breathing({ children }: { children: React.ReactNode }) {
  * Nothing is said automatically: the first touch ("C'est parti !") also unlocks the sound on
  * phones and browsers that need a gesture before playing audio.
  */
+/** Label of a new syllable lesson: « Voyelles courtes », « Le tanwin » (A40d), « Les sons longs » (A40e), « Le soukoun » (A40f). */
+function markKicker(m: Mark): string {
+  if (isTanwin(m)) return t.kickerTanwin;
+  if (isMadd(m)) return t.kickerMadd;
+  if (isSukun(m)) return t.kickerSukun;
+  return t.kickerVowel;
+}
+
 export function LessonIntro({ intro, color, streak, onLetter, onOpening, onSyllable, onStart, onClose, guide }: Props) {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const compact = height < 720;
   const size = Math.round(introTileSize(intro.syllables?.length ?? intro.forms?.length ?? intro.letters.length, width) * (compact ? 0.82 : 1));
   const kicker = intro.tutorial ? t.tutorial : intro.forms ? t.kickerForms : intro.syllables && intro.isNew
-    ? (isTanwin(parseSyllable(intro.syllables[0]).vowel) ? t.kickerTanwin : isMadd(parseSyllable(intro.syllables[0]).vowel) ? t.kickerMadd : t.kickerVowel) // A40d, A40e
+    ? markKicker(parseSyllable(intro.syllables[0]).vowel)
     : intro.openings ? t.kickerOpenings : t.kicker[intro.kind](intro.letters.length);
   // A40b: one big opening, or two per row.
   const openingWidth = intro.openings && intro.openings.length > 1

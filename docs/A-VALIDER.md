@@ -247,3 +247,16 @@ Où regarder : `docs/madd-a40e.png` et `docs/CURRICULUM.md` (partie 6). Sur le t
 - [ ] **Transcription latine** des cartes des Grands : « baa, bii, bouu » (voyelle écrite deux fois). Ou préférez-vous « bâ, bî, boû » ?
 - [ ] **Voix de synthèse** : la différence court / long est faible avec la voix de synthèse ; l'enregistrement de l'enseignant (« ar.madd.* ») sera important pour cette partie.
 - [ ] **Verrou** : un madd s'ouvre quand le précédent est maîtrisé ; les trois pour finir la partie.
+
+## Partie 7 — le soukoun (A40f)
+
+Où regarder : `docs/sukun-a40f.png` et `docs/CURRICULUM.md` (partie 7). Sur le téléphone : leçons de la partie 7, ouvertes quand les trois sons longs de la partie 6 sont maîtrisés. Les syllabes sont construites par le code (alif avec hamza + voyelle courte, puis une lettre de `letters.ts` avec soukoun, `phrases.ts`), les mêmes que dans `RECORDING-LIST.md` (section « Syllabes fermées — soukoun »). Aucune règle de tajwid (qalqala, etc.) n'est enseignée ici.
+
+- [ ] **Forme des syllabes** : comme la première leçon de soukoun de la Qaida, la hamza porte la voyelle et la lettre porte le soukoun (« ab, ib, oub »). Faut-il ensuite d'autres lettres au début (« bab, min… ») ? Ce serait une nouvelle tâche.
+- [ ] **Ordre** : soukoun après fatha, puis après kasra, puis après damma, puis les trois mélangés (4 unités, 18 leçons, comme les parties 4 à 6). Le squelette A05 prévoyait 2 unités (« Le soukoun », « Syllabes fermées ») : découpage plus progressif, d'accord ?
+- [ ] **Lettres retirées** : pas de soukoun sur alif, waw et ya (25 lettres). Waw et ya avec soukoun font un son long ou un son « lin » (aw, ay) : autre leçon de la Qaida, à ajouter ?
+- [ ] **Ce que l'enfant distingue** : surtout la syllabe fermée et la syllabe ouverte sur la même lettre (« ab » ou « ba » ?), puis les syllabes fermées déjà vues. Bon choix ?
+- [ ] **Couleur** : la voyelle de la hamza ET le soukoun sont en violet, les lettres en noir. Ou seulement le soukoun ?
+- [ ] **Nom et phrase de Nour** : « Le soukoun après « a » » (écrit). Nour dit : « Le soukoun, le petit rond sur la lettre : elle n'a pas de voyelle, on s'arrête dessus. Écoute : » puis la syllabe en arabe. Formulation adaptée à un enfant de 4 ans ?
+- [ ] **Transcription latine** des cartes des Grands : « ab, ib, oub », « ash » ; avec noun et mim : « ane, ame » (sinon lu comme un son nasal en français). D'accord ?
+- [ ] **Verrou** : chaque syllabe fermée s'ouvre quand la précédente est maîtrisée ; les trois pour finir la partie.

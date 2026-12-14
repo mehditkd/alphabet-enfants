@@ -1,5 +1,5 @@
 // The curriculum as data: sections → units → lessons → exercises, following the order of the
-// Qaida Nourania (docs/SPEC.md). Sections 1–6 are detailed, 7–9 are a skeleton (units only).
+// Qaida Nourania (docs/SPEC.md). Sections 1–7 are detailed, 8–9 are a skeleton (units only).
 //
 // EVERYTHING HERE IS PEDAGOGICAL CONTENT « À VALIDER » (order, grouping, gates, exercise mix)
 // until Mehdi validates it: see docs/CURRICULUM.md (generated) and docs/A-VALIDER.md.
@@ -17,7 +17,7 @@ import { positionIn, wordFor, type JoinedPosition } from './joinedWords';
 import { LETTERS, confusables, getLetter, type Position } from './letters';
 import { isMastered, topConfusions, type Learner } from './mastery';
 import { getOpening, openingDistractors, openingId, openingSkill, registerOpenings, type Opening } from './openings';
-import { MADDS, S4_GROUPS, S6_GROUPS, SHORT_VOWELS, syllableChoices, syllableId, TANWINS, vowelSkill, type Contrast, type Mark } from './syllables';
+import { MADDS, S4_GROUPS, S6_GROUPS, S7_GROUPS, SHORT_VOWELS, SUKUNS, syllableChoices, syllableId, TANWINS, vowelSkill, type Contrast, type Mark } from './syllables';
 
 export type Level = 'petits' | 'grands';
 export type SkillKind = 'recognize' | 'sound' | 'forms' | 'trace';
@@ -46,6 +46,7 @@ export type ExerciseKind =
   | 'read-syllable'; // A40c (Grands): see a syllable, touch how it sounds (Latin cards that speak)
 // A40d: section 5 (tanwin) uses the same three syllable exercises, with a tanwin as the mark.
 // A40e: section 6 (long vowels) too, with a madd as the mark.
+// A40f: section 7 (sukun) too, with a closed syllable (« ab ») as the mark.
 
 /** Exercises without answer choices. */
 const NO_CHOICES: ReadonlySet<ExerciseKind> = new Set(['discover', 'trace', 'discover-forms', 'assemble', 'discover-opening', 'discover-vowel']);
@@ -84,7 +85,7 @@ export type Lesson = {
   focus?: readonly string[]; // daily review (A15): the letters reviewed, shown on the start screen
   formsOf?: string; // section 2 (A40a): the letter whose joined forms this lesson teaches
   openings?: readonly string[]; // section 3 (A40b): the openings of this lesson (start screen)
-  syllables?: readonly string[]; // sections 4–5 (A40c, A40d): syllables shown on the start screen and the path
+  syllables?: readonly string[]; // sections 4–7 (A40c → A40f): syllables shown on the start screen and the path
 };
 
 export type VerseRef = { surah: number; ayah: number };
@@ -580,7 +581,26 @@ function buildSection6(): Section {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Sections 7–9 — skeleton: units, goals and references only. Lessons come with A40/A41.
+// Section 7 (A40f) — the sukun, as in the first sukun lesson of the Qaida: alif with hamza and a
+// short vowel, then a letter with a sukun (أَبْ « ab »), every letter but alif, waw and ya; first
+// after fatha, then kasra, then damma, then the three mixed. What the child learns to see and
+// hear is the closed syllable against the open one on the same letter (« ab » or « ba »?): every
+// sukun card comes beside its short vowel. Same exercises and screens as sections 4–6; the
+// syllables come from phrases.ts `sukun`. No tajwid rule (qalqala, idhar…) is taught here. All
+// « à valider ».
+
+/** Marks told apart in each sukun unit: the closed syllable, the open one, then the closed ones met before. */
+export const S7_CONTRASTS: readonly (readonly Mark[])[] = SUKUNS.map((sk, u) => [sk, SHORT_VOWELS[u], ...SUKUNS.slice(0, u)]);
+
+function buildSection7(): Section {
+  const titles = [t.units.sukunFatha, t.units.sukunKasra, t.units.sukunDamma];
+  return buildMarkSection(7, SUKUNS.map((mark, u) => ({ mark, marks: S7_CONTRASTS[u], title: titles[u] })),
+    // Mixed: the child hears one of the three closed syllables, the cards also show the open ones.
+    { marks: SUKUNS, told: [...SUKUNS, ...SHORT_VOWELS], title: t.units.sukunMix, lessonTitle: t.lessons.sukunMix }, S7_GROUPS);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Sections 8–9 — skeleton: units, goals and references only. Lessons come with A40/A41.
 
 function skeletonUnit(sectionId: number, n: number, title: string, extra: Partial<Unit> = {}): Unit {
   return { id: `s${sectionId}-u${n}`, sectionId, title, letters: [], lessons: [], gate: [], ...extra };
@@ -598,13 +618,12 @@ function buildSkeletons(): Section[] {
     defs.map(([title, r], i) => skeletonUnit(sectionId, i + 1, title, { rules: r.map((x) => `rule:${x}`) }));
   const u = t.units;
   return [
-    skeleton(7, rules(7, [[u.sukun, ['sukun']], [u.sukunMix, ['sukun', 'fatha', 'kasra', 'damma']]])),
-    skeleton(8, rules(8, [[u.shadda, ['shadda']], [u.shaddaMix, ['shadda', 'sukun']]])),
+    skeleton(8, rules(8, [[u.shadda, ['shadda']], [u.shaddaMix, ['shadda', ...SUKUNS]]])),
     skeleton(9, READING_SURAHS.map((s, i) => skeletonUnit(9, i + 1, t.surahUnit(s), { surah: s }))),
   ];
 }
 
-export const CURRICULUM: readonly Section[] = [buildSection1(), buildSection2(), buildSection3(), buildSection4(), buildSection5(), buildSection6(), ...buildSkeletons()];
+export const CURRICULUM: readonly Section[] = [buildSection1(), buildSection2(), buildSection3(), buildSection4(), buildSection5(), buildSection6(), buildSection7(), ...buildSkeletons()];
 
 // ---------------------------------------------------------------------------------------------
 // Queries

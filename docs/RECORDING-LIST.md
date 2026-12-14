@@ -10,9 +10,9 @@ Tout ce que l’enseignant devra enregistrer pour remplacer la voix de synthèse
 - 0,2 s de silence au début et à la fin, aucun fond sonore ni musique ;
 - même voix et même distance du micro pour toute une section.
 
-Total : **360 enregistrements**. Les sections 7 et 8 (soukoun, chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
+Total : **438 enregistrements**. La section 8 (chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
 
-## Consignes et encouragements (français) (83)
+## Consignes et encouragements (français) (86)
 
 Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phrase par fichier.
 
@@ -101,6 +101,9 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.vowel.madd-alif` | Le madd avec alif : une fatha, puis un alif. Le son dure deux temps. Écoute : |
 | `fr.vowel.madd-ya` | Le madd avec ya : une kasra, puis un ya. Le son dure deux temps. Écoute : |
 | `fr.vowel.madd-waw` | Le madd avec waw : une damma, puis un waw. Le son dure deux temps. Écoute : |
+| `fr.vowel.sukun-fatha` | Le soukoun, le petit rond sur la lettre : elle n’a pas de voyelle, on s’arrête dessus. Écoute : |
+| `fr.vowel.sukun-kasra` | Le soukoun, avec une kasra au début. On s’arrête sur la lettre. Écoute : |
+| `fr.vowel.sukun-damma` | Le soukoun, avec une damma au début. On s’arrête sur la lettre. Écoute : |
 
 ## Noms des lettres (arabe) (28)
 
@@ -406,3 +409,85 @@ Allongement de deux temps (section 6).
 | `ar.madd.ya.fatha` | يَا |
 | `ar.madd.ya.kasra` | يِي |
 | `ar.madd.ya.damma` | يُو |
+
+## Syllabes fermées — soukoun (arabe) (75)
+
+Alif avec hamza et une voyelle courte, puis la lettre avec soukoun : « ab, ib, oub » (section 7). La dernière lettre s’entend nettement, sans voyelle ajoutée.
+
+| Identifiant | Texte |
+|---|---|
+| `ar.sukun.ba.fatha` | أَبْ |
+| `ar.sukun.ba.kasra` | إِبْ |
+| `ar.sukun.ba.damma` | أُبْ |
+| `ar.sukun.ta.fatha` | أَتْ |
+| `ar.sukun.ta.kasra` | إِتْ |
+| `ar.sukun.ta.damma` | أُتْ |
+| `ar.sukun.tha.fatha` | أَثْ |
+| `ar.sukun.tha.kasra` | إِثْ |
+| `ar.sukun.tha.damma` | أُثْ |
+| `ar.sukun.jim.fatha` | أَجْ |
+| `ar.sukun.jim.kasra` | إِجْ |
+| `ar.sukun.jim.damma` | أُجْ |
+| `ar.sukun.ha.fatha` | أَحْ |
+| `ar.sukun.ha.kasra` | إِحْ |
+| `ar.sukun.ha.damma` | أُحْ |
+| `ar.sukun.kha.fatha` | أَخْ |
+| `ar.sukun.kha.kasra` | إِخْ |
+| `ar.sukun.kha.damma` | أُخْ |
+| `ar.sukun.dal.fatha` | أَدْ |
+| `ar.sukun.dal.kasra` | إِدْ |
+| `ar.sukun.dal.damma` | أُدْ |
+| `ar.sukun.dhal.fatha` | أَذْ |
+| `ar.sukun.dhal.kasra` | إِذْ |
+| `ar.sukun.dhal.damma` | أُذْ |
+| `ar.sukun.ra.fatha` | أَرْ |
+| `ar.sukun.ra.kasra` | إِرْ |
+| `ar.sukun.ra.damma` | أُرْ |
+| `ar.sukun.zay.fatha` | أَزْ |
+| `ar.sukun.zay.kasra` | إِزْ |
+| `ar.sukun.zay.damma` | أُزْ |
+| `ar.sukun.sin.fatha` | أَسْ |
+| `ar.sukun.sin.kasra` | إِسْ |
+| `ar.sukun.sin.damma` | أُسْ |
+| `ar.sukun.shin.fatha` | أَشْ |
+| `ar.sukun.shin.kasra` | إِشْ |
+| `ar.sukun.shin.damma` | أُشْ |
+| `ar.sukun.sad.fatha` | أَصْ |
+| `ar.sukun.sad.kasra` | إِصْ |
+| `ar.sukun.sad.damma` | أُصْ |
+| `ar.sukun.dad.fatha` | أَضْ |
+| `ar.sukun.dad.kasra` | إِضْ |
+| `ar.sukun.dad.damma` | أُضْ |
+| `ar.sukun.taa.fatha` | أَطْ |
+| `ar.sukun.taa.kasra` | إِطْ |
+| `ar.sukun.taa.damma` | أُطْ |
+| `ar.sukun.zaa.fatha` | أَظْ |
+| `ar.sukun.zaa.kasra` | إِظْ |
+| `ar.sukun.zaa.damma` | أُظْ |
+| `ar.sukun.ayn.fatha` | أَعْ |
+| `ar.sukun.ayn.kasra` | إِعْ |
+| `ar.sukun.ayn.damma` | أُعْ |
+| `ar.sukun.ghayn.fatha` | أَغْ |
+| `ar.sukun.ghayn.kasra` | إِغْ |
+| `ar.sukun.ghayn.damma` | أُغْ |
+| `ar.sukun.fa.fatha` | أَفْ |
+| `ar.sukun.fa.kasra` | إِفْ |
+| `ar.sukun.fa.damma` | أُفْ |
+| `ar.sukun.qaf.fatha` | أَقْ |
+| `ar.sukun.qaf.kasra` | إِقْ |
+| `ar.sukun.qaf.damma` | أُقْ |
+| `ar.sukun.kaf.fatha` | أَكْ |
+| `ar.sukun.kaf.kasra` | إِكْ |
+| `ar.sukun.kaf.damma` | أُكْ |
+| `ar.sukun.lam.fatha` | أَلْ |
+| `ar.sukun.lam.kasra` | إِلْ |
+| `ar.sukun.lam.damma` | أُلْ |
+| `ar.sukun.mim.fatha` | أَمْ |
+| `ar.sukun.mim.kasra` | إِمْ |
+| `ar.sukun.mim.damma` | أُمْ |
+| `ar.sukun.nun.fatha` | أَنْ |
+| `ar.sukun.nun.kasra` | إِنْ |
+| `ar.sukun.nun.damma` | أُنْ |
+| `ar.sukun.haa.fatha` | أَهْ |
+| `ar.sukun.haa.kasra` | إِهْ |
+| `ar.sukun.haa.damma` | أُهْ |
