@@ -6,6 +6,10 @@
 // and positive; mistakes are never called "wrong" (docs/SPEC.md, intuitivité).
 // Wording is « à valider » with Mehdi's teacher.
 
+/** A short vowel (A40c), a tanwin (A40d), a madd (A40e) or a sukun (A40f): same keys as core/syllables.ts `Mark`. */
+type Mark = 'fatha' | 'kasra' | 'damma' | 'fathatan' | 'kasratan' | 'dammatan' | 'madd-alif' | 'madd-ya' | 'madd-waw'
+  | 'sukun-fatha' | 'sukun-kasra' | 'sukun-damma'; // A40f — closed syllables
+
 export const fr = {
   common: {
     check: 'Vérifier',
@@ -93,6 +97,9 @@ export const fr = {
     shownForm: 'Forme de la lettre à retrouver',
     // A40a — find-in-word
     shownWord: (pos: string) => `Mot de lettres attachées, la lettre en couleur est ${pos}`,
+    // A40b — openings of surahs (section 3)
+    openingOf: (surah: string) => `Début de la sourate ${surah}`,
+    touchOpening: 'Touche les lettres pour les entendre',
     retry: 'On revoit',
     done: 'Leçon terminée !',
     stars: (n: number) => `${n} étoile${n > 1 ? 's' : ''} sur 3`,
@@ -107,20 +114,43 @@ export const fr = {
       'sound-pair': 'Quelle lettre fait ce son ?',
       'match-forms': 'Cette forme, c’est quelle lettre ?',
       'find-in-word': 'Quelle est la lettre en couleur ?',
+      'discover-opening': 'Le début d’une sourate',
+      'read-opening': 'Quelles lettres vois-tu ?',
+      'find-opening': 'Quel début de sourate entends-tu ?',
       trace: 'Écris la lettre',
       assemble: 'Assemble les lettres',
       // A40c — short vowels
       'discover-vowel': 'Écoute la voyelle',
+      'discover-tanwin': 'Écoute le tanwin', // A40d
+      'discover-madd': 'Écoute le son long', // A40e
+      'discover-sukun': 'Écoute le soukoun', // A40f
       'listen-syllable': 'Touche ce que tu entends',
       'read-syllable': 'Comment ça se lit ?',
     } as Record<string, string>,
     // A40c — short vowels (written, never spoken)
-    vowelName: { fatha: 'La fatha', kasra: 'La kasra', damma: 'La damma' } as Record<'fatha' | 'kasra' | 'damma', string>,
+    vowelName: {
+      fatha: 'La fatha', kasra: 'La kasra', damma: 'La damma',
+      // A40d — tanwin
+      fathatan: 'Le tanwin fath', kasratan: 'Le tanwin kasr', dammatan: 'Le tanwin damm',
+      // A40e — madd
+      'madd-alif': 'Le madd avec alif', 'madd-ya': 'Le madd avec ya', 'madd-waw': 'Le madd avec waw',
+      // A40f — sukun (closed syllables)
+      'sukun-fatha': 'Le soukoun après «\u00A0a\u00A0»', 'sukun-kasra': 'Le soukoun après «\u00A0i\u00A0»', 'sukun-damma': 'Le soukoun après «\u00A0ou\u00A0»',
+    } as Record<Mark, string>,
     vowelHint: {
       fatha: 'Un petit trait au-dessus : « a »',
       kasra: 'Un petit trait en dessous : « i »',
       damma: 'Un petit waw au-dessus : « ou »',
-    } as Record<'fatha' | 'kasra' | 'damma', string>,
+      fathatan: 'Deux traits au-dessus : « ane ». Le alif ne se lit pas.',
+      kasratan: 'Deux traits en dessous : « ine »',
+      dammatan: 'Deux petits waws au-dessus : « oune »',
+      'madd-alif': 'Une fatha puis un alif : « aa », deux temps',
+      'madd-ya': 'Une kasra puis un ya : « ii », deux temps',
+      'madd-waw': 'Une damma puis un waw : « ouu », deux temps',
+      'sukun-fatha': 'Un petit rond sur la lettre : « a », puis la lettre sans voyelle',
+      'sukun-kasra': 'Un petit rond sur la lettre : « i », puis la lettre sans voyelle',
+      'sukun-damma': 'Un petit rond sur la lettre : « ou », puis la lettre sans voyelle',
+    } as Record<Mark, string>,
     touchSyllable: 'Touche une lettre pour l’entendre',
     syllable: (latin: string) => `Syllabe ${latin}`,
     shownSyllable: (latin: string) => `Syllabe à lire, ${latin}`,
@@ -229,7 +259,11 @@ export const fr = {
       review: () => 'Révision',
     } as Record<'learn' | 'practice' | 'review', (n: number) => string>,
     kickerForms: 'Lettres attachées',
+    kickerOpenings: 'Lettres détachées', // A40b
     kickerVowel: 'Voyelles courtes',
+    kickerTanwin: 'Le tanwin',
+    kickerMadd: 'Les sons longs', // A40e
+    kickerSukun: 'Le soukoun', // A40f
     tutorial: 'Ta toute première leçon',
     // A16 — Nour's light that shows the gesture in the tutorial (accessibility label)
     guide: 'La lumière de Nour te montre où toucher',
@@ -579,7 +613,14 @@ export const fr = {
   // A40c — how a syllable is written in Latin letters on the Grands' reading cards (« bi »,
   // « kou »). French-friendly transcription, same as the letter names. « À valider ».
   vowels: {
-    sounds: { fatha: 'a', kasra: 'i', damma: 'ou' } as Record<'fatha' | 'kasra' | 'damma', string>,
+    // A40d: tanwin « ane, ine, oune » (not « an, in », which French reads as nasal sounds).
+    // A40e: madd « baa, bii, bouu » (the vowel written twice: the sound lasts twice as long).
+    sounds: {
+      fatha: 'a', kasra: 'i', damma: 'ou', fathatan: 'ane', kasratan: 'ine', dammatan: 'oune',
+      'madd-alif': 'aa', 'madd-ya': 'ii', 'madd-waw': 'ouu',
+      // A40f: the vowel BEFORE the letter (« ab, ib, oub », core/syllables.ts syllableLatin).
+      'sukun-fatha': 'a', 'sukun-kasra': 'i', 'sukun-damma': 'ou',
+    } as Record<Mark, string>,
     consonants: {
       alif: '', ba: 'b', ta: 't', tha: 'th', jim: 'j', ha: 'ḥ', kha: 'kh', dal: 'd', dhal: 'dh', ra: 'r',
       zay: 'z', sin: 's', shin: 'sh', sad: 'ṣ', dad: 'ḍ', taa: 'ṭ', zaa: 'ẓ', ayn: 'ʿ', ghayn: 'gh', fa: 'f',
@@ -614,11 +655,16 @@ export const fr = {
       fathatan: 'Tanwin fath (an)',
       kasratan: 'Tanwin kasr (in)',
       dammatan: 'Tanwin damm (oun)',
+      tanwinMix: 'Les trois tanwins ensemble',
       maddAlif: 'Le son long avec alif',
       maddYa: 'Le son long avec ya',
       maddWaw: 'Le son long avec waw',
-      sukun: 'Le soukoun',
-      sukunMix: 'Syllabes fermées',
+      maddMix: 'Les trois sons longs ensemble',
+      // A40f: « ab », « ib », « oub »
+      sukunFatha: 'Le soukoun après «\u00A0a\u00A0»',
+      sukunKasra: 'Le soukoun après «\u00A0i\u00A0»',
+      sukunDamma: 'Le soukoun après «\u00A0ou\u00A0»',
+      sukunMix: 'Les syllabes fermées ensemble',
       shadda: 'La chadda',
       shaddaMix: 'Chadda et voyelles',
     },
@@ -634,9 +680,17 @@ export const fr = {
       review: 'Révision',
       familyReview: (names: readonly string[]) => `Ne pas confondre : ${names.join(', ')}`,
       assemble: (n: number) => `J’assemble ${n}`,
+      // A40b — one lesson per opening, titled with its letters: « Alif Lam Mim »
+      opening: (names: readonly string[]) => names.join(' '),
       // A40c: « La fatha · Alif à Kha », « Les 3 voyelles · Alif à Sad »
       vowel: (vowel: string, from: string, to: string) => `${vowel} · ${from} à ${to}`,
       vowelMix: (from: string, to: string) => `Les 3 voyelles · ${from} à ${to}`,
+      // A40d: « Les 3 tanwins · Alif à Sad »
+      tanwinMix: (from: string, to: string) => `Les 3 tanwins · ${from} à ${to}`,
+      // A40e: « Les 3 sons longs · Ba à Sad »
+      maddMix: (from: string, to: string) => `Les 3 sons longs · ${from} à ${to}`,
+      // A40f: « Syllabes fermées · Ba à Sad »
+      sukunMix: (from: string, to: string) => `Syllabes fermées · ${from} à ${to}`,
     },
 
     /** Review screen for Mehdi (src/app/programme.tsx), not shown to children. */
@@ -660,6 +714,9 @@ export const fr = {
         'match-forms': 'Forme attachée → lettre',
         'find-in-word': 'Lettre dans un mot',
         assemble: 'Assembler',
+        'discover-opening': 'Découvrir l’ouverture',
+        'read-opening': 'Lire l’ouverture',
+        'find-opening': 'Retrouver l’ouverture à l’oreille',
         'discover-vowel': 'Découvrir la voyelle',
         'listen-syllable': 'Syllabe entendue → syllabe',
         'read-syllable': 'Lire la syllabe → son',
@@ -686,6 +743,10 @@ export const fr = {
     'instr.forms': 'Voici les formes de la lettre', // + letter name
     'instr.which_letter': 'Cette forme, c’est quelle lettre ? Touche-la.',
     'instr.letter_in_word': 'Regarde la lettre en couleur. C’est quelle lettre ? Touche-la.',
+    // A40b — the « lettres détachées » that open some surahs
+    'instr.opening': 'Voici le début d’une sourate. Écoute ses lettres :', // + letter names
+    'instr.read_opening': 'Regarde bien. Quelles lettres vois-tu ? Touche la bonne carte.',
+    'instr.find_opening': 'Écoute, puis touche le bon début de sourate :', // + letter names
     // A40c — short vowels
     'instr.touch_syllable': 'Touche ce que tu entends :', // + syllable
     'instr.read_syllable': 'Regarde bien la voyelle. Comment ça se lit ? Touche le bon son.',
@@ -745,6 +806,7 @@ export const fr = {
     'path.practice': 'On s’entraîne ! Touche le bouton pour commencer.',
     'path.review': 'On révise ! Touche le bouton pour commencer.',
     'path.assemble': 'On assemble des lettres ! Touche le bouton pour commencer.',
+    'path.opening': 'Le début d’une sourate :', // + letter names (A40b)
     'path.syllables': 'On lit les lettres avec leur voyelle ! Touche le bouton pour commencer.',
     'path.start': 'Touche le bouton pour commencer.',
     'path.parents': 'Ce bouton est pour les grandes personnes.',
@@ -762,6 +824,19 @@ export const fr = {
     'vowel.fatha': 'La fatha, le petit trait au-dessus, fait « a ».',
     'vowel.kasra': 'La kasra, le petit trait en dessous, fait « i ».',
     'vowel.damma': 'La damma, le petit waw au-dessus, fait « ou ».',
+    // A40d — tanwin names, said when a tanwin lesson introduces them, just before the Arabic
+    // syllable: the sound itself is not spelt in French (a voice reads « an » nasal, « ane » as a word).
+    'vowel.fathatan': 'Le tanwin fath, deux petits traits au-dessus. Le alif ne se lit pas. Écoute :',
+    'vowel.kasratan': 'Le tanwin kasr, deux petits traits en dessous. Écoute :',
+    'vowel.dammatan': 'Le tanwin damm, deux petits waws au-dessus. Écoute :',
+    // A40e — madd names, said when a madd lesson introduces them, just before the Arabic syllable.
+    'vowel.madd-alif': 'Le madd avec alif : une fatha, puis un alif. Le son dure deux temps. Écoute :',
+    'vowel.madd-ya': 'Le madd avec ya : une kasra, puis un ya. Le son dure deux temps. Écoute :',
+    'vowel.madd-waw': 'Le madd avec waw : une damma, puis un waw. Le son dure deux temps. Écoute :',
+    // A40f — sukun, said when a closed-syllable lesson introduces it, just before the Arabic syllable.
+    'vowel.sukun-fatha': 'Le soukoun, le petit rond sur la lettre : elle n’a pas de voyelle, on s’arrête dessus. Écoute :',
+    'vowel.sukun-kasra': 'Le soukoun, avec une kasra au début. On s’arrête sur la lettre. Écoute :',
+    'vowel.sukun-damma': 'Le soukoun, avec une damma au début. On s’arrête sur la lettre. Écoute :',
   },
 } as const;
 

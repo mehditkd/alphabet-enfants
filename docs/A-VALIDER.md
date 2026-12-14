@@ -196,6 +196,18 @@ Où regarder : `docs/SANS-ADULTE.md` (grille écran par écran). Sur le téléph
 - [ ] **Conseils de l'écriture au doigt** (« Commence par la droite », « N'oublie pas les points »…) : écrits seulement, donc invisibles pour un Petit, qui s'appuie sur le point qui clignote puis la démonstration de Nour. Faut-il les **dire** aux Petits (phrases déjà dans `RECORDING-LIST.md`) ou garder le silence (A08) ?
 - [ ] **Croix pour quitter une leçon** : gardée un peu plus petite que les autres boutons (56 dp, 76 au doigt avec la marge), comme Duolingo, pour éviter les sorties par erreur ; une confirmation suit. D'accord ?
 
+## Partie 3 — les lettres détachées qui ouvrent certaines sourates (A40b)
+
+Où regarder : `docs/openings-a40b.png` (découvrir l'ouverture de la sourate 19, « Quelles lettres vois-tu ? », « Quel début de sourate entends-tu ? », barre de résultat) et `docs/CURRICULUM.md` (partie 3 : chaque exercice donne les lettres séparées et la référence, ex. 2:1). Sur le téléphone : la partie 3 s'ouvre après « J'assemble 3 ».
+
+- [ ] **Texte affiché** : l'ouverture est le premier mot du verset dans les données officielles (KFGQPC, police Uthmanic Hafs), coupé au premier espace, avec tous ses signes (madd ٓ, et le signe de pause ۚ pour 10:1, 13:1, 27:1, 38:1, 50:1, 68:1) ; rien n'est tapé. Un test vérifie que les lettres entendues sont exactement celles du texte officiel. D'accord pour garder les signes de pause, ou faut-il montrer le verset entier quand il est court ?
+- [ ] **Les 14 ouvertures et leur ordre** (3 unités, celles du squelette A05) : unité 1 — 2:1 (Alif Lâm Mîm), 10:1 (Alif Lâm Râ), 7:1 (Alif Lâm Mîm Sâd), 13:1 (Alif Lâm Mîm Râ) ; unité 2 — 20:1 (Ṭâ Hâ), 27:1 (Ṭâ Sîn), 26:1 (Ṭâ Sîn Mîm), 36:1 (Yâ Sîn) ; unité 3 — 38:1 (Sâd), 50:1 (Qâf), 68:1 (Nûn), 40:1 (Ḥâ Mîm), 42:2 (ʿAyn Sîn Qâf), 19:1 (Kâf Hâ Yâ ʿAyn Sâd). Les ouvertures identiques d'autres sourates (ex. 3:1, 29:1) ne sont pas répétées. Ordre et regroupement à valider.
+- [ ] **Prononciation** : la voix dit le **nom** de chaque lettre l'une après l'autre (voix de synthèse : « alif, lām, mīm »), pas la récitation avec les allongements. Il faudrait un enregistrement de chaque ouverture récitée par l'enseignant : faut-il les ajouter à `RECORDING-LIST.md` (14 fichiers) ? Les noms de Ṭâ et Hâ sont dits « ṭā', hā' » alors qu'on récite « ṭā, hā » : à corriger avec les enregistrements.
+- [ ] **Une leçon par ouverture** (Petits 7, Grands 10) : découvrir l'ouverture (toucher le texte ou chaque lettre pour l'entendre) → toucher sa 1re lettre à l'oreille → « Quelles lettres vois-tu ? » (cartes avec les lettres seules ; rien n'est dit, pour ne pas donner la réponse) → sa dernière lettre à l'oreille → « Quel début de sourate entends-tu ? » (la voix dit les lettres, l'enfant touche l'ouverture) → lire → retrouver. Puis un entraînement par unité qui mélange toutes ses ouvertures.
+- [ ] **Choix** : 2 ouvertures (Petits) ou 3 (Grands), prises d'abord dans la même unité (elles se ressemblent, ex. 2:1 et 7:1 : il faut vraiment lire). Trop difficile pour un Petit ?
+- [ ] **Passer à l'unité suivante** : chaque ouverture de l'unité doit être bien lue environ 3 fois (maîtrise ≥ 0,9), comme les lettres des parties 1 et 2. La partie 4 s'ouvre une fois la partie 3 finie.
+- [ ] **Non fait** : pas d'écriture, aucun commentaire sur le sens de ces lettres ; la fête de fin d'unité montre les lettres de l'unité, pas les ouvertures.
+
 ## Partie 4 — les voyelles courtes : fatha, kasra, damma (A40c)
 
 Où regarder : `docs/vowels-a40c.png` et `docs/CURRICULUM.md` (partie 4 : chaque exercice montre la syllabe et ce que l'enfant doit distinguer, « voyelles » ou « lettres »). Sur le téléphone : leçons de la partie 4 (ouvertes après les parties 1 et 2 tant que la partie 3 n'est pas jouable).
@@ -219,3 +231,42 @@ Où regarder : `docs/assemble-a40a2.png` et `docs/CURRICULUM.md` (unité « J'as
 - [ ] **Grands** : une carte de plus, une lettre de la même forme qu'une lettre de la chaîne mais avec d'autres points (ex. ta pour une chaîne avec ba), pour regarder les points. Les Grands lisent aussi « Commence par la droite ».
 - [ ] **Ordre d'une leçon** : Petits 8 exercices = pour chacune des 4 chaînes, trouver la lettre en couleur puis assembler ; Grands 12 = en plus, 4 formes du début seules ou lettres en couleur.
 
+## Partie 5 — le tanwin (A40d)
+
+Où regarder : `docs/tanwin-a40d.png` et `docs/CURRICULUM.md` (partie 5). Sur le téléphone : leçons de la partie 5, ouvertes quand les trois voyelles courtes de la partie 4 sont maîtrisées. Les syllabes sont construites par le code (lettre de `letters.ts` + tanwin, `phrases.ts`), les mêmes que dans `RECORDING-LIST.md` (section « Tanwin »).
+
+- [ ] **Ordre** (comme la Qaida) : tanwin fath, puis tanwin kasr, puis tanwin damm, puis les trois mélangés. Dans chaque unité, 4 leçons de 7 lettres + un entraînement ; puis 2 leçons et un entraînement pour le mélange (18 leçons, même forme que la partie 4). D'accord ?
+- [ ] **Ce que l'enfant distingue** : surtout le tanwin et sa voyelle courte sur la même lettre (« ba » ou « bane » ?), puis aussi les tanwins déjà vus (unité kasr : kasra, tanwin kasr, tanwin fath ; unité damm : damma, tanwin damm, tanwin fath, tanwin kasr). La voyelle courte est toujours parmi les cartes. Bon choix ?
+- [ ] **Le alif du tanwin fath** : écrit après la lettre (comme dans la Qaida) ; Nour dit « Le alif ne se lit pas » et la phrase écrite des Grands le répète. Faut-il parler de l'arrêt (où l'on prononce le alif) ou le garder pour plus tard ?
+- [ ] **Alif avec tanwin** : écrit sur une hamza (hamza avec tanwin fath au-dessus, avec tanwin kasr en dessous, avec tanwin damm au-dessus), sans alif de support pour le tanwin fath. Correct pour la Qaida ?
+- [ ] **Forme du tanwin damm** : celle de la police (deux petits waws) ; Nour dit « deux petits waws au-dessus ». À reformuler ?
+- [ ] **Ce que dit Nour** à la découverte : le nom du tanwin et où il est écrit, puis la syllabe en arabe. Le son n'est pas épelé en français (une voix de synthèse lit « an » comme un son nasal et « ane » comme un mot). À l'enregistrement, l'enseignant pourra dire « fait -an » directement : nouvelle phrase à écrire ?
+- [ ] **Transcription latine** des cartes des Grands : « bane, bine, boune » (et « ane, ine, oune » pour alif) plutôt que « ban, bin, boun », que des enfants francophones liraient comme des sons nasals. Lisible ?
+- [ ] **Verrou** : un tanwin s'ouvre quand le précédent est maîtrisé ; les trois pour finir la partie.
+
+## Partie 6 — les voyelles longues (A40e)
+
+Où regarder : `docs/madd-a40e.png` et `docs/CURRICULUM.md` (partie 6). Sur le téléphone : leçons de la partie 6, ouvertes quand les trois tanwins de la partie 5 sont maîtrisés. Les syllabes sont construites par le code (lettre de `letters.ts` + voyelle courte + alif, ya ou waw, `phrases.ts`), les mêmes que dans `RECORDING-LIST.md` (section « Voyelles longues — madd »). Seulement le madd naturel (deux temps) : aucune autre règle de madd.
+
+- [ ] **Ordre** : madd avec alif (fatha + alif), puis avec ya (kasra + ya), puis avec waw (damma + waw), puis les trois mélangés — l'ordre du squelette A05. La Qaida suit-elle cet ordre, ou alif, waw, ya ? Même forme que les parties 4 et 5 (18 leçons).
+- [ ] **Sans alif** : la lettre alif n'est pas lue avec un madd dans cette partie (27 lettres, la première leçon va de Ba à Kha). Faut-il ajouter la hamza avec madd (alif sur hamza + alif, hamza sous alif + ya, hamza + waw) ?
+- [ ] **Ya et waw sans soukoun** : la lettre de prolongation est écrite sans soukoun (ex. ba + kasra + ya). Votre Qaida met-elle un soukoun dessus ? Et « ya + kasra + ya », « waw + damma + waw » : à garder ?
+- [ ] **Ce que l'enfant distingue** : surtout le son long et le son court sur la même lettre (« ba » ou « baa » ?), puis aussi les madds déjà vus. Dans le mélange, les cartes montrent les sons longs et les sons courts. Bon choix ?
+- [ ] **Couleur** : la voyelle courte ET la lettre de prolongation sont en violet (ce qui allonge le son), la lettre en noir. D'accord ?
+- [ ] **Nom** : « Le madd avec alif / ya / waw » (écrit en grand). Nour dit par exemple : « Le madd avec alif : une fatha, puis un alif. Le son dure deux temps. Écoute : » puis la syllabe en arabe. « Deux temps » est-il parlant pour un enfant, ou faut-il une autre image (« deux fois plus long ») ?
+- [ ] **Transcription latine** des cartes des Grands : « baa, bii, bouu » (voyelle écrite deux fois). Ou préférez-vous « bâ, bî, boû » ?
+- [ ] **Voix de synthèse** : la différence court / long est faible avec la voix de synthèse ; l'enregistrement de l'enseignant (« ar.madd.* ») sera important pour cette partie.
+- [ ] **Verrou** : un madd s'ouvre quand le précédent est maîtrisé ; les trois pour finir la partie.
+
+## Partie 7 — le soukoun (A40f)
+
+Où regarder : `docs/sukun-a40f.png` et `docs/CURRICULUM.md` (partie 7). Sur le téléphone : leçons de la partie 7, ouvertes quand les trois sons longs de la partie 6 sont maîtrisés. Les syllabes sont construites par le code (alif avec hamza + voyelle courte, puis une lettre de `letters.ts` avec soukoun, `phrases.ts`), les mêmes que dans `RECORDING-LIST.md` (section « Syllabes fermées — soukoun »). Aucune règle de tajwid (qalqala, etc.) n'est enseignée ici.
+
+- [ ] **Forme des syllabes** : comme la première leçon de soukoun de la Qaida, la hamza porte la voyelle et la lettre porte le soukoun (« ab, ib, oub »). Faut-il ensuite d'autres lettres au début (« bab, min… ») ? Ce serait une nouvelle tâche.
+- [ ] **Ordre** : soukoun après fatha, puis après kasra, puis après damma, puis les trois mélangés (4 unités, 18 leçons, comme les parties 4 à 6). Le squelette A05 prévoyait 2 unités (« Le soukoun », « Syllabes fermées ») : découpage plus progressif, d'accord ?
+- [ ] **Lettres retirées** : pas de soukoun sur alif, waw et ya (25 lettres). Waw et ya avec soukoun font un son long ou un son « lin » (aw, ay) : autre leçon de la Qaida, à ajouter ?
+- [ ] **Ce que l'enfant distingue** : surtout la syllabe fermée et la syllabe ouverte sur la même lettre (« ab » ou « ba » ?), puis les syllabes fermées déjà vues. Bon choix ?
+- [ ] **Couleur** : la voyelle de la hamza ET le soukoun sont en violet, les lettres en noir. Ou seulement le soukoun ?
+- [ ] **Nom et phrase de Nour** : « Le soukoun après « a » » (écrit). Nour dit : « Le soukoun, le petit rond sur la lettre : elle n'a pas de voyelle, on s'arrête dessus. Écoute : » puis la syllabe en arabe. Formulation adaptée à un enfant de 4 ans ?
+- [ ] **Transcription latine** des cartes des Grands : « ab, ib, oub », « ash » ; avec noun et mim : « ane, ame » (sinon lu comme un son nasal en français). D'accord ?
+- [ ] **Verrou** : chaque syllabe fermée s'ouvre quand la précédente est maîtrisée ; les trois pour finir la partie.

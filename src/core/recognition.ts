@@ -16,6 +16,7 @@
 import type { ExerciseKind } from './curriculum';
 import { form, getLetter, type DotPosition, type Position } from './letters';
 import { skill, type Learner } from './mastery';
+import { isMadd, isSukun, isSyllableId, isTanwin, parseSyllable } from './syllables';
 
 /**
  * The body of a letter without its dots, as the Unicode "dotless" letter of the same shape.
@@ -87,6 +88,12 @@ export function showDotsClue(step: StepLike, learner: Learner): boolean {
 export function headingKey(step: StepLike, clue: boolean): string {
   // Without its clue, find-by-dots is a listening exercise among look-alikes.
   if (step.kind === 'find-by-dots' && !clue) return 'listen-tap';
+  // A40d: a tanwin is not « a vowel »: « Écoute le tanwin ».
+  if (step.kind === 'discover-vowel' && isSyllableId(step.target) && isTanwin(parseSyllable(step.target).vowel)) return 'discover-tanwin';
+  // A40e: « Écoute le son long ».
+  if (step.kind === 'discover-vowel' && isSyllableId(step.target) && isMadd(parseSyllable(step.target).vowel)) return 'discover-madd';
+  // A40f: « Écoute le soukoun ».
+  if (step.kind === 'discover-vowel' && isSyllableId(step.target) && isSukun(parseSyllable(step.target).vowel)) return 'discover-sukun';
   return step.kind;
 }
 
@@ -100,8 +107,8 @@ export const DISCOVER_TOUCHES = 1;
 
 /** Whether « Continuer » can be pressed on an exercise without an answer. */
 export function canContinue(kind: ExerciseKind, letterTouches: number): boolean {
-  // A40c: the syllables of a new vowel are touched (heard) once too before going on.
-  return (kind !== 'discover' && kind !== 'discover-vowel') || letterTouches >= DISCOVER_TOUCHES;
+  // A40b, A40c: an opening, or the syllables of a new vowel, are touched (heard) once too before going on.
+  return (kind !== 'discover' && kind !== 'discover-opening' && kind !== 'discover-vowel') || letterTouches >= DISCOVER_TOUCHES;
 }
 
 /**

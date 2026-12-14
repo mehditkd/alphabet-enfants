@@ -1,5 +1,5 @@
 // The curriculum as data: sections → units → lessons → exercises, following the order of the
-// Qaida Nourania (docs/SPEC.md). Sections 1, 2 and 4 are detailed, the others a skeleton (units only).
+// Qaida Nourania (docs/SPEC.md). Sections 1–7 are detailed, 8–9 are a skeleton (units only).
 //
 // EVERYTHING HERE IS PEDAGOGICAL CONTENT « À VALIDER » (order, grouping, gates, exercise mix)
 // until Mehdi validates it: see docs/CURRICULUM.md (generated) and docs/A-VALIDER.md.
@@ -16,7 +16,8 @@ const t = fr.curriculum;
 import { positionIn, wordFor, type JoinedPosition } from './joinedWords';
 import { LETTERS, confusables, getLetter, type Position } from './letters';
 import { isMastered, topConfusions, type Learner } from './mastery';
-import { S4_GROUPS, SHORT_VOWELS, syllableChoices, syllableId, vowelSkill, type Contrast, type ShortVowel } from './syllables';
+import { getOpening, openingDistractors, openingId, openingSkill, registerOpenings, type Opening } from './openings';
+import { MADDS, S4_GROUPS, S6_GROUPS, S7_GROUPS, SHORT_VOWELS, SUKUNS, syllableChoices, syllableId, TANWINS, vowelSkill, type Contrast, type Mark } from './syllables';
 
 export type Level = 'petits' | 'grands';
 export type SkillKind = 'recognize' | 'sound' | 'forms' | 'trace';
@@ -37,19 +38,28 @@ export type ExerciseKind =
   | 'match-forms' // see one joined form, touch the isolated letter it belongs to
   | 'find-in-word' // see a chain of joined letters with one in colour, touch that letter (A40a)
   | 'assemble' // put the letters of a short combination in order (right to left)
+  | 'discover-opening' // A40b: see a surah's opening (official text), hear and touch its letters
+  | 'read-opening' // A40b: see the opening, touch the card with its letters one by one
+  | 'find-opening' // A40b: hear the letters of an opening, touch the opening among others
   | 'discover-vowel' // A40c: see a vowel mark on letters (coloured), touch them to hear the syllables
   | 'listen-syllable' // A40c: hear a syllable, touch it among others
   | 'read-syllable'; // A40c (Grands): see a syllable, touch how it sounds (Latin cards that speak)
+// A40d: section 5 (tanwin) uses the same three syllable exercises, with a tanwin as the mark.
+// A40e: section 6 (long vowels) too, with a madd as the mark.
+// A40f: section 7 (sukun) too, with a closed syllable (« ab ») as the mark.
 
 /** Exercises without answer choices. */
-const NO_CHOICES: ReadonlySet<ExerciseKind> = new Set(['discover', 'trace', 'discover-forms', 'assemble', 'discover-vowel']);
+const NO_CHOICES: ReadonlySet<ExerciseKind> = new Set(['discover', 'trace', 'discover-forms', 'assemble', 'discover-opening', 'discover-vowel']);
+
+/** A40b: exercises whose target and choices are openings ("2-1"), not letters. */
+export const OPENING_KINDS: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>(['discover-opening', 'read-opening', 'find-opening']);
 
 /** A40c: exercises whose target and choices are syllables ("ba.kasra", syllables.ts), not letters. */
 export const SYLLABLE_KINDS: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>(['discover-vowel', 'listen-syllable', 'read-syllable']);
 
 export type ExerciseSpec = {
   kind: ExerciseKind;
-  target: string; // letter id, or syllable id ("ba.kasra") for the SYLLABLE_KINDS (A40c)
+  target: string; // letter id, opening id ("2-1", OPENING_KINDS, A40b) or syllable id ("ba.kasra", SYLLABLE_KINDS, A40c)
   skills: readonly SkillId[]; // updated in mastery.ts when the child answers (empty for discover*)
   position?: Exclude<Position, 'isolated'>; // match-forms, find-in-word, trace: which joined form
   letters?: readonly string[]; // assemble, find-in-word: letter ids in reading order (right to left)
@@ -57,7 +67,7 @@ export type ExerciseSpec = {
   grandsOnly?: boolean; // skipped for Petits (shorter lessons)
   // A40c — syllables
   contrast?: Contrast; // listen/read-syllable: tell apart the vowels on one letter, or the letters
-  vowels?: readonly ShortVowel[]; // vowels met so far in the section (choices of a vowel contrast)
+  vowels?: readonly Mark[]; // vowels (or tanwins, A40d) told apart in the unit (choices of a vowel contrast)
   pool?: readonly string[]; // letters of the lesson (choices of a letter contrast); discover-vowel: syllables shown
 };
 
@@ -74,7 +84,8 @@ export type Lesson = {
   tutorial?: boolean; // first lesson of the app: the animated hand shows each gesture (A16)
   focus?: readonly string[]; // daily review (A15): the letters reviewed, shown on the start screen
   formsOf?: string; // section 2 (A40a): the letter whose joined forms this lesson teaches
-  syllables?: readonly string[]; // section 4 (A40c): syllables shown on the start screen and the path
+  openings?: readonly string[]; // section 3 (A40b): the openings of this lesson (start screen)
+  syllables?: readonly string[]; // sections 4–7 (A40c → A40f): syllables shown on the start screen and the path
 };
 
 export type VerseRef = { surah: number; ayah: number };
@@ -351,12 +362,75 @@ function buildSection2(): Section {
 }
 
 // ---------------------------------------------------------------------------------------------
+// Section 3 (A40b) — the « lettres détachées » that open some surahs. Every letter is known.
+// The child sees the official opening (getVerse, never typed), hears its letters by their
+// names, reads it (which letters?) and finds it by ear among other openings.
+
+/** Openings by unit: verse reference and letter ids in reading order (checked against the text). */
+const S3_OPENINGS: readonly (readonly [number, number, readonly string[]][])[] = [
+  [[2, 1, ['alif', 'lam', 'mim']], [10, 1, ['alif', 'lam', 'ra']], [7, 1, ['alif', 'lam', 'mim', 'sad']], [13, 1, ['alif', 'lam', 'mim', 'ra']]],
+  [[20, 1, ['taa', 'haa']], [27, 1, ['taa', 'sin']], [26, 1, ['taa', 'sin', 'mim']], [36, 1, ['ya', 'sin']]],
+  [[38, 1, ['sad']], [50, 1, ['qaf']], [68, 1, ['nun']], [40, 1, ['ha', 'mim']], [42, 2, ['ayn', 'sin', 'qaf']], [19, 1, ['kaf', 'haa', 'ya', 'ayn', 'sad']]],
+];
+
+const openingEx = (kind: ExerciseKind, o: Opening): ExerciseSpec =>
+  ex(kind, o.id, kind === 'discover-opening' ? [] : [openingSkill(o.id)]);
+const readO = (o: Opening) => openingEx('read-opening', o);
+const findO = (o: Opening) => openingEx('find-opening', o);
+
+/**
+ * Lesson on one opening: see it and hear its letters, touch two of its letters by ear, then read
+ * it and find it twice each (enough to master it when right). Petits 7, Grands 10 (« à valider »).
+ */
+function openingLessonExercises(o: Opening): ExerciseSpec[] {
+  const [first, ...rest] = o.letters;
+  const last = rest.length ? rest[rest.length - 1] : undefined;
+  const middle = rest.length > 1 ? rest[0] : undefined;
+  return [
+    openingEx('discover-opening', o),
+    recog(first),
+    readO(o),
+    last ? recog(last) : sound(first),
+    findO(o),
+    readO(o),
+    findO(o),
+    grands(middle ? recog(middle) : recog(first)),
+    grands(readO(o)),
+    grands(findO(o)),
+  ];
+}
+
+function buildSection3(): Section {
+  const units: Unit[] = S3_OPENINGS.map((defs, u) => {
+    const unitId = `s3-u${u + 1}`;
+    const openings: Opening[] = defs.map(([surah, ayah, letters]) => ({ id: openingId({ surah, ayah }), ref: { surah, ayah }, letters, unitId }));
+    registerOpenings(openings);
+    const lessons: Lesson[] = openings.map((o) => ({
+      ...lesson(unitId, `s3-open-${o.id}`, 'learn', t.lessons.opening(o.letters.map((x) => getLetter(x).nameFr)), [], ALL_IDS, openingLessonExercises(o)),
+      openings: [o.id],
+    }));
+    // Every opening of the unit: read it, then find it by ear, mixed.
+    lessons.push({
+      ...lesson(unitId, `${unitId}-practice`, 'practice', t.lessons.practice, [], ALL_IDS,
+        capByLevel(staggered(openings.map((o) => [readO(o), findO(o)])))),
+      openings: openings.map((o) => o.id),
+    });
+    return {
+      id: unitId, sectionId: 3, title: [t.units.muqattaat1, t.units.muqattaat2, t.units.muqattaat3][u],
+      letters: [...new Set(openings.flatMap((o) => o.letters))], lessons,
+      gate: openings.map((o) => openingSkill(o.id)),
+      muqattaat: openings.map((o) => ({ ref: o.ref, letters: o.letters })),
+    };
+  });
+  return { id: 3, ...t.sections[3], detail: 'detailed', pedagogy: PEDAGOGY_STATUS, units };
+}
+
 // Section 4 (A40c) — the short vowels, as in the Qaida: every letter read with fatha, then with
 // kasra, then with damma, then the three mixed. One unit per vowel, one lesson per group of 7
 // letters (syllables.ts S4_GROUPS). From the kasra on, the child mostly tells the vowels apart on
 // one letter (« Is it ba, bi or bou? »): that is what reading a vowel means. All « à valider ».
 
-const vowelEx = (kind: ExerciseKind, letterId: string, vowel: ShortVowel, contrast: Contrast, vowels: readonly ShortVowel[], pool: readonly string[]) =>
+const vowelEx = (kind: ExerciseKind, letterId: string, vowel: Mark, contrast: Contrast, vowels: readonly Mark[], pool: readonly string[]) =>
   ex(kind, syllableId(letterId, vowel), [vowelSkill(vowel)], { contrast: vowels.length < 2 ? 'letter' : contrast, vowels: [...vowels], pool: [...pool] });
 
 /**
@@ -364,7 +438,7 @@ const vowelEx = (kind: ExerciseKind, letterId: string, vowel: ShortVowel, contra
  * touch it (Petits 8 exercises), and for Grands read 4 syllables too (12). With one vowel met
  * (fatha), the child tells letters apart; then mostly vowels, with a letter now and then.
  */
-function vowelLessonExercises(vowel: ShortVowel, vowels: readonly ShortVowel[], group: readonly string[]): ExerciseSpec[] {
+function vowelLessonExercises(vowel: Mark, vowels: readonly Mark[], group: readonly string[]): ExerciseSpec[] {
   const single = vowels.length < 2;
   const make = (kind: ExerciseKind, i: number, c: Contrast) => vowelEx(kind, group[i % group.length], vowel, single ? 'letter' : c, vowels, group);
   const listen = (i: number, c: Contrast) => make('listen-syllable', i, c);
@@ -382,81 +456,157 @@ function vowelLessonExercises(vowel: ShortVowel, vowels: readonly ShortVowel[], 
 }
 
 /**
- * The three vowels mixed: each letter with one of the vowels in turn, always a vowel contrast
- * (a letter contrast every 5th). Petits hear and touch 8 syllables, Grands also read 4.
+ * The three vowels (or tanwins) mixed: each letter with one of the marks in turn, always a vowel
+ * contrast (a letter contrast every 5th). Petits hear and touch 8 syllables, Grands also read 4.
  */
 const MIX_ORDER = [0, 2, 1, 1, 0, 2, 0, 1, 2, 2, 1, 0] as const;
 
-function vowelMixExercises(letters: readonly string[], salt: number): ExerciseSpec[] {
+function vowelMixExercises(letters: readonly string[], salt: number, marks: readonly Mark[] = SHORT_VOWELS, told: readonly Mark[] = marks): ExerciseSpec[] {
   const out: ExerciseSpec[] = [];
   let listens = 0;
   let reads = 0;
   letters.forEach((id, i) => {
     // Not a fixed a-i-ou cycle (the child must look at each mark), each vowel as often.
-    const vowel = SHORT_VOWELS[MIX_ORDER[(i + salt * 5) % MIX_ORDER.length]];
+    const vowel = marks[MIX_ORDER[(i + salt * 5) % MIX_ORDER.length]];
     const contrast: Contrast = i % 5 === 4 ? 'letter' : 'vowel';
     if (i % 3 === 2) {
-      if (reads++ < GRANDS_MAX - PETITS_MAX) out.push(grands(vowelEx('read-syllable', id, vowel, contrast, SHORT_VOWELS, letters)));
-    } else if (listens++ < PETITS_MAX) out.push(vowelEx('listen-syllable', id, vowel, contrast, SHORT_VOWELS, letters));
+      if (reads++ < GRANDS_MAX - PETITS_MAX) out.push(grands(vowelEx('read-syllable', id, vowel, contrast, told, letters)));
+    } else if (listens++ < PETITS_MAX) out.push(vowelEx('listen-syllable', id, vowel, contrast, told, letters));
   });
   return out;
 }
 
 const letterNames = (ids: readonly string[]) => [getLetter(ids[0]).nameFr, getLetter(ids[ids.length - 1]).nameFr] as const;
 
-function buildSection4(): Section {
-  const units: Unit[] = SHORT_VOWELS.map((vowel, u) => {
-    const unitId = `s4-u${u + 1}`;
-    const vowels = SHORT_VOWELS.slice(0, u + 1);
-    const lessons: Lesson[] = S4_GROUPS.map((group, g) => ({
-      ...lesson(unitId, `s4-${vowel}-${g + 1}`, 'learn', t.lessons.vowel(fr.lessonScreen.vowelName[vowel], ...letterNames(group)),
-        [], ALL_IDS, vowelLessonExercises(vowel, vowels, group)),
+/** One unit of a « marks » section: the mark taught and the marks the child tells it apart from. */
+type MarkUnitDef = { mark: Mark; marks: readonly Mark[]; title: string };
+
+/**
+ * A section where every letter is read with a mark (section 4: short vowels, section 5: tanwin,
+ * section 6: madd): one unit per mark (one lesson per group of letters + a practice on every
+ * group), then a unit with the three marks mixed (two halves of the alphabet + a practice).
+ * `mix.told`: the marks shown on the cards of the mixed unit (default: the three marks).
+ * `groups`: the letters, in groups of 7 (section 6: without alif). « À valider ».
+ */
+function buildMarkSection(
+  sectionId: number, defs: readonly MarkUnitDef[],
+  mix: { marks: readonly Mark[]; told?: readonly Mark[]; title: string; lessonTitle: (from: string, to: string) => string },
+  groups: readonly (readonly string[])[] = S4_GROUPS,
+): Section {
+  const told = mix.told ?? mix.marks;
+  const all = groups.flat(); // every letter of the section (section 6: not alif)
+  const units: Unit[] = defs.map(({ mark: vowel, marks: vowels, title }, u) => {
+    const unitId = `s${sectionId}-u${u + 1}`;
+    const lessons: Lesson[] = groups.map((group, g) => ({
+      ...lesson(unitId, `s${sectionId}-${vowel}-${g + 1}`, 'learn', t.lessons.vowel(fr.lessonScreen.vowelName[vowel], ...letterNames(group)),
+        [], all, vowelLessonExercises(vowel, vowels, group)),
       syllables: [],
     })).map((l) => ({ ...l, syllables: (l.exercises[0].pool ?? []).slice(0, 4) })); // as on the discover screen
-    // Practice: every group, the new vowel against the ones already met.
-    const mixed = S4_GROUPS.map((group, g) => group[(g * 2 + u) % group.length]);
-    const practice = mixed.flatMap((id, i) => [
-      vowelEx('listen-syllable', id, vowel, vowels.length > 1 ? 'vowel' : 'letter', vowels, S4_GROUPS[i]),
-      vowelEx('listen-syllable', S4_GROUPS[i][(i * 2 + u + 3) % 7], vowels[i % vowels.length], i % 2 ? 'letter' : 'vowel', vowels, S4_GROUPS[i]),
-      vowelEx('read-syllable', S4_GROUPS[i][(i * 2 + u + 5) % 7], vowel, vowels.length > 1 ? 'vowel' : 'letter', vowels, S4_GROUPS[i]),
-    ]);
+    // Practice: every group, the new mark against the ones already met.
+    const mixed = groups.map((group, g) => group[(g * 2 + u) % group.length]);
+    const practice = mixed.flatMap((id, i) => {
+      const group = groups[i];
+      return [
+        vowelEx('listen-syllable', id, vowel, vowels.length > 1 ? 'vowel' : 'letter', vowels, group),
+        vowelEx('listen-syllable', group[(i * 2 + u + 3) % group.length], vowels[i % vowels.length], i % 2 ? 'letter' : 'vowel', vowels, group),
+        vowelEx('read-syllable', group[(i * 2 + u + 5) % group.length], vowel, vowels.length > 1 ? 'vowel' : 'letter', vowels, group),
+      ];
+    });
     lessons.push({
-      ...lesson(unitId, `${unitId}-practice`, 'practice', t.lessons.practice, [], ALL_IDS,
+      ...lesson(unitId, `${unitId}-practice`, 'practice', t.lessons.practice, [], all,
         practice.map((e) => (e.kind === 'read-syllable' ? grands(e) : e))),
       syllables: mixed.map((x) => syllableId(x, vowel)),
     });
     return {
-      id: unitId, sectionId: 4, title: [t.units.fatha, t.units.kasra, t.units.damma][u], letters: ALL_IDS, lessons,
+      id: unitId, sectionId, title, letters: all, lessons,
       gate: [vowelSkill(vowel)], rules: [vowelSkill(vowel)],
     };
   });
-  // The three vowels together: two halves of the alphabet, then a practice on every group.
-  const mixId = 's4-u4';
-  const halves = [[...S4_GROUPS[0], ...S4_GROUPS[1]], [...S4_GROUPS[2], ...S4_GROUPS[3]]];
+  // The three marks together: two halves of the alphabet, then a practice on every group.
+  const mixId = `s${sectionId}-u${defs.length + 1}`;
+  const halves = [[...groups[0], ...groups[1]], [...groups[2], ...groups[3]]];
   const mixLessons: Lesson[] = halves.map((letters, h) => ({
-    ...lesson(mixId, `s4-mix-${h + 1}`, 'learn', t.lessons.vowelMix(...letterNames(letters.slice(0, GRANDS_MAX))), [], ALL_IDS, vowelMixExercises(letters, h)),
-    syllables: SHORT_VOWELS.map((v) => syllableId(letters[0], v)),
+    ...lesson(mixId, `s${sectionId}-mix-${h + 1}`, 'learn', mix.lessonTitle(...letterNames(letters.slice(0, GRANDS_MAX))), [], all,
+      vowelMixExercises(letters, h, mix.marks, told)),
+    syllables: mix.marks.map((v) => syllableId(letters[0], v)),
   }));
-  const spread = S4_GROUPS.flatMap((g, i) => [g[(i + 1) % 7], g[(i + 3) % 7], g[(i + 5) % 7]]);
+  const spread = groups.flatMap((g, i) => [g[(i + 1) % g.length], g[(i + 3) % g.length], g[(i + 5) % g.length]]);
   mixLessons.push({
-    ...lesson(mixId, `${mixId}-practice`, 'practice', t.lessons.practice, [], ALL_IDS, vowelMixExercises(spread, 2)),
-    syllables: SHORT_VOWELS.map((v) => syllableId(spread[0], v)),
+    ...lesson(mixId, `${mixId}-practice`, 'practice', t.lessons.practice, [], all, vowelMixExercises(spread, 2, mix.marks, told)),
+    syllables: mix.marks.map((v) => syllableId(spread[0], v)),
   });
   units.push({
-    id: mixId, sectionId: 4, title: t.units.shortMix, letters: ALL_IDS, lessons: mixLessons,
-    gate: SHORT_VOWELS.map(vowelSkill), rules: SHORT_VOWELS.map(vowelSkill),
+    id: mixId, sectionId, title: mix.title, letters: all, lessons: mixLessons,
+    gate: mix.marks.map(vowelSkill), rules: mix.marks.map(vowelSkill),
   });
-  return { id: 4, ...t.sections[4], detail: 'detailed', pedagogy: PEDAGOGY_STATUS, units };
+  return { id: sectionId, ...t.sections[sectionId], detail: 'detailed', pedagogy: PEDAGOGY_STATUS, units };
+}
+
+function buildSection4(): Section {
+  const titles = [t.units.fatha, t.units.kasra, t.units.damma];
+  return buildMarkSection(4, SHORT_VOWELS.map((mark, u) => ({ mark, marks: SHORT_VOWELS.slice(0, u + 1), title: titles[u] })),
+    { marks: SHORT_VOWELS, title: t.units.shortMix, lessonTitle: t.lessons.vowelMix });
 }
 
 // ---------------------------------------------------------------------------------------------
-// Sections 3–9 — skeleton: units, goals and references only. Lessons come with A40/A41.
+// Section 5 (A40d) — the tanwin, as in the Qaida: every letter read with tanwin fath, then kasr,
+// then damm, then the three mixed. The child mostly tells a tanwin apart from its short vowel on
+// the same letter (« ba » or « bane »?), then from the tanwins already met. Same exercises and
+// screens as section 4; the syllables come from phrases.ts `tanwin` (tanwin fath written on an
+// alif support, which is not read). All « à valider ».
+
+/** Marks told apart in each tanwin unit: the tanwin, its short vowel, then the tanwins met before. */
+export const S5_CONTRASTS: readonly (readonly Mark[])[] = TANWINS.map((tw, u) => [tw, SHORT_VOWELS[u], ...TANWINS.slice(0, u)]);
+
+function buildSection5(): Section {
+  const titles = [t.units.fathatan, t.units.kasratan, t.units.dammatan];
+  return buildMarkSection(5, TANWINS.map((mark, u) => ({ mark, marks: S5_CONTRASTS[u], title: titles[u] })),
+    { marks: TANWINS, title: t.units.tanwinMix, lessonTitle: t.lessons.tanwinMix });
+}
+
+// ---------------------------------------------------------------------------------------------
+// Section 6 (A40e) — the long vowels (natural madd only, two counts), as in the Qaida: every
+// letter but alif read with fatha + alif, then kasra + ya, then damma + waw, then the three
+// mixed. What the child learns to hear and see is long against short on the same letter (« ba »
+// or « baa »?): every madd card comes beside its short vowel. Same exercises and screens as
+// sections 4–5; the syllables come from phrases.ts `madd`. No other madd rule (no tajwid rule
+// invented). All « à valider ».
+
+/** Marks told apart in each madd unit: the madd, its short vowel, then the madds met before. */
+export const S6_CONTRASTS: readonly (readonly Mark[])[] = MADDS.map((md, u) => [md, SHORT_VOWELS[u], ...MADDS.slice(0, u)]);
+
+function buildSection6(): Section {
+  const titles = [t.units.maddAlif, t.units.maddYa, t.units.maddWaw];
+  return buildMarkSection(6, MADDS.map((mark, u) => ({ mark, marks: S6_CONTRASTS[u], title: titles[u] })),
+    // Mixed: the child hears one of the three long vowels, the cards also show the short ones.
+    { marks: MADDS, told: [...MADDS, ...SHORT_VOWELS], title: t.units.maddMix, lessonTitle: t.lessons.maddMix }, S6_GROUPS);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Section 7 (A40f) — the sukun, as in the first sukun lesson of the Qaida: alif with hamza and a
+// short vowel, then a letter with a sukun (أَبْ « ab »), every letter but alif, waw and ya; first
+// after fatha, then kasra, then damma, then the three mixed. What the child learns to see and
+// hear is the closed syllable against the open one on the same letter (« ab » or « ba »?): every
+// sukun card comes beside its short vowel. Same exercises and screens as sections 4–6; the
+// syllables come from phrases.ts `sukun`. No tajwid rule (qalqala, idhar…) is taught here. All
+// « à valider ».
+
+/** Marks told apart in each sukun unit: the closed syllable, the open one, then the closed ones met before. */
+export const S7_CONTRASTS: readonly (readonly Mark[])[] = SUKUNS.map((sk, u) => [sk, SHORT_VOWELS[u], ...SUKUNS.slice(0, u)]);
+
+function buildSection7(): Section {
+  const titles = [t.units.sukunFatha, t.units.sukunKasra, t.units.sukunDamma];
+  return buildMarkSection(7, SUKUNS.map((mark, u) => ({ mark, marks: S7_CONTRASTS[u], title: titles[u] })),
+    // Mixed: the child hears one of the three closed syllables, the cards also show the open ones.
+    { marks: SUKUNS, told: [...SUKUNS, ...SHORT_VOWELS], title: t.units.sukunMix, lessonTitle: t.lessons.sukunMix }, S7_GROUPS);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Sections 8–9 — skeleton: units, goals and references only. Lessons come with A40/A41.
 
 function skeletonUnit(sectionId: number, n: number, title: string, extra: Partial<Unit> = {}): Unit {
   return { id: `s${sectionId}-u${n}`, sectionId, title, letters: [], lessons: [], gate: [], ...extra };
 }
-
-const m = (surah: number, ayah: number, letters: string[]) => ({ ref: { surah, ayah }, letters });
 
 function skeleton(id: number, units: Unit[]): Section {
   return { id, ...t.sections[id], detail: 'skeleton', pedagogy: PEDAGOGY_STATUS, units };
@@ -470,21 +620,12 @@ function buildSkeletons(): Section[] {
     defs.map(([title, r], i) => skeletonUnit(sectionId, i + 1, title, { rules: r.map((x) => `rule:${x}`) }));
   const u = t.units;
   return [
-    skeleton(3, [
-      skeletonUnit(3, 1, u.muqattaat1, { muqattaat: [m(2, 1, ['alif', 'lam', 'mim']), m(10, 1, ['alif', 'lam', 'ra']), m(7, 1, ['alif', 'lam', 'mim', 'sad']), m(13, 1, ['alif', 'lam', 'mim', 'ra'])] }),
-      skeletonUnit(3, 2, u.muqattaat2, { muqattaat: [m(20, 1, ['taa', 'haa']), m(27, 1, ['taa', 'sin']), m(26, 1, ['taa', 'sin', 'mim']), m(36, 1, ['ya', 'sin'])] }),
-      skeletonUnit(3, 3, u.muqattaat3, { muqattaat: [m(38, 1, ['sad']), m(50, 1, ['qaf']), m(68, 1, ['nun']), m(40, 1, ['ha', 'mim']), m(42, 2, ['ayn', 'sin', 'qaf']), m(19, 1, ['kaf', 'haa', 'ya', 'ayn', 'sad'])] }),
-    ]),
-    skeleton(5, rules(5, [[u.fathatan, ['fathatan']], [u.kasratan, ['kasratan']], [u.dammatan, ['dammatan']]])),
-    skeleton(6, rules(6, [[u.maddAlif, ['madd-alif']], [u.maddYa, ['madd-ya']], [u.maddWaw, ['madd-waw']]])),
-    skeleton(7, rules(7, [[u.sukun, ['sukun']], [u.sukunMix, ['sukun', 'fatha', 'kasra', 'damma']]])),
-    skeleton(8, rules(8, [[u.shadda, ['shadda']], [u.shaddaMix, ['shadda', 'sukun']]])),
+    skeleton(8, rules(8, [[u.shadda, ['shadda']], [u.shaddaMix, ['shadda', ...SUKUNS]]])),
     skeleton(9, READING_SURAHS.map((s, i) => skeletonUnit(9, i + 1, t.surahUnit(s), { surah: s }))),
   ];
 }
 
-const [s3, ...laterSkeletons] = buildSkeletons();
-export const CURRICULUM: readonly Section[] = [buildSection1(), buildSection2(), s3, buildSection4(), ...laterSkeletons];
+export const CURRICULUM: readonly Section[] = [buildSection1(), buildSection2(), buildSection3(), buildSection4(), buildSection5(), buildSection6(), buildSection7(), ...buildSkeletons()];
 
 // ---------------------------------------------------------------------------------------------
 // Queries
@@ -627,6 +768,13 @@ export function planLesson(lesson: Lesson, level: Level, rnd: () => number = Mat
   return exercisesFor(lesson, level).map((spec, i) => {
     const id = `${lesson.id}.${i}`;
     if (NO_CHOICES.has(spec.kind)) return { ...spec, id, choices: [] };
+    if (OPENING_KINDS.has(spec.kind)) {
+      // A40b: whole openings are long to read: Petits choose between 2, Grands between 3.
+      const unitId = getOpening(spec.target).unitId;
+      const sameUnit = allOpeningIdsOf(unitId);
+      const others = openingDistractors(spec.target, sameUnit, OPENING_CHOICES[level] - 1, rnd);
+      return { ...spec, id, choices: shuffle([spec.target, ...others], rnd) };
+    }
     if (SYLLABLE_KINDS.has(spec.kind)) {
       // A40c: a vowel contrast shows each vowel met once (2–3 cards); a letter contrast as many
       // cards as usual; the Latin reading cards are 3 at most (« à valider »).
@@ -649,6 +797,14 @@ export function planLesson(lesson: Lesson, level: Level, rnd: () => number = Mat
     }
     return { ...spec, id, choices };
   });
+}
+
+/** A40b: number of openings to choose from (« à valider »). */
+export const OPENING_CHOICES: Record<Level, number> = { petits: 2, grands: 3 };
+
+function allOpeningIdsOf(unitId: string | undefined): string[] {
+  const u = unitId ? allUnits().find((x) => x.id === unitId) : undefined;
+  return (u?.muqattaat ?? []).map((m) => openingId(m.ref));
 }
 
 /** Listening exercises whose answer may be another letter on the cards (variety). */
