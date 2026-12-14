@@ -155,3 +155,13 @@ Où regarder : `docs/house-a21.png` (bouton maison sur le chemin, écran « Nouv
 - [ ] **La maison** : 3 crochets pour des lanternes, 6 niches pour des motifs, une frise « Mes lettres » avec les lettres apprises (touchées, elles sont dites en arabe) et Nour à la porte. L'enfant touche un trésor : il va à la place qui brille ; il touche une place pour la choisir ; il retouche le trésor pour l'enlever. Faut-il plus de places (pièces à débloquer) plus tard ?
 - [ ] **Voix** : seule la consigne « Touche un trésor pour décorer ta maison. » est dite, aux Petits, les 2 premières visites (comme les consignes des leçons, A08) ; le haut-parleur la répète. Aucun son, aucune musique.
 - [ ] **Écran « Nouveau trésor ! »** après les étoiles et l'écran de la journée, avec deux boutons : « Dans ma maison » (grand, doré) et « Plus tard ». Deux boutons pour un Petit, ou un seul ?
+
+## Célébrations de fin d'unité et de partie (A22)
+
+Où regarder : `docs/celebration-a22.png` (unité 4 de la partie 1, unité 7 de la partie 2, fin de la partie 2). Sur le téléphone : finir la dernière leçon d'une unité, quand ses lettres sont maîtrisées.
+
+- [ ] **Quand fêter une unité** : au moment exact où l'unité suivante s'ouvre sur le chemin (toutes les leçons faites **et** les lettres maîtrisées). Si les lettres ne sont pas encore sûres, pas de fête : le chemin propose de refaire la dernière leçon, et la fête vient quand c'est acquis (même pendant une révision du jour). Faut-il plutôt fêter dès la dernière leçon finie ?
+- [ ] **Fin de partie** : une seule grande fête (médaille dorée, toutes les lettres de la partie qui s'allument une à une) à la place de celle de l'unité. Pour la partie 2 (lettres attachées), les lettres sont montrées seules : faut-il montrer leurs formes attachées ?
+- [ ] **Voix** : rien n'est dit automatiquement (pas de félicitations parlées, décision du 12/12) ; toucher une lettre dit son nom et son son. Le cahier des charges parle d'« animation et voix » : faut-il dire les lettres de l'unité une fois, ou une phrase enregistrée par vous ?
+- [ ] **Ordre des écrans** après une leçon : étoiles → journée (objectif, série) → fête de l'unité → (trésors, A21) → chemin. Trop d'écrans d'affilée pour un petit ?
+- [ ] La « grande fête de la première sourate lue » viendra avec la partie 9 (A41).
