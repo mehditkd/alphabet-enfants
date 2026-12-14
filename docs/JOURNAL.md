@@ -2,6 +2,15 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-14 11:25 — relecteur — PR #26 à #30
+- Fusionnées (squash), de la plus ancienne à la plus récente : #26 A21 trésors et maison des lettres, #27 A22 célébrations d'unité et de partie, #28 A40a partie 2 (lettre dans un mot, écrire les formes attachées), #29 A50 icône et écran de démarrage, #30 A51 accessibilité et performance → `DONE`. Pour chaque branche : `main` fusionné, `npm run check`, export web OK (`npm ci` refait pour #29, nouvelle dépendance `expo-splash-screen`). `main` final : 953 tests, export web OK ; chemin et maison vérifiés dans Chromium à 390 px (`lang="fr"`, aucune erreur console).
+- Contrôles : aucun fichier protégé touché, aucun texte coranique tapé (A40a : chaînes de 3 lettres générées depuis `letters.ts`, à valider) ; aucune musique ni son ajouté (vibrations seulement) ; motifs, lanternes, médailles et icône géométriques, Nour sans visage ; aucun réseau ; nouvelles images (icônes A50) documentées dans `DATA-SOURCES.md` et les crédits avec empreintes.
+- Ajustements du relecteur : #26 commentaire A09c remis à sa place dans `fr.ts` ; #27 conflit avec A21 dans `lecon/[id].tsx` → ordre étoiles → journée → fête d'unité → trésors → chemin ; #28 conflits résolus, `RECORDING-LIST.md` régénéré ; #29 `A-VALIDER.md` ; #30 conflit `index.tsx` (`reviewHeard` + `newTreasures`) et haut-parleur/retour de la maison passés de 60 à 64 dp (trouvé par le test `a11y` d'A51).
+- Refusées : aucune.
+- Suivis : exercice « assembler » toujours pas jouable (à ajouter au backlog par le chef de projet, ex. A40a2) ; repasser la grille `SANS-ADULTE.md` sur maison, « Nouveau trésor ! », fête d'unité et lettre dans un mot (A53) ; parcours complet leçon → fête → trésor à jouer sur téléphone.
+- Reste / problèmes : le proxy refuse toujours la suppression des branches fusionnées (`task/A21-collection-house`, `task/A22-unit-celebrations`, `task/A40a-joined-forms`, `task/A50-icon-splash-name`, `task/A51-a11y-perf`). A40b, A40c et A52 sont maintenant libres.
+- Question pour Mehdi : supprimer les branches fusionnées sur GitHub ; valider dans `docs/A-VALIDER.md` les sections A21, A22, A40a, A50 (choix du nom) et A51.
+
 ## 2026-12-14 06:55 — développeur — aucune tâche libre
 - Fait : `main` synchronisé ; vérifié les PR ouvertes #26 à #30 (A21, A22, A40a, A50, A51) : aucune revue ni demande de corrections.
 - Décision : aucune tâche prise. Toutes les tâches `TODO` attendent une PR en relecture : A40b et A40c attendent A40a (#28), A40d → A40g et A41 en découlent, A52 attend A50 (#29), A53 attend tout.
