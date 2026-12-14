@@ -3,7 +3,7 @@ import { colors } from './theme';
 
 // Simple geometric icons drawn in SVG: no living being, no face (SPEC, manhaj rule).
 
-export type IconName = 'speaker' | 'check' | 'star' | 'lock' | 'arrow' | 'dot' | 'review' | 'assemble' | 'moon';
+export type IconName = 'speaker' | 'check' | 'star' | 'lock' | 'arrow' | 'dot' | 'review' | 'assemble' | 'moon' | 'house' | 'sun';
 
 type Props = {
   name: IconName;
@@ -81,6 +81,24 @@ export function Icon({ name, size = 28, color = colors.ink, waves = 2 }: Props) 
       return (
         <Svg {...common}>
           <Path d="M15.5 3.5a8.5 8.5 0 1 0 5 14.2A7 7 0 0 1 15.5 3.5z" fill={color} />
+        </Svg>
+      );
+    case 'house':
+      // A flat-roofed house with a pointed arch door: the child's « maison des lettres » (A21).
+      return (
+        <Svg {...common}>
+          <Path d="M3 10.5L12 3.5l9 7V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" fill={color} />
+          <Path d="M9.2 21v-4.6c0-1.6 1.2-2.9 2.8-3.9 1.6 1 2.8 2.3 2.8 3.9V21z" fill={colors.surface} />
+        </Svg>
+      );
+    case 'sun':
+      // A sun with eight rays: one day of reading (lanterns come with the days, A21).
+      return (
+        <Svg {...common}>
+          <Circle cx={12} cy={12} r={4.6} fill={color} />
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
+            <Rect key={a} x={11} y={1.6} width={2} height={4.4} rx={1} fill={color} transform={`rotate(${a} 12 12)`} />
+          ))}
         </Svg>
       );
     case 'dot':

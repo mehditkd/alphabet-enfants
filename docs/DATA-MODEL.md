@@ -15,7 +15,7 @@ const db = useDb();
 const status = await getDailyStatus(db, childId, dayKey(Date.now()));
 ```
 
-## Tables (version 1)
+## Tables (version 2)
 | Table | Contenu |
 |---|---|
 | `profiles` | prénom, niveau `petits`/`grands`, objectif du jour (1–3), couleur de lanterne (pas d'avatar à visage), archivé |
@@ -24,6 +24,10 @@ const status = await getDailyStatus(db, childId, dayKey(Date.now()));
 | `lessons_done` | chaque leçon finie : étoiles 0–3, bonnes réponses, durée, jour local |
 | `streak_pauses` | jours mis en pause par le parent |
 | `settings` | réglages globaux en JSON validé (enfant actif, vitesse de la voix, rappel, vibrations) |
+| `house_slots` (v2, A21) | maison des lettres : quel trésor est à quelle place (`lantern-1`, `motif-4`…) ; un trésor à une seule place |
+| `treasures_seen` (v2, A21) | trésors déjà vus par l'enfant (pastille du bouton maison) |
+
+Les trésors possédés ne sont **pas** stockés : ils se calculent à partir des étoiles de `lessons_done` et de la meilleure série (`src/core/treasures.ts`), ils ne peuvent donc jamais se perdre.
 
 ## Règles de la série
 - Un jour compte dès qu'une leçon est finie (jour **local**).

@@ -41,7 +41,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 |---|---|---|---|
 | A20 | Objectif du jour, série avec pause, sur l'écran de fin de leçon (l'écran lui-même est fait en A09c ; pas de voix de félicitation, décision du 12/12 19:15) | A11, A09c | DONE (PR #22) |
 | A21 | Collection de motifs géométriques et lanternes, « maison des lettres » à décorer | A20 | REVIEW (PR #26) |
-| A22 | Célébrations de fin d'unité et de section | A20 | DOING (dev, 2026-12-13) |
+| A22 | Célébrations de fin d'unité et de section | A20 | REVIEW (PR #27) |
 
 ## Parents
 
@@ -56,7 +56,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | ID | Tâche | Dépend de | Statut |
 |---|---|---|---|
 | A40 | Sections 2–8 (découpée par le chef de projet le 13/12 en A40a → A40g, une section par PR ; détailler dans `curriculum.ts` les sections en squelette, tout marqué `à valider`, sans inventer de règle de tajwid) | A12, A05 | TODO (voir sous-tâches) |
-| A40a | Section 2 — lettres attachées : exercices de formes début/milieu/fin (reconnaître la lettre dans un mot de lettres, tracer avec les modèles d'A13b) | A12, A14, A13b | TODO |
+| A40a | Section 2 — lettres attachées : exercices de formes début/milieu/fin (reconnaître la lettre dans un mot de lettres, tracer avec les modèles d'A13b) | A12, A14, A13b | REVIEW (PR #28) |
 | A40b | Section 3 — lettres détachées qui ouvrent certaines sourates (ex. début d'Al-Baqarah) : texte pris uniquement par `getVerse()`, jamais tapé | A40a | TODO |
 | A40c | Section 4 — voyelles courtes (fatha, kasra, damma) : syllabes à écouter, toucher, lire | A40a | TODO |
 | A40d | Section 5 — tanwin | A40c | TODO |
@@ -69,7 +69,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 
 | ID | Tâche | Dépend de | Statut |
 |---|---|---|---|
-| A50 | Icône, écran de démarrage, nom de l'app (3 propositions pour Mehdi) | A02 | TODO |
-| A51 | Accessibilité, performance, test de chaque écran « sans adulte » (checklist dans le journal) | A14, A20 | TODO |
+| A50 | Icône, écran de démarrage, nom de l'app (3 propositions pour Mehdi) | A02 | REVIEW (PR #29) |
+| A51 | Accessibilité, performance, test de chaque écran « sans adulte » (checklist dans le journal) | A14, A20 | REVIEW (PR #30) |
 | A52 | Configuration EAS et conformité Kids/Familles (sans build payant sans accord de Mehdi) | A50 | TODO |
 | A53 | Recette complète V1 | toutes | TODO |

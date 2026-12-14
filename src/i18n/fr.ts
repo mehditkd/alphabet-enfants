@@ -157,6 +157,49 @@ export const fr = {
     hear: (name: string) => `Écouter ${name}`,
     continue: 'Continuer',
   },
+  // A21 — treasures and the house of letters (written; only `voice['house.touch']` is spoken).
+  house: {
+    title: 'Ma maison',
+    a11yTitle: 'Ma maison des lettres',
+    back: 'Revenir au chemin',
+    button: 'Ma maison',
+    buttonNew: 'Ma maison : un nouveau trésor t’attend',
+    hint: 'Touche un trésor pour le mettre dans ta maison.',
+    hintLantern: 'Choisis une lanterne',
+    hintMotif: 'Choisis un motif',
+    empty: 'Finis une leçon pour gagner ton premier trésor !',
+    letters: 'Mes lettres',
+    lettersEmpty: 'Tes lettres viendront ici.',
+    nouveau: 'Nouveau',
+    slotEmpty: (kind: 'lantern' | 'motif', n: number) => (kind === 'lantern' ? `Crochet ${n}, vide` : `Niche ${n}, vide`),
+    slotFull: (kind: 'lantern' | 'motif', n: number, name: string) => `${kind === 'lantern' ? 'Crochet' : 'Niche'} ${n} : ${name}`,
+    slotHint: 'Touche pour choisir cette place',
+    treasureHint: 'Touche pour le mettre à la place choisie',
+    treasureHere: 'déjà à cette place, touche pour l’enlever',
+    treasureElsewhere: 'déjà dans ta maison',
+    lockedStars: (n: number) => `Encore ${n} étoile${n > 1 ? 's' : ''}`,
+    lockedDays: (n: number) => `Encore ${n} jour${n > 1 ? 's' : ''} de lecture`,
+    /** Names for screen readers and the reveal screen. */
+    motifNames: { khatam: 'Étoile à huit branches', rosette: 'Rosace', zellige: 'Zellige', arch: 'Arche' } as Record<
+      'khatam' | 'rosette' | 'zellige' | 'arch',
+      string
+    >,
+    lanternNames: { round: 'Lanterne ronde', tall: 'Grande lanterne', dome: 'Lanterne à coupole', hex: 'Lanterne à six côtés' } as Record<
+      'round' | 'tall' | 'dome' | 'hex',
+      string
+    >,
+    tintNames: { primary: 'indigo', teal: 'canard', plum: 'prune', clay: 'argile', ocean: 'océan', success: 'menthe' } as Record<string, string>,
+    lanternColors: { gold: 'dorée', indigo: 'indigo', mint: 'menthe', apricot: 'abricot', sky: 'ciel', rose: 'rose' } as Record<string, string>,
+  },
+  // A21 — after a lesson that won a treasure.
+  treasure: {
+    title: 'Nouveau trésor !',
+    titleMany: (n: number) => `${n} nouveaux trésors !`,
+    whyStars: 'Grâce à tes étoiles',
+    whyDays: (n: number) => (n <= 1 ? 'Pour ton premier jour de lecture' : `Pour tes ${n} jours de lecture`),
+    toHouse: 'Dans ma maison',
+    later: 'Plus tard',
+  },
   // A09c — start screen of a lesson (written, never spoken: the voice only says Arabic letters)
   lessonIntro: {
     part: (n: number) => `Partie ${n}`,
@@ -657,6 +700,9 @@ export const fr = {
     'tuto.touch_light': 'Touche là où la lumière te montre.',
     'tuto.speaker': 'Ce bouton répète la consigne.',
     'tuto.your_turn': 'À toi maintenant !',
+
+    // A21 — the house of letters: said to Petits the first times only (A08).
+    'house.touch': 'Touche un trésor pour décorer ta maison.',
 
     // Vowel names, said when a short-vowel lesson introduces them.
     'vowel.fatha': 'La fatha, le petit trait au-dessus, fait « a ».',
