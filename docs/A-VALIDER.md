@@ -12,7 +12,7 @@ Où regarder : sur le téléphone, écran d'accueil → « Programme (à valider
 - [ ] **Longueur des leçons** : Petits 6 à 8 exercices (≈ 3 min), Grands 7 à 12 (≈ 5 min) ; choix de réponse : Petits 2 puis 3, Grands 3 puis 4.
 - [ ] **Section 2** : formes début/milieu/fin pour les lettres qui s'attachent, seulement la forme finale pour ا د ذ ر ز و ; puis 3 leçons « J'assemble » avec des combinaisons de 2–3 lettres sans voyelles (dont quelques mots simples). Faut-il plutôt suivre exactement les combinaisons de la page 2 de la Qaida Nourania ?
 - [ ] **Section 3** (lettres détachées) : 14 débuts de sourates, du plus simple (Alif Lâm Mîm) au plus long (Kâf Hâ Yâ ʿAyn Sâd). Texte lu depuis les données officielles.
-- [ ] **Sections 4 à 8** : une unité par règle (fatha, kasra, damma, puis mélange ; tanwin ×3 ; madd alif/ya/waw ; soukoun ; chadda). À détailler en A40.
+- [ ] **Sections 4 à 8** : une unité par règle (fatha, kasra, damma, puis mélange ; tanwin ×3 ; madd alif/ya/waw ; soukoun ×3 ; chadda ×3), chacune suivie d’un mélange. Détail dans les sections A40c à A40g plus bas.
 - [ ] **Section 9** : Al-Fâtiha, puis les sourates 114 à 101 dans cet ordre (en remontant depuis la fin du Coran, ordre habituel d’apprentissage). D'accord sur l'ordre et le point d'arrêt de la V1 ?
 
 ## Modèles de tracé (A13)
@@ -270,3 +270,16 @@ Où regarder : `docs/sukun-a40f.png` et `docs/CURRICULUM.md` (partie 7). Sur le 
 - [ ] **Nom et phrase de Nour** : « Le soukoun après « a » » (écrit). Nour dit : « Le soukoun, le petit rond sur la lettre : elle n'a pas de voyelle, on s'arrête dessus. Écoute : » puis la syllabe en arabe. Formulation adaptée à un enfant de 4 ans ?
 - [ ] **Transcription latine** des cartes des Grands : « ab, ib, oub », « ash » ; avec noun et mim : « ane, ame » (sinon lu comme un son nasal en français). D'accord ?
 - [ ] **Verrou** : chaque syllabe fermée s'ouvre quand la précédente est maîtrisée ; les trois pour finir la partie.
+
+## Partie 8 — la chadda (A40g)
+
+Où regarder : `docs/shadda-a40g.png` et `docs/CURRICULUM.md` (partie 8). Sur le téléphone : leçons de la partie 8, ouvertes quand les trois syllabes fermées de la partie 7 sont maîtrisées. Les syllabes sont construites par le code (alif avec hamza + voyelle courte, puis une lettre de `letters.ts` avec chadda et la même voyelle, `phrases.ts`), les mêmes que dans `RECORDING-LIST.md` (section « Chadda »). Aucune règle de tajwid (ghunna, idgham…) n'est enseignée ici.
+
+- [ ] **Forme des syllabes** : comme la première leçon de chadda de la Qaida, la hamza porte une voyelle et la lettre porte la chadda avec la même voyelle (« abba, ibbi, oubbou »). Faut-il aussi des voyelles différentes (« abbi, abbou ») ou d'autres lettres au début ? Ce serait une nouvelle tâche.
+- [ ] **Ordre** : chadda avec fatha, puis kasra, puis damma, puis les trois mélangées (4 unités, 18 leçons, comme les parties 4 à 7). Le squelette A05 prévoyait 2 unités (« La chadda », « Chadda et voyelles ») : découpage plus progressif, d'accord ?
+- [ ] **Lettres** : les mêmes 25 lettres que le soukoun (pas alif, waw, ya). Waw et ya avec chadda (« awwa, iyya ») à ajouter plus tard ?
+- [ ] **Ce que l'enfant distingue** : surtout la lettre doublée et la syllabe fermée sur la même lettre (« ab » ou « abba » ?), puisque la chadda = un soukoun puis la même lettre avec sa voyelle ; puis les chaddas déjà vues. Bon choix ?
+- [ ] **Couleur** : la voyelle de la hamza, la chadda et sa voyelle sont en violet, les lettres en noir.
+- [ ] **Nom et phrases** : écrit « La chadda avec « a » » ; aide écrite « Une petite dent sur la lettre : on la lit deux fois, « ab-ba » ». Nour dit : « La chadda, la petite dent sur la lettre : on lit la lettre deux fois. D'abord on s'arrête dessus, puis on la lit avec sa fatha. Écoute : » puis la syllabe en arabe. « Petite dent » (forme du signe) adapté à un enfant de 4 ans ?
+- [ ] **Transcription latine** des cartes des Grands : « abba, ibbi, oubbou », « anna, amma » ; trait d'union quand la lettre s'écrit avec deux lettres latines (« ash-sha », « akh-kha »). D'accord ?
+- [ ] **Verrou** : chaque chadda s'ouvre quand la précédente est maîtrisée ; les trois pour finir la partie (puis la partie 9, encore en squelette).
