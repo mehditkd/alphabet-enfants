@@ -7,6 +7,7 @@ import { fr } from '../i18n/fr';
 const curriculumFr = fr.curriculum;
 import { CURRICULUM, exercisesFor, type Section } from './curriculum';
 import { getLetter } from './letters';
+import { getOpening } from './openings';
 import { getSurah } from './quran';
 import { isSyllableId, syllableText } from './syllables';
 
@@ -33,7 +34,10 @@ export function renderCurriculumDoc(c: readonly Section[] = CURRICULUM): string 
     out.push(`## Section ${s.id} — ${s.title} (${s.detail === 'detailed' ? 'détaillée' : 'squelette'}, ${s.pedagogy})`, '', s.goal, '');
     for (const u of s.units) {
       out.push(`### ${u.id} — ${u.title}${u.letters.length ? ` — ${letters(u.letters)}` : ''}`, '');
-      if (u.gate.length && u.gate.every((g) => g.startsWith('rule:'))) {
+      if (u.gate.length && u.gate.every((g) => g.startsWith('opening:'))) {
+        // A40b: section 3 gates on reading each opening.
+        out.push(`Verrou : lire chaque ouverture (${u.gate.map((g) => g.slice('opening:'.length).replace('-', ':')).join(', ')})`, '');
+      } else if (u.gate.length && u.gate.every((g) => g.startsWith('rule:'))) {
         // A40c: section 4 gates on reading each vowel.
         out.push(`Verrou : ${u.gate.map((g) => g.slice('rule:'.length)).join(', ')}`, '');
       } else if (u.gate.length) {
@@ -50,7 +54,9 @@ export function renderCurriculumDoc(c: readonly Section[] = CURRICULUM): string 
         const p = exercisesFor(l, 'petits').length;
         const g = exercisesFor(l, 'grands').length;
         const steps = l.exercises.map((e) => {
-          const what = isSyllableId(e.target)
+          const op = e.kind.endsWith('-opening') ? getOpening(e.target) : undefined;
+          const what = op ? `${letters(op.letters)} (${op.ref.surah}:${op.ref.ayah})`
+            : isSyllableId(e.target)
             ? `${syllableText(e.target)}${e.contrast ? ` (${curriculumFr.review.contrast[e.contrast]})` : ''}`
             : e.kind === 'assemble' ? letters(e.letters ?? [])
             : e.kind === 'find-in-word' ? `${getLetter(e.target).char} (${POS_FR[e.position!]}) dans ${wordText(e.letters ?? [])}`

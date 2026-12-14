@@ -96,6 +96,9 @@ export const fr = {
     shownForm: 'Forme de la lettre à retrouver',
     // A40a — find-in-word
     shownWord: (pos: string) => `Mot de lettres attachées, la lettre en couleur est ${pos}`,
+    // A40b — openings of surahs (section 3)
+    openingOf: (surah: string) => `Début de la sourate ${surah}`,
+    touchOpening: 'Touche les lettres pour les entendre',
     retry: 'On revoit',
     done: 'Leçon terminée !',
     stars: (n: number) => `${n} étoile${n > 1 ? 's' : ''} sur 3`,
@@ -110,6 +113,9 @@ export const fr = {
       'sound-pair': 'Quelle lettre fait ce son ?',
       'match-forms': 'Cette forme, c’est quelle lettre ?',
       'find-in-word': 'Quelle est la lettre en couleur ?',
+      'discover-opening': 'Le début d’une sourate',
+      'read-opening': 'Quelles lettres vois-tu ?',
+      'find-opening': 'Quel début de sourate entends-tu ?',
       trace: 'Écris la lettre',
       assemble: 'Assemble les lettres',
       // A40c — short vowels
@@ -240,6 +246,7 @@ export const fr = {
       review: () => 'Révision',
     } as Record<'learn' | 'practice' | 'review', (n: number) => string>,
     kickerForms: 'Lettres attachées',
+    kickerOpenings: 'Lettres détachées', // A40b
     kickerVowel: 'Voyelles courtes',
     kickerTanwin: 'Le tanwin',
     tutorial: 'Ta toute première leçon',
@@ -639,6 +646,8 @@ export const fr = {
       review: 'Révision',
       familyReview: (names: readonly string[]) => `Ne pas confondre : ${names.join(', ')}`,
       assemble: (n: number) => `J’assemble ${n}`,
+      // A40b — one lesson per opening, titled with its letters: « Alif Lam Mim »
+      opening: (names: readonly string[]) => names.join(' '),
       // A40c: « La fatha · Alif à Kha », « Les 3 voyelles · Alif à Sad »
       vowel: (vowel: string, from: string, to: string) => `${vowel} · ${from} à ${to}`,
       vowelMix: (from: string, to: string) => `Les 3 voyelles · ${from} à ${to}`,
@@ -667,6 +676,9 @@ export const fr = {
         'match-forms': 'Forme attachée → lettre',
         'find-in-word': 'Lettre dans un mot',
         assemble: 'Assembler',
+        'discover-opening': 'Découvrir l’ouverture',
+        'read-opening': 'Lire l’ouverture',
+        'find-opening': 'Retrouver l’ouverture à l’oreille',
         'discover-vowel': 'Découvrir la voyelle',
         'listen-syllable': 'Syllabe entendue → syllabe',
         'read-syllable': 'Lire la syllabe → son',
@@ -693,6 +705,10 @@ export const fr = {
     'instr.forms': 'Voici les formes de la lettre', // + letter name
     'instr.which_letter': 'Cette forme, c’est quelle lettre ? Touche-la.',
     'instr.letter_in_word': 'Regarde la lettre en couleur. C’est quelle lettre ? Touche-la.',
+    // A40b — the « lettres détachées » that open some surahs
+    'instr.opening': 'Voici le début d’une sourate. Écoute ses lettres :', // + letter names
+    'instr.read_opening': 'Regarde bien. Quelles lettres vois-tu ? Touche la bonne carte.',
+    'instr.find_opening': 'Écoute, puis touche le bon début de sourate :', // + letter names
     // A40c — short vowels
     'instr.touch_syllable': 'Touche ce que tu entends :', // + syllable
     'instr.read_syllable': 'Regarde bien la voyelle. Comment ça se lit ? Touche le bon son.',
@@ -750,6 +766,7 @@ export const fr = {
     'path.practice': 'On s’entraîne ! Touche le bouton pour commencer.',
     'path.review': 'On révise ! Touche le bouton pour commencer.',
     'path.assemble': 'On assemble des lettres ! Touche le bouton pour commencer.',
+    'path.opening': 'Le début d’une sourate :', // + letter names (A40b)
     'path.syllables': 'On lit les lettres avec leur voyelle ! Touche le bouton pour commencer.',
     'path.start': 'Touche le bouton pour commencer.',
     'path.parents': 'Ce bouton est pour les grandes personnes.',

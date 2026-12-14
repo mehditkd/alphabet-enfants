@@ -28,6 +28,8 @@ export type LessonIntro = {
   tutorial: boolean;
   /** Section 2 (A40a): the forms of the letter of the lesson, shown instead of letter tiles. */
   forms?: readonly string[];
+  /** Section 3 (A40b): the openings of the lesson (ids), shown instead of letter tiles. */
+  openings?: readonly string[];
   /** Section 4 (A40c): the syllables of the lesson (ids "ba.kasra"), shown instead of letter tiles. */
   syllables?: readonly string[];
 };
@@ -55,6 +57,7 @@ export function lessonIntro(lesson: Lesson, exercises: number, c: readonly Secti
     exercises: Math.max(0, Math.floor(exercises)),
     tutorial: !!lesson.tutorial,
     ...(lesson.formsOf ? { letters: [lesson.formsOf], forms: formsStrip(lesson.formsOf, 'isolated').map((f) => f.text) } : {}),
+    ...(lesson.openings?.length ? { openings: lesson.openings.slice(0, INTRO_MAX_LETTERS) } : {}),
     ...(lesson.syllables?.length ? { syllables: lesson.syllables.slice(0, INTRO_MAX_LETTERS), isNew: lesson.kind === 'learn' } : {}),
   };
 }

@@ -21,6 +21,7 @@ import {
   type AnswerState,
 } from '../../components';
 import { ChoiceCards } from '../../components/lesson/ChoiceCards';
+import { OpeningCards } from '../../components/lesson/OpeningCards';
 import { ComboBadge } from '../../components/lesson/ComboBadge';
 import { ExerciseHeading, ExercisePrompt } from '../../components/lesson/ExercisePrompt';
 import { FeedbackBar } from '../../components/lesson/FeedbackBar';
@@ -37,7 +38,7 @@ import { StepTransition } from '../../components/lesson/StepTransition';
 import { TraceBoard } from '../../components/lesson/TraceBoard';
 import { latinOf, SyllablePrompt } from '../../components/lesson/SyllablePrompt';
 import { VowelSyllable } from '../../components/VowelSyllable';
-import { allLessons, SYLLABLE_KINDS, type Lesson } from '../../core/curriculum';
+import { allLessons, OPENING_KINDS, SYLLABLE_KINDS, type Lesson } from '../../core/curriculum';
 import { parseSyllable, syllableSpeech } from '../../core/syllables';
 import type { Learner } from '../../core/mastery';
 import { buildDailyReview, DAILY_REVIEW_ID } from '../../core/dailyReview';
@@ -67,6 +68,7 @@ import {
   hasChoices,
   instructionFor,
   isFirstRetry,
+  openingNames,
   next,
   progress,
   result,
@@ -116,6 +118,8 @@ import { playSound, prepareSounds, setSoundsEnabled } from '../../sound';
 // show syllables (mark in its own colour) or, for Grands' reading, how they sound in Latin letters.
 // A22: a lesson that finishes a unit (or a section) ends on its celebration (src/core/celebration.ts),
 // after the stars and the day screen.
+// A40b: section 3 shows the openings of surahs (official text, src/core/openings.ts): discover one
+// (its letters touched and heard), read it (which letters?), find it by ear among others.
 
 const t = fr.lessonScreen;
 
@@ -450,6 +454,12 @@ export default function LessonScreen() {
     voice.say([letterName(letterId), letterSound(letterId)]);
   }, []);
 
+  // A40b: an opening says its letters by their names; one of its letters says its name only.
+  const onOpening = useCallback((openingId: string, letterId?: string) => {
+    setLetterTouches((n) => n + 1);
+    voice.say(letterId ? [letterName(letterId)] : openingNames(openingId));
+  }, []);
+
   // A40c: a syllable touched (discover screen, start screen) says itself.
   const onSyllable = useCallback((syllableId: string) => {
     setLetterTouches((n) => n + 1);
@@ -515,6 +525,7 @@ export default function LessonScreen() {
           color={ctx.profile.lanternColor}
           streak={ctx.streak}
           onLetter={onLetter}
+          onOpening={(id) => onOpening(id)}
           onSyllable={onSyllable}
           onStart={start}
           onClose={back}
@@ -599,6 +610,7 @@ export default function LessonScreen() {
   const guidedNow = isGuided(run, tutorial);
   const inFeedback = run.phase === 'feedback';
   const choiceStep = hasChoices(step);
+  const openingStep = OPENING_KINDS.has(step.kind);
   const stateOf = (c: string): AnswerState => {
     // A16: on a guided choice, only the card shown by the light can be touched.
     if (!inFeedback && guidedNow && c !== step.target) return 'dimmed';
@@ -662,7 +674,7 @@ export default function LessonScreen() {
         <StepTransition leaving={leaving}>
           <ExerciseHeading
             kind={headingKey(step, clue)}
-            isNew={step.kind === 'discover' || (step.kind === 'discover-vowel' && lesson.id.endsWith('-1'))}
+            isNew={step.kind === 'discover' || step.kind === 'discover-opening' || (step.kind === 'discover-vowel' && lesson.id.endsWith('-1'))}
           />
           {tracing ? (
             <TraceBoard
@@ -696,13 +708,23 @@ export default function LessonScreen() {
             invite={!heard && !speaking}
             onSpeaker={() => sayInstruction(run)}
             onLetter={onLetter}
+            onOpening={onOpening}
             compact={compact}
             clue={clue}
             inviteTouch={!canContinue(step.kind, letterTouches)}
             guide={guide.at === 'letter'}
           />
           )}
-          {choiceStep && (
+          {choiceStep && openingStep && (
+            <OpeningCards
+              choices={step.choices}
+              show={step.kind === 'read-opening' ? 'letters' : 'quran'}
+              stateOf={stateOf}
+              onPress={onCard}
+              height={compact ? 88 : 104}
+            />
+          )}
+          {choiceStep && !openingStep && (
             <ChoiceCards
               choices={step.choices}
               stateOf={stateOf}
@@ -746,11 +768,12 @@ export default function LessonScreen() {
           key={`${step.key}-fb`}
           correct={shownCorrect}
           message={feedbackText}
-          answerId={shownCorrect ? undefined : step.target}
+          answerId={shownCorrect || openingStep ? undefined : step.target}
           answer={syllables ? { content: <VowelSyllable id={step.target} size={44} />, caption: latinOf(step.target), label: latinOf(step.target) } : undefined}
           dotted={dotted}
           hint={hint}
           forms={(step.kind === 'match-forms' || step.kind === 'find-in-word') && step.position ? formsStrip(step.target, step.position) : undefined}
+          opening={openingStep ? step.target : undefined}
           onContinue={onContinue}
           guide={guide.at === 'continue'}
         />

@@ -10,9 +10,9 @@ Tout ce que l’enseignant devra enregistrer pour remplacer la voix de synthèse
 - 0,2 s de silence au début et à la fin, aucun fond sonore ni musique ;
 - même voix et même distance du micro pour toute une section.
 
-Total : **353 enregistrements**. Les sections 7 et 8 (soukoun, chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
+Total : **357 enregistrements**. Les sections 7 et 8 (soukoun, chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
 
-## Consignes et encouragements (français) (76)
+## Consignes et encouragements (français) (80)
 
 Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phrase par fichier.
 
@@ -34,6 +34,9 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.instr.forms` | Voici les formes de la lettre |
 | `fr.instr.which_letter` | Cette forme, c’est quelle lettre ? Touche-la. |
 | `fr.instr.letter_in_word` | Regarde la lettre en couleur. C’est quelle lettre ? Touche-la. |
+| `fr.instr.opening` | Voici le début d’une sourate. Écoute ses lettres : |
+| `fr.instr.read_opening` | Regarde bien. Quelles lettres vois-tu ? Touche la bonne carte. |
+| `fr.instr.find_opening` | Écoute, puis touche le bon début de sourate : |
 | `fr.instr.touch_syllable` | Touche ce que tu entends : |
 | `fr.instr.read_syllable` | Regarde bien la voyelle. Comment ça se lit ? Touche le bon son. |
 | `fr.hint.start_right` | Commence par la droite. |
@@ -80,6 +83,7 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.path.practice` | On s’entraîne ! Touche le bouton pour commencer. |
 | `fr.path.review` | On révise ! Touche le bouton pour commencer. |
 | `fr.path.assemble` | On assemble des lettres ! Touche le bouton pour commencer. |
+| `fr.path.opening` | Le début d’une sourate : |
 | `fr.path.syllables` | On lit les lettres avec leur voyelle ! Touche le bouton pour commencer. |
 | `fr.path.start` | Touche le bouton pour commencer. |
 | `fr.path.parents` | Ce bouton est pour les grandes personnes. |
