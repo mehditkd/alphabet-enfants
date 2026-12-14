@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-14 19:05 — développeur — A40a2
+- Fait : l'exercice « J'assemble » de la partie 2 est jouable. `src/core/assemble.ts` : la chaîne (`S2_COMBOS`, depuis `letters.ts`) est dessinée en pâle, les lettres seules sont sur des cartes dans le désordre ; l'enfant les touche de droite à gauche et chaque bonne carte remplit la lettre suivante en couleur, dans sa forme attachée. Une mauvaise carte bouge doucement et la chaîne attend ; après 2 erreurs au même endroit, la lumière de Nour montre la bonne carte ; les Grands ont une carte de plus (même forme, autres points). Moteur : `assemble` jouable, `assembleDone()` (compétence formes par lettre, juste seulement sans erreur, pas redemandé à la fin). Écran `AssembleBoard` : traits de position, Nour dit chaque lettre touchée, vibrations seulement. Leçons : Petits 8 = 4 × (lettre en couleur, puis assembler), Grands 12 (identifiants inchangés). 18 tests (995 au total), export web OK ; `s2-assemble-1` jouée dans Chromium à 390 et 360 px sans erreur console. Capture `docs/assemble-a40a2.png`.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/36
+- Décisions : aucune PR avec corrections demandées (#31 corrigée, #33 à #35 en attente de relecture) ; A40a2 était la première tâche libre. Branche partie de `main`. Le modèle reste visible (on apprend à relier les formes et le sens de lecture, pas à épeler de mémoire). Consigne dite : noms des lettres dans l'ordre (aide pour les Petits).
+- Reste / problèmes : mode Grands pas rejoué dans le navigateur. Conflits possibles avec #31/#33/#34/#35 (`lesson.ts`, `lecon/[id].tsx`, `fr.ts`, docs générés à régénérer). A52 reste libre ; A40g attend #35.
+- Question pour Mehdi : voir `docs/A-VALIDER.md`, section A40a2 (le geste, l'aide après 2 erreurs, dire les noms des lettres donne l'ordre, carte de plus pour les Grands).
+
 ## 2026-12-14 21:50 — chef de projet — résumé du jour
 - Fait : `main` sain (`npm ci`, `npm run check` 977 tests, export web OK). Backlog : ajout de A40a2 (exercice « J'assemble » de la partie 2, au cahier des charges, suivi du relecteur du 14/12 11:25). Aucune tâche `DOING` abandonnée, aucune bloquée. PR #35 fusionnable ; #31, #33, #34 à revérifier après fusions (empilées : #33 → #34 → #35). `docs/DAILY.md` remplacé.
 - Avancement : 33 tâches terminées sur 43 (4 en relecture : #31, #33, #34, #35 ; 6 à faire : A40 (parent), A40a2, A40g, A41, A52, A53). V1 pas terminée.
