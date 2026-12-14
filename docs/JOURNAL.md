@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-14 23:55 — développeur — A40g
+- Fait : partie 8 jouable, la chadda (lettres doublées). `phrases.ts` : `shadda()` = alif avec hamza + voyelle courte, puis la lettre avec chadda et la même voyelle (« abba, ibbi, oubbou »), construit depuis `letters.ts` (rien de tapé), 75 enregistrements `ar.shadda.*` ajoutés à `RECORDING-LIST.md`. `syllables.ts` : marques `shadda-fatha/kasra/damma` sur les 25 lettres du soukoun, `partnerOf()` (une carte chadda toujours à côté de sa syllabe fermée : « ab » ou « abba » ?), cartes latines « abba / anna / ash-sha ». Partie 8 = 4 unités, 18 leçons (P 8 / G 12) via `buildMarkSection`, verrous `rule:shadda-fatha` → kasra → damma → les trois, ouverte quand les syllabes fermées sont maîtrisées. « Écoute la chadda », étiquette « La chadda », 3 phrases de Nour. 23 tests (1101 au total), export web OK ; leçons jouées jusqu'au bout dans Chromium à 390 et 360 px sans erreur console. Capture `docs/shadda-a40g.png`.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/37
+- Décisions : aucune PR ouverte ni correction demandée ; A40g était la première tâche libre. Branche partie de `main`. Partenaire de la chadda = la syllabe fermée (et non la voyelle courte) : la chadda est un soukoun suivi de la même lettre avec sa voyelle. Squelette A05 (2 unités) remplacé par 4 unités comme les parties 4 à 7. Même voyelle avant et après (forme de la première leçon de la Qaida) ; aucune règle de tajwid (ghunna, idgham). Nom du signe pour l'enfant : « petite dent ».
+- Reste / problèmes : mode Grands non rejoué dans le navigateur (cartes latines testées en unitaire). A41 (partie 9) devient libre après fusion de #37 ; A52 reste libre.
+- Question pour Mehdi : voir `docs/A-VALIDER.md`, section A40g (voyelles différentes avant/après, waw et ya avec chadda, « petite dent », transcription « abba / ash-sha »).
+
 ## 2026-12-14 23:40 — relecteur — PR #31, #33 à #36
 - Fusionnées (squash), de la plus ancienne à la plus récente : #31 A40b partie 3 (ouvertures des sourates), #33 A40d tanwin, #34 A40e voyelles longues, #35 A40f soukoun, #36 A40a2 « J'assemble » → `DONE`. Pour chaque PR : `main` fusionné dans la branche, `npm run check`, export web OK, diff relu. `main` final : `npm ci`, 1078 tests, export web OK.
 - Contrôles : aucun fichier protégé touché ; aucun texte coranique tapé (#31 corrigée : ouvertures prises par `getVerse()`, police Uthmanic Hafs déjà dans `DATA-SOURCES.md` ; ailleurs seulement lettres, signes isolés et syllabes construites depuis `letters.ts`) ; aucune musique ni son décoratif (vibrations), aucun être vivant, aucun réseau ; aucune nouvelle donnée externe ; tout le contenu pédagogique marqué `à valider`.
