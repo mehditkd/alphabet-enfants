@@ -176,3 +176,23 @@ export const NOUR_BOX = { width: 100, height: 140 } as const;
 export const NOUR_FLAME = { cx: 50, baseY: 92, width: 18, height: 30 } as const;
 /** Pivot of the sway: the hanging ring. */
 export const NOUR_PIVOT = { x: 50, y: 8 } as const;
+
+/**
+ * Path data of the lantern drawing (100 × 140 viewBox) and of the flame (18 × 30 viewBox).
+ * Shared by the animated component (`Nour.tsx`) and the app icon and splash (`brand.ts`, A50),
+ * so the icon is always the very same Nour as in the app.
+ */
+export const NOUR_PATHS = {
+  body: 'M31 35 L69 35 C76 52 78 62 78 72 C78 86 74 98 68 106 L32 106 C26 98 22 86 22 72 C22 62 24 52 31 35 Z',
+  dome: 'M34 30 C34 21 43 15.5 50 13 C57 15.5 66 21 66 30 Z',
+  domeShine: 'M39 27 C40 21 45 18 50 16.5',
+  mullionLeft: 'M42 36 C37.5 56 36 76 38.5 105',
+  mullionRight: 'M58 36 C62.5 56 64 76 61.5 105',
+  archMiddle: 'M41.5 58 Q50 46 58.5 58',
+  archLeft: 'M27.5 60 Q32 52 37.5 58',
+  archRight: 'M62.5 58 Q68 52 72.5 60',
+  reflection: 'M28 66 C28 58 30 50 33.5 42',
+  foot: 'M34 112 L66 112 L60 122 L40 122 Z',
+  flameOuter: 'M9 0 C12 8 18 13 18 21 C18 26.5 14 30 9 30 C4 30 0 26.5 0 21 C0 13 6 8 9 0 Z',
+  flameInner: 'M9 9 C11 14 14 17.5 14 22 C14 26 12 28.5 9 28.5 C6 28.5 4 26 4 22 C4 17.5 7 14 9 9 Z',
+} as const;

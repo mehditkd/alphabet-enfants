@@ -24,6 +24,7 @@ import {
   NOUR_BOX,
   NOUR_FLAME,
   NOUR_LIGHT,
+  NOUR_PATHS,
   NOUR_PIVOT,
   hopPlan,
   peakHalo,
@@ -269,8 +270,7 @@ export function Nour({ mood = 'idle', playKey = 0, streak = 0, level, color = 'g
 
 // ---- Drawing (viewBox 100 × 140) -------------------------------------------------------
 
-const BODY =
-  'M31 35 L69 35 C76 52 78 62 78 72 C78 86 74 98 68 106 L32 106 C26 98 22 86 22 72 C22 62 24 52 31 35 Z';
+const BODY = NOUR_PATHS.body;
 
 function LanternBack({ color, glass }: { color: string; glass: string }) {
   const id = `nourInside-${color}`;
@@ -294,8 +294,8 @@ function LanternFront({ palette, litBeads, starLit }: { palette: (typeof LANTERN
     <Svg style={StyleSheet.absoluteFill} viewBox={`0 0 ${NOUR_BOX.width} ${NOUR_BOX.height}`}>
       {/* Hanging ring and dome */}
       <Circle cx={50} cy={8} r={5} fill="none" stroke={metalDark} strokeWidth={3} />
-      <Path d="M34 30 C34 21 43 15.5 50 13 C57 15.5 66 21 66 30 Z" fill={metal} />
-      <Path d="M39 27 C40 21 45 18 50 16.5" fill="none" stroke={metalLight} strokeWidth={2} strokeLinecap="round" opacity={0.8} />
+      <Path d={NOUR_PATHS.dome} fill={metal} />
+      <Path d={NOUR_PATHS.domeShine} fill="none" stroke={metalLight} strokeWidth={2} strokeLinecap="round" opacity={0.8} />
       <Rect x={29} y={29} width={42} height={7} rx={2.5} fill={metalDark} />
 
       {/* Tinted glass over the flame */}
@@ -303,11 +303,11 @@ function LanternFront({ palette, litBeads, starLit }: { palette: (typeof LANTERN
 
       {/* Frame: outline, two curved mullions, pointed arches */}
       <Path d={BODY} fill="none" stroke={metal} strokeWidth={3.2} strokeLinejoin="round" />
-      <Path d="M42 36 C37.5 56 36 76 38.5 105" fill="none" stroke={metal} strokeWidth={2.6} strokeLinecap="round" />
-      <Path d="M58 36 C62.5 56 64 76 61.5 105" fill="none" stroke={metal} strokeWidth={2.6} strokeLinecap="round" />
-      <Path d="M41.5 58 Q50 46 58.5 58" fill="none" stroke={metal} strokeWidth={2} strokeLinecap="round" />
-      <Path d="M27.5 60 Q32 52 37.5 58" fill="none" stroke={metal} strokeWidth={1.8} strokeLinecap="round" />
-      <Path d="M62.5 58 Q68 52 72.5 60" fill="none" stroke={metal} strokeWidth={1.8} strokeLinecap="round" />
+      <Path d={NOUR_PATHS.mullionLeft} fill="none" stroke={metal} strokeWidth={2.6} strokeLinecap="round" />
+      <Path d={NOUR_PATHS.mullionRight} fill="none" stroke={metal} strokeWidth={2.6} strokeLinecap="round" />
+      <Path d={NOUR_PATHS.archMiddle} fill="none" stroke={metal} strokeWidth={2} strokeLinecap="round" />
+      <Path d={NOUR_PATHS.archLeft} fill="none" stroke={metal} strokeWidth={1.8} strokeLinecap="round" />
+      <Path d={NOUR_PATHS.archRight} fill="none" stroke={metal} strokeWidth={1.8} strokeLinecap="round" />
 
       {/* Eight-pointed star window (lit gold from a 3-day streak) */}
       <G transform="translate(50 44)">
@@ -317,7 +317,7 @@ function LanternFront({ palette, litBeads, starLit }: { palette: (typeof LANTERN
       </G>
 
       {/* Glass reflection */}
-      <Path d="M28 66 C28 58 30 50 33.5 42" fill="none" stroke="#FFFFFF" strokeWidth={2.4} strokeLinecap="round" opacity={0.55} />
+      <Path d={NOUR_PATHS.reflection} fill="none" stroke="#FFFFFF" strokeWidth={2.4} strokeLinecap="round" opacity={0.55} />
 
       {/* Base band with 4 beads: one more lights up per streak level */}
       <Rect x={27} y={104} width={46} height={8} rx={2.5} fill={metalDark} />
@@ -332,7 +332,7 @@ function LanternFront({ palette, litBeads, starLit }: { palette: (typeof LANTERN
           strokeWidth={0.8}
         />
       ))}
-      <Path d="M34 112 L66 112 L60 122 L40 122 Z" fill={metal} />
+      <Path d={NOUR_PATHS.foot} fill={metal} />
       <Rect x={36} y={121} width={28} height={4.5} rx={2} fill={metalDark} />
     </Svg>
   );
@@ -343,8 +343,8 @@ function Flame() {
   const h = NOUR_FLAME.height;
   return (
     <Svg style={StyleSheet.absoluteFill} viewBox={`0 0 ${w} ${h}`}>
-      <Path d="M9 0 C12 8 18 13 18 21 C18 26.5 14 30 9 30 C4 30 0 26.5 0 21 C0 13 6 8 9 0 Z" fill={NOUR_LIGHT.flameOuter} />
-      <Path d="M9 9 C11 14 14 17.5 14 22 C14 26 12 28.5 9 28.5 C6 28.5 4 26 4 22 C4 17.5 7 14 9 9 Z" fill={NOUR_LIGHT.flameInner} />
+      <Path d={NOUR_PATHS.flameOuter} fill={NOUR_LIGHT.flameOuter} />
+      <Path d={NOUR_PATHS.flameInner} fill={NOUR_LIGHT.flameInner} />
       <Ellipse cx={9} cy={24} rx={3} ry={4} fill={NOUR_LIGHT.flameCore} />
     </Svg>
   );

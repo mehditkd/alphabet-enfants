@@ -349,10 +349,10 @@ export const fr = {
           licence: 'Propriété du projet Alif',
         },
         appIcons: {
-          title: 'Icône de l’app',
-          by: 'Modèle de projet Expo (650 Industries)',
-          detail: 'Icône et écran de démarrage provisoires, remplacés avant la publication.',
-          licence: 'MIT',
+          title: 'Icône de l’app et écran de démarrage',
+          by: 'Équipe Alif',
+          detail: 'Nour la lanterne sur un ciel de nuit à étoiles géométriques, dessinée dans le code de l’app : aucun être vivant, aucun visage, aucun texte.',
+          licence: 'Propriété du projet Alif',
         },
         curriculum: {
           title: 'Programme et exercices',

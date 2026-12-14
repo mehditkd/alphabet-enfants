@@ -73,6 +73,12 @@ export const PACKAGES: readonly LicensedPackage[] = [
     "text": "t1"
   },
   {
+    "name": "expo-splash-screen",
+    "version": "58.0.15",
+    "license": "MIT",
+    "text": "t1"
+  },
+  {
     "name": "expo-sqlite",
     "version": "58.0.19",
     "license": "MIT",

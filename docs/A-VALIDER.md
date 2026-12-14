@@ -145,3 +145,15 @@ Où regarder : `docs/credits-a32.png`. Sur le téléphone : espace parents → �
 - [ ] **Votre voix** : « Voix de Mehdi, enregistrée pour Alif ». Voulez-vous être cité ainsi, autrement, ou pas nommé ?
 - [ ] **Encart « Les données restent sur ce téléphone »** : « pas de publicité, pas de traceur, pas de compte, rien n'est envoyé ». C'est vrai aujourd'hui ; à garder vrai (et à relire avant la publication, avec la politique de confidentialité des stores, A52).
 - [ ] **États affichés aux parents** (« Vérifié », « À confirmer », « À valider », « Provisoire ») : utiles pendant la V1 ; à mettre à jour avant la publication (A53), ou à masquer ?
+
+## Icône, écran de démarrage et nom de l'app (A50)
+
+Où regarder : `docs/icon-a50.png` (icône iPhone, icône Android ronde, icône à thème d'Android 13, petites tailles, écran de démarrage). Sur le téléphone, ce n'est visible qu'avec une version installée (Expo Go garde sa propre icône) : sur le web, l'onglet montre la petite icône et l'app s'ouvre sur Nour qui s'illumine.
+
+- [ ] **Icône** : Nour la lanterne dorée, allumée (4 perles, étoile dorée, comme après une longue série), sur un ciel indigo de nuit avec un treillis d'étoiles à huit branches et des rayons. Aucun texte (un enfant de 4 ans reconnaît la lanterne, pas un mot). D'accord, ou préférez-vous une lettre ا sur l'icône ?
+- [ ] **Écran de démarrage** : la même lanterne sur la nuit (`#22234F`) ; dans l'app, elle grandit un peu comme si elle s'allumait puis la nuit s'efface vers le chemin (moins d'une seconde, simple fondu si « Réduire les animations »). Pas de son.
+- [ ] **Nom de l'app** — trois propositions (le nom affiché reste « Alif » tant que vous n'avez pas choisi ; il se change dans `app.json`, `name`) :
+  1. **Alif** — sous-titre sur les stores : « J'apprends à lire l'arabe ». Court, c'est la première lettre et le début de tout ; déjà le nom du projet. Risque : nom très courant, d'autres apps s'appellent déjà ainsi (le sous-titre aide à le trouver).
+  2. **Les lettres de Nour** — met en avant la mascotte que l'enfant connaît, en français, facile à dire pour un enfant et à retrouver pour un parent. « Nour » (la lumière) rappelle la lanterne.
+  3. **Alif et Nour** — garde « Alif » (le sujet : l'alphabet) et ajoute la mascotte, ce qui le rend plus facile à distinguer des autres « Alif ».
+  Recommandation de l'équipe : 2 ou 3, plus faciles à distinguer sur les stores. Les stores n'ont pas pu être consultés depuis le cloud : vérifier sur l'App Store et Google Play que le nom choisi est libre (A52).
