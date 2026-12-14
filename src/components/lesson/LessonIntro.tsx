@@ -16,7 +16,7 @@ import type { LanternColor } from '../../core/db/repo';
 import { introTileSize, type LessonIntro as Intro } from '../../core/lessonScreens';
 import { getLetter } from '../../core/letters';
 import { getOpening, letterNamesFr, openingText } from '../../core/openings';
-import { isTanwin, parseSyllable } from '../../core/syllables';
+import { isMadd, isTanwin, parseSyllable } from '../../core/syllables';
 import { CARD_START_SCALE, POP_SPRING } from '../../core/motion';
 import { fr } from '../../i18n/fr';
 import { BigButton } from '../BigButton';
@@ -179,7 +179,7 @@ export function LessonIntro({ intro, color, streak, onLetter, onOpening, onSylla
   const compact = height < 720;
   const size = Math.round(introTileSize(intro.syllables?.length ?? intro.forms?.length ?? intro.letters.length, width) * (compact ? 0.82 : 1));
   const kicker = intro.tutorial ? t.tutorial : intro.forms ? t.kickerForms : intro.syllables && intro.isNew
-    ? (isTanwin(parseSyllable(intro.syllables[0]).vowel) ? t.kickerTanwin : t.kickerVowel) // A40d
+    ? (isTanwin(parseSyllable(intro.syllables[0]).vowel) ? t.kickerTanwin : isMadd(parseSyllable(intro.syllables[0]).vowel) ? t.kickerMadd : t.kickerVowel) // A40d, A40e
     : intro.openings ? t.kickerOpenings : t.kicker[intro.kind](intro.letters.length);
   // A40b: one big opening, or two per row.
   const openingWidth = intro.openings && intro.openings.length > 1

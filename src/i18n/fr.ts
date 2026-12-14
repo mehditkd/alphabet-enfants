@@ -6,8 +6,8 @@
 // and positive; mistakes are never called "wrong" (docs/SPEC.md, intuitivité).
 // Wording is « à valider » with Mehdi's teacher.
 
-/** A short vowel (A40c) or a tanwin (A40d): same keys as core/syllables.ts `Mark`. */
-type Mark = 'fatha' | 'kasra' | 'damma' | 'fathatan' | 'kasratan' | 'dammatan';
+/** A short vowel (A40c), a tanwin (A40d) or a madd (A40e): same keys as core/syllables.ts `Mark`. */
+type Mark = 'fatha' | 'kasra' | 'damma' | 'fathatan' | 'kasratan' | 'dammatan' | 'madd-alif' | 'madd-ya' | 'madd-waw';
 
 export const fr = {
   common: {
@@ -121,6 +121,7 @@ export const fr = {
       // A40c — short vowels
       'discover-vowel': 'Écoute la voyelle',
       'discover-tanwin': 'Écoute le tanwin', // A40d
+      'discover-madd': 'Écoute le son long', // A40e
       'listen-syllable': 'Touche ce que tu entends',
       'read-syllable': 'Comment ça se lit ?',
     } as Record<string, string>,
@@ -129,6 +130,8 @@ export const fr = {
       fatha: 'La fatha', kasra: 'La kasra', damma: 'La damma',
       // A40d — tanwin
       fathatan: 'Le tanwin fath', kasratan: 'Le tanwin kasr', dammatan: 'Le tanwin damm',
+      // A40e — madd
+      'madd-alif': 'Le madd avec alif', 'madd-ya': 'Le madd avec ya', 'madd-waw': 'Le madd avec waw',
     } as Record<Mark, string>,
     vowelHint: {
       fatha: 'Un petit trait au-dessus : « a »',
@@ -137,6 +140,9 @@ export const fr = {
       fathatan: 'Deux traits au-dessus : « ane ». Le alif ne se lit pas.',
       kasratan: 'Deux traits en dessous : « ine »',
       dammatan: 'Deux petits waws au-dessus : « oune »',
+      'madd-alif': 'Une fatha puis un alif : « aa », deux temps',
+      'madd-ya': 'Une kasra puis un ya : « ii », deux temps',
+      'madd-waw': 'Une damma puis un waw : « ouu », deux temps',
     } as Record<Mark, string>,
     touchSyllable: 'Touche une lettre pour l’entendre',
     syllable: (latin: string) => `Syllabe ${latin}`,
@@ -249,6 +255,7 @@ export const fr = {
     kickerOpenings: 'Lettres détachées', // A40b
     kickerVowel: 'Voyelles courtes',
     kickerTanwin: 'Le tanwin',
+    kickerMadd: 'Les sons longs', // A40e
     tutorial: 'Ta toute première leçon',
     // A16 — Nour's light that shows the gesture in the tutorial (accessibility label)
     guide: 'La lumière de Nour te montre où toucher',
@@ -590,7 +597,11 @@ export const fr = {
   // « kou »). French-friendly transcription, same as the letter names. « À valider ».
   vowels: {
     // A40d: tanwin « ane, ine, oune » (not « an, in », which French reads as nasal sounds).
-    sounds: { fatha: 'a', kasra: 'i', damma: 'ou', fathatan: 'ane', kasratan: 'ine', dammatan: 'oune' } as Record<Mark, string>,
+    // A40e: madd « baa, bii, bouu » (the vowel written twice: the sound lasts twice as long).
+    sounds: {
+      fatha: 'a', kasra: 'i', damma: 'ou', fathatan: 'ane', kasratan: 'ine', dammatan: 'oune',
+      'madd-alif': 'aa', 'madd-ya': 'ii', 'madd-waw': 'ouu',
+    } as Record<Mark, string>,
     consonants: {
       alif: '', ba: 'b', ta: 't', tha: 'th', jim: 'j', ha: 'ḥ', kha: 'kh', dal: 'd', dhal: 'dh', ra: 'r',
       zay: 'z', sin: 's', shin: 'sh', sad: 'ṣ', dad: 'ḍ', taa: 'ṭ', zaa: 'ẓ', ayn: 'ʿ', ghayn: 'gh', fa: 'f',
@@ -629,6 +640,7 @@ export const fr = {
       maddAlif: 'Le son long avec alif',
       maddYa: 'Le son long avec ya',
       maddWaw: 'Le son long avec waw',
+      maddMix: 'Les trois sons longs ensemble',
       sukun: 'Le soukoun',
       sukunMix: 'Syllabes fermées',
       shadda: 'La chadda',
@@ -653,6 +665,8 @@ export const fr = {
       vowelMix: (from: string, to: string) => `Les 3 voyelles · ${from} à ${to}`,
       // A40d: « Les 3 tanwins · Alif à Sad »
       tanwinMix: (from: string, to: string) => `Les 3 tanwins · ${from} à ${to}`,
+      // A40e: « Les 3 sons longs · Ba à Sad »
+      maddMix: (from: string, to: string) => `Les 3 sons longs · ${from} à ${to}`,
     },
 
     /** Review screen for Mehdi (src/app/programme.tsx), not shown to children. */
@@ -789,6 +803,10 @@ export const fr = {
     'vowel.fathatan': 'Le tanwin fath, deux petits traits au-dessus. Le alif ne se lit pas. Écoute :',
     'vowel.kasratan': 'Le tanwin kasr, deux petits traits en dessous. Écoute :',
     'vowel.dammatan': 'Le tanwin damm, deux petits waws au-dessus. Écoute :',
+    // A40e — madd names, said when a madd lesson introduces them, just before the Arabic syllable.
+    'vowel.madd-alif': 'Le madd avec alif : une fatha, puis un alif. Le son dure deux temps. Écoute :',
+    'vowel.madd-ya': 'Le madd avec ya : une kasra, puis un ya. Le son dure deux temps. Écoute :',
+    'vowel.madd-waw': 'Le madd avec waw : une damma, puis un waw. Le son dure deux temps. Écoute :',
   },
 } as const;
 

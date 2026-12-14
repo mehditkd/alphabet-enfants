@@ -233,3 +233,17 @@ Où regarder : `docs/tanwin-a40d.png` et `docs/CURRICULUM.md` (partie 5). Sur le
 - [ ] **Ce que dit Nour** à la découverte : le nom du tanwin et où il est écrit, puis la syllabe en arabe. Le son n'est pas épelé en français (une voix de synthèse lit « an » comme un son nasal et « ane » comme un mot). À l'enregistrement, l'enseignant pourra dire « fait -an » directement : nouvelle phrase à écrire ?
 - [ ] **Transcription latine** des cartes des Grands : « bane, bine, boune » (et « ane, ine, oune » pour alif) plutôt que « ban, bin, boun », que des enfants francophones liraient comme des sons nasals. Lisible ?
 - [ ] **Verrou** : un tanwin s'ouvre quand le précédent est maîtrisé ; les trois pour finir la partie.
+
+## Partie 6 — les voyelles longues (A40e)
+
+Où regarder : `docs/madd-a40e.png` et `docs/CURRICULUM.md` (partie 6). Sur le téléphone : leçons de la partie 6, ouvertes quand les trois tanwins de la partie 5 sont maîtrisés. Les syllabes sont construites par le code (lettre de `letters.ts` + voyelle courte + alif, ya ou waw, `phrases.ts`), les mêmes que dans `RECORDING-LIST.md` (section « Voyelles longues — madd »). Seulement le madd naturel (deux temps) : aucune autre règle de madd.
+
+- [ ] **Ordre** : madd avec alif (fatha + alif), puis avec ya (kasra + ya), puis avec waw (damma + waw), puis les trois mélangés — l'ordre du squelette A05. La Qaida suit-elle cet ordre, ou alif, waw, ya ? Même forme que les parties 4 et 5 (18 leçons).
+- [ ] **Sans alif** : la lettre alif n'est pas lue avec un madd dans cette partie (27 lettres, la première leçon va de Ba à Kha). Faut-il ajouter la hamza avec madd (alif sur hamza + alif, hamza sous alif + ya, hamza + waw) ?
+- [ ] **Ya et waw sans soukoun** : la lettre de prolongation est écrite sans soukoun (ex. ba + kasra + ya). Votre Qaida met-elle un soukoun dessus ? Et « ya + kasra + ya », « waw + damma + waw » : à garder ?
+- [ ] **Ce que l'enfant distingue** : surtout le son long et le son court sur la même lettre (« ba » ou « baa » ?), puis aussi les madds déjà vus. Dans le mélange, les cartes montrent les sons longs et les sons courts. Bon choix ?
+- [ ] **Couleur** : la voyelle courte ET la lettre de prolongation sont en violet (ce qui allonge le son), la lettre en noir. D'accord ?
+- [ ] **Nom** : « Le madd avec alif / ya / waw » (écrit en grand). Nour dit par exemple : « Le madd avec alif : une fatha, puis un alif. Le son dure deux temps. Écoute : » puis la syllabe en arabe. « Deux temps » est-il parlant pour un enfant, ou faut-il une autre image (« deux fois plus long ») ?
+- [ ] **Transcription latine** des cartes des Grands : « baa, bii, bouu » (voyelle écrite deux fois). Ou préférez-vous « bâ, bî, boû » ?
+- [ ] **Voix de synthèse** : la différence court / long est faible avec la voix de synthèse ; l'enregistrement de l'enseignant (« ar.madd.* ») sera important pour cette partie.
+- [ ] **Verrou** : un madd s'ouvre quand le précédent est maîtrisé ; les trois pour finir la partie.
