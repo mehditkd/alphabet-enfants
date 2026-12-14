@@ -14,9 +14,13 @@
 //
 // Section 6 (A40e): or a long vowel (madd): "ba.madd-alif" = the letter, its short vowel and the
 // madd letter (بَا, recording `ar.madd.ba.fatha`). Never on alif itself (phrases.ts `madd`).
+//
+// Section 7 (A40f): or a closed syllable: "ba.sukun-kasra" = alif with hamza and the short vowel,
+// then the letter with a sukun (إِبْ, « ib », recording `ar.sukun.ba.kasra`). The id keeps the
+// letter that carries the sukun. Never on alif, waw or ya (phrases.ts `SUKUN_LETTER_IDS`).
 
 import { getLetter, LETTERS } from './letters';
-import { madd, SHORT_VOWELS, syllable, tanwin, TANWINS, type ShortVowel, type Tanwin } from './phrases';
+import { madd, SHORT_VOWELS, sukun, SUKUN_LETTER_IDS, syllable, tanwin, TANWINS, type ShortVowel, type Tanwin } from './phrases';
 import type { Utterance } from './voice';
 
 export { SHORT_VOWELS, TANWINS, type ShortVowel, type Tanwin };
@@ -28,19 +32,38 @@ export const MADDS: readonly Madd[] = ['madd-alif', 'madd-ya', 'madd-waw'];
 /** The short vowel each madd lengthens. */
 const MADD_VOWEL: Readonly<Record<Madd, ShortVowel>> = { 'madd-alif': 'fatha', 'madd-ya': 'kasra', 'madd-waw': 'damma' };
 
-/** The sign that gives a letter its sound in sections 4 to 6: a short vowel, a tanwin or a madd. */
-export type Mark = ShortVowel | Tanwin | Madd;
-export const MARKS: readonly Mark[] = [...SHORT_VOWELS, ...TANWINS, ...MADDS];
+/**
+ * A40f — the closed syllables: a short vowel on alif with hamza, then the letter with a sukun
+ * (أَبْ « ab », إِبْ « ib », أُبْ « oub »), in the order of the vowels.
+ */
+export type Sukun = 'sukun-fatha' | 'sukun-kasra' | 'sukun-damma';
+export const SUKUNS: readonly Sukun[] = ['sukun-fatha', 'sukun-kasra', 'sukun-damma'];
+const SUKUN_VOWEL: Readonly<Record<Sukun, ShortVowel>> = { 'sukun-fatha': 'fatha', 'sukun-kasra': 'kasra', 'sukun-damma': 'damma' };
+
+/**
+ * The sign that gives a letter its sound in sections 4 to 7: a short vowel, a tanwin, a madd, or
+ * a sukun after a short vowel.
+ */
+export type Mark = ShortVowel | Tanwin | Madd | Sukun;
+export const MARKS: readonly Mark[] = [...SHORT_VOWELS, ...TANWINS, ...MADDS, ...SUKUNS];
 
 export const isTanwin = (m: Mark): m is Tanwin => (TANWINS as readonly string[]).includes(m);
 export const isMadd = (m: Mark): m is Madd => (MADDS as readonly string[]).includes(m);
+export const isSukun = (m: Mark): m is Sukun => (SUKUNS as readonly string[]).includes(m);
 
 /**
- * The short vowel a tanwin doubles (fathatan → fatha) or a madd lengthens (madd-ya → kasra): the
- * one it is most easily mixed up with.
+ * The short vowel a tanwin doubles (fathatan → fatha), a madd lengthens (madd-ya → kasra) or a
+ * closed syllable starts with (sukun-damma → damma): the one it is most easily mixed up with.
  */
 export const shortOf = (m: Mark): ShortVowel =>
-  isMadd(m) ? MADD_VOWEL[m] : SHORT_VOWELS[TANWINS.indexOf(m as Tanwin)] ?? (m as ShortVowel);
+  isMadd(m) ? MADD_VOWEL[m] : isSukun(m) ? SUKUN_VOWEL[m] : SHORT_VOWELS[TANWINS.indexOf(m as Tanwin)] ?? (m as ShortVowel);
+
+/** Whether a letter can carry this mark: no madd on alif, no sukun on alif, waw or ya. */
+export function canCarry(letterId: string, m: Mark): boolean {
+  if (isMadd(m)) return letterId !== 'alif';
+  if (isSukun(m)) return SUKUN_LETTER_IDS.includes(letterId);
+  return true;
+}
 
 export type SyllableId = string;
 
@@ -51,7 +74,7 @@ export function parseSyllable(id: SyllableId): { letterId: string; vowel: Mark }
   const [letterId, vowel] = parts;
   if (parts.length !== 2 || !MARKS.includes(vowel as Mark)) throw new RangeError(`Unknown syllable ${id}`);
   getLetter(letterId); // throws on an unknown letter
-  if (letterId === 'alif' && isMadd(vowel as Mark)) throw new RangeError(`No madd on alif: ${id}`);
+  if (!canCarry(letterId, vowel as Mark)) throw new RangeError(`No ${vowel} on ${letterId}: ${id}`);
   return { letterId, vowel: vowel as Mark };
 }
 
@@ -68,6 +91,7 @@ export function isSyllableId(id: string): boolean {
 export function syllableSpeech(id: SyllableId): Utterance {
   const { letterId, vowel } = parseSyllable(id);
   if (isMadd(vowel)) return madd(letterId, shortOf(vowel));
+  if (isSukun(vowel)) return sukun(letterId, shortOf(vowel));
   return isTanwin(vowel) ? tanwin(letterId, vowel) : syllable(letterId, vowel);
 }
 
@@ -83,6 +107,7 @@ const MARK_CHARS = /[\u064B-\u0652]/g;
  * The syllable without its vowel mark (the base the mark sits on). Drawn on top of the whole
  * syllable in another colour, it leaves only the mark coloured (components/VowelSyllable).
  * A40d: the tanwin fath keeps its alif support (بًا → با), so the letters still join the same way.
+ * A40f: a closed syllable keeps its hamza (أَبْ → أب): the short vowel and the sukun are coloured.
  */
 export function syllableBase(id: SyllableId): string {
   return syllableText(id).replace(MARK_CHARS, '');
@@ -122,6 +147,12 @@ export const S4_GROUPS: readonly (readonly string[])[] = [0, 1, 2, 3].map((g) =>
  * letters, « à valider »).
  */
 export const S6_GROUPS: readonly (readonly string[])[] = S4_GROUPS.map((g) => g.filter((id) => id !== 'alif'));
+
+/**
+ * Section 7 (A40f): the same groups without alif, waw and ya, which do not end a closed syllable
+ * here (6, 7, 7, 5 letters, « à valider »).
+ */
+export const S7_GROUPS: readonly (readonly string[])[] = S4_GROUPS.map((g) => g.filter((id) => SUKUN_LETTER_IDS.includes(id)));
 
 /**
  * Letters that sound alike to a French ear, especially with a synthetic voice (ء/ع, ح/ه, ت/ط,
@@ -179,13 +210,14 @@ export function syllableChoices(input: ChoiceInput, rnd: () => number): Syllable
   if (input.contrast === 'vowel' && vowels.length >= 2) {
     // A40d: a tanwin is always shown beside its short vowel when both are met (« ba » or « bane »?).
     // A40e: a madd too (« ba » or « baa »?): long against short is what section 6 teaches.
-    const partner = (isTanwin(vowel) || isMadd(vowel)) && vowels.includes(shortOf(vowel)) ? [shortOf(vowel)] : [];
+    // A40f: a closed syllable too (« ab » or « ba »?): where the vowel is heard, before or after.
+    const partner = shortOf(vowel) !== vowel && vowels.includes(shortOf(vowel)) ? [shortOf(vowel)] : [];
     const rest = shuffle(vowels.filter((v) => v !== vowel && !partner.includes(v as ShortVowel)), rnd);
     const others = [...partner, ...rest].slice(0, Math.max(1, input.count - 1));
     return shuffle([input.target, ...others.map((v) => syllableId(letterId, v))], rnd);
   }
-  // A40e: no madd on alif, so a madd card never shows alif.
-  const ok = (id: string) => !soundsAlike(id, letterId) && !(id === 'alif' && isMadd(vowel));
+  // A40e: no madd on alif, so a madd card never shows alif. A40f: nor a sukun card alif, waw, ya.
+  const ok = (id: string) => !soundsAlike(id, letterId) && canCarry(id, vowel);
   const fromPool = shuffle(input.pool.filter(ok), rnd);
   const rest = shuffle(LETTERS.map((l) => l.id).filter((id) => ok(id) && !input.pool.includes(id)), rnd);
   const others: string[] = [];
@@ -200,8 +232,15 @@ export function syllableChoices(input: ChoiceInput, rnd: () => number): Syllable
 /**
  * How a syllable is written in Latin letters for the reading cards (Grands), e.g. « bi »,
  * « kou ». `consonants` = the French transcription of each letter (fr.vowels.consonants).
+ * A40f: a closed syllable is the vowel then the letter (« ab », « oush », « ane »).
  */
 export function syllableLatin(id: SyllableId, consonants: Readonly<Record<string, string>>, vowelSounds: Readonly<Record<Mark, string>>): string {
   const { letterId, vowel } = parseSyllable(id);
+  if (isSukun(vowel)) {
+    // « an, in, am » at the end of a word are read as nasal sounds in French: « ane, ine, ame »
+    // (same choice as the tanwin cards, A40d).
+    const end = consonants[letterId] ?? '';
+    return `${vowelSounds[vowel]}${end === 'n' || end === 'm' ? `${end}e` : end}`;
+  }
   return `${consonants[letterId] ?? ''}${vowelSounds[vowel]}`;
 }

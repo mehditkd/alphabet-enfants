@@ -505,17 +505,73 @@ Verrou : madd-alif, madd-ya, madd-waw
 - **Entraînement** `s6-u4-practice` — P 8 · G 12
   Syllabe entendue → syllabe تِي (voyelles) ; Syllabe entendue → syllabe جَا (voyelles) ; Lire la syllabe → son خَا (voyelles) *(G)* ; Syllabe entendue → syllabe رُو (voyelles) ; Syllabe entendue → syllabe سِي (lettres) ; Lire la syllabe → son صِي (voyelles) *(G)* ; Syllabe entendue → syllabe عَا (voyelles) ; Syllabe entendue → syllabe فُو (voyelles) ; Lire la syllabe → son ضَا (voyelles) *(G)* ; Syllabe entendue → syllabe هِي (lettres) ; Syllabe entendue → syllabe يُو (voyelles) ; Lire la syllabe → son لُو (voyelles) *(G)*
 
-## Section 7 — Le soukoun (squelette, à valider)
+## Section 7 — Le soukoun (détaillée, à valider)
 
 Lire des syllabes fermées.
 
-### s7-u1 — Le soukoun
+### s7-u1 — Le soukoun après « a » — ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه
 
-- Règles : rule:sukun
+Verrou : sukun-fatha
 
-### s7-u2 — Syllabes fermées
+- Règles : rule:sukun-fatha
 
-- Règles : rule:sukun, rule:fatha, rule:kasra, rule:damma
+- **Le soukoun après « a » · Ba à Kha** `s7-sukun-fatha-1` — P 8 · G 12
+  Découvrir la voyelle أَبْ ; Syllabe entendue → syllabe أَتْ (voyelles) ; Syllabe entendue → syllabe أَثْ (lettres) ; Lire la syllabe → son أَتْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَجْ (voyelles) ; Syllabe entendue → syllabe أَحْ (voyelles) ; Lire la syllabe → son أَجْ (lettres) *(G)* ; Syllabe entendue → syllabe أَخْ (lettres) ; Lire la syllabe → son أَخْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَبْ (voyelles) ; Lire la syllabe → son أَبْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَبْ (voyelles)
+- **Le soukoun après « a » · Dal à Sad** `s7-sukun-fatha-2` — P 8 · G 12
+  Découvrir la voyelle أَدْ ; Syllabe entendue → syllabe أَذْ (voyelles) ; Syllabe entendue → syllabe أَرْ (lettres) ; Lire la syllabe → son أَذْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَزْ (voyelles) ; Syllabe entendue → syllabe أَسْ (voyelles) ; Lire la syllabe → son أَزْ (lettres) *(G)* ; Syllabe entendue → syllabe أَشْ (lettres) ; Lire la syllabe → son أَشْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَصْ (voyelles) ; Lire la syllabe → son أَدْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَدْ (voyelles)
+- **Le soukoun après « a » · Dad à Qaf** `s7-sukun-fatha-3` — P 8 · G 12
+  Découvrir la voyelle أَضْ ; Syllabe entendue → syllabe أَطْ (voyelles) ; Syllabe entendue → syllabe أَظْ (lettres) ; Lire la syllabe → son أَطْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَعْ (voyelles) ; Syllabe entendue → syllabe أَغْ (voyelles) ; Lire la syllabe → son أَعْ (lettres) *(G)* ; Syllabe entendue → syllabe أَفْ (lettres) ; Lire la syllabe → son أَفْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَقْ (voyelles) ; Lire la syllabe → son أَضْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَضْ (voyelles)
+- **Le soukoun après « a » · Kaf à Ha** `s7-sukun-fatha-4` — P 8 · G 12
+  Découvrir la voyelle أَكْ ; Syllabe entendue → syllabe أَلْ (voyelles) ; Syllabe entendue → syllabe أَمْ (lettres) ; Lire la syllabe → son أَلْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَنْ (voyelles) ; Syllabe entendue → syllabe أَهْ (voyelles) ; Lire la syllabe → son أَنْ (lettres) *(G)* ; Syllabe entendue → syllabe أَكْ (lettres) ; Lire la syllabe → son أَكْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَلْ (voyelles) ; Lire la syllabe → son أَكْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَكْ (voyelles)
+- **Entraînement** `s7-u1-practice` — P 8 · G 12
+  Syllabe entendue → syllabe أَبْ (voyelles) ; Syllabe entendue → syllabe أَجْ (voyelles) ; Lire la syllabe → son أَخْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَرْ (voyelles) ; Syllabe entendue → syllabe شَ (lettres) ; Lire la syllabe → son أَدْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَغْ (voyelles) ; Syllabe entendue → syllabe أَضْ (voyelles) ; Lire la syllabe → son أَظْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَلْ (voyelles) ; Syllabe entendue → syllabe هَ (lettres) ; Lire la syllabe → son أَلْ (voyelles) *(G)*
+
+### s7-u2 — Le soukoun après « i » — ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه
+
+Verrou : sukun-kasra
+
+- Règles : rule:sukun-kasra
+
+- **Le soukoun après « i » · Ba à Kha** `s7-sukun-kasra-1` — P 8 · G 12
+  Découvrir la voyelle إِبْ ; Syllabe entendue → syllabe إِتْ (voyelles) ; Syllabe entendue → syllabe إِثْ (lettres) ; Lire la syllabe → son إِتْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِجْ (voyelles) ; Syllabe entendue → syllabe إِحْ (voyelles) ; Lire la syllabe → son إِجْ (lettres) *(G)* ; Syllabe entendue → syllabe إِخْ (lettres) ; Lire la syllabe → son إِخْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِبْ (voyelles) ; Lire la syllabe → son إِبْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِبْ (voyelles)
+- **Le soukoun après « i » · Dal à Sad** `s7-sukun-kasra-2` — P 8 · G 12
+  Découvrir la voyelle إِدْ ; Syllabe entendue → syllabe إِذْ (voyelles) ; Syllabe entendue → syllabe إِرْ (lettres) ; Lire la syllabe → son إِذْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِزْ (voyelles) ; Syllabe entendue → syllabe إِسْ (voyelles) ; Lire la syllabe → son إِزْ (lettres) *(G)* ; Syllabe entendue → syllabe إِشْ (lettres) ; Lire la syllabe → son إِشْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِصْ (voyelles) ; Lire la syllabe → son إِدْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِدْ (voyelles)
+- **Le soukoun après « i » · Dad à Qaf** `s7-sukun-kasra-3` — P 8 · G 12
+  Découvrir la voyelle إِضْ ; Syllabe entendue → syllabe إِطْ (voyelles) ; Syllabe entendue → syllabe إِظْ (lettres) ; Lire la syllabe → son إِطْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِعْ (voyelles) ; Syllabe entendue → syllabe إِغْ (voyelles) ; Lire la syllabe → son إِعْ (lettres) *(G)* ; Syllabe entendue → syllabe إِفْ (lettres) ; Lire la syllabe → son إِفْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِقْ (voyelles) ; Lire la syllabe → son إِضْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِضْ (voyelles)
+- **Le soukoun après « i » · Kaf à Ha** `s7-sukun-kasra-4` — P 8 · G 12
+  Découvrir la voyelle إِكْ ; Syllabe entendue → syllabe إِلْ (voyelles) ; Syllabe entendue → syllabe إِمْ (lettres) ; Lire la syllabe → son إِلْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِنْ (voyelles) ; Syllabe entendue → syllabe إِهْ (voyelles) ; Lire la syllabe → son إِنْ (lettres) *(G)* ; Syllabe entendue → syllabe إِكْ (lettres) ; Lire la syllabe → son إِكْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِلْ (voyelles) ; Lire la syllabe → son إِكْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِكْ (voyelles)
+- **Entraînement** `s7-u2-practice` — P 8 · G 12
+  Syllabe entendue → syllabe إِتْ (voyelles) ; Syllabe entendue → syllabe إِحْ (voyelles) ; Lire la syllabe → son إِبْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِزْ (voyelles) ; Syllabe entendue → syllabe صِ (lettres) ; Lire la syllabe → son إِذْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِفْ (voyelles) ; Syllabe entendue → syllabe أَطْ (voyelles) ; Lire la syllabe → son إِعْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِمْ (voyelles) ; Syllabe entendue → syllabe إِكْ (lettres) ; Lire la syllabe → son إِمْ (voyelles) *(G)*
+
+### s7-u3 — Le soukoun après « ou » — ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه
+
+Verrou : sukun-damma
+
+- Règles : rule:sukun-damma
+
+- **Le soukoun après « ou » · Ba à Kha** `s7-sukun-damma-1` — P 8 · G 12
+  Découvrir la voyelle أُبْ ; Syllabe entendue → syllabe أُتْ (voyelles) ; Syllabe entendue → syllabe أُثْ (lettres) ; Lire la syllabe → son أُتْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُجْ (voyelles) ; Syllabe entendue → syllabe أُحْ (voyelles) ; Lire la syllabe → son أُجْ (lettres) *(G)* ; Syllabe entendue → syllabe أُخْ (lettres) ; Lire la syllabe → son أُخْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُبْ (voyelles) ; Lire la syllabe → son أُبْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُبْ (voyelles)
+- **Le soukoun après « ou » · Dal à Sad** `s7-sukun-damma-2` — P 8 · G 12
+  Découvrir la voyelle أُدْ ; Syllabe entendue → syllabe أُذْ (voyelles) ; Syllabe entendue → syllabe أُرْ (lettres) ; Lire la syllabe → son أُذْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُزْ (voyelles) ; Syllabe entendue → syllabe أُسْ (voyelles) ; Lire la syllabe → son أُزْ (lettres) *(G)* ; Syllabe entendue → syllabe أُشْ (lettres) ; Lire la syllabe → son أُشْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُصْ (voyelles) ; Lire la syllabe → son أُدْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُدْ (voyelles)
+- **Le soukoun après « ou » · Dad à Qaf** `s7-sukun-damma-3` — P 8 · G 12
+  Découvrir la voyelle أُضْ ; Syllabe entendue → syllabe أُطْ (voyelles) ; Syllabe entendue → syllabe أُظْ (lettres) ; Lire la syllabe → son أُطْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُعْ (voyelles) ; Syllabe entendue → syllabe أُغْ (voyelles) ; Lire la syllabe → son أُعْ (lettres) *(G)* ; Syllabe entendue → syllabe أُفْ (lettres) ; Lire la syllabe → son أُفْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُقْ (voyelles) ; Lire la syllabe → son أُضْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُضْ (voyelles)
+- **Le soukoun après « ou » · Kaf à Ha** `s7-sukun-damma-4` — P 8 · G 12
+  Découvrir la voyelle أُكْ ; Syllabe entendue → syllabe أُلْ (voyelles) ; Syllabe entendue → syllabe أُمْ (lettres) ; Lire la syllabe → son أُلْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُنْ (voyelles) ; Syllabe entendue → syllabe أُهْ (voyelles) ; Lire la syllabe → son أُنْ (lettres) *(G)* ; Syllabe entendue → syllabe أُكْ (lettres) ; Lire la syllabe → son أُكْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُلْ (voyelles) ; Lire la syllabe → son أُكْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُكْ (voyelles)
+- **Entraînement** `s7-u3-practice` — P 8 · G 12
+  Syllabe entendue → syllabe أُثْ (voyelles) ; Syllabe entendue → syllabe أُخْ (voyelles) ; Lire la syllabe → son أُتْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُسْ (voyelles) ; Syllabe entendue → syllabe دُ (lettres) ; Lire la syllabe → son أُرْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُقْ (voyelles) ; Syllabe entendue → syllabe أَظْ (voyelles) ; Lire la syllabe → son أُغْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُنْ (voyelles) ; Syllabe entendue → syllabe إِلْ (lettres) ; Lire la syllabe → son أُنْ (voyelles) *(G)*
+
+### s7-u4 — Les syllabes fermées ensemble — ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه
+
+Verrou : sukun-fatha, sukun-kasra, sukun-damma
+
+- Règles : rule:sukun-fatha, rule:sukun-kasra, rule:sukun-damma
+
+- **Syllabes fermées · Ba à Shin** `s7-mix-1` — P 8 · G 12
+  Syllabe entendue → syllabe أَبْ (voyelles) ; Syllabe entendue → syllabe أُتْ (voyelles) ; Lire la syllabe → son إِثْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِجْ (voyelles) ; Syllabe entendue → syllabe أَحْ (lettres) ; Lire la syllabe → son أُخْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَدْ (voyelles) ; Syllabe entendue → syllabe إِذْ (voyelles) ; Lire la syllabe → son أُرْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُزْ (lettres) ; Syllabe entendue → syllabe إِسْ (voyelles) ; Lire la syllabe → son أَشْ (voyelles) *(G)*
+- **Syllabes fermées · Dad à Ha** `s7-mix-2` — P 8 · G 12
+  Syllabe entendue → syllabe أُضْ (voyelles) ; Syllabe entendue → syllabe أَطْ (voyelles) ; Lire la syllabe → son إِظْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُعْ (voyelles) ; Syllabe entendue → syllabe أُغْ (lettres) ; Lire la syllabe → son إِفْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَقْ (voyelles) ; Syllabe entendue → syllabe أَكْ (voyelles) ; Lire la syllabe → son أُلْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِمْ (lettres) ; Syllabe entendue → syllabe إِنْ (voyelles) ; Lire la syllabe → son أَهْ (voyelles) *(G)*
+- **Entraînement** `s7-u4-practice` — P 8 · G 12
+  Syllabe entendue → syllabe إِتْ (voyelles) ; Syllabe entendue → syllabe أَجْ (voyelles) ; Lire la syllabe → son أَخْ (voyelles) *(G)* ; Syllabe entendue → syllabe أُرْ (voyelles) ; Syllabe entendue → syllabe إِسْ (lettres) ; Lire la syllabe → son إِصْ (voyelles) *(G)* ; Syllabe entendue → syllabe أَعْ (voyelles) ; Syllabe entendue → syllabe أُفْ (voyelles) ; Lire la syllabe → son أَضْ (voyelles) *(G)* ; Syllabe entendue → syllabe إِهْ (lettres) ; Syllabe entendue → syllabe أُلْ (voyelles) ; Lire la syllabe → son أُنْ (voyelles) *(G)*
 
 ## Section 8 — La chadda (squelette, à valider)
 
@@ -527,7 +583,7 @@ Lire une lettre doublée.
 
 ### s8-u2 — Chadda et voyelles
 
-- Règles : rule:shadda, rule:sukun
+- Règles : rule:shadda, rule:sukun-fatha, rule:sukun-kasra, rule:sukun-damma
 
 ## Section 9 — Lire le Coran (squelette, à valider)
 
