@@ -145,3 +145,13 @@ Où regarder : `docs/credits-a32.png`. Sur le téléphone : espace parents → �
 - [ ] **Votre voix** : « Voix de Mehdi, enregistrée pour Alif ». Voulez-vous être cité ainsi, autrement, ou pas nommé ?
 - [ ] **Encart « Les données restent sur ce téléphone »** : « pas de publicité, pas de traceur, pas de compte, rien n'est envoyé ». C'est vrai aujourd'hui ; à garder vrai (et à relire avant la publication, avec la politique de confidentialité des stores, A52).
 - [ ] **États affichés aux parents** (« Vérifié », « À confirmer », « À valider », « Provisoire ») : utiles pendant la V1 ; à mettre à jour avant la publication (A53), ou à masquer ?
+
+## Partie 2 — lettres attachées : la lettre dans un mot, écrire les formes attachées (A40a)
+
+Où regarder : `docs/joined-a40a.png` et `docs/CURRICULUM.md` (partie 2 : chaque exercice « Lettre dans un mot » montre la chaîne de lettres). Sur le téléphone : leçons de la partie 2.
+
+- [ ] **« Quelle est la lettre en couleur ? »** : une chaîne de 3 lettres attachées, sans voyelles, la lettre à trouver en couleur (les autres en pâle), trois petits traits dessous montrent sa place (début, milieu, fin) ; l'enfant touche la lettre seule parmi 3 (Petits) ou 4 (Grands) cartes. Est-ce un bon exercice pour cette étape de la Qaida ?
+- [ ] **Les chaînes de lettres** : choisies automatiquement (toujours les mêmes) parmi 12 lettres aux formes bien différentes, jamais de la famille de la lettre cherchée, sans لا. Ce ne sont pas des mots voulus ; certaines forment par hasard un mot (ex. قلم, نور, من). Merci de vérifier la liste complète dans `docs/CURRICULUM.md` (aucune ne doit gêner) ; une chaîne peut être remplacée sur demande.
+- [ ] **Écrire les formes attachées** : chaque leçon « Les formes de … » fait écrire la forme du début (Petits) et de la fin (Grands) ; ا د ذ ر ز و : la forme de fin. Les entraînements font écrire une forme par lettre (parfois celle du milieu, plus difficile pour un Petit : à garder ?). L'écriture ne bloque pas le passage à l'unité suivante, comme en partie 1.
+- [ ] **Leçons « J'assemble »** : en attendant l'exercice « assembler » (pas encore jouable), l'enfant y trouve les lettres en couleur dans les combinaisons de la leçon (ex. ا dans با).
+- [ ] **Ordre d'une leçon de formes** (Petits 7, Grands 10) : voir les formes → forme du début → la trouver dans un mot → forme de la fin → l'écrire → forme du milieu → la fin dans un mot ; Grands : le milieu dans un mot, écrire la fin, encore le milieu.

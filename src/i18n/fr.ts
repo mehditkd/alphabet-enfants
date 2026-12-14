@@ -91,6 +91,8 @@ export const fr = {
     listen: 'Écouter',
     touchToHear: 'Touche la lettre pour l’entendre',
     shownForm: 'Forme de la lettre à retrouver',
+    // A40a — find-in-word
+    shownWord: (pos: string) => `Mot de lettres attachées, la lettre en couleur est ${pos}`,
     retry: 'On revoit',
     done: 'Leçon terminée !',
     stars: (n: number) => `${n} étoile${n > 1 ? 's' : ''} sur 3`,
@@ -104,6 +106,7 @@ export const fr = {
       'find-by-dots': 'Trouve la lettre avec ces points',
       'sound-pair': 'Quelle lettre fait ce son ?',
       'match-forms': 'Cette forme, c’est quelle lettre ?',
+      'find-in-word': 'Quelle est la lettre en couleur ?',
       trace: 'Écris la lettre',
       assemble: 'Assemble les lettres',
     } as Record<string, string>,
@@ -152,6 +155,7 @@ export const fr = {
       practice: () => 'Entraînement',
       review: () => 'Révision',
     } as Record<'learn' | 'practice' | 'review', (n: number) => string>,
+    kickerForms: 'Lettres attachées',
     tutorial: 'Ta toute première leçon',
     // A16 — Nour's light that shows the gesture in the tutorial (accessibility label)
     guide: 'La lumière de Nour te montre où toucher',
@@ -558,6 +562,7 @@ export const fr = {
         trace: 'Tracer',
         'discover-forms': 'Voir les 4 formes',
         'match-forms': 'Forme attachée → lettre',
+        'find-in-word': 'Lettre dans un mot',
         assemble: 'Assembler',
       },
       positions: { initial: 'début', medial: 'milieu', final: 'fin' },
@@ -580,6 +585,7 @@ export const fr = {
     'instr.listen_again': 'Touche le haut-parleur pour écouter encore.',
     'instr.forms': 'Voici les formes de la lettre', // + letter name
     'instr.which_letter': 'Cette forme, c’est quelle lettre ? Touche-la.',
+    'instr.letter_in_word': 'Regarde la lettre en couleur. C’est quelle lettre ? Touche-la.',
 
     // Tracing hints (from src/core/trace.ts results).
     'hint.start_right': 'Commence par la droite.',

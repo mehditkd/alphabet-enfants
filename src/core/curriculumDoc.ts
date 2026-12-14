@@ -1,6 +1,7 @@
 // Renders docs/CURRICULUM.md from the curriculum data, so Mehdi can check the whole
 // progression in one page. Kept in sync by tests/curriculum.test.ts.
 
+import { wordText } from './joinedWords';
 import { fr } from '../i18n/fr';
 
 const curriculumFr = fr.curriculum;
@@ -46,6 +47,7 @@ export function renderCurriculumDoc(c: readonly Section[] = CURRICULUM): string 
         const g = exercisesFor(l, 'grands').length;
         const steps = l.exercises.map((e) => {
           const what = e.kind === 'assemble' ? letters(e.letters ?? [])
+            : e.kind === 'find-in-word' ? `${getLetter(e.target).char} (${POS_FR[e.position!]}) dans ${wordText(e.letters ?? [])}`
             : `${getLetter(e.target).char}${e.position ? ` (${POS_FR[e.position]})` : ''}`;
           return `${KIND_FR[e.kind]} ${what}${e.grandsOnly ? ' *(G)*' : ''}`;
         });
