@@ -72,5 +72,5 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 |---|---|---|---|
 | A50 | Icône, écran de démarrage, nom de l'app (3 propositions pour Mehdi) | A02 | DONE (PR #29) |
 | A51 | Accessibilité, performance, test de chaque écran « sans adulte » (checklist dans le journal) | A14, A20 | DONE (PR #30) |
-| A52 | Configuration EAS et conformité Kids/Familles (sans build payant sans accord de Mehdi) | A50 | TODO |
+| A52 | Configuration EAS et conformité Kids/Familles (sans build payant sans accord de Mehdi) | A50 | DOING (dev, 2026-12-14) |
 | A53 | Recette complète V1 | toutes | TODO |
