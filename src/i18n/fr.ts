@@ -142,7 +142,6 @@ export const fr = {
     goalLabel: (done: number, goal: number) => `Objectif du jour : ${done} leçon${done > 1 ? 's' : ''} sur ${goal}`,
     continue: 'Continuer',
   },
-  // A09c — start screen of a lesson (written, never spoken: the voice only says Arabic letters)
   // A21 — treasures and the house of letters (written; only `voice['house.touch']` is spoken).
   house: {
     title: 'Ma maison',
@@ -186,6 +185,7 @@ export const fr = {
     toHouse: 'Dans ma maison',
     later: 'Plus tard',
   },
+  // A09c — start screen of a lesson (written, never spoken: the voice only says Arabic letters)
   lessonIntro: {
     part: (n: number) => `Partie ${n}`,
     start: 'C’est parti !',
