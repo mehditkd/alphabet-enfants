@@ -15,7 +15,10 @@ import Animated, {
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
+  cancelAnimation,
   withDelay,
+  withRepeat,
+  withSequence,
   withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -38,6 +41,7 @@ import {
   UnitBanner,
 } from '../components';
 import { ReviewButton, ReviewSheet } from '../components/DailyReview';
+import { Sink } from '../components/Sink';
 import { getLesson, getUnit } from '../core/curriculum';
 import { DAILY_REVIEW_ID, dailyReviewState, previewLetters, REVIEW_SHEET_KIND, reviewSheetSpeech, type DailyReviewState } from '../core/dailyReview';
 import {
@@ -48,6 +52,8 @@ import {
   lessonStars,
   loadLearner,
   markInstructionsHeard,
+  seenTreasures,
+  treasureProgress,
   type DailyStatus,
   type Profile,
 } from '../core/db/repo';
@@ -67,6 +73,7 @@ import {
 } from '../core/path';
 import { speechMultiplier } from '../core/parents';
 import { dayKey } from '../core/streak';
+import { unlockedTreasures, unseenTreasures } from '../core/treasures';
 import { fr } from '../i18n/fr';
 import { useDb } from '../storage/database';
 import { letterName, phrase, speechBackend, useSpeaking, voice } from '../voice';
@@ -103,8 +110,9 @@ function nourCenterX(offset: number, swing: number): number {
 /** A15: today's review (state of the top bar button, letters shown in its sheet). */
 type Review = { state: DailyReviewState; letters: readonly string[] };
 
-/** `reviewHeard`: how many times this child already heard the review sheet explained (A51). */
-type Data = { profile: Profile; view: PathView; daily: DailyStatus; review: Review; reviewHeard: number };
+/** `reviewHeard`: how many times this child already heard the review sheet explained (A51).
+ * `newTreasures` (A21): treasures the child owns but never saw (gold dot on the house button). */
+type Data = { profile: Profile; view: PathView; daily: DailyStatus; review: Review; reviewHeard: number; newTreasures: number };
 
 /** Loads the active child's progress each time the path comes back on screen. */
 function usePathData() {
@@ -121,16 +129,19 @@ function usePathData() {
         speechBackend.rate = speechMultiplier(settings.voiceRate);
         const reviewHeard = settings.spokenInstructions[`${profile.id}:${REVIEW_SHEET_KIND}`] ?? 0;
         const today = dayKey(now);
-        const [learner, stars, daily, todays] = await Promise.all([
+        const [learner, stars, daily, todays, treasures, seen] = await Promise.all([
           loadLearner(db, profile.id),
           lessonStars(db, profile.id),
           getDailyStatus(db, profile.id, today),
           lessonsBetween(db, profile.id, today, today),
+          treasureProgress(db, profile.id, today),
+          seenTreasures(db, profile.id),
         ]);
+        const newTreasures = unseenTreasures(unlockedTreasures(treasures), seen).length;
         const done = new Set(stars.keys());
         const state = dailyReviewState(learner, done, now, todays.some((r) => r.lessonId === DAILY_REVIEW_ID));
         const review: Review = { state, letters: state === 'ready' ? previewLetters(learner, done, profile.level, now) : [] };
-        if (alive) setData({ profile, view: buildPath(stars, learner), daily, review, reviewHeard });
+        if (alive) setData({ profile, view: buildPath(stars, learner), daily, review, reviewHeard, newTreasures });
       })().catch((e) => console.warn('path: load failed', e));
       return () => {
         alive = false;
@@ -263,6 +274,43 @@ function TopBar({ data, speaking, onSpeaker, onReview }: { data: Data; speaking:
         {review !== 'none' && <ReviewButton state={review} onPress={onReview} />}
         <SpeakerButton size={touch.min} speaking={speaking} invite={false} onPress={onSpeaker} />
       </View>
+    </View>
+  );
+}
+
+/**
+ * A21: the round house button, bottom left (the « back to my lesson » arrow is bottom right).
+ * A gold dot breathes on it while a treasure waits to be seen.
+ */
+function HouseButton({ fresh, bottom }: { fresh: boolean; bottom: number }) {
+  const reduce = useReducedMotion();
+  const s = useSharedValue(1);
+  useEffect(() => {
+    if (!fresh || reduce) {
+      s.value = 1;
+      return;
+    }
+    s.value = withRepeat(withSequence(withTiming(1.25, { duration: 600 }), withTiming(1, { duration: 600 })), -1);
+    return () => cancelAnimation(s);
+  }, [fresh, reduce, s]);
+  const dot = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
+  return (
+    <View style={[styles.house, { bottom }]}>
+      <Sink
+        accessibilityLabel={fresh ? fr.house.buttonNew : fr.house.button}
+        onPress={() => {
+          voice.stop();
+          router.push('/maison');
+        }}
+        edgeColor={colors.goldDark}
+        height={68}
+        borderRadius={radius.round}
+        style={{ width: 68 }}
+        faceStyle={styles.houseFace}
+      >
+        <Icon name="house" size={38} color={colors.goldInk} />
+      </Sink>
+      {fresh && <Animated.View pointerEvents="none" style={[styles.houseDot, dot]} />}
     </View>
   );
 }
@@ -445,7 +493,7 @@ export default function PathScreen() {
         onLayout={(e) => {
           viewport.current = e.nativeEvent.layout.height;
         }}
-        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.xxl }]}
+        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 120 }]}
       >
         {view.rows.map((row) => {
           if (row.type === 'section') return <SectionBanner key={row.key} row={row} />;
@@ -567,6 +615,7 @@ export default function PathScreen() {
           )}
         </Pressable>
       )}
+      <HouseButton fresh={data.newTreasures > 0} bottom={insets.bottom + space.l} />
       {reviewOpen && data.review.state !== 'none' && (
         <ReviewSheet
           state={data.review.state}
@@ -634,6 +683,15 @@ const styles = StyleSheet.create({
   decor: { position: 'absolute', top: 6 },
   nourBeside: { position: 'absolute', top: 4 },
   jump: { position: 'absolute', right: space.m },
+  house: { position: 'absolute', left: space.m },
+  houseFace: {
+    flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: radius.round, borderWidth: 2,
+    borderColor: colors.goldDark, backgroundColor: colors.gold,
+  },
+  houseDot: {
+    position: 'absolute', top: -2, right: -2, width: 22, height: 22, borderRadius: 11,
+    backgroundColor: colors.primary, borderWidth: 3, borderColor: colors.surface,
+  },
   jumpEdge: { width: 64, height: 64, borderRadius: radius.round, backgroundColor: colors.border, marginTop: touch.edge },
   jumpFace: {
     width: 64, height: 64, borderRadius: radius.round, backgroundColor: colors.surface,

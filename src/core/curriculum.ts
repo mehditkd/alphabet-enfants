@@ -13,6 +13,7 @@
 import { fr } from '../i18n/fr';
 
 const t = fr.curriculum;
+import { positionIn, wordFor, type JoinedPosition } from './joinedWords';
 import { LETTERS, confusables, getLetter, type Position } from './letters';
 import { isMastered, topConfusions, type Learner } from './mastery';
 
@@ -30,9 +31,10 @@ export type ExerciseKind =
   | 'listen-tap' // hear the letter's name, touch it among the choices
   | 'find-by-dots' // same as listen-tap, but every choice has the same base shape
   | 'sound-pair' // hear the letter's sound (with fatha), touch the matching letter
-  | 'trace' // trace the letter with a finger (isolated form)
+  | 'trace' // trace the letter with a finger (isolated form, or the joined form at `position`)
   | 'discover-forms' // see the 4 forms of a letter side by side, hear its name
   | 'match-forms' // see one joined form, touch the isolated letter it belongs to
+  | 'find-in-word' // see a chain of joined letters with one in colour, touch that letter (A40a)
   | 'assemble'; // put the letters of a short combination in order (right to left)
 
 /** Exercises without answer choices. */
@@ -42,8 +44,9 @@ export type ExerciseSpec = {
   kind: ExerciseKind;
   target: string; // letter id
   skills: readonly SkillId[]; // updated in mastery.ts when the child answers (empty for discover*)
-  position?: Exclude<Position, 'isolated'>; // match-forms: which joined form is shown
-  letters?: readonly string[]; // assemble: letter ids in reading order (right to left)
+  position?: Exclude<Position, 'isolated'>; // match-forms, find-in-word, trace: which joined form
+  letters?: readonly string[]; // assemble, find-in-word: letter ids in reading order (right to left)
+  index?: number; // find-in-word: place of the coloured letter (the target) in `letters`
   grandsOnly?: boolean; // skipped for Petits (shorter lessons)
 };
 
@@ -59,6 +62,7 @@ export type Lesson = {
   exercises: readonly ExerciseSpec[];
   tutorial?: boolean; // first lesson of the app: the animated hand shows each gesture (A16)
   focus?: readonly string[]; // daily review (A15): the letters reviewed, shown on the start screen
+  formsOf?: string; // section 2 (A40a): the letter whose joined forms this lesson teaches
 };
 
 export type VerseRef = { surah: number; ayah: number };
@@ -254,23 +258,42 @@ const S2_COMBOS: readonly (readonly (readonly string[])[])[] = [
 ];
 
 const forms = (id: string) => skillId(id, 'forms');
-const match = (id: string, position: Exclude<Position, 'isolated'>) => ex('match-forms', id, [forms(id)], { position });
+const match = (id: string, position: JoinedPosition) => ex('match-forms', id, [forms(id)], { position });
+/** A40a: find the coloured letter in a chain of joined letters (variant = another chain). */
+const inWord = (id: string, position: JoinedPosition, variant = 0): ExerciseSpec => {
+  const w = wordFor(id, position, variant);
+  return ex('find-in-word', id, [forms(id)], { position, letters: w.letters, index: w.index });
+};
+/** A40a: the same with a given chain (assemble unit). */
+const inChain = (letters: readonly string[], index: number): ExerciseSpec => {
+  const pos = positionIn(letters, index);
+  if (pos === 'isolated') throw new RangeError(`${letters.join(' ')}: letter ${index} is not joined`);
+  return ex('find-in-word', letters[index], [forms(letters[index])], { position: pos, letters, index });
+};
+/** Places of the letters of a chain that are attached to a neighbour (they can be coloured). */
+const joinedIndexes = (letters: readonly string[]) => letters.map((_, i) => i).filter((i) => positionIn(letters, i) !== 'isolated');
+/** A40a: write a joined form (templates of A13b). Tracing never gates a unit. */
+const traceForm = (id: string, position: JoinedPosition) => ex('trace', id, [skillId(id, 'trace')], { position });
 
+/**
+ * Lesson on the forms of one letter: see the forms, match each joined form alone, find it in a
+ * chain of letters, write it. Petits get 7 exercises, Grands 10 (« à valider »).
+ */
 function formsLessonExercises(id: string): ExerciseSpec[] {
   const joins = getLetter(id).joinsNext;
   if (!joins) {
     // Only two shapes: alone (also at the start) and attached at the end.
     return [
       ex('discover-forms', id, []),
-      match(id, 'final'), recog(id), match(id, 'final'), sound(id), match(id, 'final'),
-      grands(recog(id, 'find-by-dots')), grands(match(id, 'final')),
-    ].map((e) => (e.kind === 'find-by-dots' && confusables(id).length === 0 ? { ...e, kind: 'listen-tap' as const } : e));
+      match(id, 'final'), inWord(id, 'final'), recog(id), traceForm(id, 'final'), sound(id), match(id, 'final'),
+      grands(confusables(id).length ? recog(id, 'find-by-dots') : recog(id)), grands(inWord(id, 'final', 1)), grands(match(id, 'final')),
+    ];
   }
   return [
     ex('discover-forms', id, []),
-    match(id, 'initial'), match(id, 'final'), match(id, 'medial'),
-    match(id, 'initial'), match(id, 'final'),
-    grands(match(id, 'medial')), grands(match(id, 'initial')), grands(match(id, 'final')),
+    match(id, 'initial'), inWord(id, 'initial'), match(id, 'final'), traceForm(id, 'initial'),
+    match(id, 'medial'), inWord(id, 'final'),
+    grands(inWord(id, 'medial')), grands(traceForm(id, 'final')), grands(match(id, 'medial')),
   ];
 }
 
@@ -279,13 +302,16 @@ function buildSection2(): Section {
   const groups = [...S2_JOINING, S2_NON_JOINING];
   groups.forEach((ids, u) => {
     const unitId = `s2-u${u + 1}`;
-    const lessons = ids.map((id) => lesson(unitId, `s2-forms-${id}`, 'learn', t.lessons.forms(getLetter(id).nameFr),
-      [], ALL_IDS, formsLessonExercises(id)));
-    const pos: Exclude<Position, 'isolated'>[] = ['initial', 'medial', 'final'];
-    lessons.push(lesson(unitId, `${unitId}-practice`, 'practice', t.lessons.practice, [], ALL_IDS, capByLevel(interleave(
+    const lessons: Lesson[] = ids.map((id) => ({
+      ...lesson(unitId, `s2-forms-${id}`, 'learn', t.lessons.forms(getLetter(id).nameFr), [], ALL_IDS, formsLessonExercises(id)),
+      formsOf: id,
+    }));
+    const pos: JoinedPosition[] = ['initial', 'medial', 'final'];
+    // Each letter: a form alone, the next form in a chain, the last form alone, then writing.
+    lessons.push(lesson(unitId, `${unitId}-practice`, 'practice', t.lessons.practice, [], ALL_IDS, capByLevel(staggered(
       ids.map((id, i) => getLetter(id).joinsNext
-        ? [match(id, pos[i % 3]), match(id, pos[(i + 1) % 3]), match(id, pos[(i + 2) % 3])]
-        : [match(id, 'final'), recog(id)]),
+        ? [match(id, pos[i % 3]), inWord(id, pos[(i + 1) % 3], 1), match(id, pos[(i + 2) % 3]), traceForm(id, pos[(i + 1) % 3])]
+        : [match(id, 'final'), inWord(id, 'final', 2), recog(id), traceForm(id, 'final')]),
     ))));
     units.push({
       id: unitId, sectionId: 2,
@@ -298,8 +324,12 @@ function buildSection2(): Section {
     id: asmId, sectionId: 2, title: t.units.assemble, letters: [...new Set(S2_COMBOS.flat(2))],
     lessons: S2_COMBOS.map((combos, i) => lesson(asmId, `s2-assemble-${i + 1}`, 'practice', t.lessons.assemble(i + 1),
       [], ALL_IDS, capByLevel(interleave(combos.map((c) => [
-        ex('assemble', c[0], [...new Set(c)].map(forms), { letters: c }),
+        // A40a: the child first finds letters of the chain (the assemble screen comes later:
+        // it is skipped by the lesson until then, so it is not among the Petits' first ones).
+        inChain(c, joinedIndexes(c)[joinedIndexes(c).length - 1]),
         ...c.filter((id) => getLetter(id).joinsNext).slice(0, 1).map((id) => match(id, 'initial')),
+        ex('assemble', c[0], [...new Set(c)].map(forms), { letters: c }),
+        ...joinedIndexes(c).slice(-2, -1).map((i) => inChain(c, i)),
       ]))))),
     gate: [],
   });

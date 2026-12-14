@@ -38,6 +38,7 @@ export const SUPPORTED_KINDS: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>(
   'sound-pair',
   'discover-forms',
   'match-forms',
+  'find-in-word',
 ]);
 
 /** How many times a missed exercise comes back at the end of the lesson. */
@@ -278,6 +279,8 @@ export function instructionFor(step: Step): Utterance[] {
       return [phrase('instr.match_sound'), letterSound(t)];
     case 'match-forms':
       return [phrase('instr.which_letter')];
+    case 'find-in-word':
+      return [phrase('instr.letter_in_word')];
     case 'trace':
       return withLetter('instr.trace', t);
     case 'assemble':

@@ -73,12 +73,12 @@ describe('credits (A32)', () => {
     expect(dataSources).toContain('Conditions d\'usage à faire confirmer');
   });
 
-  it('pedagogy, recorded voice and stroke models are « à valider »; icons are temporary', () => {
+  it('pedagogy, recorded voice and stroke models are « à valider »; icons are the project’s own (A50)', () => {
     const status = Object.fromEntries(ALL_CREDITS.map((e) => [e.id, e.status]));
     expect(status.curriculum).toBe('validate');
     expect(status.strokes).toBe('validate');
     expect(status.voiceRecorded).toBe('validate');
-    expect(status.appIcons).toBe('temporary');
+    expect(status.appIcons).toBe('ok');
     expect(pendingCount()).toBe(ALL_CREDITS.filter((e) => e.status !== 'ok').length);
     expect(fr.parents.credits.pending(0)).toMatch(/vérifiées/);
     expect(fr.parents.credits.pending(2)).toMatch(/^2 points/);
