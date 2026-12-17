@@ -54,7 +54,8 @@ export type ExerciseKind =
   | 'dots' // the letter without its dots: put the right dots
   | 'flash' // flash challenge: as many letters as possible in 30 s
   | 'repeat' // « répète après moi »: the child records the sound, hears it next to the model
-  | 'say-sound'; // see the letter, say its sound, then hear the right one
+  | 'say-sound' // see the letter, say its sound, then hear the right one
+  | 'match'; // A63 « Relie »: hear a letter, link it to the right letter (lines)
 // A40d: section 5 (tanwin) uses the same three syllable exercises, with a tanwin as the mark.
 // A40e: section 6 (long vowels) too, with a madd as the mark.
 // A40f: section 7 (sukun) too, with a closed syllable (« ab ») as the mark.
@@ -171,6 +172,7 @@ const memory = (id: string) => ex('memory', id, [skillId(id, 'sound')]);
 const flash = (id: string) => ex('flash', id, [skillId(id, 'recognize')]);
 const repeat = (id: string) => ex('repeat', id, [skillId(id, 'say')]);
 const saySound = (id: string) => ex('say-sound', id, [skillId(id, 'say')]);
+const matchGame = (id: string) => ex('match', id, [skillId(id, 'sound')]);
 
 /** Known look-alikes of a letter (same base shape), the ones we can interleave with. */
 export function confusablesKnown(id: string, known: readonly string[]): string[] {
@@ -215,7 +217,7 @@ function learnLetterExercises(id: string, known: readonly string[], previous: st
     saySound(id),
     grands(previous ? recog(previous) : odd(id)),
     grands(lookalikes && hasDotsGame(id) ? dots(id) : odd(id)),
-    grands(previous ? sameDiff(id) : sound(id)),
+    grands(previous ? matchGame(id) : sound(id)),
     grands(trace(id)),
   ];
 }
@@ -230,7 +232,7 @@ function practiceExercises(ids: readonly string[], known: readonly string[]): Ex
     knownConfusables(id, known).length ? recog(id, 'find-by-dots') : odd(id),
   ]));
   const petits: ExerciseSpec[] = [
-    core[0], known.length >= 3 ? memory(last) : sameDiff(last), core[1], trace(last), hunt(first), core[2],
+    core[0], matchGame(last), core[1], trace(last), known.length >= 3 ? memory(first) : hunt(first), core[2],
     saySound(first), flash(last),
   ];
   const extra = [...core.slice(3), sameDiff(first), trace(first)].slice(0, 4).map(grands);
@@ -252,6 +254,7 @@ function reviewExercises(ids: readonly string[], known: readonly string[]): Exer
   const withDots = ids.find((id) => hasDotsGame(id) && knownConfusables(id, known).length > 0);
   list.splice(2, 0, withDots ? dots(withDots) : hunt(ids[0]));
   list.splice(5, 0, memory(ids[ids.length - 1]));
+  list.splice(3, 0, matchGame(ids[ids.length - 1]));
   list.splice(7, 0, flash(ids[0]));
   return capByLevel(list);
 }

@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { getLetter } from '../../core/letters';
-import { letterSound, phrase } from '../../core/phrases';
+import { letterHeard, phrase } from '../../core/phrases';
 import type { Utterance } from '../../core/voice';
 import { useMicrophone } from '../../voice/microphone';
 import { voice } from '../../voice';
@@ -38,7 +38,7 @@ export function SpeakGame(p: Props) {
   const pulse = useSharedValue(0);
   pulse.value = withTiming(mic.state === 'listening' ? mic.level : 0, { duration: 80 });
   const halo = useAnimatedStyle(() => ({ transform: [{ scale: 1 + pulse.value * 0.45 }], opacity: 0.25 + pulse.value * 0.4 }));
-  const model: Utterance = letterSound(target);
+  const model: Utterance = letterHeard(target);
 
   // After a recording: your voice, then the model.
   useEffect(() => {

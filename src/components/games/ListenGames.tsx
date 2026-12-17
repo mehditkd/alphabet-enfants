@@ -1,11 +1,12 @@
 // A61 — the listening games: memory (letter ↔ sound), same or different, flash challenge.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import Svg, { Line } from 'react-native-svg';
 import { seededRandom } from '../../core/curriculum';
 import { FLASH_GOOD, FLASH_SECONDS, flashCards, isPair, parseCard, sameDiffAnswer } from '../../core/games';
 import { getLetter } from '../../core/letters';
-import { letterName, letterSound } from '../../core/phrases';
+import { letterHeard, letterName } from '../../core/phrases';
 import { playSound } from '../../sound';
 import { AnswerCard, cardArabicSize } from '../AnswerCard';
 import { BigButton } from '../BigButton';
@@ -39,7 +40,7 @@ export function MemoryGame(p: GameProps) {
   const press = (i: number) => {
     if (wrongPair || matched.has(i) || open.includes(i) || open.length >= 2) return;
     const c = parseCard(deck[i]);
-    if (c.face === 'sound') p.say([letterSound(c.id)]);
+    if (c.face === 'sound') p.say([letterHeard(c.id)]);
     if (p.haptics) tapHaptic();
     const now = [...open, i];
     setOpen(now);
@@ -112,7 +113,7 @@ export function SameDiffGame(p: GameProps) {
     const ok = g === expected;
     playSound(ok ? 'correct' : 'wrong');
     if (p.haptics) (ok ? tapHaptic : gentleHaptic)();
-    if (!ok) later(400, () => p.say([letterSound(a), letterSound(b)]));
+    if (!ok) later(400, () => p.say([letterHeard(a), letterHeard(b)]));
     later(ok ? 600 : 2200, () => p.onDone({ missed: ok ? [] : [b === p.step.target ? a : b] }));
   };
   const hl = (g: 'same' | 'diff') => (!given ? undefined : g === expected ? 'correct' : g === given ? 'notYet' : undefined);
@@ -120,11 +121,11 @@ export function SameDiffGame(p: GameProps) {
     <View style={styles.col}>
       <View style={styles.pairRow}>
         <View style={styles.listen}>
-          <SpeakerButton onPress={() => p.say([letterSound(a)])} accessibilityLabel={gameText.listenA} invite={p.invite} />
+          <SpeakerButton onPress={() => p.say([letterHeard(a)])} accessibilityLabel={gameText.listenA} invite={p.invite} />
           <AppText variant="caption" color={colors.inkSoft}>1</AppText>
         </View>
         <View style={styles.listen}>
-          <SpeakerButton onPress={() => p.say([letterSound(b)])} accessibilityLabel={gameText.listenB} />
+          <SpeakerButton onPress={() => p.say([letterHeard(b)])} accessibilityLabel={gameText.listenB} />
           <AppText variant="caption" color={colors.inkSoft}>2</AppText>
         </View>
       </View>
@@ -267,5 +268,98 @@ const styles = StyleSheet.create({
   listen: { alignItems: 'center', gap: space.xs },
   bolt: { width: 150, height: 150, borderRadius: radius.round, backgroundColor: colors.goldSoft, alignItems: 'center', justifyContent: 'center' },
   timer: { width: '100%', maxWidth: 420, height: 16, borderRadius: radius.round, backgroundColor: colors.surfaceSunk, overflow: 'hidden' },
+  matchCell: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
+  matchDone: { position: 'absolute', bottom: 2, width: 14, height: 14, borderRadius: 7, backgroundColor: colors.success },
   timerFill: { height: '100%', backgroundColor: colors.gold, borderRadius: radius.round },
 });
+
+// --- Relie (A63) ----------------------------------------------------------------------------
+
+const MATCH_GAP = 14;
+
+/** Hear a letter (speaker on the left), link it to the right letter (right column) with a line. */
+export function MatchGame(p: GameProps) {
+  const speakers = p.step.letters ?? [];
+  const column = p.step.deck ?? [];
+  const { width } = useWindowDimensions();
+  const rowH = Math.min(p.compact ? 84 : 104, Math.floor(((p.compact ? 360 : 460) - MATCH_GAP * (speakers.length - 1)) / speakers.length));
+  const boxW = Math.min(width - space.m * 2, 420);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [linked, setLinked] = useState<Record<number, number>>({});
+  const [wrong, setWrong] = useState<number | null>(null);
+  const missed = useRef<string[]>([]);
+  const later = useLater();
+  const done = useRef(false);
+
+  const pickSpeaker = (i: number) => {
+    if (done.current || linked[i] !== undefined) return;
+    setPicked(i);
+    if (p.haptics) tapHaptic();
+    p.say([letterHeard(speakers[i])]);
+  };
+  const pickLetter = (j: number) => {
+    if (done.current || Object.values(linked).includes(j) || wrong !== null) return;
+    if (picked === null) {
+      p.say([letterName(column[j])]);
+      return;
+    }
+    if (column[j] === speakers[picked]) {
+      const l = { ...linked, [picked]: j };
+      setLinked(l);
+      setPicked(null);
+      if (p.haptics) tapHaptic();
+      if (Object.keys(l).length === speakers.length) {
+        done.current = true;
+        later(600, () => p.onDone({ missed: missed.current }));
+      } else playSound('correct');
+    } else {
+      setWrong(j);
+      if (!missed.current.includes(speakers[picked])) missed.current.push(speakers[picked]);
+      playSound('wrong');
+      if (p.haptics) gentleHaptic();
+      later(650, () => setWrong(null));
+    }
+  };
+
+  const y = (i: number) => i * (rowH + MATCH_GAP) + rowH / 2;
+  const leftX = rowH / 2 + 4;
+  const rightX = boxW - rowH / 2 - 4;
+  const height = speakers.length * rowH + (speakers.length - 1) * MATCH_GAP;
+  return (
+    <View style={styles.col}>
+      <View style={{ width: boxW, height }}>
+        <Svg width={boxW} height={height} style={StyleSheet.absoluteFill} pointerEvents="none">
+          {Object.entries(linked).map(([i, j]) => (
+            <Line key={i} x1={leftX + rowH / 2} y1={y(Number(i))} x2={rightX - rowH / 2} y2={y(j)} stroke={colors.success} strokeWidth={8} strokeLinecap="round" />
+          ))}
+        </Svg>
+        {speakers.map((id, i) => (
+          <View key={`s${i}`} style={[styles.matchCell, { top: i * (rowH + MATCH_GAP), left: 0, width: rowH + 8, height: rowH }]}>
+            <SpeakerButton
+              onPress={() => pickSpeaker(i)}
+              accessibilityLabel={gameText.matchSpeaker(i + 1)}
+              speaking={picked === i}
+              invite={picked === null && linked[i] === undefined && i === speakers.findIndex((_, k) => linked[k] === undefined)}
+            />
+            {linked[i] !== undefined && <View style={styles.matchDone} />}
+          </View>
+        ))}
+        {column.map((id, j) => {
+          const isLinked = Object.values(linked).includes(j);
+          return (
+            <View key={`l${j}`} style={[styles.matchCell, { top: j * (rowH + MATCH_GAP), right: 0, width: rowH, height: rowH }]}>
+              <AnswerCard
+                arabic={getLetter(id).char}
+                size={rowH}
+                state={isLinked ? 'correct' : wrong === j ? 'notYet' : 'idle'}
+                accessibilityLabel={getLetter(id).nameFr}
+                onPress={() => pickLetter(j)}
+              />
+            </View>
+          );
+        })}
+      </View>
+      <Counter text={picked === null && Object.keys(linked).length === 0 ? gameText.matchPickSpeaker : gameText.found(Object.keys(linked).length, speakers.length)} />
+    </View>
+  );
+}

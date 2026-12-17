@@ -10,9 +10,9 @@ Tout ce que l’enseignant devra enregistrer pour remplacer la voix de synthèse
 - 0,2 s de silence au début et à la fin, aucun fond sonore ni musique ;
 - même voix et même distance du micro pour toute une section.
 
-Total : **452 enregistrements**. La section 8 (chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
+Total : **453 enregistrements**. La section 8 (chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
 
-## Consignes et encouragements (français) (100)
+## Consignes et encouragements (français) (101)
 
 Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phrase par fichier.
 
@@ -23,7 +23,7 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.instr.touch_letter` | Touche la lettre |
 | `fr.instr.find_by_dots` | Trouve la lettre qui a ces points. |
 | `fr.instr.match_forms` | Relie les formes de la même lettre. |
-| `fr.instr.match_sound` | Quelle lettre fait ce son ? |
+| `fr.instr.match_sound` | Quelle lettre entends-tu ? |
 | `fr.instr.trace` | Avec ton doigt, écris la lettre |
 | `fr.instr.trace_follow` | Suis les pointillés avec ton doigt. |
 | `fr.instr.discover` | Voici une nouvelle lettre : |
@@ -42,16 +42,17 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.instr.assemble` | Touche les lettres dans l’ordre, en commençant par la droite : |
 | `fr.instr.hunt` | Touche toutes les lettres |
 | `fr.instr.yes_no` | Est-ce que c’est |
-| `fr.instr.memory` | Retourne les cartes. Trouve chaque lettre et son son. |
+| `fr.instr.memory` | Retourne les cartes. Trouve chaque lettre et la carte qui la dit. |
 | `fr.instr.odd` | Une lettre n’est pas comme les autres. Touche-la. |
 | `fr.instr.same_diff` | Écoute bien. C’est pareil, ou différent ? |
 | `fr.instr.dots` | Mets les points de la lettre |
 | `fr.instr.flash` | Défi éclair ! Touche vite la lettre que tu entends. |
 | `fr.instr.repeat` | Répète après moi. |
-| `fr.instr.say_sound` | Quel son fait cette lettre ? Dis-le à voix haute ! |
+| `fr.instr.say_sound` | Comment s’appelle cette lettre ? Dis son nom à voix haute ! |
+| `fr.instr.match` | Touche un haut-parleur, écoute, puis touche la bonne lettre pour les relier. |
 | `fr.instr.mic` | Appuie sur le micro et parle. |
 | `fr.instr.not_heard` | Je ne t’ai pas entendu. Appuie sur le micro et parle fort. |
-| `fr.instr.too_long` | Dis juste le son, tout court. |
+| `fr.instr.too_long` | Dis juste le nom de la lettre. |
 | `fr.instr.same_prompt` | C’était pareil ? |
 | `fr.hint.start_right` | Commence par la droite. |
 | `fr.hint.start_here` | Commence là où la flèche clignote. |

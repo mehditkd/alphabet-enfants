@@ -12,7 +12,7 @@ import { LETTERS, confusables, getLetter } from './letters';
 
 /** Games: the child plays the whole exercise, then the screen reports one result (gameDone). */
 export const GAME_KINDS: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>([
-  'hunt', 'yes-no', 'memory', 'odd-one-out', 'same-diff', 'dots', 'flash', 'repeat', 'say-sound',
+  'hunt', 'yes-no', 'memory', 'odd-one-out', 'same-diff', 'dots', 'flash', 'repeat', 'say-sound', 'match',
 ]);
 
 /** Speaking exercises: the child says the sound; not graded unless an adult checks (A61 « mode parent »). */
@@ -60,6 +60,7 @@ export function fillers(target: string, known: readonly string[], n: number, rnd
 export const HUNT = { petits: { cells: 6, targets: 2 }, grands: { cells: 9, targets: 3 } } as const;
 export const YES_NO = { petits: { rounds: 5, targets: 2 }, grands: { rounds: 6, targets: 3 } } as const;
 export const MEMORY_PAIRS = { petits: 3, grands: 4 } as const;
+export const MATCH_PAIRS = { petits: 3, grands: 4 } as const;
 export const FLASH_SECONDS = 30;
 export const FLASH_ROUNDS = 40;
 
@@ -101,6 +102,15 @@ export function planGame(p: GamePlanInput): GamePlan {
     }
     case 'dots':
       return { letters: shuffled(dotsOptions(target, level === 'petits' ? 3 : 4), rnd) };
+    case 'match': {
+      // A63 « Relie » — every letter is taught (each one is asked by the voice).
+      const pairs = memoryLetters(target, known, MATCH_PAIRS[level]);
+      const heard = shuffled(pairs, rnd);
+      let column = shuffled(pairs, rnd);
+      // Never the same order in both columns (straight lines would give the answer away).
+      if (pairs.length > 1 && column.every((x, i) => x === heard[i])) column = [...column.slice(1), column[0]];
+      return { letters: heard, deck: column };
+    }
     case 'flash':
       return { letters: flashTargets(known, rnd) };
     default:

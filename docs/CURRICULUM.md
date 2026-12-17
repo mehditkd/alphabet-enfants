@@ -18,126 +18,126 @@ Reconnaître, nommer et tracer les 28 lettres, famille par famille.
 Verrou : recognize, sound des lettres ا ب
 
 - **Découvre Alif** `s1-learn-alif` — P 8 · G 12 — tutoriel
-  Découvrir ا ; Répète après moi (micro) ا ; Écouter et toucher ا ; Oui ou non ا ; Son → lettre ا ; Tracer ا ; Chasse à la lettre ا ; Dire le son de la lettre (micro) ا ; L’intrus ا *(G)* ; L’intrus ا *(G)* ; Son → lettre ا *(G)* ; Tracer ا *(G)*
+  Découvrir ا ; Répète après moi (micro) ا ; Écouter et toucher ا ; Oui ou non ا ; Son → lettre ا ; Tracer ا ; Chasse à la lettre ا ; Dire le nom de la lettre (micro) ا ; L’intrus ا *(G)* ; L’intrus ا *(G)* ; Son → lettre ا *(G)* ; Tracer ا *(G)*
 - **Découvre Ba** `s1-learn-ba` — P 8 · G 12
-  Découvrir ب ; Répète après moi (micro) ب ; Écouter et toucher ب ; Oui ou non ب ; Son → lettre ب ; Tracer ب ; Chasse à la lettre ب ; Dire le son de la lettre (micro) ب ; Écouter et toucher ا *(G)* ; L’intrus ب *(G)* ; Pareil ou différent (oreille) ب *(G)* ; Tracer ب *(G)*
+  Découvrir ب ; Répète après moi (micro) ب ; Écouter et toucher ب ; Oui ou non ب ; Son → lettre ب ; Tracer ب ; Chasse à la lettre ب ; Dire le nom de la lettre (micro) ب ; Écouter et toucher ا *(G)* ; L’intrus ب *(G)* ; Relier ce qu’on entend à la lettre ب *(G)* ; Tracer ب *(G)*
 - **Entraînement** `s1-u1-practice` — P 8 · G 12
-  Écouter et toucher ا ; Pareil ou différent (oreille) ب ; Son → lettre ب ; Tracer ب ; Chasse à la lettre ا ; Son → lettre ا ; Dire le son de la lettre (micro) ا ; Défi éclair (30 s) ب ; L’intrus ب *(G)* ; L’intrus ا *(G)* ; Écouter et toucher ب *(G)* ; Pareil ou différent (oreille) ا *(G)*
+  Écouter et toucher ا ; Relier ce qu’on entend à la lettre ب ; Son → lettre ب ; Tracer ب ; Chasse à la lettre ا ; Son → lettre ا ; Dire le nom de la lettre (micro) ا ; Défi éclair (30 s) ب ; L’intrus ب *(G)* ; L’intrus ا *(G)* ; Écouter et toucher ب *(G)* ; Pareil ou différent (oreille) ا *(G)*
 
 ### s1-u2 — Ta · Tha — ت ث
 
 Verrou : recognize, sound des lettres ت ث
 
 - **Découvre Ta** `s1-learn-ta` — P 8 · G 12
-  Découvrir ت ; Répète après moi (micro) ت ; Trouver par les points ت ; Oui ou non ت ; Son → lettre ت ; Tracer ت ; Chasse à la lettre ت ; Dire le son de la lettre (micro) ت ; Écouter et toucher ب *(G)* ; Placer les points ت *(G)* ; Pareil ou différent (oreille) ت *(G)* ; Tracer ت *(G)*
+  Découvrir ت ; Répète après moi (micro) ت ; Trouver par les points ت ; Oui ou non ت ; Son → lettre ت ; Tracer ت ; Chasse à la lettre ت ; Dire le nom de la lettre (micro) ت ; Écouter et toucher ب *(G)* ; Placer les points ت *(G)* ; Relier ce qu’on entend à la lettre ت *(G)* ; Tracer ت *(G)*
 - **Découvre Tha** `s1-learn-tha` — P 8 · G 12
-  Découvrir ث ; Répète après moi (micro) ث ; Trouver par les points ث ; Oui ou non ث ; Son → lettre ث ; Tracer ث ; Chasse à la lettre ث ; Dire le son de la lettre (micro) ث ; Écouter et toucher ت *(G)* ; Placer les points ث *(G)* ; Pareil ou différent (oreille) ث *(G)* ; Tracer ث *(G)*
+  Découvrir ث ; Répète après moi (micro) ث ; Trouver par les points ث ; Oui ou non ث ; Son → lettre ث ; Tracer ث ; Chasse à la lettre ث ; Dire le nom de la lettre (micro) ث ; Écouter et toucher ت *(G)* ; Placer les points ث *(G)* ; Relier ce qu’on entend à la lettre ث *(G)* ; Tracer ث *(G)*
 - **Entraînement** `s1-u2-practice` — P 8 · G 12
-  Écouter et toucher ت ; Mémory lettre ↔ son ث ; Son → lettre ث ; Tracer ث ; Chasse à la lettre ت ; Son → lettre ت ; Dire le son de la lettre (micro) ت ; Défi éclair (30 s) ث ; Trouver par les points ث *(G)* ; Trouver par les points ت *(G)* ; Écouter et toucher ث *(G)* ; Pareil ou différent (oreille) ت *(G)*
-- **Révision** `s1-u2-review` — P 8 · G 10
-  Trouver par les points ت ; Son → lettre ث ; Placer les points ت ; Trouver par les points ب ; Son → lettre ت ; Mémory lettre ↔ son ث ; Tracer ث ; Défi éclair (30 s) ت ; Trouver par les points ث *(G)* ; Son → lettre ب *(G)*
+  Écouter et toucher ت ; Relier ce qu’on entend à la lettre ث ; Son → lettre ث ; Tracer ث ; Mémory lettre ↔ nom entendu ت ; Son → lettre ت ; Dire le nom de la lettre (micro) ت ; Défi éclair (30 s) ث ; Trouver par les points ث *(G)* ; Trouver par les points ت *(G)* ; Écouter et toucher ث *(G)* ; Pareil ou différent (oreille) ت *(G)*
+- **Révision** `s1-u2-review` — P 8 · G 11
+  Trouver par les points ت ; Son → lettre ث ; Placer les points ت ; Relier ce qu’on entend à la lettre ث ; Trouver par les points ب ; Son → lettre ت ; Mémory lettre ↔ nom entendu ث ; Défi éclair (30 s) ت ; Tracer ث *(G)* ; Trouver par les points ث *(G)* ; Son → lettre ب *(G)*
 
 ### s1-u3 — Jim · Ḥa · Kha — ج ح خ
 
 Verrou : recognize, sound des lettres ج ح خ
 
 - **Découvre Jim** `s1-learn-jim` — P 8 · G 12
-  Découvrir ج ; Répète après moi (micro) ج ; Écouter et toucher ج ; Oui ou non ج ; Son → lettre ج ; Tracer ج ; Chasse à la lettre ج ; Dire le son de la lettre (micro) ج ; Écouter et toucher ث *(G)* ; L’intrus ج *(G)* ; Pareil ou différent (oreille) ج *(G)* ; Tracer ج *(G)*
+  Découvrir ج ; Répète après moi (micro) ج ; Écouter et toucher ج ; Oui ou non ج ; Son → lettre ج ; Tracer ج ; Chasse à la lettre ج ; Dire le nom de la lettre (micro) ج ; Écouter et toucher ث *(G)* ; L’intrus ج *(G)* ; Relier ce qu’on entend à la lettre ج *(G)* ; Tracer ج *(G)*
 - **Découvre Ḥa** `s1-learn-ha` — P 8 · G 12
-  Découvrir ح ; Répète après moi (micro) ح ; Trouver par les points ح ; Oui ou non ح ; Son → lettre ح ; Tracer ح ; Chasse à la lettre ح ; Dire le son de la lettre (micro) ح ; Écouter et toucher ج *(G)* ; L’intrus ح *(G)* ; Pareil ou différent (oreille) ح *(G)* ; Tracer ح *(G)*
+  Découvrir ح ; Répète après moi (micro) ح ; Trouver par les points ح ; Oui ou non ح ; Son → lettre ح ; Tracer ح ; Chasse à la lettre ح ; Dire le nom de la lettre (micro) ح ; Écouter et toucher ج *(G)* ; L’intrus ح *(G)* ; Relier ce qu’on entend à la lettre ح *(G)* ; Tracer ح *(G)*
 - **Découvre Kha** `s1-learn-kha` — P 8 · G 12
-  Découvrir خ ; Répète après moi (micro) خ ; Trouver par les points خ ; Oui ou non خ ; Son → lettre خ ; Tracer خ ; Chasse à la lettre خ ; Dire le son de la lettre (micro) خ ; Écouter et toucher ح *(G)* ; Placer les points خ *(G)* ; Pareil ou différent (oreille) خ *(G)* ; Tracer خ *(G)*
+  Découvrir خ ; Répète après moi (micro) خ ; Trouver par les points خ ; Oui ou non خ ; Son → lettre خ ; Tracer خ ; Chasse à la lettre خ ; Dire le nom de la lettre (micro) خ ; Écouter et toucher ح *(G)* ; Placer les points خ *(G)* ; Relier ce qu’on entend à la lettre خ *(G)* ; Tracer خ *(G)*
 - **Entraînement** `s1-u3-practice` — P 8 · G 12
-  Écouter et toucher ج ; Mémory lettre ↔ son خ ; Son → lettre ح ; Tracer خ ; Chasse à la lettre ج ; Trouver par les points خ ; Dire le son de la lettre (micro) ج ; Défi éclair (30 s) خ ; Son → lettre ج *(G)* ; Trouver par les points ح *(G)* ; Écouter et toucher خ *(G)* ; Trouver par les points ج *(G)*
-- **Révision** `s1-u3-review` — P 8 · G 10
-  Trouver par les points ج ; Son → lettre ح ; Placer les points ج ; Trouver par les points خ ; Son → lettre ج ; Mémory lettre ↔ son خ ; Tracer خ ; Défi éclair (30 s) ج ; Trouver par les points ح *(G)* ; Son → lettre خ *(G)*
+  Écouter et toucher ج ; Relier ce qu’on entend à la lettre خ ; Son → lettre ح ; Tracer خ ; Mémory lettre ↔ nom entendu ج ; Trouver par les points خ ; Dire le nom de la lettre (micro) ج ; Défi éclair (30 s) خ ; Son → lettre ج *(G)* ; Trouver par les points ح *(G)* ; Écouter et toucher خ *(G)* ; Trouver par les points ج *(G)*
+- **Révision** `s1-u3-review` — P 8 · G 11
+  Trouver par les points ج ; Son → lettre ح ; Placer les points ج ; Relier ce qu’on entend à la lettre خ ; Trouver par les points خ ; Son → lettre ج ; Mémory lettre ↔ nom entendu خ ; Défi éclair (30 s) ج ; Tracer خ *(G)* ; Trouver par les points ح *(G)* ; Son → lettre خ *(G)*
 
 ### s1-u4 — Dal · Dhal · Ra · Zay — د ذ ر ز
 
 Verrou : recognize, sound des lettres د ذ ر ز
 
 - **Découvre Dal** `s1-learn-dal` — P 8 · G 12
-  Découvrir د ; Répète après moi (micro) د ; Écouter et toucher د ; Oui ou non د ; Son → lettre د ; Tracer د ; Chasse à la lettre د ; Dire le son de la lettre (micro) د ; Écouter et toucher خ *(G)* ; L’intrus د *(G)* ; Pareil ou différent (oreille) د *(G)* ; Tracer د *(G)*
+  Découvrir د ; Répète après moi (micro) د ; Écouter et toucher د ; Oui ou non د ; Son → lettre د ; Tracer د ; Chasse à la lettre د ; Dire le nom de la lettre (micro) د ; Écouter et toucher خ *(G)* ; L’intrus د *(G)* ; Relier ce qu’on entend à la lettre د *(G)* ; Tracer د *(G)*
 - **Découvre Dhal** `s1-learn-dhal` — P 8 · G 12
-  Découvrir ذ ; Répète après moi (micro) ذ ; Trouver par les points ذ ; Oui ou non ذ ; Son → lettre ذ ; Tracer ذ ; Chasse à la lettre ذ ; Dire le son de la lettre (micro) ذ ; Écouter et toucher د *(G)* ; L’intrus ذ *(G)* ; Pareil ou différent (oreille) ذ *(G)* ; Tracer ذ *(G)*
+  Découvrir ذ ; Répète après moi (micro) ذ ; Trouver par les points ذ ; Oui ou non ذ ; Son → lettre ذ ; Tracer ذ ; Chasse à la lettre ذ ; Dire le nom de la lettre (micro) ذ ; Écouter et toucher د *(G)* ; L’intrus ذ *(G)* ; Relier ce qu’on entend à la lettre ذ *(G)* ; Tracer ذ *(G)*
 - **Découvre Ra** `s1-learn-ra` — P 8 · G 12
-  Découvrir ر ; Répète après moi (micro) ر ; Écouter et toucher ر ; Oui ou non ر ; Son → lettre ر ; Tracer ر ; Chasse à la lettre ر ; Dire le son de la lettre (micro) ر ; Écouter et toucher ذ *(G)* ; L’intrus ر *(G)* ; Pareil ou différent (oreille) ر *(G)* ; Tracer ر *(G)*
+  Découvrir ر ; Répète après moi (micro) ر ; Écouter et toucher ر ; Oui ou non ر ; Son → lettre ر ; Tracer ر ; Chasse à la lettre ر ; Dire le nom de la lettre (micro) ر ; Écouter et toucher ذ *(G)* ; L’intrus ر *(G)* ; Relier ce qu’on entend à la lettre ر *(G)* ; Tracer ر *(G)*
 - **Découvre Zay** `s1-learn-zay` — P 8 · G 12
-  Découvrir ز ; Répète après moi (micro) ز ; Trouver par les points ز ; Oui ou non ز ; Son → lettre ز ; Tracer ز ; Chasse à la lettre ز ; Dire le son de la lettre (micro) ز ; Écouter et toucher ر *(G)* ; L’intrus ز *(G)* ; Pareil ou différent (oreille) ز *(G)* ; Tracer ز *(G)*
+  Découvrir ز ; Répète après moi (micro) ز ; Trouver par les points ز ; Oui ou non ز ; Son → lettre ز ; Tracer ز ; Chasse à la lettre ز ; Dire le nom de la lettre (micro) ز ; Écouter et toucher ر *(G)* ; L’intrus ز *(G)* ; Relier ce qu’on entend à la lettre ز *(G)* ; Tracer ز *(G)*
 - **Entraînement** `s1-u4-practice` — P 8 · G 12
-  Écouter et toucher د ; Mémory lettre ↔ son ز ; Son → lettre ذ ; Tracer ز ; Chasse à la lettre د ; Trouver par les points ر ; Dire le son de la lettre (micro) د ; Défi éclair (30 s) ز ; Écouter et toucher ز *(G)* ; Son → lettre د *(G)* ; Trouver par les points ذ *(G)* ; Écouter et toucher ر *(G)*
+  Écouter et toucher د ; Relier ce qu’on entend à la lettre ز ; Son → lettre ذ ; Tracer ز ; Mémory lettre ↔ nom entendu د ; Trouver par les points ر ; Dire le nom de la lettre (micro) د ; Défi éclair (30 s) ز ; Écouter et toucher ز *(G)* ; Son → lettre د *(G)* ; Trouver par les points ذ *(G)* ; Écouter et toucher ر *(G)*
 - **Révision** `s1-u4-review` — P 8 · G 12
-  Trouver par les points د ; Son → lettre ذ ; Chasse à la lettre د ; Trouver par les points ر ; Son → lettre ز ; Mémory lettre ↔ son ز ; Tracer ز ; Défi éclair (30 s) د ; Son → lettre د *(G)* ; Trouver par les points ذ *(G)* ; Son → lettre ر *(G)* ; Trouver par les points ز *(G)*
+  Trouver par les points د ; Son → lettre ذ ; Chasse à la lettre د ; Relier ce qu’on entend à la lettre ز ; Trouver par les points ر ; Son → lettre ز ; Mémory lettre ↔ nom entendu ز ; Défi éclair (30 s) د ; Tracer ز *(G)* ; Son → lettre د *(G)* ; Trouver par les points ذ *(G)* ; Son → lettre ر *(G)*
 
 ### s1-u5 — Sin · Shin · Sad · Dad — س ش ص ض
 
 Verrou : recognize, sound des lettres س ش ص ض
 
 - **Découvre Sin** `s1-learn-sin` — P 8 · G 12
-  Découvrir س ; Répète après moi (micro) س ; Écouter et toucher س ; Oui ou non س ; Son → lettre س ; Tracer س ; Chasse à la lettre س ; Dire le son de la lettre (micro) س ; Écouter et toucher ز *(G)* ; L’intrus س *(G)* ; Pareil ou différent (oreille) س *(G)* ; Tracer س *(G)*
+  Découvrir س ; Répète après moi (micro) س ; Écouter et toucher س ; Oui ou non س ; Son → lettre س ; Tracer س ; Chasse à la lettre س ; Dire le nom de la lettre (micro) س ; Écouter et toucher ز *(G)* ; L’intrus س *(G)* ; Relier ce qu’on entend à la lettre س *(G)* ; Tracer س *(G)*
 - **Découvre Shin** `s1-learn-shin` — P 8 · G 12
-  Découvrir ش ; Répète après moi (micro) ش ; Trouver par les points ش ; Oui ou non ش ; Son → lettre ش ; Tracer ش ; Chasse à la lettre ش ; Dire le son de la lettre (micro) ش ; Écouter et toucher س *(G)* ; L’intrus ش *(G)* ; Pareil ou différent (oreille) ش *(G)* ; Tracer ش *(G)*
+  Découvrir ش ; Répète après moi (micro) ش ; Trouver par les points ش ; Oui ou non ش ; Son → lettre ش ; Tracer ش ; Chasse à la lettre ش ; Dire le nom de la lettre (micro) ش ; Écouter et toucher س *(G)* ; L’intrus ش *(G)* ; Relier ce qu’on entend à la lettre ش *(G)* ; Tracer ش *(G)*
 - **Découvre Sad** `s1-learn-sad` — P 8 · G 12
-  Découvrir ص ; Répète après moi (micro) ص ; Écouter et toucher ص ; Oui ou non ص ; Son → lettre ص ; Tracer ص ; Chasse à la lettre ص ; Dire le son de la lettre (micro) ص ; Écouter et toucher ش *(G)* ; L’intrus ص *(G)* ; Pareil ou différent (oreille) ص *(G)* ; Tracer ص *(G)*
+  Découvrir ص ; Répète après moi (micro) ص ; Écouter et toucher ص ; Oui ou non ص ; Son → lettre ص ; Tracer ص ; Chasse à la lettre ص ; Dire le nom de la lettre (micro) ص ; Écouter et toucher ش *(G)* ; L’intrus ص *(G)* ; Relier ce qu’on entend à la lettre ص *(G)* ; Tracer ص *(G)*
 - **Découvre Dad** `s1-learn-dad` — P 8 · G 12
-  Découvrir ض ; Répète après moi (micro) ض ; Trouver par les points ض ; Oui ou non ض ; Son → lettre ض ; Tracer ض ; Chasse à la lettre ض ; Dire le son de la lettre (micro) ض ; Écouter et toucher ص *(G)* ; L’intrus ض *(G)* ; Pareil ou différent (oreille) ض *(G)* ; Tracer ض *(G)*
+  Découvrir ض ; Répète après moi (micro) ض ; Trouver par les points ض ; Oui ou non ض ; Son → lettre ض ; Tracer ض ; Chasse à la lettre ض ; Dire le nom de la lettre (micro) ض ; Écouter et toucher ص *(G)* ; L’intrus ض *(G)* ; Relier ce qu’on entend à la lettre ض *(G)* ; Tracer ض *(G)*
 - **Entraînement** `s1-u5-practice` — P 8 · G 12
-  Écouter et toucher س ; Mémory lettre ↔ son ض ; Son → lettre ش ; Tracer ض ; Chasse à la lettre س ; Trouver par les points ص ; Dire le son de la lettre (micro) س ; Défi éclair (30 s) ض ; Écouter et toucher ض *(G)* ; Son → lettre س *(G)* ; Trouver par les points ش *(G)* ; Écouter et toucher ص *(G)*
+  Écouter et toucher س ; Relier ce qu’on entend à la lettre ض ; Son → lettre ش ; Tracer ض ; Mémory lettre ↔ nom entendu س ; Trouver par les points ص ; Dire le nom de la lettre (micro) س ; Défi éclair (30 s) ض ; Écouter et toucher ض *(G)* ; Son → lettre س *(G)* ; Trouver par les points ش *(G)* ; Écouter et toucher ص *(G)*
 - **Révision** `s1-u5-review` — P 8 · G 12
-  Trouver par les points س ; Son → lettre ش ; Chasse à la lettre س ; Trouver par les points ص ; Son → lettre ض ; Mémory lettre ↔ son ض ; Tracer ض ; Défi éclair (30 s) س ; Son → lettre س *(G)* ; Trouver par les points ش *(G)* ; Son → lettre ص *(G)* ; Trouver par les points ض *(G)*
+  Trouver par les points س ; Son → lettre ش ; Chasse à la lettre س ; Relier ce qu’on entend à la lettre ض ; Trouver par les points ص ; Son → lettre ض ; Mémory lettre ↔ nom entendu ض ; Défi éclair (30 s) س ; Tracer ض *(G)* ; Son → lettre س *(G)* ; Trouver par les points ش *(G)* ; Son → lettre ص *(G)*
 
 ### s1-u6 — Ṭa · Ẓa · ʿAyn · Ghayn — ط ظ ع غ
 
 Verrou : recognize, sound des lettres ط ظ ع غ
 
 - **Découvre Ṭa** `s1-learn-taa` — P 8 · G 12
-  Découvrir ط ; Répète après moi (micro) ط ; Écouter et toucher ط ; Oui ou non ط ; Son → lettre ط ; Tracer ط ; Chasse à la lettre ط ; Dire le son de la lettre (micro) ط ; Écouter et toucher ض *(G)* ; L’intrus ط *(G)* ; Pareil ou différent (oreille) ط *(G)* ; Tracer ط *(G)*
+  Découvrir ط ; Répète après moi (micro) ط ; Écouter et toucher ط ; Oui ou non ط ; Son → lettre ط ; Tracer ط ; Chasse à la lettre ط ; Dire le nom de la lettre (micro) ط ; Écouter et toucher ض *(G)* ; L’intrus ط *(G)* ; Relier ce qu’on entend à la lettre ط *(G)* ; Tracer ط *(G)*
 - **Découvre Ẓa** `s1-learn-zaa` — P 8 · G 12
-  Découvrir ظ ; Répète après moi (micro) ظ ; Trouver par les points ظ ; Oui ou non ظ ; Son → lettre ظ ; Tracer ظ ; Chasse à la lettre ظ ; Dire le son de la lettre (micro) ظ ; Écouter et toucher ط *(G)* ; L’intrus ظ *(G)* ; Pareil ou différent (oreille) ظ *(G)* ; Tracer ظ *(G)*
+  Découvrir ظ ; Répète après moi (micro) ظ ; Trouver par les points ظ ; Oui ou non ظ ; Son → lettre ظ ; Tracer ظ ; Chasse à la lettre ظ ; Dire le nom de la lettre (micro) ظ ; Écouter et toucher ط *(G)* ; L’intrus ظ *(G)* ; Relier ce qu’on entend à la lettre ظ *(G)* ; Tracer ظ *(G)*
 - **Découvre ʿAyn** `s1-learn-ayn` — P 8 · G 12
-  Découvrir ع ; Répète après moi (micro) ع ; Écouter et toucher ع ; Oui ou non ع ; Son → lettre ع ; Tracer ع ; Chasse à la lettre ع ; Dire le son de la lettre (micro) ع ; Écouter et toucher ظ *(G)* ; L’intrus ع *(G)* ; Pareil ou différent (oreille) ع *(G)* ; Tracer ع *(G)*
+  Découvrir ع ; Répète après moi (micro) ع ; Écouter et toucher ع ; Oui ou non ع ; Son → lettre ع ; Tracer ع ; Chasse à la lettre ع ; Dire le nom de la lettre (micro) ع ; Écouter et toucher ظ *(G)* ; L’intrus ع *(G)* ; Relier ce qu’on entend à la lettre ع *(G)* ; Tracer ع *(G)*
 - **Découvre Ghayn** `s1-learn-ghayn` — P 8 · G 12
-  Découvrir غ ; Répète après moi (micro) غ ; Trouver par les points غ ; Oui ou non غ ; Son → lettre غ ; Tracer غ ; Chasse à la lettre غ ; Dire le son de la lettre (micro) غ ; Écouter et toucher ع *(G)* ; L’intrus غ *(G)* ; Pareil ou différent (oreille) غ *(G)* ; Tracer غ *(G)*
+  Découvrir غ ; Répète après moi (micro) غ ; Trouver par les points غ ; Oui ou non غ ; Son → lettre غ ; Tracer غ ; Chasse à la lettre غ ; Dire le nom de la lettre (micro) غ ; Écouter et toucher ع *(G)* ; L’intrus غ *(G)* ; Relier ce qu’on entend à la lettre غ *(G)* ; Tracer غ *(G)*
 - **Entraînement** `s1-u6-practice` — P 8 · G 12
-  Écouter et toucher ط ; Mémory lettre ↔ son غ ; Son → lettre ظ ; Tracer غ ; Chasse à la lettre ط ; Trouver par les points ع ; Dire le son de la lettre (micro) ط ; Défi éclair (30 s) غ ; Écouter et toucher غ *(G)* ; Son → lettre ط *(G)* ; Trouver par les points ظ *(G)* ; Écouter et toucher ع *(G)*
+  Écouter et toucher ط ; Relier ce qu’on entend à la lettre غ ; Son → lettre ظ ; Tracer غ ; Mémory lettre ↔ nom entendu ط ; Trouver par les points ع ; Dire le nom de la lettre (micro) ط ; Défi éclair (30 s) غ ; Écouter et toucher غ *(G)* ; Son → lettre ط *(G)* ; Trouver par les points ظ *(G)* ; Écouter et toucher ع *(G)*
 - **Révision** `s1-u6-review` — P 8 · G 12
-  Trouver par les points ط ; Son → lettre ظ ; Chasse à la lettre ط ; Trouver par les points ع ; Son → lettre غ ; Mémory lettre ↔ son غ ; Tracer غ ; Défi éclair (30 s) ط ; Son → lettre ط *(G)* ; Trouver par les points ظ *(G)* ; Son → lettre ع *(G)* ; Trouver par les points غ *(G)*
+  Trouver par les points ط ; Son → lettre ظ ; Chasse à la lettre ط ; Relier ce qu’on entend à la lettre غ ; Trouver par les points ع ; Son → lettre غ ; Mémory lettre ↔ nom entendu غ ; Défi éclair (30 s) ط ; Tracer غ *(G)* ; Son → lettre ط *(G)* ; Trouver par les points ظ *(G)* ; Son → lettre ع *(G)*
 
 ### s1-u7 — Fa · Qaf · Kaf · Lam — ف ق ك ل
 
 Verrou : recognize, sound des lettres ف ق ك ل
 
 - **Découvre Fa** `s1-learn-fa` — P 8 · G 12
-  Découvrir ف ; Répète après moi (micro) ف ; Écouter et toucher ف ; Oui ou non ف ; Son → lettre ف ; Tracer ف ; Chasse à la lettre ف ; Dire le son de la lettre (micro) ف ; Écouter et toucher غ *(G)* ; L’intrus ف *(G)* ; Pareil ou différent (oreille) ف *(G)* ; Tracer ف *(G)*
+  Découvrir ف ; Répète après moi (micro) ف ; Écouter et toucher ف ; Oui ou non ف ; Son → lettre ف ; Tracer ف ; Chasse à la lettre ف ; Dire le nom de la lettre (micro) ف ; Écouter et toucher غ *(G)* ; L’intrus ف *(G)* ; Relier ce qu’on entend à la lettre ف *(G)* ; Tracer ف *(G)*
 - **Découvre Qaf** `s1-learn-qaf` — P 8 · G 12
-  Découvrir ق ; Répète après moi (micro) ق ; Trouver par les points ق ; Oui ou non ق ; Son → lettre ق ; Tracer ق ; Chasse à la lettre ق ; Dire le son de la lettre (micro) ق ; Écouter et toucher ف *(G)* ; Placer les points ق *(G)* ; Pareil ou différent (oreille) ق *(G)* ; Tracer ق *(G)*
+  Découvrir ق ; Répète après moi (micro) ق ; Trouver par les points ق ; Oui ou non ق ; Son → lettre ق ; Tracer ق ; Chasse à la lettre ق ; Dire le nom de la lettre (micro) ق ; Écouter et toucher ف *(G)* ; Placer les points ق *(G)* ; Relier ce qu’on entend à la lettre ق *(G)* ; Tracer ق *(G)*
 - **Découvre Kaf** `s1-learn-kaf` — P 8 · G 12
-  Découvrir ك ; Répète après moi (micro) ك ; Écouter et toucher ك ; Oui ou non ك ; Son → lettre ك ; Tracer ك ; Chasse à la lettre ك ; Dire le son de la lettre (micro) ك ; Écouter et toucher ق *(G)* ; L’intrus ك *(G)* ; Pareil ou différent (oreille) ك *(G)* ; Tracer ك *(G)*
+  Découvrir ك ; Répète après moi (micro) ك ; Écouter et toucher ك ; Oui ou non ك ; Son → lettre ك ; Tracer ك ; Chasse à la lettre ك ; Dire le nom de la lettre (micro) ك ; Écouter et toucher ق *(G)* ; L’intrus ك *(G)* ; Relier ce qu’on entend à la lettre ك *(G)* ; Tracer ك *(G)*
 - **Découvre Lam** `s1-learn-lam` — P 8 · G 12
-  Découvrir ل ; Répète après moi (micro) ل ; Écouter et toucher ل ; Oui ou non ل ; Son → lettre ل ; Tracer ل ; Chasse à la lettre ل ; Dire le son de la lettre (micro) ل ; Écouter et toucher ك *(G)* ; L’intrus ل *(G)* ; Pareil ou différent (oreille) ل *(G)* ; Tracer ل *(G)*
+  Découvrir ل ; Répète après moi (micro) ل ; Écouter et toucher ل ; Oui ou non ل ; Son → lettre ل ; Tracer ل ; Chasse à la lettre ل ; Dire le nom de la lettre (micro) ل ; Écouter et toucher ك *(G)* ; L’intrus ل *(G)* ; Relier ce qu’on entend à la lettre ل *(G)* ; Tracer ل *(G)*
 - **Entraînement** `s1-u7-practice` — P 8 · G 12
-  Écouter et toucher ف ; Mémory lettre ↔ son ل ; Son → lettre ق ; Tracer ل ; Chasse à la lettre ف ; L’intrus ك ; Dire le son de la lettre (micro) ف ; Défi éclair (30 s) ل ; Écouter et toucher ل *(G)* ; Son → lettre ف *(G)* ; Trouver par les points ق *(G)* ; Écouter et toucher ك *(G)*
+  Écouter et toucher ف ; Relier ce qu’on entend à la lettre ل ; Son → lettre ق ; Tracer ل ; Mémory lettre ↔ nom entendu ف ; L’intrus ك ; Dire le nom de la lettre (micro) ف ; Défi éclair (30 s) ل ; Écouter et toucher ل *(G)* ; Son → lettre ف *(G)* ; Trouver par les points ق *(G)* ; Écouter et toucher ك *(G)*
 - **Révision** `s1-u7-review` — P 8 · G 12
-  Trouver par les points ف ; Son → lettre ق ; Placer les points ف ; Écouter et toucher ك ; Son → lettre ل ; Mémory lettre ↔ son ل ; Tracer ل ; Défi éclair (30 s) ف ; Son → lettre ف *(G)* ; Trouver par les points ق *(G)* ; Son → lettre ك *(G)* ; Écouter et toucher ل *(G)*
+  Trouver par les points ف ; Son → lettre ق ; Placer les points ف ; Relier ce qu’on entend à la lettre ل ; Écouter et toucher ك ; Son → lettre ل ; Mémory lettre ↔ nom entendu ل ; Défi éclair (30 s) ف ; Tracer ل *(G)* ; Son → lettre ف *(G)* ; Trouver par les points ق *(G)* ; Son → lettre ك *(G)*
 
 ### s1-u8 — Mim · Nun · Ha · Waw · Ya — م ن ه و ي
 
 Verrou : recognize, sound des lettres م ن ه و ي
 
 - **Découvre Mim** `s1-learn-mim` — P 8 · G 12
-  Découvrir م ; Répète après moi (micro) م ; Écouter et toucher م ; Oui ou non م ; Son → lettre م ; Tracer م ; Chasse à la lettre م ; Dire le son de la lettre (micro) م ; Écouter et toucher ل *(G)* ; L’intrus م *(G)* ; Pareil ou différent (oreille) م *(G)* ; Tracer م *(G)*
+  Découvrir م ; Répète après moi (micro) م ; Écouter et toucher م ; Oui ou non م ; Son → lettre م ; Tracer م ; Chasse à la lettre م ; Dire le nom de la lettre (micro) م ; Écouter et toucher ل *(G)* ; L’intrus م *(G)* ; Relier ce qu’on entend à la lettre م *(G)* ; Tracer م *(G)*
 - **Découvre Nun** `s1-learn-nun` — P 8 · G 12
-  Découvrir ن ; Répète après moi (micro) ن ; Trouver par les points ن ; Oui ou non ن ; Son → lettre ن ; Tracer ن ; Chasse à la lettre ن ; Dire le son de la lettre (micro) ن ; Écouter et toucher م *(G)* ; Placer les points ن *(G)* ; Pareil ou différent (oreille) ن *(G)* ; Tracer ن *(G)*
+  Découvrir ن ; Répète après moi (micro) ن ; Trouver par les points ن ; Oui ou non ن ; Son → lettre ن ; Tracer ن ; Chasse à la lettre ن ; Dire le nom de la lettre (micro) ن ; Écouter et toucher م *(G)* ; Placer les points ن *(G)* ; Relier ce qu’on entend à la lettre ن *(G)* ; Tracer ن *(G)*
 - **Découvre Ha** `s1-learn-haa` — P 8 · G 12
-  Découvrir ه ; Répète après moi (micro) ه ; Écouter et toucher ه ; Oui ou non ه ; Son → lettre ه ; Tracer ه ; Chasse à la lettre ه ; Dire le son de la lettre (micro) ه ; Écouter et toucher ن *(G)* ; L’intrus ه *(G)* ; Pareil ou différent (oreille) ه *(G)* ; Tracer ه *(G)*
+  Découvrir ه ; Répète après moi (micro) ه ; Écouter et toucher ه ; Oui ou non ه ; Son → lettre ه ; Tracer ه ; Chasse à la lettre ه ; Dire le nom de la lettre (micro) ه ; Écouter et toucher ن *(G)* ; L’intrus ه *(G)* ; Relier ce qu’on entend à la lettre ه *(G)* ; Tracer ه *(G)*
 - **Découvre Waw** `s1-learn-waw` — P 8 · G 12
-  Découvrir و ; Répète après moi (micro) و ; Écouter et toucher و ; Oui ou non و ; Son → lettre و ; Tracer و ; Chasse à la lettre و ; Dire le son de la lettre (micro) و ; Écouter et toucher ه *(G)* ; L’intrus و *(G)* ; Pareil ou différent (oreille) و *(G)* ; Tracer و *(G)*
+  Découvrir و ; Répète après moi (micro) و ; Écouter et toucher و ; Oui ou non و ; Son → lettre و ; Tracer و ; Chasse à la lettre و ; Dire le nom de la lettre (micro) و ; Écouter et toucher ه *(G)* ; L’intrus و *(G)* ; Relier ce qu’on entend à la lettre و *(G)* ; Tracer و *(G)*
 - **Découvre Ya** `s1-learn-ya` — P 8 · G 12
-  Découvrir ي ; Répète après moi (micro) ي ; Trouver par les points ي ; Oui ou non ي ; Son → lettre ي ; Tracer ي ; Chasse à la lettre ي ; Dire le son de la lettre (micro) ي ; Écouter et toucher و *(G)* ; Placer les points ي *(G)* ; Pareil ou différent (oreille) ي *(G)* ; Tracer ي *(G)*
+  Découvrir ي ; Répète après moi (micro) ي ; Trouver par les points ي ; Oui ou non ي ; Son → lettre ي ; Tracer ي ; Chasse à la lettre ي ; Dire le nom de la lettre (micro) ي ; Écouter et toucher و *(G)* ; Placer les points ي *(G)* ; Relier ce qu’on entend à la lettre ي *(G)* ; Tracer ي *(G)*
 - **Entraînement** `s1-u8-practice` — P 8 · G 12
-  Écouter et toucher م ; Mémory lettre ↔ son ي ; Son → lettre ن ; Tracer ي ; Chasse à la lettre م ; L’intrus ه ; Dire le son de la lettre (micro) م ; Défi éclair (30 s) ي ; Écouter et toucher و *(G)* ; Son → lettre ي *(G)* ; Son → lettre م *(G)* ; Trouver par les points ن *(G)*
+  Écouter et toucher م ; Relier ce qu’on entend à la lettre ي ; Son → lettre ن ; Tracer ي ; Mémory lettre ↔ nom entendu م ; L’intrus ه ; Dire le nom de la lettre (micro) م ; Défi éclair (30 s) ي ; Écouter et toucher و *(G)* ; Son → lettre ي *(G)* ; Son → lettre م *(G)* ; Trouver par les points ن *(G)*
 - **Révision** `s1-u8-review` — P 8 · G 12
-  Écouter et toucher م ; Son → lettre ن ; Placer les points ن ; Écouter et toucher ه ; Son → lettre و ; Mémory lettre ↔ son ي ; Tracer ي ; Défi éclair (30 s) م ; Trouver par les points ي *(G)* ; Son → lettre ب *(G)* ; Trouver par les points ت *(G)* ; Son → lettre ث *(G)*
+  Écouter et toucher م ; Son → lettre ن ; Placer les points ن ; Relier ce qu’on entend à la lettre ي ; Écouter et toucher ه ; Son → lettre و ; Mémory lettre ↔ nom entendu ي ; Défi éclair (30 s) م ; Tracer ي *(G)* ; Trouver par les points ي *(G)* ; Son → lettre ب *(G)* ; Trouver par les points ت *(G)*
 
 ### s1-u9 — Les lettres qui se ressemblent — ب ت ث ن ي ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق و م
 

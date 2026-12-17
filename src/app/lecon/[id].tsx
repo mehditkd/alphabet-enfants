@@ -93,7 +93,7 @@ import { choiceAllowed, guidedCheck, guidedTouch, guideTarget, isGuided, tutoria
 import { getLetter } from '../../core/letters';
 import { canContinue, colourDots, dotsHint, formsStrip, headingKey, showDotsClue } from '../../core/recognition';
 import { createOnceGate, createTimerBag, MOTION } from '../../core/motion';
-import { letterName, letterSound } from '../../core/phrases';
+import { letterHeard, letterName } from '../../core/phrases';
 import { afterLesson, dayCelebration, weekStrip, type DayCelebration, type WeekDay } from '../../core/dayProgress';
 import { computeStreak, dayKey, goalProgress } from '../../core/streak';
 import type { Utterance } from '../../core/voice';
@@ -498,7 +498,7 @@ export default function LessonScreen() {
 
   const onLetter = useCallback((letterId: string) => {
     setLetterTouches((n) => n + 1);
-    voice.say([letterName(letterId), letterSound(letterId)]);
+    voice.say([letterName(letterId), letterHeard(letterId)]);
   }, []);
 
   // A40b: an opening says its letters by their names; one of its letters says its name only.
@@ -611,7 +611,7 @@ export default function LessonScreen() {
           celebration={celebration}
           color={ctx.profile.lanternColor}
           haptics={ctx.haptics}
-          onLetter={(letterId) => voice.say([letterName(letterId), letterSound(letterId)])}
+          onLetter={(letterId) => voice.say([letterName(letterId), letterHeard(letterId)])}
           onContinue={afterCelebration}
         />
       </>

@@ -111,7 +111,7 @@ export const fr = {
       'discover-forms': 'Les formes de la lettre',
       'listen-tap': 'Touche la lettre que tu entends',
       'find-by-dots': 'Trouve la lettre avec ces points',
-      'sound-pair': 'Quelle lettre fait ce son ?',
+      'sound-pair': 'Quelle lettre entends-tu ?',
       'match-forms': 'Cette forme, c’est quelle lettre ?',
       'find-in-word': 'Quelle est la lettre en couleur ?',
       'discover-opening': 'Le début d’une sourate',
@@ -135,7 +135,8 @@ export const fr = {
       dots: 'Mets les bons points',
       flash: 'Défi éclair !',
       repeat: 'Répète après moi',
-      'say-sound': 'Quel son fait cette lettre ?',
+      'say-sound': 'Comment s’appelle cette lettre ?',
+      match: 'Relie chaque son à sa lettre',
     } as Record<string, string>,
     // A40c — short vowels (written, never spoken)
     vowelName: {
@@ -335,13 +336,15 @@ export const fr = {
     no: 'Non',
     same: 'Pareil',
     diff: 'Différent',
-    listenA: 'Premier son',
-    listenB: 'Deuxième son',
+    listenA: 'Première lettre',
+    listenB: 'Deuxième lettre',
     found: (n: number, total: number) => `${n} sur ${total}`,
     round: (n: number, total: number) => `${n} / ${total}`,
     card: 'Carte retournée',
     cardLetter: (name: string) => `Lettre ${name}`,
-    cardSound: 'Carte son',
+    cardSound: 'Carte à écouter',
+    matchSpeaker: (n: number) => `Haut-parleur ${n}`,
+    matchPickSpeaker: 'Touche d’abord un haut-parleur',
     hidden: 'Carte cachée',
     dotsOption: (n: number) => `Option de points ${n}`,
     flashScore: (n: number) => `${n} lettre${n > 1 ? 's' : ''} !`,
@@ -355,10 +358,10 @@ export const fr = {
     mic: 'Parler',
     micStop: 'Arrêter',
     micListening: 'Je t’écoute…',
-    micDenied: 'Dis le son à voix haute, puis touche le haut-parleur pour écouter la bonne réponse.',
+    micDenied: 'Dis le nom de la lettre à voix haute, puis touche le haut-parleur pour écouter la bonne réponse.',
     micDeniedParent: 'Pour les parents : le micro n’est pas disponible ici (autorisation refusée ou aperçu web).',
     notHeard: 'Je ne t’ai pas entendu. Parle plus fort !',
-    tooLong: 'Dis juste le son, tout court !',
+    tooLong: 'Dis juste le nom de la lettre !',
     samePrompt: 'Écoute bien : c’était pareil ?',
     yourVoice: 'Ta voix',
     model: 'Le modèle',
@@ -790,13 +793,14 @@ export const fr = {
         'read-syllable': 'Lire la syllabe → son',
         hunt: 'Chasse à la lettre',
         'yes-no': 'Oui ou non',
-        memory: 'Mémory lettre ↔ son',
+        memory: 'Mémory lettre ↔ nom entendu',
         'odd-one-out': 'L’intrus',
         'same-diff': 'Pareil ou différent (oreille)',
         dots: 'Placer les points',
         flash: 'Défi éclair (30 s)',
         repeat: 'Répète après moi (micro)',
-        'say-sound': 'Dire le son de la lettre (micro)',
+        'say-sound': 'Dire le nom de la lettre (micro)',
+        match: 'Relier ce qu’on entend à la lettre',
       },
       contrast: { vowel: 'voyelles', letter: 'lettres' },
       positions: { initial: 'début', medial: 'milieu', final: 'fin' },
@@ -809,7 +813,7 @@ export const fr = {
     'instr.touch_letter': 'Touche la lettre', // + letter name
     'instr.find_by_dots': 'Trouve la lettre qui a ces points.',
     'instr.match_forms': 'Relie les formes de la même lettre.',
-    'instr.match_sound': 'Quelle lettre fait ce son ?',
+    'instr.match_sound': 'Quelle lettre entends-tu ?',
     'instr.trace': 'Avec ton doigt, écris la lettre', // + letter name
     'instr.trace_follow': 'Suis les pointillés avec ton doigt.',
     'instr.discover': 'Voici une nouvelle lettre :', // + letter name
@@ -832,16 +836,17 @@ export const fr = {
     // A61 — games and speaking
     'instr.hunt': 'Touche toutes les lettres', // + letter name
     'instr.yes_no': 'Est-ce que c’est', // + letter name
-    'instr.memory': 'Retourne les cartes. Trouve chaque lettre et son son.',
+    'instr.memory': 'Retourne les cartes. Trouve chaque lettre et la carte qui la dit.',
     'instr.odd': 'Une lettre n’est pas comme les autres. Touche-la.',
     'instr.same_diff': 'Écoute bien. C’est pareil, ou différent ?', // + two sounds
     'instr.dots': 'Mets les points de la lettre', // + letter name
     'instr.flash': 'Défi éclair ! Touche vite la lettre que tu entends.',
     'instr.repeat': 'Répète après moi.', // + sound
-    'instr.say_sound': 'Quel son fait cette lettre ? Dis-le à voix haute !',
+    'instr.say_sound': 'Comment s’appelle cette lettre ? Dis son nom à voix haute !',
+    'instr.match': 'Touche un haut-parleur, écoute, puis touche la bonne lettre pour les relier.',
     'instr.mic': 'Appuie sur le micro et parle.',
     'instr.not_heard': 'Je ne t’ai pas entendu. Appuie sur le micro et parle fort.',
-    'instr.too_long': 'Dis juste le son, tout court.',
+    'instr.too_long': 'Dis juste le nom de la lettre.',
     'instr.same_prompt': 'C’était pareil ?',
 
     // Tracing hints (from src/core/trace.ts results).
