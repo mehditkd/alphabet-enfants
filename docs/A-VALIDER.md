@@ -270,3 +270,12 @@ Où regarder : `docs/sukun-a40f.png` et `docs/CURRICULUM.md` (partie 7). Sur le 
 - [ ] **Nom et phrase de Nour** : « Le soukoun après « a » » (écrit). Nour dit : « Le soukoun, le petit rond sur la lettre : elle n'a pas de voyelle, on s'arrête dessus. Écoute : » puis la syllabe en arabe. Formulation adaptée à un enfant de 4 ans ?
 - [ ] **Transcription latine** des cartes des Grands : « ab, ib, oub », « ash » ; avec noun et mim : « ane, ame » (sinon lu comme un son nasal en français). D'accord ?
 - [ ] **Verrou** : chaque syllabe fermée s'ouvre quand la précédente est maîtrisée ; les trois pour finir la partie.
+
+## Jeux et prononciation (A61, retour de Mehdi du 17/12)
+
+- **Rythme d'une leçon de lettre** : découvrir → répéter (micro) → retrouver → oui/non → son → écrire → chasse → dire le son seul. Grands : + lettre précédente, points ou intrus, pareil/différent, 2e écriture.
+- **Jeux** : chasse (Petits 6 cases dont 2 bonnes, Grands 9 dont 3), oui/non (5 / 6 lettres), mémory lettre ↔ son (3 / 4 paires, lettres déjà apprises), intrus (4 cartes), pareil/différent à l'oreille, placer les points (famille de la lettre), défi éclair 30 s (réussi à partir de 5 / 8 lettres).
+- **Règle A60** gardée : la lettre demandée est toujours déjà apprise ; une lettre inconnue peut être une mauvaise réponse, jamais un sosie inconnu.
+- **Prononciation** : pas de note automatique (voir docs/RECOGNITION.md). Sans adulte, c'est de l'entraînement (rien d'enregistré) ; avec « Je vérifie la prononciation », l'adulte note « Bien dit / À refaire » (3 essais au plus).
+- **Histoire de Nour** : une phrase par unité (la maison s'allume pièce par pièce) — textes à relire.
+- Questions pour l'enseignant : le modèle à imiter est la syllabe avec fatha (أَ بَ تَ…) — faut-il plutôt faire répéter le **nom** de la lettre au début ?

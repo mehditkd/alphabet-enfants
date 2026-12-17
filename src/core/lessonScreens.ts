@@ -3,6 +3,7 @@
 // The components (src/components/lesson/LessonIntro.tsx, LessonEnd.tsx) only draw these values.
 // "Réduire les animations" collapses the whole timeline to zero: everything is there at once.
 
+import { fr } from '../i18n/fr';
 import { getUnit, type Lesson, type LessonKind, type Section, CURRICULUM } from './curriculum';
 import type { RunResult } from './lesson';
 import { formsStrip } from './recognition';
@@ -11,6 +12,8 @@ import { formsStrip } from './recognition';
 // Start screen
 
 export type LessonIntro = {
+  /** A61: one line of Nour's story for this unit (section 1), « à valider ». */
+  story?: string;
   kind: LessonKind;
   /** "Partie 1" etc. (section number); 0 for the daily review (not on the path). */
   sectionId: number;
@@ -56,10 +59,17 @@ export function lessonIntro(lesson: Lesson, exercises: number, c: readonly Secti
     isNew,
     exercises: Math.max(0, Math.floor(exercises)),
     tutorial: !!lesson.tutorial,
+    ...(storyOf(unit?.id) ? { story: storyOf(unit?.id) } : {}),
     ...(lesson.formsOf ? { letters: [lesson.formsOf], forms: formsStrip(lesson.formsOf, 'isolated').map((f) => f.text) } : {}),
     ...(lesson.openings?.length ? { openings: lesson.openings.slice(0, INTRO_MAX_LETTERS) } : {}),
     ...(lesson.syllables?.length ? { syllables: lesson.syllables.slice(0, INTRO_MAX_LETTERS), isNew: lesson.kind === 'learn' } : {}),
   };
+}
+
+/** A61: Nour lights up her house room after room, one per unit of section 1 (« à valider »). */
+export function storyOf(unitId: string | undefined): string | undefined {
+  const m = unitId?.match(/^s1-u(\d+)$/);
+  return m ? fr.story.s1[Number(m[1]) - 1] : undefined;
 }
 
 /** Size (dp) of each letter tile on the start screen: one big tile, or several smaller ones. */

@@ -1,3 +1,5 @@
+import { GAME_KINDS, isGame } from '../src/core/games';
+import { gameDone } from '../src/core/lesson';
 import { describe, expect, it } from 'vitest';
 import { getLesson, seededRandom } from '../src/core/curriculum';
 import {
@@ -305,6 +307,7 @@ describe('lesson engine: tracing steps (A14)', () => {
     for (let i = 0; i < 50 && currentStep(r)?.kind !== 'trace'; i++) {
       const step = currentStep(r)!;
       if (hasChoices(step)) r = { ...r, phase: 'feedback', lastCorrect: true, selected: step.target };
+      else if (isGame(step.kind)) r = gameDone(r, { missed: [], scored: false }, T0);
       r = next(r);
     }
     return r;
@@ -369,11 +372,12 @@ describe('lesson engine: tracing steps (A14)', () => {
     while (r.phase !== 'done') {
       const step = currentStep(r)!;
       if (step.kind === 'trace') r = traceDone(r, true, (t += 1000));
+      else if (isGame(step.kind)) r = gameDone(r, { missed: [] }, (t += 1000));
       else if (hasChoices(step)) r = check({ ...r, selected: step.target }, (t += 1000));
       r = next(r);
     }
     const res = result(r, t);
-    expect(res.total).toBe(r.steps.filter((s) => s.retry === 0 && (hasChoices(s) || s.kind === 'trace')).length);
+    expect(res.total).toBe(r.steps.filter((s) => s.retry === 0 && (hasChoices(s) || s.kind === 'trace' || isGame(s.kind))).length);
     expect(res.stars).toBe(3);
   });
 });

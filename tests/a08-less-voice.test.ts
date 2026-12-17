@@ -1,3 +1,5 @@
+import { isGame } from '../src/core/games';
+import { gameDone, traceDone } from '../src/core/lesson';
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -10,17 +12,20 @@ import {
 import { emptyLearner } from '../src/core/mastery';
 
 const T0 = Date.UTC(2026, 11, 12, 8);
-const run = (level: 'petits' | 'grands' = 'petits') =>
-  startLesson(getLesson('s1-learn-ba'), level, emptyLearner(), T0, {
+const run = (level: 'petits' | 'grands' = 'petits', id = 's1-learn-ba') =>
+  startLesson(getLesson(id), level, emptyLearner(), T0, {
     rnd: seededRandom(7),
     // Choice exercises only: tracing (A14) is tested in tracing.test.ts.
-    supported: new Set([...SUPPORTED_KINDS].filter((k) => k !== 'trace')),
+    supported: new Set([...SUPPORTED_KINDS].filter((k) => k !== 'trace' && !isGame(k))),
   });
 
 /** Moves to the first exercise with choices. */
 function toChoice(r: LessonRun): LessonRun {
   let x = r;
-  for (let i = 0; i < 20 && !hasChoices(currentStep(x)!); i++) x = next(x);
+  for (let i = 0; i < 20 && !hasChoices(currentStep(x)!); i++) {
+    const s = currentStep(x)!;
+    x = next(isGame(s.kind) ? gameDone(x, { missed: [], scored: false }, 0) : s.kind === 'trace' ? traceDone(x, true, 0) : x);
+  }
   return x;
 }
 
@@ -50,7 +55,7 @@ describe('A08 — less voice', () => {
   });
 
   it('a streak of right answers gets the streak sound', () => {
-    let r = run();
+    let r = run('petits', 's1-u1-practice');
     let last: ReturnType<typeof answerSound>;
     let rights = 0;
     for (let i = 0; i < 40 && rights < STREAK_CHEER; i++) {
@@ -87,6 +92,8 @@ import { planLesson } from '../src/core/curriculum';
 describe('A08 — listening answers vary (Mehdi: « il redit alif »)', () => {
   it('from the Ba lesson on, « which letter? » answers vary between taught letters', () => {
     for (const level of ['petits', 'grands'] as const) {
+      // Petits hear Ba asked, and Alif comes back in the games (yes-no, hunt); Grands also get asked Alif.
+      if (level === 'petits') continue;
       const plan = planLesson(getLesson('s1-learn-ba'), level, seededRandom(3));
       const listening = plan.filter((e) => e.kind === 'sound-pair' || e.kind === 'listen-tap');
       expect(listening.length).toBeGreaterThan(1);
