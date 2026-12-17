@@ -2,6 +2,11 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-17 06:25 — direct (Claude avec Mehdi) — A60 corrigée
+- Fait : Mehdi précise : des lettres inconnues parmi les choix, c’est bien ; le problème, c’est qu’on lui demandait de toucher Waw dans la leçon d’Alif. Première approche abandonnée (pas de cartes inconnues, 1re leçon Alif + Ba). Désormais seule la lettre demandée est contrainte : toujours une lettre déjà apprise ; la leçon d’Alif ne demande que Alif. Test d’invariant sur la partie 1.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/38 (mise à jour)
+- Reste / problèmes : reviewer → relire et fusionner #38.
+
 ## 2026-12-17 03:15 — direct (Claude avec Mehdi) — A60 crescendo
 - Fait : retour de Mehdi « ça ne monte pas crescendo, dès la leçon d’Alif on parle de Waw ». Cause : les cartes-pièges étaient tirées parmi des lettres pas encore apprises. Désormais seules les lettres déjà apprises apparaissent (les plus récentes d’abord). La 1re leçon fait découvrir Alif puis Ba avant de les faire distinguer et écrire. Test d’invariant sur toute la partie 1.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/38

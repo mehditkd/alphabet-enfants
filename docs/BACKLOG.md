@@ -74,4 +74,4 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A51 | Accessibilité, performance, test de chaque écran « sans adulte » (checklist dans le journal) | A14, A20 | DONE (PR #30) |
 | A52 | Configuration EAS et conformité Kids/Familles (sans build payant sans accord de Mehdi) | A50 | DOING (dev, 2026-12-14) |
 | A53 | Recette complète V1 | toutes | TODO |
-| A60 | Progression crescendo (retour de Mehdi 17/12) : jamais une lettre montrée avant d’être apprise ; 1re leçon Alif + Ba | — | REVIEW (PR #38) |
+| A60 | Progression crescendo (retour de Mehdi 17/12) : la lettre demandée est toujours une lettre déjà apprise (cartes-pièges inconnues autorisées) | — | REVIEW (PR #38) |
