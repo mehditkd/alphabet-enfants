@@ -1,3 +1,5 @@
+import { GAME_KINDS, isGame } from '../src/core/games';
+import { gameDone } from '../src/core/lesson';
 import { describe, expect, it } from 'vitest';
 import { allLessons, exercisesFor, getLesson, seededRandom, skillId } from '../src/core/curriculum';
 import { recordLesson, lessonStars, loadLearner, saveLearner, createProfile } from '../src/core/db/repo';
@@ -31,7 +33,7 @@ import { openTestDb } from './helpers/node-sqlite';
 
 const T0 = 1_000_000;
 // These tests play choice exercises; tracing (A14, a letter to write) is tested in tracing.test.ts.
-const CHOICE_KINDS = new Set([...SUPPORTED_KINDS].filter((k) => k !== 'trace'));
+const CHOICE_KINDS = new Set([...SUPPORTED_KINDS].filter((k) => k !== 'trace' && !GAME_KINDS.has(k))); // A61 games: games.test.ts
 const start = (id = 's1-learn-ba', level: 'petits' | 'grands' = 'petits', seed = 7) =>
   startLesson(getLesson(id), level, emptyLearner(), T0, { rnd: seededRandom(seed), supported: CHOICE_KINDS });
 
@@ -278,7 +280,7 @@ describe('lesson engine: what Nour says', () => {
       }
       r = next(r);
     }
-    expect(n).toBeGreaterThanOrEqual(STREAK_CHEER);
+    expect(n).toBeGreaterThanOrEqual(2); // A61: the Ba lesson has fewer choice exercises (games instead)
   });
 
   it('never the same praise twice in a row when the previous one is given', () => {

@@ -232,6 +232,11 @@ export function LessonIntro({ intro, color, streak, onLetter, onOpening, onSylla
           <AppText variant="display" center accessibilityRole="header">
             {intro.title}
           </AppText>
+          {intro.story && (
+            <AppText variant="body" center color={colors.inkSoft} style={{ marginTop: 6 }}>
+              {intro.story}
+            </AppText>
+          )}
         </Rise>
         <View style={[styles.tiles, intro.openings && styles.tilesWrap]}>
           {intro.openings

@@ -3,7 +3,7 @@ import { colors } from './theme';
 
 // Simple geometric icons drawn in SVG: no living being, no face (SPEC, manhaj rule).
 
-export type IconName = 'speaker' | 'check' | 'star' | 'lock' | 'arrow' | 'dot' | 'review' | 'assemble' | 'moon' | 'house' | 'sun';
+export type IconName = 'speaker' | 'check' | 'star' | 'lock' | 'arrow' | 'dot' | 'review' | 'assemble' | 'moon' | 'house' | 'sun' | 'mic' | 'cross' | 'bolt';
 
 type Props = {
   name: IconName;
@@ -99,6 +99,26 @@ export function Icon({ name, size = 28, color = colors.ink, waves = 2 }: Props) 
           {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
             <Rect key={a} x={11} y={1.6} width={2} height={4.4} rx={1} fill={color} transform={`rotate(${a} 12 12)`} />
           ))}
+        </Svg>
+      );
+    // A61 — speaking and games
+    case 'mic':
+      return (
+        <Svg {...common}>
+          <Rect x={8.5} y={2.5} width={7} height={12} rx={3.5} fill={color} />
+          <Path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7" fill="none" stroke={color} strokeWidth={2.2} strokeLinecap="round" />
+        </Svg>
+      );
+    case 'cross':
+      return (
+        <Svg {...common}>
+          <Path d="M6 6l12 12M18 6L6 18" fill="none" stroke={color} strokeWidth={3} strokeLinecap="round" />
+        </Svg>
+      );
+    case 'bolt':
+      return (
+        <Svg {...common}>
+          <Path d="M13.5 2L5 13.5h6L9.5 22 19 9.5h-6z" fill={color} strokeLinejoin="round" stroke={color} strokeWidth={1} />
         </Svg>
       );
     case 'dot':

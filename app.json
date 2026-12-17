@@ -25,7 +25,12 @@
     "plugins": [
       "expo-router",
       "expo-font",
-      "expo-audio",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Alif utilise le micro pour que ton enfant répète les sons des lettres. La voix reste sur le téléphone et n’est jamais envoyée."
+        }
+      ],
       "expo-sqlite",
       "expo-asset",
       [

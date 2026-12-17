@@ -11,6 +11,7 @@
 // Pure TypeScript, no React Native.
 
 import { fr } from '../i18n/fr';
+import { GAME_KINDS, hasDotsGame, planGame } from './games';
 
 const t = fr.curriculum;
 import { positionIn, wordFor, type JoinedPosition } from './joinedWords';
@@ -20,7 +21,7 @@ import { getOpening, openingDistractors, openingId, openingSkill, registerOpenin
 import { MADDS, S4_GROUPS, S6_GROUPS, S7_GROUPS, SHORT_VOWELS, SUKUNS, syllableChoices, syllableId, TANWINS, vowelSkill, type Contrast, type Mark } from './syllables';
 
 export type Level = 'petits' | 'grands';
-export type SkillKind = 'recognize' | 'sound' | 'forms' | 'trace';
+export type SkillKind = 'recognize' | 'sound' | 'forms' | 'trace' | 'say'; // say: A61, only when an adult checks
 /** "<letterId>:<kind>" (see mastery.ts), or "rule:<name>" for reading rules (sections 4–8). */
 export type SkillId = string;
 
@@ -43,13 +44,23 @@ export type ExerciseKind =
   | 'find-opening' // A40b: hear the letters of an opening, touch the opening among others
   | 'discover-vowel' // A40c: see a vowel mark on letters (coloured), touch them to hear the syllables
   | 'listen-syllable' // A40c: hear a syllable, touch it among others
-  | 'read-syllable'; // A40c (Grands): see a syllable, touch how it sounds (Latin cards that speak)
+  | 'read-syllable' // A40c (Grands): see a syllable, touch how it sounds (Latin cards that speak)
+  // A61 (Mehdi: « plus interactif ») — mini-games and speaking (games.ts):
+  | 'hunt' // touch every copy of the letter in a grid
+  | 'yes-no' // letters come one by one: is it the letter? oui / non
+  | 'memory' // turn cards over to pair each letter with its sound
+  | 'odd-one-out' // four cards, one is different: touch it
+  | 'same-diff' // hear two sounds: the same or different?
+  | 'dots' // the letter without its dots: put the right dots
+  | 'flash' // flash challenge: as many letters as possible in 30 s
+  | 'repeat' // « répète après moi »: the child records the sound, hears it next to the model
+  | 'say-sound'; // see the letter, say its sound, then hear the right one
 // A40d: section 5 (tanwin) uses the same three syllable exercises, with a tanwin as the mark.
 // A40e: section 6 (long vowels) too, with a madd as the mark.
 // A40f: section 7 (sukun) too, with a closed syllable (« ab ») as the mark.
 
 /** Exercises without answer choices. */
-const NO_CHOICES: ReadonlySet<ExerciseKind> = new Set(['discover', 'trace', 'discover-forms', 'assemble', 'discover-opening', 'discover-vowel']);
+const NO_CHOICES: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>(['discover', 'trace', 'discover-forms', 'assemble', 'discover-opening', 'discover-vowel', ...GAME_KINDS]);
 
 /** A40b: exercises whose target and choices are openings ("2-1"), not letters. */
 export const OPENING_KINDS: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>(['discover-opening', 'read-opening', 'find-opening']);
@@ -63,7 +74,8 @@ export type ExerciseSpec = {
   skills: readonly SkillId[]; // updated in mastery.ts when the child answers (empty for discover*)
   position?: Exclude<Position, 'isolated'>; // match-forms, find-in-word, trace: which joined form
   letters?: readonly string[]; // assemble, find-in-word: letter ids in reading order (right to left)
-  index?: number; // find-in-word: place of the coloured letter (the target) in `letters`
+  index?: number; // find-in-word: place of the coloured letter (the target) in `letters`; odd-one-out: the odd cell
+  deck?: readonly string[]; // memory: the cards, in order (games.ts card())
   grandsOnly?: boolean; // skipped for Petits (shorter lessons)
   // A40c — syllables
   contrast?: Contrast; // listen/read-syllable: tell apart the vowels on one letter, or the letters
@@ -149,6 +161,16 @@ const recog = (id: string, kind: ExerciseKind = 'listen-tap') => ex(kind, id, [s
 const sound = (id: string) => ex('sound-pair', id, [skillId(id, 'sound')]);
 const trace = (id: string) => ex('trace', id, [skillId(id, 'trace')]);
 const grands = (e: ExerciseSpec): ExerciseSpec => ({ ...e, grandsOnly: true });
+// A61 games. Their content (grid, sequence…) is drawn in planLesson (games.ts planGame).
+const hunt = (id: string) => ex('hunt', id, [skillId(id, 'recognize')]);
+const yesNo = (id: string) => ex('yes-no', id, [skillId(id, 'recognize')]);
+const odd = (id: string) => ex('odd-one-out', id, [skillId(id, 'recognize')]);
+const dots = (id: string) => ex('dots', id, [skillId(id, 'recognize')]);
+const sameDiff = (id: string) => ex('same-diff', id, [skillId(id, 'sound')]);
+const memory = (id: string) => ex('memory', id, [skillId(id, 'sound')]);
+const flash = (id: string) => ex('flash', id, [skillId(id, 'recognize')]);
+const repeat = (id: string) => ex('repeat', id, [skillId(id, 'say')]);
+const saySound = (id: string) => ex('say-sound', id, [skillId(id, 'say')]);
 
 /** Known look-alikes of a letter (same base shape), the ones we can interleave with. */
 export function confusablesKnown(id: string, known: readonly string[]): string[] {
@@ -176,28 +198,43 @@ function capByLevel(list: ExerciseSpec[]): ExerciseSpec[] {
   return list.slice(0, GRANDS_MAX).map((e, i) => (i < PETITS_MAX ? e : grands(e)));
 }
 
+/**
+ * A61 rhythm (Mehdi: « plus interactif, plus logique »): discover → say → find → play → write →
+ * hear → play → say alone. Grands add a game with the previous letters and a second writing.
+ */
 function learnLetterExercises(id: string, known: readonly string[], previous: string | undefined): ExerciseSpec[] {
   const lookalikes = knownConfusables(id, known).length > 0;
   return [
     ex('discover', id, []),
-    recog(id),
+    repeat(id),
+    lookalikes ? recog(id, 'find-by-dots') : recog(id),
+    yesNo(id),
     sound(id),
     trace(id),
-    lookalikes ? recog(id, 'find-by-dots') : recog(id),
-    sound(id),
-    grands(previous ? recog(previous) : sound(id)),
+    hunt(id),
+    saySound(id),
+    grands(previous ? recog(previous) : odd(id)),
+    grands(lookalikes && hasDotsGame(id) ? dots(id) : odd(id)),
+    grands(previous ? sameDiff(id) : sound(id)),
     grands(trace(id)),
-    grands(lookalikes ? recog(id, 'find-by-dots') : recog(id)),
   ];
 }
 
+/** Practice: the unit letters in games, a memory when 3 letters are known, a flash challenge to end. */
 function practiceExercises(ids: readonly string[], known: readonly string[]): ExerciseSpec[] {
-  return capByLevel(staggered(ids.map((id) => [
+  const first = ids[0];
+  const last = ids[ids.length - 1];
+  const core = staggered(ids.map((id) => [
     recog(id),
     sound(id),
-    knownConfusables(id, known).length ? recog(id, 'find-by-dots') : recog(id),
-    trace(id),
-  ])));
+    knownConfusables(id, known).length ? recog(id, 'find-by-dots') : odd(id),
+  ]));
+  const petits: ExerciseSpec[] = [
+    core[0], known.length >= 3 ? memory(last) : sameDiff(last), core[1], trace(last), hunt(first), core[2],
+    saySound(first), flash(last),
+  ];
+  const extra = [...core.slice(3), sameDiff(first), trace(first)].slice(0, 4).map(grands);
+  return [...petits, ...extra];
 }
 
 /** Unit letters mixed with their already-known look-alikes from earlier units. */
@@ -211,15 +248,25 @@ function reviewExercises(ids: readonly string[], known: readonly string[]): Exer
   const list = staggered(lists);
   // One tracing in the middle, so that Petits get it too.
   list.splice(Math.min(4, list.length), 0, trace(ids[ids.length - 1]));
+  // A61: older letters come back inside games too (mixed review), and the review ends on a flash challenge.
+  const withDots = ids.find((id) => hasDotsGame(id) && knownConfusables(id, known).length > 0);
+  list.splice(2, 0, withDots ? dots(withDots) : hunt(ids[0]));
+  list.splice(5, 0, memory(ids[ids.length - 1]));
+  list.splice(7, 0, flash(ids[0]));
   return capByLevel(list);
 }
 
 function familyReviewExercises(group: readonly string[]): ExerciseSpec[] {
-  return capByLevel(staggered(group.map((id) => [
+  const withDots = group.filter((id) => hasDotsGame(id));
+  const games = [withDots.length ? dots(withDots[0]) : odd(group[0]), sameDiff(group[1] ?? group[0])];
+  const list = staggered(group.map((id) => [
     knownConfusables(id, group).length ? recog(id, 'find-by-dots') : recog(id),
     sound(id),
     recog(id),
-  ])));
+  ]));
+  list.splice(2, 0, games[0]);
+  list.splice(5, 0, games[1]);
+  return capByLevel(list);
 }
 
 function lesson(
@@ -765,8 +812,10 @@ export function pickDistractors(
 export function planLesson(lesson: Lesson, level: Level, rnd: () => number = Math.random, learner?: Learner): ExercisePlan[] {
   const n = choiceCount(level, lesson.known.length);
   const seen: Partial<Record<ExerciseKind, number>> = {};
+  const lastAsked: Partial<Record<ExerciseKind, string>> = {};
   return exercisesFor(lesson, level).map((spec, i) => {
     const id = `${lesson.id}.${i}`;
+    if (GAME_KINDS.has(spec.kind)) return { ...spec, ...planGame({ kind: spec.kind, target: spec.target, known: lesson.known, level, rnd }), id, choices: [] };
     if (NO_CHOICES.has(spec.kind)) return { ...spec, id, choices: [] };
     if (OPENING_KINDS.has(spec.kind)) {
       // A40b: whole openings are long to read: Petits choose between 2, Grands between 3.
@@ -788,10 +837,14 @@ export function planLesson(lesson: Lesson, level: Level, rnd: () => number = Mat
     const choices = shuffle([spec.target, ...distractors], rnd);
     // Mehdi's feedback: « quelle lettre fait ce son ? » must not always have the same answer.
     // Every 2nd listening exercise of a kind asks for another letter shown on the cards
-    // (a known one if possible; otherwise the child finds it by elimination).
+    // Only a letter already taught can be asked (Mehdi 17/12: « on me demande Waw dès la leçon
+    // d'Alif ») — unseen letters may stay on the cards as wrong answers, never as the answer.
+    // A61: only when this exercise asks again the letter the previous one of its kind asked.
     const k = (seen[spec.kind] = (seen[spec.kind] ?? 0) + 1);
-    if (SWITCHABLE.has(spec.kind) && k % 2 === 0 && distractors.length > 0) {
-      const other = distractors.find((d) => lesson.known.includes(d)) ?? distractors[0];
+    const sameAsBefore = lastAsked[spec.kind] === spec.target;
+    lastAsked[spec.kind] = spec.target;
+    const other = distractors.find((d) => lesson.known.includes(d));
+    if (SWITCHABLE.has(spec.kind) && k % 2 === 0 && sameAsBefore && other) {
       const skills = spec.skills.map((sk) => sk.replace(`${spec.target}:`, `${other}:`) as SkillId);
       return { ...spec, id, target: other, skills, choices };
     }
