@@ -20,6 +20,17 @@ describe('recordings', () => {
     const ids = new Set(entries.map((e) => e[1]));
     for (const l of LETTERS) expect(ids.has(letterSound(l.id).id)).toBe(true);
   });
+
+  it('A62: a letter name and its sound are two different recordings (« a », not « alif »)', async () => {
+    const { letterName } = await import('../src/core/phrases');
+    const fileOf = new Map(entries.map((e) => [e[1], e[2]]));
+    for (const l of LETTERS) {
+      const name = fileOf.get(letterName(l.id).id);
+      const sound = fileOf.get(letterSound(l.id).id);
+      expect(name, l.id).toBe(`assets/voice/ar/name/${l.id}.mp3`);
+      expect(sound, l.id).toBe(`assets/voice/ar/sound/${l.id}.mp3`);
+    }
+  });
 });
 
 describe('instant letter sound', () => {

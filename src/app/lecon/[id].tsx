@@ -38,6 +38,7 @@ import { StepTransition } from '../../components/lesson/StepTransition';
 import { TraceBoard } from '../../components/lesson/TraceBoard';
 import { AssembleBoard } from '../../components/lesson/AssembleBoard';
 import { GameBoard, type GameOutcome } from '../../components/games/GameBoard';
+import { LightBurst } from '../../components/lesson/LightBurst';
 import { isGame } from '../../core/games';
 import { latinOf, SyllablePrompt } from '../../components/lesson/SyllablePrompt';
 import { VowelSyllable } from '../../components/VowelSyllable';
@@ -834,6 +835,10 @@ export default function LessonScreen() {
             </Guided>
           </View>
         </View>
+      )}
+
+      {inFeedback && run.lastCorrect && (
+        <LightBurst key={`burst-${run.attempts.length}-${run.index}`} big={run.correctStreak >= STREAK_CHEER || gaming} />
       )}
 
       {inFeedback && run.lastCorrect && run.correctStreak >= STREAK_CHEER && (

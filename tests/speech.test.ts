@@ -47,6 +47,13 @@ describe('A61 — did the child speak?', () => {
     expect(shouldStop(s, s.at(-1)!.t)).toBe('done');
   });
 
+  it('A62: a whole sentence is not a letter sound', async () => {
+    const { verdict } = await import('../src/core/speech');
+    expect(verdict(take(300, 400, 800))).toBe('ok');
+    expect(verdict(take(300, 2500, 800))).toBe('tooLong');
+    expect(verdict(take(300, 0, 1500))).toBe('silent');
+  });
+
   it('meter between 0 and 1', () => {
     expect(meterLevel(undefined)).toBe(0);
     expect(meterLevel(-160)).toBe(0);
