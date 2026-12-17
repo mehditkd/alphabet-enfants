@@ -350,7 +350,7 @@ export const fr = {
     flashStart: 'Partez !',
     seconds: (s: number) => `${s} s`,
     doneAlone: 'Bravo, du premier coup !',
-    doneHelped: 'Tu as réussi, bravo !',
+    doneHelped: 'Bien joué, on continue !',
     // Speaking
     mic: 'Parler',
     micStop: 'Arrêter',
