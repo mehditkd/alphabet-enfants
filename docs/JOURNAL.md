@@ -2,6 +2,10 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-17 08:15 — direct (Claude avec Mehdi) — aperçu web avec micro
+- Fait : le micro est bloqué dans l'aperçu Claude (iframe). Écran sans micro rendu utile (dire à voix haute puis écouter la réponse) — commit sur la PR #39. Aperçu poussé sur la branche `gh-pages` (build web + shim sql.js, toutes les leçons ouvertes, aucune donnée envoyée) pour tester le micro dans Safari.
+- Reste : Mehdi doit activer GitHub Pages (Settings → Pages → branche gh-pages, dossier /) : l'API Pages n'est pas accessible depuis la session. Lien : https://mehditkd.github.io/alphabet-enfants/
+
 ## 2026-12-17 07:40 — direct (Claude avec Mehdi) — A61 jeux et prononciation
 - Fait : toutes les propositions validées par Mehdi (« c'est toujours la même chose »). Exercices parlés avec le micro (répète après moi, dis le son) : arrêt auto, réécoute voix + modèle, détection « je ne t'ai pas entendu » hors ligne ; mode parent « Je vérifie la prononciation ». 7 jeux (chasse, oui/non, mémory, intrus, pareil/différent, points, défi éclair + record). Nouveau rythme des leçons, jeux dans entraînements/révisions, histoire de Nour. Étude reconnaissance open source : docs/RECOGNITION.md (rien d'embarquable hors ligne pour une lettre isolée d'enfant). Parcours testé dans le navigateur (micro simulé).
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/39 (après #38)
