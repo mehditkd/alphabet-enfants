@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-17 03:15 — direct (Claude avec Mehdi) — A60 crescendo
+- Fait : retour de Mehdi « ça ne monte pas crescendo, dès la leçon d’Alif on parle de Waw ». Cause : les cartes-pièges étaient tirées parmi des lettres pas encore apprises. Désormais seules les lettres déjà apprises apparaissent (les plus récentes d’abord). La 1re leçon fait découvrir Alif puis Ba avant de les faire distinguer et écrire. Test d’invariant sur toute la partie 1.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/38
+- Reste / problèmes : reviewer → relire et fusionner #38 (après #37). Vérifier la même règle sur les parties 2+ si de nouvelles leçons sont ajoutées.
+- Question pour Mehdi : l’ordre des lettres (Qaida Nourania) et la 1re leçon Alif + Ba sont `à valider` avec l’enseignant.
+
 ## 2026-12-14 23:55 — développeur — A40g
 - Fait : partie 8 jouable, la chadda (lettres doublées). `phrases.ts` : `shadda()` = alif avec hamza + voyelle courte, puis la lettre avec chadda et la même voyelle (« abba, ibbi, oubbou »), construit depuis `letters.ts` (rien de tapé), 75 enregistrements `ar.shadda.*` ajoutés à `RECORDING-LIST.md`. `syllables.ts` : marques `shadda-fatha/kasra/damma` sur les 25 lettres du soukoun, `partnerOf()` (une carte chadda toujours à côté de sa syllabe fermée : « ab » ou « abba » ?), cartes latines « abba / anna / ash-sha ». Partie 8 = 4 unités, 18 leçons (P 8 / G 12) via `buildMarkSection`, verrous `rule:shadda-fatha` → kasra → damma → les trois, ouverte quand les syllabes fermées sont maîtrisées. « Écoute la chadda », étiquette « La chadda », 3 phrases de Nour. 23 tests (1101 au total), export web OK ; leçons jouées jusqu'au bout dans Chromium à 390 et 360 px sans erreur console. Capture `docs/shadda-a40g.png`.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/37
