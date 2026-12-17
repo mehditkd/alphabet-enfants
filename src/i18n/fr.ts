@@ -136,7 +136,7 @@ export const fr = {
       flash: 'Défi éclair !',
       repeat: 'Répète après moi',
       'say-sound': 'Comment s’appelle cette lettre ?',
-      match: 'Relie chaque son à sa lettre',
+      match: 'Écoute et relie à la bonne lettre',
     } as Record<string, string>,
     // A40c — short vowels (written, never spoken)
     vowelName: {
