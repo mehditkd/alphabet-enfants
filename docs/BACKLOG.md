@@ -77,3 +77,4 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A60 | Progression crescendo (retour de Mehdi 17/12) : la lettre demandée est toujours une lettre déjà apprise (cartes-pièges inconnues autorisées) | — | REVIEW (PR #38) |
 | A61 | Jeux et prononciation (retour de Mehdi 17/12) : répète après moi, dis le son (micro), mode parent, chasse, oui/non, mémory, intrus, pareil/différent, points, défi éclair, rythme des leçons, histoire de Nour, étude reconnaissance | A60 | REVIEW (PR #39) |
 | A62 | Vrais sons des lettres (les 28 enregistrements sont des noms ; sons découpés + 5 assemblés, à valider à l'oreille), exercice parlé honnête (« c'était pareil ? »), gerbe de lumières | A61 | REVIEW (PR #40) |
+| A63 | Nom des lettres au lieu du son (LETTER_VOICE) + jeu « Relie » (entendre → relier à la lettre) | A62 | REVIEW (PR #41) |

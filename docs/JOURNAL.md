@@ -2,6 +2,11 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-17 18:40 — direct (Claude avec Mehdi) — A63 noms + « Relie »
+- Fait : Mehdi : « on oublie le système de son, mets directement le nom de la lettre » + « relier selon le son à la bonne lettre ». Les leçons de lettres disent le nom (phrases.ts LETTER_VOICE='name', letterHeard) ; textes sans « son ». Jeu « Relie » (haut-parleurs ↔ lettres, trait vert). Testé dans le navigateur. Aperçu Claude + gh-pages mis à jour.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/41 (après #38, #39, #40)
+- Reste : repasser LETTER_VOICE à 'sound' quand Mehdi aura enregistré les 28 sons courts.
+
 ## 2026-12-17 08:40 — direct (Claude avec Mehdi) — A62 sons des lettres
 - Fait : Mehdi : « il dit alif et non le vrai son a », « la voix valide n'importe quoi ». Analyse : ses 28 enregistrements sont les NOMS des lettres (formants : أَلِف finit sur i, دَال sur l…). Noms et sons séparés ; sons découpés par scripts/derive-letter-sounds.py ; جيم سين شين ميم نون assemblés (consonne + « a » d'un autre nom). Exercice parlé : l'enfant compare (« c'était pareil ? »), pas de faux « bravo » ; phrase trop longue refusée. Gerbe de lumières après une bonne réponse. Aperçu Claude et branche gh-pages mis à jour.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/40 (après #38, #39)
