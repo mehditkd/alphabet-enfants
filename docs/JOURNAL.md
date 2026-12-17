@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-17 08:40 — direct (Claude avec Mehdi) — A62 sons des lettres
+- Fait : Mehdi : « il dit alif et non le vrai son a », « la voix valide n'importe quoi ». Analyse : ses 28 enregistrements sont les NOMS des lettres (formants : أَلِف finit sur i, دَال sur l…). Noms et sons séparés ; sons découpés par scripts/derive-letter-sounds.py ; جيم سين شين ميم نون assemblés (consonne + « a » d'un autre nom). Exercice parlé : l'enfant compare (« c'était pareil ? »), pas de faux « bravo » ; phrase trop longue refusée. Gerbe de lumières après une bonne réponse. Aperçu Claude et branche gh-pages mis à jour.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/40 (après #38, #39)
+- Reste / problèmes : aucune banque de sons sous licence n'est joignable depuis la session (réseau limité à npm/pip/GitHub ; la voix arabe Piper « kareem » n'a pas de licence claire). Le mieux : que Mehdi enregistre les 28 sons courts (أَ بَ تَ …) — 1 minute.
+- Question pour Mehdi : enregistrer les 28 sons ? Valider à l'oreille les 5 sons assemblés.
+
 ## 2026-12-17 08:15 — direct (Claude avec Mehdi) — aperçu web avec micro
 - Fait : le micro est bloqué dans l'aperçu Claude (iframe). Écran sans micro rendu utile (dire à voix haute puis écouter la réponse) — commit sur la PR #39. Aperçu poussé sur la branche `gh-pages` (build web + shim sql.js, toutes les leçons ouvertes, aucune donnée envoyée) pour tester le micro dans Safari.
 - Reste : Mehdi doit activer GitHub Pages (Settings → Pages → branche gh-pages, dossier /) : l'API Pages n'est pas accessible depuis la session. Lien : https://mehditkd.github.io/alphabet-enfants/
