@@ -88,7 +88,6 @@ export function MemoryGame(p: GameProps) {
               state={stateOf(i)}
               accessibilityLabel={!shownFace ? gameText.hidden : c.face === 'letter' ? gameText.cardLetter(getLetter(c.id).nameFr) : gameText.cardSound}
               onPress={() => press(i)}
-              enterIndex={i}
             >
               {face(i)}
             </AnswerCard>

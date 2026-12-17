@@ -77,7 +77,6 @@ export function HuntGame(p: GameProps) {
             state={found.has(i) ? 'correct' : wrong === i ? 'notYet' : 'idle'}
             accessibilityLabel={getLetter(c).nameFr}
             onPress={() => press(i)}
-            enterIndex={i}
           />
         ))}
       </Grid>
@@ -240,7 +239,6 @@ export function DotsGame(p: GameProps) {
             state={solved ? (id === target ? 'correct' : 'dimmed') : wrong === id ? 'notYet' : 'idle'}
             accessibilityLabel={gameText.dotsOption(i + 1)}
             onPress={() => press(id)}
-            enterIndex={i}
           >
             <DotsOnly id={id} size={cardArabicSize(side)} bg={solved && id === target ? colors.successSoft : wrong === id ? colors.gentleSoft : colors.surface} />
           </AnswerCard>
