@@ -32,6 +32,7 @@ export function SpeakGame(p: Props) {
   const [stage, setStage] = useState<'say' | 'compare' | 'judge'>('say');
   const [playing, setPlaying] = useState<'you' | 'model' | null>(null);
   const [silentCount, setSilentCount] = useState(0);
+  const [heardModel, setHeardModel] = useState(false);
   const tries = useRef(0);
   const side = useCellSide(1, p.compact ? 170 : 210);
   const pulse = useSharedValue(0);
@@ -87,13 +88,22 @@ export function SpeakGame(p: Props) {
     <AnswerCard arabic={getLetter(target).char} size={side} state={stage === 'judge' ? 'correct' : 'idle'} accessibilityLabel={getLetter(target).nameFr} />
   );
 
+  // Without a microphone the exercise still works: say it aloud, then hear the right sound.
   if (mic.state === 'denied') {
     return (
       <View style={styles.col}>
         {letterCard}
-        <SpeakerButton onPress={() => void voice.say([model])} />
-        <AppText variant="body" center color={colors.inkSoft}>{gameText.micDenied}</AppText>
-        <BigButton size="big" variant="success" label={gameText.good} onPress={() => p.onDone({ missed: [], scored: false })} />
+        <SpeakerButton
+          onPress={() => {
+            setHeardModel(true);
+            void voice.say([model]);
+          }}
+          invite={!heardModel}
+          accessibilityLabel={gameText.hearAnswer}
+        />
+        <AppText variant="body" center>{gameText.micDenied}</AppText>
+        {heardModel && <BigButton size="big" variant="success" label={gameText.good} onPress={() => p.onDone({ missed: [], scored: false })} />}
+        <AppText variant="caption" center color={colors.inkSoft}>{gameText.micDeniedParent}</AppText>
       </View>
     );
   }
