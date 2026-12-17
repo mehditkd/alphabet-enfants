@@ -88,7 +88,7 @@ export function SpeakGame(p: Props) {
   };
 
   const letterCard = (
-    <AnswerCard arabic={getLetter(target).char} size={side} state={stage === 'judge' ? 'correct' : 'idle'} accessibilityLabel={getLetter(target).nameFr} />
+    <AnswerCard arabic={getLetter(target).char} size={side} state="idle" accessibilityLabel={getLetter(target).nameFr} />
   );
 
   // Without a microphone the exercise still works: say it aloud, then hear the right sound.
