@@ -37,6 +37,9 @@ import { QuitSheet } from '../../components/lesson/QuitSheet';
 import { StepTransition } from '../../components/lesson/StepTransition';
 import { TraceBoard } from '../../components/lesson/TraceBoard';
 import { AssembleBoard } from '../../components/lesson/AssembleBoard';
+import { GameBoard, type GameOutcome } from '../../components/games/GameBoard';
+import { LightBurst } from '../../components/lesson/LightBurst';
+import { isGame } from '../../core/games';
 import { latinOf, SyllablePrompt } from '../../components/lesson/SyllablePrompt';
 import { VowelSyllable } from '../../components/VowelSyllable';
 import { allLessons, OPENING_KINDS, SYLLABLE_KINDS, type Lesson } from '../../core/curriculum';
@@ -50,6 +53,7 @@ import {
   lessonStars,
   loadLearner,
   markInstructionsHeard,
+  saveFlashBest,
   recordLesson,
   dayHistory,
   treasureProgress,
@@ -61,6 +65,8 @@ import {
   afterAnswerSpeech,
   answer,
   assembleDone,
+  gameDone,
+  isSpeaking,
   answerSound,
   autoPrompt,
   check,
@@ -133,6 +139,9 @@ type Ctx = {
   streak: number;
   haptics: boolean;
   spoken: Record<string, number>;
+  /** A61: an adult checks pronunciation; best flash score of the child. */
+  speakingCheck: boolean;
+  flashBest: number;
   /** A16: this lesson is the tutorial and the child has never finished it. */
   tutorial: boolean;
   /** A20: lessons per day and paused days, for the day screen after the lesson. */
@@ -204,6 +213,8 @@ function useLessonData(id: string | undefined) {
           streak: daily.streak.current,
           haptics: settings.haptics,
           spoken: settings.spokenInstructions,
+          speakingCheck: settings.speakingCheck,
+          flashBest: settings.flashBest[profile.id] ?? 0,
           tutorial: tutorialActive(lesson, stars),
           history,
           pathBefore: { stars, learner },
@@ -466,6 +477,20 @@ export default function LessonScreen() {
     [run, afterCheck, answerGate],
   );
 
+  // A61: a game (or a speaking exercise) is finished.
+  const onGameDone = useCallback(
+    (o: GameOutcome) => {
+      if (!run || run.phase !== 'answer') return;
+      if (!answerGate.enter(`a:${run.index}`)) return;
+      const step = currentStep(run);
+      const checked = gameDone(run, o, Date.now());
+      setRun(checked);
+      afterCheck(checked);
+      setFeedbackText(isSpeaking(step?.kind) && o.scored === false ? fr.games.spoke : o.missed.length === 0 ? fr.games.doneAlone : fr.games.doneHelped);
+    },
+    [run, afterCheck, answerGate],
+  );
+
   // A40a2: a card of the chain touched says the letter's name.
   const onLetterName = useCallback((letterId: string) => {
     voice.say(letterName(letterId));
@@ -652,7 +677,8 @@ export default function LessonScreen() {
       ? fr.lessonScreen.vowelHint[parseSyllable(step.target).vowel]
       : undefined;
   const tracing = step.kind === 'trace';
-  const assembling = step.kind === 'assemble';
+  const assembling = step.kind === 'assemble' || isGame(step.kind); // A61: games also hide « Continuer »
+  const gaming = isGame(step.kind);
   // A finished tracing (or chain) is always shown as a success: the whole thing is done.
   const shownCorrect = !!run.lastCorrect || isFinishedWork(step.kind);
   const nourMood = inFeedback ? (shownCorrect ? 'success' : 'gentle') : 'idle';
@@ -699,7 +725,24 @@ export default function LessonScreen() {
             kind={headingKey(step, clue)}
             isNew={step.kind === 'discover' || step.kind === 'discover-opening' || (step.kind === 'discover-vowel' && lesson.id.endsWith('-1'))}
           />
-          {tracing ? (
+          {gaming ? (
+            <GameBoard
+              key={step.key}
+              step={step}
+              level={level}
+              onDone={onGameDone}
+              say={(u) => void voice.say(u)}
+              speaking={speaking}
+              invite={!heard && !speaking}
+              onSpeaker={() => sayInstruction(run)}
+              haptics={ctx.haptics}
+              compact={compact}
+              known={lesson.known}
+              flashBest={ctx.flashBest}
+              onFlashBest={(n) => void saveFlashBest(db, ctx.profile.id, n).catch(() => undefined)}
+              adultChecks={ctx.speakingCheck}
+            />
+          ) : tracing ? (
             <TraceBoard
               letterId={step.target}
               form={step.position ?? 'isolated'}
@@ -792,6 +835,10 @@ export default function LessonScreen() {
             </Guided>
           </View>
         </View>
+      )}
+
+      {inFeedback && run.lastCorrect && (
+        <LightBurst key={`burst-${run.attempts.length}-${run.index}`} big={run.correctStreak >= STREAK_CHEER || gaming} />
       )}
 
       {inFeedback && run.lastCorrect && run.correctStreak >= STREAK_CHEER && (

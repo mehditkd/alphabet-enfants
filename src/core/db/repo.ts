@@ -291,6 +291,10 @@ export type Settings = {
    * kind. Key `<childId>:<kind>`. Petits hear it only the first times (lesson.ts).
    */
   spokenInstructions: Record<string, number>;
+  /** A61: an adult checks the pronunciation in speaking exercises (« Bien dit / À refaire »). */
+  speakingCheck: boolean;
+  /** A61: best flash challenge score of each child (key: child id). */
+  flashBest: Record<string, number>;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -301,6 +305,8 @@ export const DEFAULT_SETTINGS: Settings = {
   haptics: true,
   sounds: true,
   spokenInstructions: {},
+  speakingCheck: false,
+  flashBest: {},
 };
 
 type Validators = { [K in keyof Settings]: (v: unknown) => v is Settings[K] };
@@ -312,10 +318,22 @@ const VALID: Validators = {
   reminderTime: (v): v is string => typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v),
   haptics: (v): v is boolean => typeof v === 'boolean',
   sounds: (v): v is boolean => typeof v === 'boolean',
-  spokenInstructions: (v): v is Record<string, number> =>
-    typeof v === 'object' && v !== null && !Array.isArray(v) &&
-    Object.values(v).every((n) => typeof n === 'number' && Number.isInteger(n) && n >= 0),
+  spokenInstructions: (v): v is Record<string, number> => isCounts(v),
+  speakingCheck: (v): v is boolean => typeof v === 'boolean',
+  flashBest: (v): v is Record<string, number> => isCounts(v),
 };
+
+function isCounts(v: unknown): v is Record<string, number> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v) &&
+    Object.values(v).every((n) => typeof n === 'number' && Number.isInteger(n) && n >= 0);
+}
+
+/** A61: saves a new best flash score for a child (only if better). */
+export async function saveFlashBest(db: SqlDb, childId: string, score: number): Promise<void> {
+  const current = await getSetting(db, 'flashBest');
+  if ((current[childId] ?? 0) >= score) return;
+  await setSetting(db, 'flashBest', { ...current, [childId]: score });
+}
 
 function isSettingKey(k: string): k is keyof Settings {
   return k in DEFAULT_SETTINGS;

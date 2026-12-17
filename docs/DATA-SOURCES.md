@@ -46,7 +46,8 @@ Copiées sans modification depuis les paquets npm `@expo-google-fonts/andika@0.4
 - `assets/sounds/streak.wav` (série de bonnes réponses, 350 ms) SHA-256 `1fb38cd4d68609d12dee63e7ac7bbc2e63e230f604cad679aeb0cfe81466bdc6`
 
 ## Voix enregistrées (A08)
-- `assets/voice/ar/<lettre>.mp3` : les 28 sons des lettres avec fatha (أَ بَ تَ …), **voix de Mehdi**, enregistrés le 2026-12-12 sur iPhone (Dictaphone). Propriété du projet.
+- `assets/voice/ar/name/<lettre>.mp3` : les 28 **noms** des lettres (أَلِف بَاء تَاء …), **voix de Mehdi**, enregistrés le 2026-12-12 sur iPhone (Dictaphone). Propriété du projet. (Jusqu'au 17/12 ils étaient pris à tort pour les sons : « Quel son fait Alif ? » répondait « alif ».)
+- `assets/voice/ar/sound/<lettre>.mp3` (A62) : les 28 **sons** avec fatha (أَ بَ تَ …), découpés dans ces noms par `scripts/derive-letter-sounds.py` (début du nom jusqu'à la fin du premier « a », voyelle courte, fondu). Pour جِيم سِين شِين مِيم نُون (pas de « a » dans le nom) : la consonne du nom + le « a » d'un autre nom de Mehdi (ي, ز, ب, د) — **à valider à l'oreille**, à réenregistrer si besoin (liste dans RECORDING-LIST.md). Aucune source extérieure.
 - Traitement : découpage automatique sur les silences (début du son retrouvé jusqu’au bruit de fond, pour garder les attaques douces comme ث ف ح ه, sans silence inutile), fondu 5 ms ; puis voix améliorée : passe-haut 90 Hz, débruitage, chaleur (+2 dB à 200 Hz), présence (+3,5 dB à 3,5 kHz), adoucissement des sifflantes, compression douce, très légère ambiance, normalisation −15 LUFS ; MP3 128 kb/s mono. Associés aux ids `ar.syl.<lettre>.fatha` dans `src/voice/recordings.ts`.
 - **À vérifier par Mehdi** : écouter chaque lettre dans l'app (découpage automatique, l'ordre suppose la liste 1 à 28 lue dans l'ordre). Les noms des lettres (`ar.name.*`) ne sont pas encore enregistrés : l'app joue le son de la lettre à la place.
 

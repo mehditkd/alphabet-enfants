@@ -1,0 +1,182 @@
+import { describe, expect, it } from 'vitest';
+import { allLessons, exercisesFor, getLesson, planLesson, seededRandom } from '../src/core/curriculum';
+import {
+  FLASH_ROUNDS, GAME_KINDS, HUNT, MEMORY_PAIRS, SPEAKING_KINDS, YES_NO, dotsOptions, flashCards, flashTargets,
+  hasDotsGame, huntDone, isPair, parseCard, sameDiffAnswer,
+} from '../src/core/games';
+import { getLetter } from '../src/core/letters';
+import { emptyLearner, skill } from '../src/core/mastery';
+import { currentStep, gameDone, instructionFor, next, result, startLesson, type LessonRun } from '../src/core/lesson';
+
+const T0 = 1_000_000;
+const s1 = () => allLessons().filter((l) => l.id.startsWith('s1-'));
+
+function toKind(run: LessonRun, kind: string): LessonRun {
+  let r = run;
+  for (let i = 0; i < 30 && currentStep(r)?.kind !== kind; i++) {
+    const s = currentStep(r)!;
+    r = { ...r, phase: 'feedback', lastCorrect: true, selected: s.choices.length ? s.target : undefined };
+    r = next(r);
+  }
+  return r;
+}
+
+describe('A61 — games in the lessons (Mehdi: « plus interactif »)', () => {
+  it('every learn lesson of part 1 has speaking and at least two games, for Petits too', () => {
+    for (const l of s1().filter((x) => x.kind === 'learn')) {
+      const kinds = exercisesFor(l, 'petits').map((e) => e.kind);
+      expect(kinds, l.id).toContain('repeat');
+      expect(kinds, l.id).toContain('say-sound');
+      expect(kinds.filter((k) => GAME_KINDS.has(k) && !SPEAKING_KINDS.has(k)).length, l.id).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('the rhythm of a learn lesson: discover, then say, then find', () => {
+    const kinds = exercisesFor(getLesson('s1-learn-ba'), 'petits').map((e) => e.kind);
+    expect(kinds.slice(0, 2)).toEqual(['discover', 'repeat']);
+    expect(kinds).toContain('trace');
+  });
+
+  it('practice lessons end on a flash challenge; reviews have one too', () => {
+    for (const l of s1().filter((x) => x.kind === 'practice')) expect(exercisesFor(l, 'petits').at(-1)!.kind, l.id).toBe('flash');
+    for (const l of s1().filter((x) => x.id.endsWith('-review'))) expect(exercisesFor(l, 'petits').map((e) => e.kind), l.id).toContain('flash');
+  });
+
+  it('the letter asked by a game is always taught; the content is well formed', () => {
+    for (const lesson of s1())
+      for (const level of ['petits', 'grands'] as const)
+        for (const seed of [1, 2, 3]) {
+          for (const e of planLesson(lesson, level, seededRandom(seed))) {
+            if (!GAME_KINDS.has(e.kind)) continue;
+            const id = `${e.id} ${e.kind}`;
+            expect(lesson.known, id).toContain(e.target);
+            expect(e.choices, id).toEqual([]);
+            switch (e.kind) {
+              case 'hunt':
+                expect(e.letters!.length, id).toBe(HUNT[level].cells);
+                expect(e.letters!.filter((x) => x === e.target).length, id).toBe(HUNT[level].targets);
+                break;
+              case 'yes-no':
+                expect(e.letters!.length, id).toBe(YES_NO[level].rounds);
+                expect(e.letters![0], id).toBe(e.target);
+                break;
+              case 'odd-one-out':
+                expect(e.letters!.filter((x) => x === e.target).length, id).toBe(3);
+                expect(e.letters![e.index!], id).not.toBe(e.target);
+                break;
+              case 'memory':
+                // Every pair is a taught letter (the child is asked for each of them).
+                for (const x of e.letters!) expect(lesson.known, id).toContain(x);
+                expect(e.letters!.length, id).toBeLessThanOrEqual(MEMORY_PAIRS[level]);
+                expect(e.deck!.length, id).toBe(2 * e.letters!.length);
+                break;
+              case 'same-diff':
+                for (const x of e.letters!) expect(lesson.known, id).toContain(x);
+                break;
+              case 'flash':
+                for (const x of e.letters!) expect(lesson.known, id).toContain(x);
+                break;
+              case 'dots':
+                expect(e.letters, id).toContain(e.target);
+                break;
+            }
+          }
+        }
+  });
+
+  it('a look-alike not taught yet never appears as a wrong answer in a game', () => {
+    const fam = (id: string) => getLetter(id).family;
+    for (const lesson of s1())
+      for (const e of planLesson(lesson, 'grands', seededRandom(4))) {
+        if (!['hunt', 'yes-no', 'odd-one-out'].includes(e.kind)) continue;
+        for (const x of e.letters!) if (x !== e.target && fam(x) === fam(e.target)) expect(lesson.known, `${e.id} ${x}`).toContain(x);
+      }
+  });
+});
+
+describe('A61 — game rules', () => {
+  it('hunt is done when every copy is found', () => {
+    const cells = ['ba', 'alif', 'ba', 'waw'];
+    expect(huntDone(cells, 'ba', new Set([0]))).toBe(false);
+    expect(huntDone(cells, 'ba', new Set([0, 2]))).toBe(true);
+  });
+
+  it('memory pairs a letter with its sound, never two letters', () => {
+    expect(isPair('letter:ba', 'sound:ba')).toBe(true);
+    expect(isPair('letter:ba', 'letter:ba')).toBe(false);
+    expect(isPair('letter:ba', 'sound:ta')).toBe(false);
+    expect(parseCard('sound:ta')).toEqual({ id: 'ta', face: 'sound' });
+  });
+
+  it('same/different', () => {
+    expect(sameDiffAnswer(['ba', 'ba'])).toBe('same');
+    expect(sameDiffAnswer(['ba', 'ta'])).toBe('diff');
+  });
+
+  it('dots: options are letters of the family with other dots', () => {
+    expect(dotsOptions('ba', 3)).toEqual(['ba', 'ta', 'tha']);
+    expect(hasDotsGame('alif')).toBe(false);
+    expect(hasDotsGame('jim')).toBe(true);
+    expect(hasDotsGame('ha')).toBe(false); // no dots to put
+  });
+
+  it('flash: only taught letters are asked, never twice in a row', () => {
+    const t = flashTargets(['alif', 'ba', 'ta'], seededRandom(2));
+    expect(t).toHaveLength(FLASH_ROUNDS);
+    for (let i = 1; i < t.length; i++) expect(t[i]).not.toBe(t[i - 1]);
+    const cards = flashCards('ba', ['alif', 'ba'], seededRandom(3));
+    expect(cards).toContain('ba');
+    expect(new Set(cards).size).toBe(3);
+  });
+});
+
+describe('A61 — engine', () => {
+  const run = () => startLesson(getLesson('s1-learn-ba'), 'petits', emptyLearner(), T0, { rnd: seededRandom(5) });
+
+  it('a game must be played: « Continuer » does nothing before', () => {
+    const r = toKind(run(), 'hunt');
+    expect(next(r)).toBe(r);
+  });
+
+  it('a game right the first time: mastery goes up, streak grows, counted in the stars', () => {
+    const r = toKind(run(), 'hunt');
+    const step = currentStep(r)!;
+    const done = gameDone(r, { missed: [] }, T0 + 1);
+    expect(done.phase).toBe('feedback');
+    expect(done.lastCorrect).toBe(true);
+    expect(skill(done.learner, step.skills[0]).p).toBeGreaterThan(skill(r.learner, step.skills[0]).p);
+    expect(done.attempts.at(-1)!.correct).toBe(true);
+  });
+
+  it('a game with a mistake: not right, never asked again', () => {
+    const r = toKind(run(), 'yes-no');
+    const done = gameDone(r, { missed: ['alif'] }, T0 + 1);
+    expect(done.lastCorrect).toBe(false);
+    expect(done.steps.length).toBe(r.steps.length);
+  });
+
+  it('speaking without an adult: practice only, nothing recorded, not in the stars', () => {
+    const r = toKind(run(), 'repeat');
+    const done = gameDone(r, { missed: [], scored: false }, T0 + 1);
+    expect(done.phase).toBe('feedback');
+    expect(done.learner).toBe(r.learner);
+    expect(done.attempts).toEqual(r.attempts);
+    expect(result(done, T0 + 2).total).toBe(result(r, T0 + 2).total);
+  });
+
+  it('speaking checked by an adult records the « say » skill', () => {
+    const r = toKind(run(), 'say-sound');
+    const step = currentStep(r)!;
+    expect(step.skills).toEqual(['ba:say']);
+    const done = gameDone(r, { missed: [] }, T0 + 1);
+    expect(skill(done.learner, 'ba:say').p).toBeGreaterThan(skill(r.learner, 'ba:say').p);
+  });
+
+  it('instructions never give the answer away', () => {
+    const r = toKind(run(), 'say-sound');
+    expect(instructionFor(currentStep(r)!).every((u) => u.lang === 'fr')).toBe(true);
+    const y = toKind(run(), 'yes-no');
+    // « Est-ce que c'est » + the letter to look for (the target), never the letter shown.
+    expect(instructionFor(currentStep(y)!).filter((u) => u.lang === 'ar').map((u) => u.id)).toEqual(['ar.name.ba']);
+  });
+});
