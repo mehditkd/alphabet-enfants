@@ -181,7 +181,7 @@ export function OddGame(p: GameProps) {
 // --- Les points ----------------------------------------------------------------------------
 
 /** Only the dots of a letter: the letter in the dots colour, its dotless body painted over in the card colour. */
-function DotsOnly({ id, size }: { id: string; size: number }) {
+function DotsOnly({ id, size, bg = colors.surface }: { id: string; size: number; bg?: string }) {
   const body = skeletonOf(id);
   return (
     <View>
@@ -189,7 +189,8 @@ function DotsOnly({ id, size }: { id: string; size: number }) {
         {getLetter(id).char}
       </ArabicText>
       {body && (
-        <ArabicText size={size} color={colors.surface} style={StyleSheet.absoluteFill}>
+        // The shadow in the same colour hides the thin outline left by anti-aliasing.
+        <ArabicText size={size} color={bg} style={[StyleSheet.absoluteFill, { textShadowColor: bg, textShadowRadius: 2, textShadowOffset: { width: 0, height: 0 } }]}>
           {body}
         </ArabicText>
       )}
@@ -236,13 +237,12 @@ export function DotsGame(p: GameProps) {
           <AnswerCard
             key={id}
             size={side}
-            state={solved ? (id === target ? 'correct' : 'dimmed') : 'idle'}
+            state={solved ? (id === target ? 'correct' : 'dimmed') : wrong === id ? 'notYet' : 'idle'}
             accessibilityLabel={gameText.dotsOption(i + 1)}
             onPress={() => press(id)}
             enterIndex={i}
-            style={wrong === id ? styles.shake : undefined}
           >
-            {wrong === id ? <ArabicText size={cardArabicSize(side)} color={colors.gentle}>·</ArabicText> : <DotsOnly id={id} size={cardArabicSize(side)} />}
+            <DotsOnly id={id} size={cardArabicSize(side)} bg={solved && id === target ? colors.successSoft : wrong === id ? colors.gentleSoft : colors.surface} />
           </AnswerCard>
         ))}
       </Grid>
@@ -254,5 +254,4 @@ const styles = StyleSheet.create({
   col: { gap: space.l, alignItems: 'center' },
   speakerRow: { alignItems: 'center' },
   choices: { flexDirection: 'row', gap: space.l, justifyContent: 'center' },
-  shake: { opacity: 0.6 },
 });
