@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-17 07:40 — direct (Claude avec Mehdi) — A61 jeux et prononciation
+- Fait : toutes les propositions validées par Mehdi (« c'est toujours la même chose »). Exercices parlés avec le micro (répète après moi, dis le son) : arrêt auto, réécoute voix + modèle, détection « je ne t'ai pas entendu » hors ligne ; mode parent « Je vérifie la prononciation ». 7 jeux (chasse, oui/non, mémory, intrus, pareil/différent, points, défi éclair + record). Nouveau rythme des leçons, jeux dans entraînements/révisions, histoire de Nour. Étude reconnaissance open source : docs/RECOGNITION.md (rien d'embarquable hors ligne pour une lettre isolée d'enfant). Parcours testé dans le navigateur (micro simulé).
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/39 (après #38)
+- Reste / problèmes : reviewer → relire #38 puis #39. Sur le web, le micro peut être bloqué par l'aperçu : l'exercice propose alors « C'est bon ! » pour continuer. Bug web vu et contourné : une carte AnswerCard qui repasse à « idle » après « notYet » pouvait devenir invisible (animation d'entrée) — à creuser dans AnswerCard.
+- Question pour Mehdi : faire répéter la syllabe (أَ بَ) ou le nom de la lettre (أَلِف) ? (A-VALIDER). V2 : collecter des enregistrements d'enfants pour un petit modèle sur téléphone ?
+
 ## 2026-12-17 06:25 — direct (Claude avec Mehdi) — A60 corrigée
 - Fait : Mehdi précise : des lettres inconnues parmi les choix, c’est bien ; le problème, c’est qu’on lui demandait de toucher Waw dans la leçon d’Alif. Première approche abandonnée (pas de cartes inconnues, 1re leçon Alif + Ba). Désormais seule la lettre demandée est contrainte : toujours une lettre déjà apprise ; la leçon d’Alif ne demande que Alif. Test d’invariant sur la partie 1.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/38 (mise à jour)
