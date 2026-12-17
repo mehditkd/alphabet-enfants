@@ -111,7 +111,7 @@ export const fr = {
       'discover-forms': 'Les formes de la lettre',
       'listen-tap': 'Touche la lettre que tu entends',
       'find-by-dots': 'Trouve la lettre avec ces points',
-      'sound-pair': 'Quelle lettre fait ce son ?',
+      'sound-pair': 'Quelle lettre entends-tu ?',
       'match-forms': 'Cette forme, c’est quelle lettre ?',
       'find-in-word': 'Quelle est la lettre en couleur ?',
       'discover-opening': 'Le début d’une sourate',
@@ -126,6 +126,17 @@ export const fr = {
       'discover-sukun': 'Écoute le soukoun', // A40f
       'listen-syllable': 'Touche ce que tu entends',
       'read-syllable': 'Comment ça se lit ?',
+      // A61 — games and speaking
+      hunt: 'Touche toutes les lettres',
+      'yes-no': 'C’est la bonne lettre ?',
+      memory: 'Retrouve les paires',
+      'odd-one-out': 'Trouve l’intrus',
+      'same-diff': 'Pareil ou différent ?',
+      dots: 'Mets les bons points',
+      flash: 'Défi éclair !',
+      repeat: 'Répète après moi',
+      'say-sound': 'Comment s’appelle cette lettre ?',
+      match: 'Relie chaque son à sa lettre',
     } as Record<string, string>,
     // A40c — short vowels (written, never spoken)
     vowelName: {
@@ -305,6 +316,64 @@ export const fr = {
     doneAlone: 'Belle écriture !',
     doneHelped: 'Tu l’as écrite, bravo !',
   },
+  // A61 — Nour's story: one line per unit of section 1 (written on the start screen), « à valider ».
+  story: {
+    s1: [
+      'La maison de Nour est toute sombre. Alif et Ba allument la porte !',
+      'Ta et Tha allument l’entrée de la maison.',
+      'Jim, Ḥa et Kha allument le grand salon.',
+      'Dal, Dhal, Ra et Zay allument l’escalier.',
+      'Sin, Shin, Sad et Dad allument la bibliothèque.',
+      'Ṭa, Ẓa, ʿAyn et Ghayn allument la cuisine.',
+      'Fa, Qaf, Kaf et Lam allument le jardin.',
+      'Mim, Nun, Ha, Waw et Ya allument la terrasse !',
+      'Toute la maison brille ! On revoit les lettres qui se ressemblent.',
+    ] as readonly string[],
+  },
+  // A61 — games and speaking (written, never spoken)
+  games: {
+    yes: 'Oui',
+    no: 'Non',
+    same: 'Pareil',
+    diff: 'Différent',
+    listenA: 'Première lettre',
+    listenB: 'Deuxième lettre',
+    found: (n: number, total: number) => `${n} sur ${total}`,
+    round: (n: number, total: number) => `${n} / ${total}`,
+    card: 'Carte retournée',
+    cardLetter: (name: string) => `Lettre ${name}`,
+    cardSound: 'Carte à écouter',
+    matchSpeaker: (n: number) => `Haut-parleur ${n}`,
+    matchPickSpeaker: 'Touche d’abord un haut-parleur',
+    hidden: 'Carte cachée',
+    dotsOption: (n: number) => `Option de points ${n}`,
+    flashScore: (n: number) => `${n} lettre${n > 1 ? 's' : ''} !`,
+    flashBest: (n: number) => `Record : ${n}`,
+    flashNewBest: 'Nouveau record !',
+    flashStart: 'Partez !',
+    seconds: (s: number) => `${s} s`,
+    doneAlone: 'Bravo, du premier coup !',
+    doneHelped: 'Bien joué, on continue !',
+    // Speaking
+    mic: 'Parler',
+    micStop: 'Arrêter',
+    micListening: 'Je t’écoute…',
+    micDenied: 'Dis le nom de la lettre à voix haute, puis touche le haut-parleur pour écouter la bonne réponse.',
+    micDeniedParent: 'Pour les parents : le micro n’est pas disponible ici (autorisation refusée ou aperçu web).',
+    notHeard: 'Je ne t’ai pas entendu. Parle plus fort !',
+    tooLong: 'Dis juste le nom de la lettre !',
+    samePrompt: 'Écoute bien : c’était pareil ?',
+    yourVoice: 'Ta voix',
+    model: 'Le modèle',
+    hearAnswer: 'Écouter la réponse',
+    again: 'Pas encore',
+    good: 'C’est bon !',
+    sameAsModel: 'Pareil !',
+    parentCheck: 'Pour l’adulte : c’était bien dit ?',
+    parentGood: 'Bien dit',
+    parentAgain: 'À refaire',
+    spoke: 'Bravo, continue de t’entraîner !',
+  },
   // A40a2 — « J'assemble » (written, never spoken: Nour only names the letters).
   assemble: {
     word: (done: number, total: number) => `Mot à assembler, ${done} lettre${done > 1 ? 's' : ''} sur ${total}`,
@@ -347,6 +416,8 @@ export const fr = {
       soundsHint: 'Petits sons doux, sans musique, après chaque réponse.',
       haptics: 'Vibrations',
       hapticsHint: 'Vibration légère après chaque réponse.',
+      speakingCheck: 'Je vérifie la prononciation',
+      speakingCheckHint: 'Pendant les exercices où l’enfant parle, deux boutons « Bien dit / À refaire » s’affichent pour l’adulte. Rien n’est enregistré ni envoyé : la voix est effacée après l’exercice.',
       voiceSpeed: 'Vitesse de la voix',
       voiceSpeedHint: 'Pour la voix de synthèse ; les enregistrements gardent leur vitesse.',
       speeds: { slow: 'Lente', normal: 'Normale', fast: 'Rapide' },
@@ -720,6 +791,16 @@ export const fr = {
         'discover-vowel': 'Découvrir la voyelle',
         'listen-syllable': 'Syllabe entendue → syllabe',
         'read-syllable': 'Lire la syllabe → son',
+        hunt: 'Chasse à la lettre',
+        'yes-no': 'Oui ou non',
+        memory: 'Mémory lettre ↔ nom entendu',
+        'odd-one-out': 'L’intrus',
+        'same-diff': 'Pareil ou différent (oreille)',
+        dots: 'Placer les points',
+        flash: 'Défi éclair (30 s)',
+        repeat: 'Répète après moi (micro)',
+        'say-sound': 'Dire le nom de la lettre (micro)',
+        match: 'Relier ce qu’on entend à la lettre',
       },
       contrast: { vowel: 'voyelles', letter: 'lettres' },
       positions: { initial: 'début', medial: 'milieu', final: 'fin' },
@@ -732,7 +813,7 @@ export const fr = {
     'instr.touch_letter': 'Touche la lettre', // + letter name
     'instr.find_by_dots': 'Trouve la lettre qui a ces points.',
     'instr.match_forms': 'Relie les formes de la même lettre.',
-    'instr.match_sound': 'Quelle lettre fait ce son ?',
+    'instr.match_sound': 'Quelle lettre entends-tu ?',
     'instr.trace': 'Avec ton doigt, écris la lettre', // + letter name
     'instr.trace_follow': 'Suis les pointillés avec ton doigt.',
     'instr.discover': 'Voici une nouvelle lettre :', // + letter name
@@ -752,6 +833,21 @@ export const fr = {
     'instr.read_syllable': 'Regarde bien la voyelle. Comment ça se lit ? Touche le bon son.',
     // A40a2 — assemble (+ the names of the letters, in reading order)
     'instr.assemble': 'Touche les lettres dans l’ordre, en commençant par la droite :',
+    // A61 — games and speaking
+    'instr.hunt': 'Touche toutes les lettres', // + letter name
+    'instr.yes_no': 'Est-ce que c’est', // + letter name
+    'instr.memory': 'Retourne les cartes. Trouve chaque lettre et la carte qui la dit.',
+    'instr.odd': 'Une lettre n’est pas comme les autres. Touche-la.',
+    'instr.same_diff': 'Écoute bien. C’est pareil, ou différent ?', // + two sounds
+    'instr.dots': 'Mets les points de la lettre', // + letter name
+    'instr.flash': 'Défi éclair ! Touche vite la lettre que tu entends.',
+    'instr.repeat': 'Répète après moi.', // + sound
+    'instr.say_sound': 'Comment s’appelle cette lettre ? Dis son nom à voix haute !',
+    'instr.match': 'Touche un haut-parleur, écoute, puis touche la bonne lettre pour les relier.',
+    'instr.mic': 'Appuie sur le micro et parle.',
+    'instr.not_heard': 'Je ne t’ai pas entendu. Appuie sur le micro et parle fort.',
+    'instr.too_long': 'Dis juste le nom de la lettre.',
+    'instr.same_prompt': 'C’était pareil ?',
 
     // Tracing hints (from src/core/trace.ts results).
     'hint.start_right': 'Commence par la droite.',

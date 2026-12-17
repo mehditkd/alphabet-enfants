@@ -1,3 +1,5 @@
+import { GAME_KINDS, SPEAKING_KINDS, isGame } from '../src/core/games';
+import { gameDone } from '../src/core/lesson';
 import { describe, expect, it } from 'vitest';
 import { allLessons, type Level } from '../src/core/curriculum';
 import { answer, check, currentStep, next, progress, result, select, startLesson, traceDone, type LessonRun } from '../src/core/lesson';
@@ -35,6 +37,7 @@ function play(run: LessonRun, tutorial = true): LessonRun {
   const step = currentStep(run)!;
   let r = run;
   if (step.kind === 'trace') r = traceDone(r, true, 1);
+  else if (isGame(step.kind)) r = gameDone(r, { missed: [], scored: !SPEAKING_KINDS.has(step.kind) }, 1);
   else if (step.choices.length) {
     if (isGuided(r, tutorial)) {
       r = guidedTouch(r, step.target);
@@ -67,7 +70,7 @@ describe('A16 tutorial: when it guides', () => {
         const guided = guidedIndices(run.steps);
         const gestures = guided.map((i) => gestureOf(run.steps[i]));
         expect(new Set(gestures).size).toBe(gestures.length);
-        expect(new Set(gestures)).toEqual(new Set(run.steps.map(gestureOf)));
+        expect(new Set(gestures)).toEqual(new Set(run.steps.map(gestureOf).filter((g) => g !== 'game'))); // A61: games are not guided
         // The very first exercise (discover the letter) is guided.
         expect(guided[0]).toBe(0);
         // Each guided step is the first one with its gesture.
@@ -85,6 +88,13 @@ describe('A16 tutorial: when it guides', () => {
   });
 });
 
+/** Moves to the first exercise where the child chooses a card (after the discovery and the first games). */
+function firstChoice(r: ReturnType<typeof start>): ReturnType<typeof start> {
+  let x = r;
+  for (let i = 0; i < 12 && gestureOf(currentStep(x)!) !== 'choose'; i++) x = play(x);
+  return x;
+}
+
 describe('A16 tutorial: where the light goes', () => {
   it('shows « C’est parti ! », then the big letter, then « Continuer »', () => {
     const run = start('petits');
@@ -95,7 +105,7 @@ describe('A16 tutorial: where the light goes', () => {
   });
 
   it('Petits: the right card, then the « Continuer » of the result banner', () => {
-    let run = next(start('petits'));
+    let run = firstChoice(start('petits'));
     const step = currentStep(run)!;
     expect(gestureOf(step)).toBe('choose');
     expect(guideTarget(run, { tutorial: true, started: true, letterTouches: 0 })).toEqual({ at: 'card', card: step.target });
@@ -105,7 +115,7 @@ describe('A16 tutorial: where the light goes', () => {
   });
 
   it('Grands: the right card, then « Vérifier », then « Continuer »', () => {
-    let run = next(start('grands'));
+    let run = firstChoice(start('grands'));
     const step = currentStep(run)!;
     expect(guideTarget(run, { tutorial: true, started: true, letterTouches: 0 })).toEqual({ at: 'card', card: step.target });
     run = guidedTouch(run, step.target);
@@ -132,7 +142,7 @@ describe('A16 tutorial: where the light goes', () => {
 
 describe('A16 tutorial: the child cannot make a wrong gesture', () => {
   it('only the card shown by the light can be touched; the others change nothing', () => {
-    const run = next(start('petits'));
+    const run = firstChoice(start('petits'));
     const step = currentStep(run)!;
     for (const c of step.choices) {
       expect(choiceAllowed(run, true, c)).toBe(c === step.target);
@@ -141,7 +151,7 @@ describe('A16 tutorial: the child cannot make a wrong gesture', () => {
   });
 
   it('a guided answer is shown, not recognised: no mastery, no attempt, no streak', () => {
-    const run = next(start('petits'));
+    const run = firstChoice(start('petits'));
     const step = currentStep(run)!;
     const done = guidedTouch(run, step.target);
     expect(done.lastCorrect).toBe(true);
@@ -153,7 +163,7 @@ describe('A16 tutorial: the child cannot make a wrong gesture', () => {
   });
 
   it('guidedCheck needs the right card chosen first', () => {
-    const run = next(start('grands'));
+    const run = firstChoice(start('grands'));
     expect(guidedCheck(run)).toBe(run);
     const wrong = currentStep(run)!.choices.find((c) => c !== currentStep(run)!.target)!;
     const chosenWrong = select(run, wrong);
@@ -169,7 +179,8 @@ describe('A16 tutorial: the child cannot make a wrong gesture', () => {
       const r = result(run, 10);
       const free = run.steps.filter((s, i) => s.choices.length > 0 && !guidedIndices(run.steps).includes(i)).length;
       const traces = run.steps.filter((s) => s.kind === 'trace').length;
-      expect(r.total).toBe(free + traces);
+      const games = run.steps.filter((s) => isGame(s.kind) && !SPEAKING_KINDS.has(s.kind)).length;
+      expect(r.total).toBe(free + traces + games);
       expect(r.stars).toBe(3);
     }
   });
@@ -183,7 +194,7 @@ describe('A16 tutorial: the child cannot make a wrong gesture', () => {
     expect(choiceAllowed(run, true, wrong)).toBe(true);
     const missed = answer(run, wrong, 1);
     expect(missed.lastCorrect).toBe(false);
-    expect(missed.attempts).toHaveLength(1);
+    expect(missed.attempts).toHaveLength(run.attempts.length + 1);
     // check() is untouched by the tutorial
     expect(check(select(run, step.target), 1).lastCorrect).toBe(true);
   });

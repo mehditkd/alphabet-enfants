@@ -1,3 +1,5 @@
+import { GAME_KINDS, isGame } from '../src/core/games';
+import { gameDone } from '../src/core/lesson';
 import { describe, expect, it } from 'vitest';
 import { allLessons, exercisesFor, getLesson, seededRandom, skillId } from '../src/core/curriculum';
 import { recordLesson, lessonStars, loadLearner, saveLearner, createProfile } from '../src/core/db/repo';
@@ -31,7 +33,7 @@ import { openTestDb } from './helpers/node-sqlite';
 
 const T0 = 1_000_000;
 // These tests play choice exercises; tracing (A14, a letter to write) is tested in tracing.test.ts.
-const CHOICE_KINDS = new Set([...SUPPORTED_KINDS].filter((k) => k !== 'trace'));
+const CHOICE_KINDS = new Set([...SUPPORTED_KINDS].filter((k) => k !== 'trace' && !GAME_KINDS.has(k))); // A61 games: games.test.ts
 const start = (id = 's1-learn-ba', level: 'petits' | 'grands' = 'petits', seed = 7) =>
   startLesson(getLesson(id), level, emptyLearner(), T0, { rnd: seededRandom(seed), supported: CHOICE_KINDS });
 
@@ -242,11 +244,11 @@ describe('lesson engine: what Nour says', () => {
   it('instructions name the letter or play its sound, never a hand-typed text', () => {
     const run = start();
     const discover = currentStep(run)!;
-    expect(ids(instructionFor(discover))).toEqual(['fr.instr.discover', 'ar.name.ba', 'fr.instr.repeat_after', 'ar.syl.ba.fatha']);
+    expect(ids(instructionFor(discover))).toEqual(['fr.instr.discover', 'ar.name.ba', 'fr.instr.repeat_after', 'ar.name.ba']); // A63: the name
     for (const s of run.steps) {
       const said = ids(instructionFor(s));
       if (s.kind === 'listen-tap' || s.kind === 'find-by-dots') expect(said).toEqual(['fr.instr.touch_letter', `ar.name.${s.target}`]);
-      if (s.kind === 'sound-pair') expect(said).toEqual(['fr.instr.match_sound', `ar.syl.${s.target}.fatha`]);
+      if (s.kind === 'sound-pair') expect(said).toEqual(['fr.instr.match_sound', `ar.name.${s.target}`]); // A63
     }
     const forms = startLesson(getLesson('s2-forms-ba'), 'petits', emptyLearner(), T0, { rnd: seededRandom(2) });
     expect(ids(instructionFor(forms.steps[0]))).toEqual(['fr.instr.forms', 'ar.name.ba']);
@@ -278,7 +280,7 @@ describe('lesson engine: what Nour says', () => {
       }
       r = next(r);
     }
-    expect(n).toBeGreaterThanOrEqual(STREAK_CHEER);
+    expect(n).toBeGreaterThanOrEqual(2); // A61: the Ba lesson has fewer choice exercises (games instead)
   });
 
   it('never the same praise twice in a row when the previous one is given', () => {
@@ -297,7 +299,7 @@ describe('lesson engine: what Nour says', () => {
     expect(said[0]).toMatch(/^fr\.gentle\.\d$/);
     expect(said[1]).toBe(answerSpeech(step).id);
     const sp = { ...step, kind: 'sound-pair' as const };
-    expect(answerSpeech(sp).id).toBe(`ar.syl.${step.target}.fatha`);
+    expect(answerSpeech(sp).id).toBe(`ar.name.${step.target}`); // A63: the name for now
     expect(answerSpeech(step, 'alif').id).toBe('ar.name.alif');
   });
 

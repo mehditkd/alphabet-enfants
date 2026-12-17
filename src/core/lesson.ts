@@ -21,10 +21,11 @@ import {
   type Lesson,
   type Level,
 } from './curriculum';
+import { GAME_KINDS, SPEAKING_KINDS, isGame } from './games';
 import { getLetter } from './letters';
 import { getOpening } from './openings';
 import { record, type Learner } from './mastery';
-import { letterName, letterSound, phrase, randomGentle, randomPraise, withLetter } from './phrases';
+import { letterHeard, letterName, phrase, randomGentle, randomPraise, withLetter } from './phrases';
 import { parseSyllable, syllableSpeech } from './syllables';
 import type { Utterance } from './voice';
 
@@ -48,6 +49,7 @@ export const SUPPORTED_KINDS: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>(
   'discover-vowel',
   'listen-syllable',
   'read-syllable',
+  ...GAME_KINDS,
 ]);
 
 /** How many times a missed exercise comes back at the end of the lesson. */
@@ -223,6 +225,43 @@ export function assembleDone(run: LessonRun, missed: readonly string[], now: num
   };
 }
 
+/**
+ * A61: the child has finished a game (games.ts). `missed` = letters the child got wrong at least
+ * once (empty = right the first time). A game is never asked again: the child played it to the
+ * end. `scored: false` (speaking without an adult checking): nothing is recorded, it is practice.
+ */
+export function gameDone(run: LessonRun, outcome: { missed: readonly string[]; scored?: boolean }, now: number): LessonRun {
+  const step = currentStep(run);
+  if (!step || run.phase !== 'answer' || !isGame(step.kind)) return run;
+  const scored = outcome.scored ?? true;
+  const alone = outcome.missed.length === 0;
+  if (!scored) {
+    return { ...run, phase: 'feedback', lastCorrect: true, resolved: addOnce(run.resolved, step.origin) };
+  }
+  let learner = run.learner;
+  for (const s of step.skills) learner = record(learner, s, alone, now, outcome.missed[0], step.target);
+  // Memory / same-diff: each letter met is recorded too (its sound skill).
+  if (step.kind === 'memory' || step.kind === 'same-diff' || step.kind === 'match') {
+    for (const id of new Set(step.letters ?? [])) {
+      if (id === step.target) continue;
+      learner = record(learner, `${id}:sound`, !outcome.missed.includes(id), now);
+    }
+  }
+  return {
+    ...run,
+    phase: 'feedback',
+    lastCorrect: alone,
+    learner,
+    resolved: addOnce(run.resolved, step.origin),
+    attempts: [...run.attempts, { origin: step.origin, retry: step.retry, given: alone ? step.target : GAME_MISSED, expected: step.target, correct: alone, at: now }],
+    correctStreak: alone ? run.correctStreak + 1 : 0,
+    touched: [...new Set([...run.touched, ...step.skills])],
+  };
+}
+
+/** `given` of the attempt of a game finished after a mistake. */
+export const GAME_MISSED = '(game-missed)';
+
 /** `given` of the attempt of a chain assembled after a wrong card. */
 export const ASSEMBLE_MISSED = '(missed)';
 
@@ -241,6 +280,7 @@ export function next(run: LessonRun): LessonRun {
   if (run.phase === 'answer' && hasChoices(step)) return run; // must answer first
   if (run.phase === 'answer' && step.kind === 'trace') return run; // must write the letter first
   if (run.phase === 'answer' && step.kind === 'assemble') return run; // must build the chain first
+  if (run.phase === 'answer' && isGame(step.kind)) return run; // must play the game first
   const resolved = hasChoices(step) ? run.resolved : addOnce(run.resolved, step.origin);
   const index = run.index + 1;
   return {
@@ -310,14 +350,14 @@ export function instructionFor(step: Step): Utterance[] {
   const t = step.target;
   switch (step.kind) {
     case 'discover':
-      return [phrase('instr.discover'), letterName(t), phrase('instr.repeat_after'), letterSound(t)];
+      return [phrase('instr.discover'), letterName(t), phrase('instr.repeat_after'), letterHeard(t)];
     case 'discover-forms':
       return [phrase('instr.forms'), letterName(t)];
     case 'listen-tap':
     case 'find-by-dots':
       return withLetter('instr.touch_letter', t);
     case 'sound-pair':
-      return [phrase('instr.match_sound'), letterSound(t)];
+      return [phrase('instr.match_sound'), letterHeard(t)];
     case 'match-forms':
       return [phrase('instr.which_letter')];
     case 'find-in-word':
@@ -342,6 +382,28 @@ export function instructionFor(step: Step): Utterance[] {
       return [phrase('instr.touch_syllable'), syllableSpeech(t)];
     case 'read-syllable':
       return [phrase('instr.read_syllable')];
+    // A61 — games and speaking. Nothing that gives the answer away is said (yes-no names the
+    // letter to look for, never the one shown).
+    case 'hunt':
+      return withLetter('instr.hunt', t);
+    case 'yes-no':
+      return withLetter('instr.yes_no', t);
+    case 'memory':
+      return [phrase('instr.memory')];
+    case 'odd-one-out':
+      return [phrase('instr.odd')];
+    case 'same-diff':
+      return [phrase('instr.same_diff'), ...(step.letters ?? [t, t]).map((id) => letterHeard(id))];
+    case 'dots':
+      return withLetter('instr.dots', t);
+    case 'flash':
+      return [phrase('instr.flash')];
+    case 'repeat':
+      return [phrase('instr.repeat'), letterHeard(t)];
+    case 'say-sound':
+      return [phrase('instr.say_sound')];
+    case 'match':
+      return [phrase('instr.match')];
   }
 }
 
@@ -384,7 +446,12 @@ export function answerSound(run: LessonRun): AnswerSound | undefined {
 
 /** Exercises the child finishes whatever happens (no wrong answer at the end): tracing, assembling. */
 export function isFinishedWork(kind: ExerciseKind | undefined): boolean {
-  return kind === 'trace' || kind === 'assemble';
+  return kind === 'trace' || kind === 'assemble' || (kind !== undefined && isGame(kind));
+}
+
+/** A61: a speaking exercise (the child says the sound into the microphone). */
+export function isSpeaking(kind: ExerciseKind | undefined): boolean {
+  return kind !== undefined && SPEAKING_KINDS.has(kind);
 }
 
 /** After a mistake, only the right answer is said (in Arabic), never a comment. */
@@ -392,7 +459,7 @@ export function afterAnswerSpeech(run: LessonRun): Utterance[] {
   const step = currentStep(run);
   if (!step || run.phase !== 'feedback' || run.lastCorrect) return [];
   // A40a2: each letter was said when placed; the finished chain needs no correction.
-  if (step.kind === 'assemble') return [];
+  if (step.kind === 'assemble' || isGame(step.kind)) return [];
   return answerSpeechAll(step);
 }
 
@@ -404,7 +471,7 @@ export function answerSpeechAll(step: Step): Utterance[] {
 /** What the right answer sounds like (said after a mistake, and when a card is touched). */
 export function answerSpeech(step: Step, letterId = step.target): Utterance {
   if (step.kind === 'listen-syllable' || step.kind === 'read-syllable' || step.kind === 'discover-vowel') return syllableSpeech(letterId);
-  return step.kind === 'sound-pair' ? letterSound(letterId) : letterName(letterId);
+  return step.kind === 'sound-pair' ? letterHeard(letterId) : letterName(letterId);
 }
 
 /**
@@ -414,6 +481,7 @@ export function answerSpeech(step: Step, letterId = step.target): Utterance {
 export function feedbackSpeech(run: LessonRun, rnd: () => number = Math.random, lastId?: string): Utterance[] {
   const step = currentStep(run);
   if (!step || run.phase !== 'feedback') return [];
+  if (isGame(step.kind)) return [randomPraise(rnd, lastId)]; // A61: the game was played to the end
   if (run.lastCorrect) {
     if (run.correctStreak > 0 && run.correctStreak % STREAK_CHEER === 0) return [phrase('praise.streak')];
     return [randomPraise(rnd, lastId)];

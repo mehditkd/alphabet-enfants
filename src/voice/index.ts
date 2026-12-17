@@ -32,4 +32,4 @@ export function useSpeaking(): boolean {
   );
 }
 
-export { letterName, letterSound, madd, phrase, randomGentle, randomPraise, syllable, tanwin, withLetter } from '../core/phrases';
+export { letterHeard, letterName, letterSound, madd, phrase, randomGentle, randomPraise, syllable, tanwin, withLetter } from '../core/phrases';

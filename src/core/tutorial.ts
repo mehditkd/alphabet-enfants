@@ -17,15 +17,17 @@
 //
 // Pure TypeScript: the lesson screen (src/app/lecon/[id].tsx) asks here what to show.
 
+import { isGame } from './games';
 import type { Lesson, Level } from './curriculum';
 import { checksOnTouch, currentStep, hasChoices, select, type LessonRun, type Step } from './lesson';
 import { canContinue } from './recognition';
 
 /** What the child does on an exercise: touch (discover), choose a card, or write. */
-export type Gesture = 'touch' | 'choose' | 'trace';
+export type Gesture = 'touch' | 'choose' | 'trace' | 'game'; // A61: games explain themselves (not guided)
 
 export function gestureOf(step: Pick<Step, 'kind' | 'choices'>): Gesture {
   if (step.kind === 'trace') return 'trace';
+  if (isGame(step.kind)) return 'game';
   return step.choices.length > 0 ? 'choose' : 'touch';
 }
 
@@ -41,7 +43,7 @@ export function guidedIndices(steps: readonly Step[]): number[] {
   steps.forEach((s, i) => {
     if (s.retry > 0) return;
     const g = gestureOf(s);
-    if (seen.has(g)) return;
+    if (g === 'game' || seen.has(g)) return;
     seen.add(g);
     out.push(i);
   });
@@ -81,6 +83,8 @@ export function guideTarget(
       return checksOnTouch(run.level) || run.selected !== step.target ? { at: 'card', card: step.target } : { at: 'check' };
     case 'trace':
       return { at: 'board' };
+    case 'game':
+      return { at: 'none' };
   }
 }
 
