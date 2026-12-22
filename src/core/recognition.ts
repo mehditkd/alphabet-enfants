@@ -71,7 +71,7 @@ export function hasDots(letterId: string): boolean {
 /** Below this recognition level the find-by-dots clue is shown (« à valider »). */
 export const CLUE_FADE = 0.6;
 
-type StepLike = { kind: ExerciseKind; target: string; retry?: number; skills: readonly string[] };
+type StepLike = { kind: ExerciseKind; target: string; retry?: number; skills: readonly string[]; fromMemory?: boolean };
 
 /**
  * Whether the find-by-dots clue (body + dots to find) is shown: while the letter is not well
@@ -88,6 +88,8 @@ export function showDotsClue(step: StepLike, learner: Learner): boolean {
 export function headingKey(step: StepLike, clue: boolean): string {
   // Without its clue, find-by-dots is a listening exercise among look-alikes.
   if (step.kind === 'find-by-dots' && !clue) return 'listen-tap';
+  // A64: « Écris-la de mémoire ».
+  if (step.kind === 'trace' && step.fromMemory) return 'trace-memory';
   // A40d: a tanwin is not « a vowel »: « Écoute le tanwin ».
   if (step.kind === 'discover-vowel' && isSyllableId(step.target) && isTanwin(parseSyllable(step.target).vowel)) return 'discover-tanwin';
   // A40e: « Écoute le son long ».

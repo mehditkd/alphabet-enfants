@@ -317,6 +317,28 @@ function HouseButton({ fresh, bottom }: { fresh: boolean; bottom: number }) {
   );
 }
 
+/** A64 — « Mon alphabet »: a round button above the house, to see the letters lit so far. */
+function AlphabetButton({ bottom }: { bottom: number }) {
+  return (
+    <View style={[styles.house, { bottom }]}>
+      <Sink
+        accessibilityLabel={fr.alphabet.button}
+        onPress={() => {
+          voice.stop();
+          router.push('/alphabet');
+        }}
+        edgeColor={colors.goldDark}
+        height={68}
+        borderRadius={radius.round}
+        style={{ width: 68 }}
+        faceStyle={styles.houseFace}
+      >
+        <ArabicText size={34} color={colors.goldInk}>أ ب</ArabicText>
+      </Sink>
+    </View>
+  );
+}
+
 export default function PathScreen() {
   const data = usePathData();
   const speaking = useSpeaking();
@@ -620,6 +642,7 @@ export default function PathScreen() {
         </Pressable>
       )}
       <HouseButton fresh={data.newTreasures > 0} bottom={insets.bottom + space.l} />
+      <AlphabetButton bottom={insets.bottom + space.l + 68 + space.m} />
       {reviewOpen && data.review.state !== 'none' && (
         <ReviewSheet
           state={data.review.state}

@@ -26,6 +26,8 @@ import {
 } from '../../core/lessonScreens';
 import { getLetter } from '../../core/letters';
 import { POP_SPRING } from '../../core/motion';
+import { grewWith, nourStage, stageScale } from '../../core/nour';
+import { LightBurst } from './LightBurst';
 import { fr } from '../../i18n/fr';
 import { BigButton } from '../BigButton';
 import { tapHaptic } from '../haptics';
@@ -49,6 +51,8 @@ type Props = {
   learned?: readonly string[];
   /** Vibrate lightly when each tile has finished counting (parent setting). */
   haptics?: boolean;
+  /** A64: lessons finished, this one included (Nour grows with them). */
+  lessonsDone?: number;
   onContinue: () => void;
 };
 
@@ -163,7 +167,7 @@ function Learned({ letters }: { letters: readonly string[] }) {
  * counted (under 3 s), so a child does not skip the reward by tapping too early.
  * The daily goal and the streak come on the next screen (A20, DayProgress).
  */
-export function LessonEnd({ stars, score, durationMs, streak, color, learned = [], haptics = true, onContinue }: Props) {
+export function LessonEnd({ stars, score, durationMs, streak, color, learned = [], haptics = true, lessonsDone, onContinue }: Props) {
   const t = fr.lessonScreen;
   const reduce = useReducedMotion();
   const { height } = useWindowDimensions();
@@ -193,13 +197,32 @@ export function LessonEnd({ stars, score, durationMs, streak, color, learned = [
   const buttonAnim = useAnimatedStyle(() => ({ opacity: button.value, transform: [{ translateY: (1 - button.value) * 16 }] }));
 
   const pct = accuracy(score?.correct ?? 0, score?.total ?? 0);
+  const perfect = (score?.total ?? 0) > 0 && score?.correct === score?.total;
+  const grew = lessonsDone !== undefined && grewWith(lessonsDone);
   const summary = t.summary(lessonPoints(score?.correct ?? 0), pct, formatDuration(durationMs ?? 0));
 
   return (
     <Screen style={styles.root}>
       <View style={styles.center}>
-        <Nour mood="celebrate" streak={streak} color={color} size={compact ? 170 : 230} />
+        <Nour mood="celebrate" streak={streak} color={color} size={Math.round((compact ? 170 : 230) * stageScale(nourStage(lessonsDone ?? 0)))} />
+        {/* A64: a burst of light; bigger when Nour grows or the lesson is without a mistake */}
+        <LightBurst big={grew || perfect} />
       </View>
+      {(grew || perfect) && (
+        <View style={styles.ribbons}>
+          {perfect && (
+            <View style={[styles.ribbon, styles.ribbonGold]}>
+              <Icon name="star" size={22} color={colors.goldInk} />
+              <AppText variant="body" bold color={colors.goldInk}>{t.perfectRibbon}</AppText>
+            </View>
+          )}
+          {grew && (
+            <View style={[styles.ribbon, styles.ribbonGrow]}>
+              <AppText variant="body" bold color={colors.onColor}>{t.nourGrew}</AppText>
+            </View>
+          )}
+        </View>
+      )}
       <AppText variant="display" center color={colors.goldDark} accessibilityRole="header">
         {t[endTitleKey(stars)]}
       </AppText>
@@ -228,6 +251,10 @@ export function LessonEnd({ stars, score, durationMs, streak, color, learned = [
 const styles = StyleSheet.create({
   root: { justifyContent: 'center' },
   center: { alignItems: 'center' },
+  ribbons: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s },
+  ribbon: { flexDirection: 'row', alignItems: 'center', gap: space.xs, paddingHorizontal: space.m, paddingVertical: space.xs, borderRadius: radius.round, borderWidth: 2 },
+  ribbonGold: { backgroundColor: colors.goldSoft, borderColor: colors.goldDark },
+  ribbonGrow: { backgroundColor: colors.success, borderColor: colors.successDark },
   stars: { flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: space.m, marginVertical: space.s },
   star: { borderRadius: radius.round, alignItems: 'center', justifyContent: 'center', borderWidth: 3, width: 80, height: 80 },
   starMiddle: { width: 100, height: 100, marginBottom: space.m },

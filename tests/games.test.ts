@@ -107,11 +107,21 @@ describe('A61 — game rules', () => {
     expect(huntDone(cells, 'ba', new Set([0, 2]))).toBe(true);
   });
 
-  it('memory pairs a letter with its sound, never two letters', () => {
-    expect(isPair('letter:ba', 'sound:ba')).toBe(true);
-    expect(isPair('letter:ba', 'letter:ba')).toBe(false);
-    expect(isPair('letter:ba', 'sound:ta')).toBe(false);
+  it('memory pairs two identical letters (no sound)', () => {
+    // A64: letters only — two cards with the same letter make a pair.
+    expect(isPair('letter:ba', 'letter:ba')).toBe(true);
+    expect(isPair('letter:ba', 'letter:ta')).toBe(false);
     expect(parseCard('sound:ta')).toEqual({ id: 'ta', face: 'sound' });
+  });
+
+  it('A64 Relie: finding the cell under the finger', async () => {
+    const { matchHit } = await import('../src/core/games');
+    const l = { rows: 3, rowH: 100, gap: 14, width: 400, speakerW: 108 };
+    expect(matchHit(50, 50, l)).toEqual({ side: 'speaker', index: 0 });
+    expect(matchHit(350, 50 + 114 * 2, l)).toEqual({ side: 'letter', index: 2 });
+    expect(matchHit(200, 50, l)).toBeNull(); // between the columns
+    expect(matchHit(350, 500, l)).toBeNull(); // below the board
+    expect(matchHit(395, 160, l)).toEqual({ side: 'letter', index: 1 }); // a bit outside the card: still counts
   });
 
   it('same/different', () => {
@@ -155,7 +165,7 @@ describe('A61 — engine', () => {
   });
 
   it('a game with a mistake: not right, never asked again', () => {
-    const r = toKind(run(), 'yes-no');
+    const r = toKind(run(), 'name-choice');
     const done = gameDone(r, { missed: ['alif'] }, T0 + 1);
     expect(done.lastCorrect).toBe(false);
     expect(done.steps.length).toBe(r.steps.length);
@@ -181,9 +191,9 @@ describe('A61 — engine', () => {
   it('instructions never give the answer away', () => {
     const r = toKind(run(), 'say-sound');
     expect(instructionFor(currentStep(r)!).every((u) => u.lang === 'fr')).toBe(true);
-    const y = toKind(run(), 'yes-no');
-    // « Est-ce que c'est » + the letter to look for (the target), never the letter shown.
-    expect(instructionFor(currentStep(y)!).filter((u) => u.lang === 'ar').map((u) => u.id)).toEqual(['ar.name.ba']);
+    // A64: « Comment s'appelle cette lettre ? » — the letter shown is never named before the answer.
+    const n = toKind(run(), 'name-choice');
+    expect(instructionFor(currentStep(n)!).filter((u) => u.lang === 'ar')).toEqual([]);
   });
 });
 
@@ -199,5 +209,43 @@ describe('A63 — names instead of sounds, « Relie »', () => {
   it('practice lessons and reviews have a « Relie » game', () => {
     for (const l of s1().filter((x) => x.kind === 'practice' || x.id.endsWith('-review')))
       expect(exercisesFor(l, 'petits').map((e) => e.kind), l.id).toContain('match');
+  });
+});
+
+describe('A64 — evolutions of 22/12', () => {
+  it('learn lessons: read the name (name-choice); Grands also write from memory', () => {
+    const petits = exercisesFor(getLesson('s1-learn-ba'), 'petits').map((e) => e.kind);
+    expect(petits).toContain('name-choice');
+    const grands = exercisesFor(getLesson('s1-learn-ba'), 'grands');
+    expect(grands.some((e) => e.kind === 'trace' && e.fromMemory)).toBe(true);
+    expect(exercisesFor(getLesson('s1-learn-ba'), 'petits').some((e) => e.fromMemory)).toBe(false);
+  });
+
+  it('name-choice: the letter shown is among the names, the others differ', () => {
+    for (const seed of [1, 2, 3]) {
+      const e = planLesson(getLesson('s1-learn-ta'), 'grands', seededRandom(seed)).find((x) => x.kind === 'name-choice')!;
+      expect(e.letters).toContain(e.target);
+      expect(new Set(e.letters).size).toBe(e.letters!.length);
+      expect(e.letters!.length).toBe(4);
+    }
+  });
+
+  it('memory: pairs of identical letters, no sound card', () => {
+    const e = planLesson(getLesson('s1-u2-review'), 'petits', seededRandom(2)).find((x) => x.kind === 'memory')!;
+    expect(e.deck!.every((c) => c.startsWith('letter:'))).toBe(true);
+    for (const id of e.letters!) expect(e.deck!.filter((c) => c === `letter:${id}`)).toHaveLength(2);
+  });
+});
+
+describe('A64 — Nour grows with the lessons', () => {
+  it('stages, growth moments and size', async () => {
+    const { nourStage, grewWith, stageScale, GROWTH_THRESHOLDS } = await import('../src/core/nour');
+    expect(nourStage(0)).toBe(0);
+    expect(nourStage(3)).toBe(1);
+    expect(nourStage(1000)).toBe(GROWTH_THRESHOLDS.length - 1);
+    expect(grewWith(3)).toBe(true);
+    expect(grewWith(4)).toBe(false);
+    expect(stageScale(0)).toBeCloseTo(0.85);
+    expect(stageScale(6)).toBeCloseTo(1.15);
   });
 });

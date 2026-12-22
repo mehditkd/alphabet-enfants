@@ -47,6 +47,8 @@ type Props = {
   onDone: (alone: boolean) => void;
   /** A16 tutorial: Nour's light presses on the start point and slides along the stroke. */
   guided?: boolean;
+  /** A64 « écrire de mémoire » (Grands): no road and no dotted guide, only the start point. */
+  fromMemory?: boolean;
 };
 
 const t = fr.tracing;
@@ -112,7 +114,7 @@ function arrowPath(x: number, y: number, angle: number, r: number): string {
  * - « réduire les animations »: no shake, no moving arrow, the demonstration shows the stroke
  *   at once.
  */
-export function TraceBoard({ letterId, form = 'isolated', level, side, haptics, speaking, invite, onSpeaker, onDone, guided = false }: Props) {
+export function TraceBoard({ letterId, form = 'isolated', level, side, haptics, speaking, invite, onSpeaker, onDone, guided = false, fromMemory = false }: Props) {
   const reduceMotion = useReducedMotion();
   const [trace, setTrace] = useState<TraceState>(() => startTrace(letterId, form));
   const [live, setLive] = useState<Stroke | null>(null);
@@ -258,7 +260,7 @@ export function TraceBoard({ letterId, form = 'isolated', level, side, haptics, 
         <Line x1={S * 0.06} x2={S * 0.94} y1={baseline * S} y2={baseline * S} stroke={colors.border} strokeWidth={2} strokeDasharray="10 8" />
 
         {/* The road of every stroke */}
-        <G opacity={done ? 0.5 : 1}>
+        <G opacity={done ? 0.5 : fromMemory ? 0 : 1}>
           {strokes.map((s, i) =>
             isDot(s) ? (
               <Circle key={`l${i}`} cx={s[0][0] * S} cy={s[0][1] * S} r={LANE * 0.55 * S} fill={colors.surfaceSunk} />
@@ -278,7 +280,7 @@ export function TraceBoard({ letterId, form = 'isolated', level, side, haptics, 
         )}
 
         {/* The stroke to write now: dotted guide */}
-        {current && !isDot(current) && !demoing && (
+        {current && !isDot(current) && !demoing && !fromMemory && (
           <Path
             d={svgPath(current, S)}
             stroke={colors.borderStrong}
@@ -291,7 +293,7 @@ export function TraceBoard({ letterId, form = 'isolated', level, side, haptics, 
         )}
       </G>
     ),
-    [S, baseline, done, strokes, written, inkColor, current, demoing],
+    [S, baseline, done, strokes, written, inkColor, current, demoing, fromMemory],
   );
 
   return (

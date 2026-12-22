@@ -244,7 +244,7 @@ export function gameDone(run: LessonRun, outcome: { missed: readonly string[]; s
   if (step.kind === 'memory' || step.kind === 'same-diff' || step.kind === 'match') {
     for (const id of new Set(step.letters ?? [])) {
       if (id === step.target) continue;
-      learner = record(learner, `${id}:sound`, !outcome.missed.includes(id), now);
+      learner = record(learner, `${id}:${step.kind === 'memory' ? 'recognize' : 'sound'}`, !outcome.missed.includes(id), now);
     }
   }
   return {
@@ -363,7 +363,8 @@ export function instructionFor(step: Step): Utterance[] {
     case 'find-in-word':
       return [phrase('instr.letter_in_word')];
     case 'trace':
-      return withLetter('instr.trace', t);
+      // A64: written from memory, the letter is named only (no « trace the model »).
+      return step.fromMemory ? withLetter('instr.trace_memory', t) : withLetter('instr.trace', t);
     // A40a2: the letters of the chain are named in reading order (the child hears and sees them).
     case 'assemble':
       return [phrase('instr.assemble'), ...(step.letters ?? [t]).map((id) => letterName(id))];
@@ -404,6 +405,8 @@ export function instructionFor(step: Step): Utterance[] {
       return [phrase('instr.say_sound')];
     case 'match':
       return [phrase('instr.match')];
+    case 'name-choice':
+      return [phrase('instr.name_choice')];
   }
 }
 

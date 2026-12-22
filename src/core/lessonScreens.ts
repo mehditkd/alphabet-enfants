@@ -3,6 +3,7 @@
 // The components (src/components/lesson/LessonIntro.tsx, LessonEnd.tsx) only draw these values.
 // "Réduire les animations" collapses the whole timeline to zero: everything is there at once.
 
+import { getLetter } from './letters';
 import { fr } from '../i18n/fr';
 import { getUnit, type Lesson, type LessonKind, type Section, CURRICULUM } from './curriculum';
 import type { RunResult } from './lesson';
@@ -60,6 +61,7 @@ export function lessonIntro(lesson: Lesson, exercises: number, c: readonly Secti
     exercises: Math.max(0, Math.floor(exercises)),
     tutorial: !!lesson.tutorial,
     ...(storyOf(unit?.id) ? { story: storyOf(unit?.id) } : {}),
+    ...(lesson.twins ? { story: fr.story.twins(getLetter(lesson.twins[0]).nameFr, getLetter(lesson.twins[1]).nameFr) } : {}),
     ...(lesson.formsOf ? { letters: [lesson.formsOf], forms: formsStrip(lesson.formsOf, 'isolated').map((f) => f.text) } : {}),
     ...(lesson.openings?.length ? { openings: lesson.openings.slice(0, INTRO_MAX_LETTERS) } : {}),
     ...(lesson.syllables?.length ? { syllables: lesson.syllables.slice(0, INTRO_MAX_LETTERS), isNew: lesson.kind === 'learn' } : {}),

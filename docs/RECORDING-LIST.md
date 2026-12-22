@@ -10,9 +10,9 @@ Tout ce que l’enseignant devra enregistrer pour remplacer la voix de synthèse
 - 0,2 s de silence au début et à la fin, aucun fond sonore ni musique ;
 - même voix et même distance du micro pour toute une section.
 
-Total : **531 enregistrements**. La lecture de mots sera ajoutée avec le curriculum. Les versets de la section 9 viennent d’un récitateur (A41).
+Total : **533 enregistrements**. La lecture de mots sera ajoutée avec le curriculum. Les versets de la section 9 viennent d’un récitateur (A41).
 
-## Consignes et encouragements (français) (104)
+## Consignes et encouragements (français) (106)
 
 Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phrase par fichier.
 
@@ -42,14 +42,16 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.instr.assemble` | Touche les lettres dans l’ordre, en commençant par la droite : |
 | `fr.instr.hunt` | Touche toutes les lettres |
 | `fr.instr.yes_no` | Est-ce que c’est |
-| `fr.instr.memory` | Retourne les cartes. Trouve chaque lettre et la carte qui la dit. |
+| `fr.instr.memory` | Retourne les cartes. Trouve les deux lettres pareilles. |
 | `fr.instr.odd` | Une lettre n’est pas comme les autres. Touche-la. |
 | `fr.instr.same_diff` | Écoute bien. C’est pareil, ou différent ? |
 | `fr.instr.dots` | Mets les points de la lettre |
 | `fr.instr.flash` | Défi éclair ! Touche vite la lettre que tu entends. |
 | `fr.instr.repeat` | Répète après moi. |
 | `fr.instr.say_sound` | Comment s’appelle cette lettre ? Dis son nom à voix haute ! |
-| `fr.instr.match` | Touche un haut-parleur, écoute, puis touche la bonne lettre pour les relier. |
+| `fr.instr.name_choice` | Regarde la lettre. Écoute les noms, puis choisis le bon. |
+| `fr.instr.trace_memory` | Sans modèle ! Écris de mémoire la lettre |
+| `fr.instr.match` | Touche un haut-parleur et écoute. Puis trace un trait avec ton doigt jusqu’à la bonne lettre. |
 | `fr.instr.mic` | Appuie sur le micro et parle. |
 | `fr.instr.not_heard` | Je ne t’ai pas entendu. Appuie sur le micro et parle fort. |
 | `fr.instr.too_long` | Dis juste le nom de la lettre. |
