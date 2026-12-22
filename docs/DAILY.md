@@ -1,20 +1,22 @@
-# Résumé du jour — 14 décembre 2026
+# Résumé du jour — 22 décembre 2026
 
 ## Nouveau aujourd'hui
-- Fusionné dans l'app (10 PR) : objectif du jour et série, progrès et rapport pour les parents, crédits et sources, bandeaux d'unité qui répondent toujours (hier soir) ; trésors et « maison des lettres », fêtes de fin d'unité et de partie, partie 2 (lettres attachées : trouver la lettre dans un mot, écrire les formes), icône et écran de démarrage, accessibilité « sans adulte », partie 4 (voyelles courtes fatha, kasra, damma).
-- Prêt mais pas encore fusionné (4 PR en relecture) : partie 3, lettres qui ouvrent les sourates (#31, corrigée) ; partie 5, tanwin (#33) ; partie 6, voyelles longues (#34) ; partie 7, soukoun (#35). Ordre de fusion : #31, #33, #34, #35.
-- Pour tester : sur un ordinateur, `git pull` puis `npx expo start --tunnel` dans le dossier, et scanner le QR code avec Expo Go. Essaie : finir une unité (fête + trésor), la maison des lettres (bouton doré en bas à gauche), la partie 2 et la partie 4.
+- Fusionné dans l'app : chadda (partie 8), progression crescendo, jeux et prononciation, vrais noms des lettres et jeu « Relie », évolutions du 22/12 (mémory, Mon alphabet, écrire de mémoire, Nour grandit), animation de démarrage « Alif », menu des parties + réglage « Ouvrir toutes les leçons ».
+- Prêt mais pas encore fusionné (2 PR, sans conflit) :
+  - #45 — partie 9 : lire Al-Fâtiha et 14 courtes sourates mot à mot, texte officiel uniquement, **sans voix de récitateur** pour l'instant.
+  - #46 — préparation des stores (Apple Kids / Google Familles) + écran parents « Confidentialité ». Rien de payant n'est lancé.
+- Pour tester : sur un ordinateur, `git pull` puis `npx expo start --tunnel`, scanner le QR code avec Expo Go (voir `docs/TESTER-SUR-TELEPHONE.md`). Ou l'aperçu https://mehditkd.github.io/alphabet-enfants/ (si GitHub Pages est activé). Essaie : le menu des parties, l'animation de démarrage, Mon alphabet.
 
 ## Avancement
-- **33 tâches terminées sur 43** (4 en relecture, 6 à faire).
-- `main` est sain : 977 tests OK, export web OK.
-- Ajout de A40a2 : rendre jouable l'exercice « J'assemble » de la partie 2 (prévu au cahier des charges, signalé par le relecteur).
-- Reste après la relecture : A40g (chadda), A41 (Al-Fatiha et courtes sourates avec récitateur), A52 (préparation des stores, sans dépense), A53 (recette finale).
+- **47 tâches terminées sur 52** (2 en relecture, 1 bloquée, 2 à faire).
+- `main` est sain : 1142 tests OK, export web OK.
+- Backlog : A41 découpée — la lecture (#45) d'un côté, l'audio du récitateur (A41b, bloquée en attendant ton choix) de l'autre, pour que la recette A53 puisse avancer. Ajout de A67 : petit bug d'affichage d'une carte-réponse sur le web noté le 17/12.
+- Reste : relire #45 et #46, A67, puis A53 (recette finale). V1 pas encore terminée.
 
 ## Tes décisions
-1. 4 PR attendent la relecture et bloquent A40g puis A41. **Reco :** lancer le relecteur en premier demain, dans l'ordre #31, #33, #34, #35.
-2. Choix du nom de l'app (Alif · Les lettres de Nour · Alif et Nour). **Reco :** « Alif et Nour », plus facile à trouver sur les stores ; vérifie qu'il est libre.
-3. Pour A41 il faut un récitateur verset par verset avec une licence claire. **Reco :** dis-moi si tu as un récitateur préféré ; sinon l'agent proposera une source libre et attendra ton accord.
-4. Les choix pédagogiques des parties 2 à 7 s'accumulent dans `docs/A-VALIDER.md`. **Reco :** montrer d'abord à ton enseignant l'ordre des parties 4 à 7 et les transcriptions (« bane », « baa », « ab »).
-5. Questions d'hier toujours ouvertes : conditions du texte du Complexe du Roi Fahd et ta citation pour la voix ; « mode test » pour tout débloquer. **Reco :** oui au mode test, très utile pour tester les parties 3 à 7 sans tout refaire.
-6. Supprimer sur GitHub les branches déjà fusionnées (le proxy refuse aux agents). **Reco :** quand tu as 2 min, sans urgence.
+1. Récitateur pour la partie 9 (A41b). **Reco :** choisis un récitateur dont la licence autorise la réutilisation (ex. fichiers verset par verset d'EveryAyah, à vérifier) ; envoie-moi le nom, l'agent documentera la licence. Sans réponse, la V1 sort sans audio et l'enfant lit seul.
+2. Fusionner #45 et #46. **Reco :** laisser le relecteur les fusionner demain (#45 puis #46), elles sont propres.
+3. Stores (A52, `docs/A-VALIDER.md`) : identifiant `com.mehditkd.alif`, tranche d'âge Apple, contact et page de confidentialité. **Reco :** garder l'identifiant proposé, tranche « 6–8 ans » ou « 5 ans et moins » selon ta cible, et une adresse mail dédiée.
+4. Nom définitif de l'app (actuellement « Alif »). **Reco :** vérifie sur les stores que le nom est libre avant les comptes développeur.
+5. Enregistrer les 28 sons courts des lettres et les 3 séances de `docs/ENREGISTRER.md`. **Reco :** oui, 5 minutes au total, c'est ce qui améliorera le plus l'app.
+6. Faire valider par ton enseignant `docs/A-VALIDER.md` (ordre des lettres, parties 4 à 9). **Reco :** commencer par la partie 1 et la partie 9.

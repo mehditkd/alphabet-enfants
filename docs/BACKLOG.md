@@ -64,7 +64,8 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A40e | Section 6 — voyelles longues (madd naturel seulement) | A40c | DONE (PR #34) |
 | A40f | Section 7 — soukoun | A40c | DONE (PR #35) |
 | A40g | Section 8 — chadda | A40f | DONE (PR #37) |
-| A41 | Section 9 : lire Al-Fatiha et les courtes sourates depuis les données officielles, avec audio d'un récitateur verset par verset (source et licence documentées) | A40a → A40g | REVIEW (PR #45 — sans audio de récitateur, en attente du choix de Mehdi) |
+| A41 | Section 9 : lire Al-Fatiha et les courtes sourates depuis les données officielles (texte par `getVerse()`, lecture mot à mot, remettre dans l'ordre) — découpée par le chef de projet le 22/12 : l'audio du récitateur passe en A41b | A40a → A40g | REVIEW (PR #45) |
+| A41b | Audio d'un récitateur verset par verset pour la partie 9 (étape « Écoute » avant `read-verse`), source et licence notées dans `DATA-SOURCES.md` | A41 | BLOCKED (choix du récitateur et de sa licence par Mehdi) |
 
 ## Finitions
 
@@ -73,7 +74,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A50 | Icône, écran de démarrage, nom de l'app (3 propositions pour Mehdi) | A02 | DONE (PR #29) |
 | A51 | Accessibilité, performance, test de chaque écran « sans adulte » (checklist dans le journal) | A14, A20 | DONE (PR #30) |
 | A52 | Configuration EAS et conformité Kids/Familles (sans build payant sans accord de Mehdi) | A50 | REVIEW (PR #46) |
-| A53 | Recette complète V1 | toutes | TODO |
+| A53 | Recette complète V1 (si A41b est encore bloquée, la recette se fait sans l'audio du récitateur et le note) | toutes sauf A41b | TODO |
 | A60 | Progression crescendo (retour de Mehdi 17/12) : la lettre demandée est toujours une lettre déjà apprise (cartes-pièges inconnues autorisées) | — | DONE (PR #38) |
 | A61 | Jeux et prononciation (retour de Mehdi 17/12) : répète après moi, dis le son (micro), mode parent, chasse, oui/non, mémory, intrus, pareil/différent, points, défi éclair, rythme des leçons, histoire de Nour, étude reconnaissance | A60 | DONE (PR #39) |
 | A62 | Vrais sons des lettres (les 28 enregistrements sont des noms ; sons découpés + 5 assemblés, à valider à l'oreille), exercice parlé honnête (« c'était pareil ? »), gerbe de lumières | A61 | DONE (PR #40) |
@@ -81,3 +82,4 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A64 | Évolutions du 22/12 : mémory lettres seules, Relie au doigt, Mon alphabet, nom de la lettre (name-choice), lettres jumelles, écrire de mémoire, Nour grandit ; guides ENREGISTRER et TESTER-SUR-TELEPHONE | A63 | DONE (PR #42) |
 | A65 | Animation de démarrage avec le nom de l'app (lanterne, « Alif » lettre par lettre, toucher pour passer) | A50 | DONE (PR #43) |
 | A66 | Menu des parties (choisir sans défiler) + réglage parent « Ouvrir toutes les leçons » | A64 | DONE (PR #44) |
+| A67 | Bug signalé au journal (17/12 07:40) : une carte `AnswerCard` qui repasse à « idle » après « notYet » peut devenir invisible sur le web (animation d'entrée rejouée) ; reproduire, corriger la cause (le contournement actuel reste), test | — | TODO |

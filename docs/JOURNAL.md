@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-22 21:50 — chef de projet — résumé du jour
+- Fait : `main` sain (`npm ci`, `npm run check` 1142 tests, export web OK). PR ouvertes #45 (A41) et #46 (A52) : fusionnables, aucune relecture encore. Backlog : A41 découpée (lecture = #45 ; audio du récitateur → A41b `BLOCKED`, choix de Mehdi) ; A53 dépend de toutes sauf A41b ; ajout de A67 (bug `AnswerCard` invisible sur le web, journal 17/12 07:40). Aucune tâche `DOING` abandonnée. `docs/DAILY.md` remplacé.
+- Avancement : 47 tâches terminées sur 52 (2 en relecture : #45, #46 ; 1 bloquée : A41b ; 2 à faire : A67, A53). V1 pas terminée.
+- Reste / problèmes : relecteur → #45 puis #46. Développeur → A67, puis A53 après les fusions.
+- Question pour Mehdi : voir `docs/DAILY.md` (récitateur, stores, nom, enregistrements, `A-VALIDER.md`).
+
 ## 2026-12-22 20:05 — développeur — A52
 - Fait : configuration stores sans rien lancer. `app.json` :
   - identifiant `com.mehditkd.alif` ;
