@@ -27,6 +27,7 @@ import {
 import type { LanternColor } from '../../core/db/repo';
 import { getLetter } from '../../core/letters';
 import { POP_SPRING } from '../../core/motion';
+import { surahNames } from '../../core/verses';
 import { fr } from '../../i18n/fr';
 import { BigButton } from '../BigButton';
 import { successHaptic, tapHaptic } from '../haptics';
@@ -35,7 +36,7 @@ import { Nour } from '../Nour';
 import { pathTint } from '../PathNode';
 import { Sink } from '../Sink';
 import { colors, radius, space } from '../theme';
-import { AppText, ArabicText } from '../Typography';
+import { AppText, ArabicText, QuranText } from '../Typography';
 import { useElapsed } from './LessonEnd';
 
 type Props = {
@@ -248,8 +249,10 @@ export function UnitCelebration({ celebration: c, color, haptics = true, onLette
   }, [ready, reduce, button]);
   const buttonAnim = useAnimatedStyle(() => ({ opacity: button.value, transform: [{ translateY: (1 - button.value) * 16 }] }));
 
-  const title = section ? t.sectionTitle(c.sectionId) : t.unitTitle;
-  const kicker = t.unitKicker(c.sectionId, c.unitNumber);
+  // A41: a whole surah read — the « grande fête », bigger for the very first one (Al-Fatiha).
+  const surah = c.surah !== undefined ? surahNames(c.surah) : undefined;
+  const title = section ? t.sectionTitle(c.sectionId) : surah ? fr.verses.surahTitle : t.unitTitle;
+  const kicker = surah && c.unitNumber === 1 ? fr.verses.firstSurah : t.unitKicker(c.sectionId, c.unitNumber);
   const subtitle = section ? c.sectionTitle : c.unitTitle;
   const nextLetters = c.next?.letters.slice(0, NEXT_MAX_LETTERS) ?? [];
 
@@ -258,7 +261,7 @@ export function UnitCelebration({ celebration: c, color, haptics = true, onLette
       <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
         <View style={[styles.hero, { width: hero, height: hero }]} accessible accessibilityLabel={t.medal(subtitle)}>
           <Rays size={hero} tint={tint.face} />
-          <Burst kind={c.kind} size={hero} tint={tint.face} />
+          <Burst kind={c.surah === 1 ? 'section' : c.kind} size={hero} tint={tint.face} />
           <Medal
             size={Math.round(hero * 0.66)}
             face={tint.face}
@@ -290,6 +293,14 @@ export function UnitCelebration({ celebration: c, color, haptics = true, onLette
             </AppText>
           </View>
         </Animated.View>
+
+        {surah && (
+          <Animated.View style={[styles.card, styles.surahCard, lettersRise]}>
+            <QuranText size={48} color={colors.goldInk} style={{ lineHeight: 86 }} numberOfLines={1}>
+              {surah.ar}
+            </QuranText>
+          </Animated.View>
+        )}
 
         {count > 0 && (
           <Animated.View style={[styles.card, lettersRise]}>
@@ -350,6 +361,7 @@ const styles = StyleSheet.create({
   nour: { position: 'absolute', right: -8, bottom: -10 },
   piece: { position: 'absolute' },
   titles: { alignItems: 'center', gap: 2 },
+  surahCard: { backgroundColor: colors.goldSoft, borderColor: colors.gold },
   starsPill: {
     flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: space.xs, paddingHorizontal: space.m, paddingVertical: 4,
     backgroundColor: colors.goldSoft, borderColor: colors.gold, borderWidth: 2, borderRadius: radius.round,

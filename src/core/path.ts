@@ -24,7 +24,8 @@ export type NodeGlyph =
   | { kind: 'review' } // review lesson: circular arrows
   | { kind: 'assemble' } // assemble letters (section 2)
   | { kind: 'opening'; openingId: string } // A40b: the opening of a surah (official text), section 3
-  | { kind: 'syllable'; syllableId: string }; // A40c: a letter with its short vowel (section 4)
+  | { kind: 'syllable'; syllableId: string } // A40c: a letter with its short vowel (section 4)
+  | { kind: 'verse'; verseId: string }; // A41: the end-of-verse mark of the lesson's first verse (section 9)
 
 /** Geometric motifs drawn beside the path (A09a). Never a living being. */
 export const DECOR_MOTIFS = ['khatam', 'arch', 'rosette', 'zellige'] as const;
@@ -136,6 +137,7 @@ export function nodeGlyph(lesson: Lesson): NodeGlyph {
     if (letterId) return { kind: 'letter', letterId };
     if (lesson.openings?.length === 1) return { kind: 'opening', openingId: lesson.openings[0] };
     if (lesson.syllables?.length) return { kind: 'syllable', syllableId: lesson.syllables[0] };
+    if (lesson.verses?.length) return { kind: 'verse', verseId: lesson.verses[0] };
   }
   if (lesson.exercises.some((e) => e.kind === 'assemble')) return { kind: 'assemble' };
   return lesson.kind === 'review' ? { kind: 'review' } : { kind: 'practice' };
@@ -216,7 +218,7 @@ export function greeting(view: PathView): PathGreeting {
 }
 
 /** What Nour says when a node is touched (before the letter name, for a new letter). */
-export type NodeSpeech = 'path.locked' | 'path.replay' | 'path.new_letter' | 'path.forms' | 'path.practice' | 'path.review' | 'path.assemble' | 'path.opening' | 'path.syllables';
+export type NodeSpeech = 'path.locked' | 'path.replay' | 'path.new_letter' | 'path.forms' | 'path.practice' | 'path.review' | 'path.assemble' | 'path.opening' | 'path.syllables' | 'path.verses';
 
 export function nodeSpeech(row: LessonRow): NodeSpeech {
   if (row.status === 'locked') return 'path.locked';
@@ -230,6 +232,8 @@ export function nodeSpeech(row: LessonRow): NodeSpeech {
       return 'path.opening';
     case 'syllable':
       return 'path.syllables';
+    case 'verse':
+      return 'path.verses';
     case 'review':
       return 'path.review';
     case 'practice':

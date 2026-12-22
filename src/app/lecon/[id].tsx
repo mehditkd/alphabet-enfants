@@ -37,6 +37,7 @@ import { QuitSheet } from '../../components/lesson/QuitSheet';
 import { StepTransition } from '../../components/lesson/StepTransition';
 import { TraceBoard } from '../../components/lesson/TraceBoard';
 import { AssembleBoard } from '../../components/lesson/AssembleBoard';
+import { VerseBoard } from '../../components/lesson/VerseBoard';
 import { GameBoard, type GameOutcome } from '../../components/games/GameBoard';
 import { LightBurst } from '../../components/lesson/LightBurst';
 import { isGame } from '../../core/games';
@@ -77,6 +78,8 @@ import {
   instructionFor,
   isFinishedWork,
   isFirstRetry,
+  isVerseWork,
+  verseDone,
   openingNames,
   next,
   progress,
@@ -480,6 +483,20 @@ export default function LessonScreen() {
     [run, afterCheck, answerGate],
   );
 
+  // A41: the verse is read word by word (or its words are in order).
+  const onVerseDone = useCallback(
+    (missed: number) => {
+      if (!run || run.phase !== 'answer') return;
+      if (!answerGate.enter(`a:${run.index}`)) return;
+      const guided = !!currentStep(run)?.guided;
+      const checked = verseDone(run, missed, Date.now());
+      setRun(checked);
+      afterCheck(checked);
+      setFeedbackText(guided ? fr.verses.doneGuided : missed === 0 ? fr.verses.doneAlone : fr.verses.doneHelped);
+    },
+    [run, afterCheck, answerGate],
+  );
+
   // A61: a game (or a speaking exercise) is finished.
   const onGameDone = useCallback(
     (o: GameOutcome) => {
@@ -681,7 +698,8 @@ export default function LessonScreen() {
       ? fr.lessonScreen.vowelHint[parseSyllable(step.target).vowel]
       : undefined;
   const tracing = step.kind === 'trace';
-  const assembling = step.kind === 'assemble' || isGame(step.kind); // A61: games also hide « Continuer »
+  const verseWork = isVerseWork(step.kind); // A41
+  const assembling = step.kind === 'assemble' || isGame(step.kind) || verseWork; // A61: games also hide « Continuer »
   const gaming = isGame(step.kind);
   // A finished tracing (or chain) is always shown as a success: the whole thing is done.
   const shownCorrect = !!run.lastCorrect || isFinishedWork(step.kind);
@@ -759,6 +777,18 @@ export default function LessonScreen() {
               onDone={onTraced}
               guided={guide.at === 'board'}
               fromMemory={!!step.fromMemory}
+            />
+          ) : verseWork ? (
+            <VerseBoard
+              key={step.key}
+              step={step}
+              level={level}
+              speaking={speaking}
+              invite={!heard && !speaking}
+              onSpeaker={() => sayInstruction(run)}
+              haptics={ctx.haptics}
+              compact={compact}
+              onDone={onVerseDone}
             />
           ) : assembling ? (
             <AssembleBoard

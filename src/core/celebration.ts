@@ -48,6 +48,8 @@ export type Celebration = {
   maxStars: number;
   /** What opens now; undefined at the very end of what can be played. */
   next?: NextStep;
+  /** A41: section 9, the surah the child has just read from start to end. */
+  surah?: number;
 };
 
 /** `stars` with the lesson just finished (its best stars kept). */
@@ -124,6 +126,7 @@ export function celebrationAfter(before: PathSnapshot, after: PathSnapshot, c: r
     tint: index,
     letters: uniqueLetters(shown),
     ...starsOf(shown, after.stars),
+    ...(unit.surah !== undefined ? { surah: unit.surah } : {}),
     ...(nextUnit && nextSection
       ? {
           next: {

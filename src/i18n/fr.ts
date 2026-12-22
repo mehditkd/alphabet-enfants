@@ -143,6 +143,10 @@ export const fr = {
       match: 'Écoute et relie à la bonne lettre',
       'name-choice': 'Comment s’appelle cette lettre ?',
       'trace-memory': 'Écris-la de mémoire',
+      // A41 — section 9
+      'read-verse': 'Lis le verset tout seul',
+      'read-verse-guided': 'Lis le verset avec Nour',
+      'order-verse': 'Remets les mots dans l’ordre',
     } as Record<string, string>,
     // A40c — short vowels (written, never spoken)
     vowelName: {
@@ -311,6 +315,8 @@ export const fr = {
     } as Record<'learn' | 'practice' | 'review', (n: number) => string>,
     kickerForms: 'Lettres attachées',
     kickerOpenings: 'Lettres détachées', // A40b
+    kickerQuran: 'Je lis le Coran', // A41
+    surah: (name: string, n: number) => `Sourate ${name}, ${n} verset${n > 1 ? 's' : ''}`, // A41
     kickerVowel: 'Voyelles courtes',
     kickerTanwin: 'Le tanwin',
     kickerMadd: 'Les sons longs', // A40e
@@ -419,6 +425,22 @@ export const fr = {
     parentGood: 'Bien dit',
     parentAgain: 'À refaire',
     spoke: 'Bravo, continue de t’entraîner !',
+  },
+  // A41 — reading the Quran, section 9 (written, never spoken).
+  verses: {
+    where: (surah: string, ayah: number) => `${surah} · verset ${ayah}`,
+    word: (n: number) => `Mot ${n} du verset, à lire`,
+    wordRead: (n: number) => `Mot ${n} du verset, lu`,
+    card: 'Mot du verset à remettre à sa place',
+    placedCount: (done: number, total: number) => `Mots remis dans l’ordre : ${done} sur ${total}`,
+    readHelp: 'Lis à voix haute et touche chaque mot, de droite à gauche.',
+    orderHelp: 'Touche le mot qui vient ensuite, de droite à gauche.',
+    doneAlone: 'Bravo, tu as tout lu !',
+    doneHelped: 'C’est fait ! On le relira encore.',
+    doneGuided: 'Bravo, tu as lu avec Nour !',
+    // The celebration of a whole surah (UnitCelebration).
+    surahTitle: 'Tu as lu toute la sourate !',
+    firstSurah: 'Ta première sourate !',
   },
   // A40a2 — « J'assemble » (written, never spoken: Nour only names the letters).
   assemble: {
@@ -795,7 +817,8 @@ export const fr = {
 
     /** Unit title built from letter names: « Alif · Ba ». */
     lettersTitle: (names: readonly string[]) => names.join(' · '),
-    surahUnit: (n: number) => `Sourate ${n}`,
+    /** A41: « Sourate Al-Fātiḥah » (Latin name from the official list). */
+    surahUnit: (name: string) => `Sourate ${name}`,
 
     lessons: {
       learn: (name: string) => `Découvre ${name}`,
@@ -817,6 +840,9 @@ export const fr = {
       sukunMix: (from: string, to: string) => `Syllabes fermées · ${from} à ${to}`,
       // A40g: « Lettres doublées · Ba à Sad »
       shaddaMix: (from: string, to: string) => `Lettres doublées · ${from} à ${to}`,
+      // A41: « Versets 1 et 2 », « Verset 7 », « Toute la sourate »
+      verses: (from: number, to: number) => (from === to ? `Verset ${from}` : to === from + 1 ? `Versets ${from} et ${to}` : `Versets ${from} à ${to}`),
+      wholeSurah: 'Toute la sourate',
     },
 
     /** Review screen for Mehdi (src/app/programme.tsx), not shown to children. */
@@ -857,6 +883,8 @@ export const fr = {
         'say-sound': 'Dire le nom de la lettre (micro)',
         match: 'Relier ce qu’on entend à la lettre',
         'name-choice': 'Voir la lettre → choisir son nom',
+        'read-verse': 'Lire le verset, mot après mot',
+        'order-verse': 'Remettre les mots du verset dans l’ordre',
       },
       contrast: { vowel: 'voyelles', letter: 'lettres' },
       positions: { initial: 'début', medial: 'milieu', final: 'fin' },
@@ -889,6 +917,10 @@ export const fr = {
     'instr.read_syllable': 'Regarde bien la voyelle. Comment ça se lit ? Touche le bon son.',
     // A40a2 — assemble (+ the names of the letters, in reading order)
     'instr.assemble': 'Touche les lettres dans l’ordre, en commençant par la droite :',
+    // A41 — reading the Quran (section 9): the child reads aloud, no recitation yet
+    'instr.read_verse_guided': 'Lis le verset à voix haute. Touche chaque mot quand tu le lis, en suivant la lumière.',
+    'instr.read_verse': 'Lis le verset à voix haute. Touche chaque mot quand tu le lis, en commençant par la droite.',
+    'instr.order_verse': 'Remets les mots du verset dans l’ordre, en commençant par la droite.',
     // A61 — games and speaking
     'instr.hunt': 'Touche toutes les lettres', // + letter name
     'instr.yes_no': 'Est-ce que c’est', // + letter name
@@ -962,6 +994,7 @@ export const fr = {
     'path.assemble': 'On assemble des lettres ! Touche le bouton pour commencer.',
     'path.opening': 'Le début d’une sourate :', // + letter names (A40b)
     'path.syllables': 'On lit les lettres avec leur voyelle ! Touche le bouton pour commencer.',
+    'path.verses': 'On lit le Coran ! Touche le bouton pour commencer.', // A41
     'path.start': 'Touche le bouton pour commencer.',
     'path.parents': 'Ce bouton est pour les grandes personnes.',
 

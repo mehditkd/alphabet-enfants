@@ -18,6 +18,7 @@ import { getLetter } from '../../core/letters';
 import { getOpening, letterNamesFr, openingText } from '../../core/openings';
 import { isMadd, isShadda, isSukun, isTanwin, parseSyllable, type Mark } from '../../core/syllables';
 import { CARD_START_SCALE, POP_SPRING } from '../../core/motion';
+import { surahNames, verseWords } from '../../core/verses';
 import { fr } from '../../i18n/fr';
 import { BigButton } from '../BigButton';
 import { Guided } from './GuideLight';
@@ -140,6 +141,38 @@ function OpeningTile({ id, width, index, onPress }: { id: string; width: number;
   );
 }
 
+/**
+ * A41: the surah of the lesson — its name as written in the official list, and the end-of-verse
+ * marks of the verses read (official text, never typed).
+ */
+function SurahTile({ surah, verses, width }: { surah: number; verses: readonly string[]; width: number }) {
+  const reduce = useReducedMotion();
+  const s = useSharedValue(reduce ? 1 : CARD_START_SCALE);
+  const o = useSharedValue(reduce ? 1 : 0);
+  useEffect(() => {
+    if (reduce) return;
+    s.value = withDelay(260, withSpring(1, POP_SPRING));
+    o.value = withDelay(260, withTiming(1, { duration: 160 }));
+  }, [o, s, reduce]);
+  const anim = useAnimatedStyle(() => ({ opacity: o.value, transform: [{ scale: s.value }] }));
+  const names = surahNames(surah);
+  const marks = verses.map((id) => verseWords(id).end).filter((x): x is string => !!x).slice(0, 12);
+  return (
+    <Animated.View style={[styles.surahTile, { width }, anim]} accessible accessibilityLabel={t.surah(names.latin, verses.length)}>
+      <QuranText size={44} color={colors.goldInk} style={{ lineHeight: 80 }} numberOfLines={1}>
+        {names.ar}
+      </QuranText>
+      <View style={styles.marks}>
+        {marks.map((m, i) => (
+          <QuranText key={i} size={26} color={colors.goldDark} style={{ lineHeight: 44 }}>
+            {m}
+          </QuranText>
+        ))}
+      </View>
+    </Animated.View>
+  );
+}
+
 /** One dot per exercise: a child sees how long the lesson is without reading. */
 function Dots({ count }: { count: number }) {
   const shown = Math.min(count, 14);
@@ -189,7 +222,7 @@ export function LessonIntro({ intro, color, streak, onLetter, onOpening, onSylla
   const size = Math.round(introTileSize(intro.syllables?.length ?? intro.forms?.length ?? intro.letters.length, width) * (compact ? 0.82 : 1));
   const kicker = intro.tutorial ? t.tutorial : intro.forms ? t.kickerForms : intro.syllables && intro.isNew
     ? markKicker(parseSyllable(intro.syllables[0]).vowel)
-    : intro.openings ? t.kickerOpenings : t.kicker[intro.kind](intro.letters.length);
+    : intro.openings ? t.kickerOpenings : intro.verses ? t.kickerQuran : t.kicker[intro.kind](intro.letters.length);
   // A40b: one big opening, or two per row.
   const openingWidth = intro.openings && intro.openings.length > 1
     ? Math.min(170, Math.floor((Math.min(width, 640) - 2 * space.m - 12) / 2))
@@ -240,7 +273,9 @@ export function LessonIntro({ intro, color, streak, onLetter, onOpening, onSylla
           )}
         </Rise>
         <View style={[styles.tiles, intro.openings && styles.tilesWrap]}>
-          {intro.openings
+          {intro.verses && intro.surah
+            ? <SurahTile surah={intro.surah} verses={intro.verses} width={Math.min(320, width - 2 * space.m)} />
+            : intro.openings
             ? intro.openings.map((id, i) => (
               <OpeningTile key={id} id={id} index={i} width={Math.round(openingWidth * (compact ? 0.85 : 1))} onPress={() => onOpening?.(id)} />
             ))
@@ -299,6 +334,11 @@ const styles = StyleSheet.create({
   tiles: { flexDirection: 'row-reverse', justifyContent: 'center', gap: 12, marginTop: space.s },
   tilesWrap: { flexWrap: 'wrap', maxWidth: 360 },
   tileFace: { borderWidth: 3, alignItems: 'center', justifyContent: 'center' },
+  surahTile: {
+    alignItems: 'center', paddingVertical: space.s, paddingHorizontal: space.m, borderRadius: radius.l,
+    backgroundColor: colors.goldSoft, borderWidth: 3, borderColor: colors.gold,
+  },
+  marks: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', gap: 6 },
   tileSpeaker: { position: 'absolute', right: 8, bottom: 6, opacity: 0.8 },
   dots: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6, maxWidth: 260 },
   dot: { width: 12, height: 12, borderRadius: 6, backgroundColor: colors.surfaceSunk, borderWidth: 2, borderColor: colors.borderStrong },

@@ -1,9 +1,10 @@
+import { isVerseId, verseSkill } from '../src/core/verses';
 import { GAME_KINDS } from '../src/core/games';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  CURRICULUM, OPENING_CHOICES, OPENING_KINDS, PEDAGOGY_STATUS, READING_SURAHS, allLessons, allUnits, choiceCount, exercisesFor, getLesson,
+  CURRICULUM, VERSE_KINDS, OPENING_CHOICES, OPENING_KINDS, PEDAGOGY_STATUS, READING_SURAHS, allLessons, allUnits, choiceCount, exercisesFor, getLesson,
   getUnit, lessonSkills, pathState, pickDistractors, planLesson, seededRandom, skillId, type Lesson,
 } from '../src/core/curriculum';
 import { renderCurriculumDoc } from '../src/core/curriculumDoc';
@@ -26,9 +27,9 @@ function masterAll(): Learner {
 }
 
 describe('curriculum structure', () => {
-  it('has the 9 sections in order, 1–8 detailed, 9 skeleton, all « à valider »', () => {
+  it('has the 9 sections in order, all detailed (section 9 since A41), all « à valider »', () => {
     expect(CURRICULUM.map((s) => s.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    expect(CURRICULUM.map((s) => s.detail)).toEqual([...Array(8).fill('detailed'), 'skeleton']);
+    expect(CURRICULUM.map((s) => s.detail)).toEqual(Array(9).fill('detailed'));
     for (const s of CURRICULUM) {
       expect(s.pedagogy).toBe(PEDAGOGY_STATUS);
       expect(s.title.length).toBeGreaterThan(0);
@@ -55,7 +56,7 @@ describe('curriculum structure', () => {
   it('only references real letters and well-formed skills', () => {
     for (const u of allUnits()) {
       for (const id of u.letters) expect(ALL).toContain(id);
-      for (const s of u.gate) expect(s).toMatch(/^([a-z]+:(recognize|sound|forms|trace)|rule:(fatha|kasra|damma|fathatan|kasratan|dammatan|madd-alif|madd-ya|madd-waw|sukun-fatha|sukun-kasra|sukun-damma|shadda-fatha|shadda-kasra|shadda-damma)|opening:\d+-\d+)$/);
+      for (const s of u.gate) expect(s).toMatch(/^([a-z]+:(recognize|sound|forms|trace)|rule:(fatha|kasra|damma|fathatan|kasratan|dammatan|madd-alif|madd-ya|madd-waw|sukun-fatha|sukun-kasra|sukun-damma|shadda-fatha|shadda-kasra|shadda-damma)|opening:\d+-\d+|verse:\d+-\d+)$/);
       for (const l of u.lessons) for (const e of l.exercises) {
         // A40b: the opening exercises aim at an opening ("2-1") and train its own skill.
         if (OPENING_KINDS.has(e.kind)) {
@@ -69,6 +70,12 @@ describe('curriculum structure', () => {
           for (const s of e.skills) expect(s).toBe(`rule:${parseSyllable(e.target).vowel}`);
           if (e.kind === 'discover-vowel') expect(e.skills).toEqual([]);
           else expect(e.skills.length).toBe(1);
+          continue;
+        }
+        // A41: section 9 reads official verses ("1:2"), trained as "verse:1-2" (none when guided).
+        if (VERSE_KINDS.has(e.kind)) {
+          expect(isVerseId(e.target), e.target).toBe(true);
+          expect(e.skills).toEqual(e.guided ? [] : [verseSkill(e.target)]);
           continue;
         }
         expect(ALL).toContain(e.target);
@@ -215,7 +222,8 @@ describe('lesson length by level', () => {
       const p = exercisesFor(l, 'petits').length;
       const g = exercisesFor(l, 'grands').length;
       expect(p, l.id).toBeGreaterThanOrEqual(4);
-      expect(p, l.id).toBeLessThanOrEqual(8);
+      // A41: « Toute la sourate » reads every verse of the surah (up to 11 very short ones).
+      expect(p, l.id).toBeLessThanOrEqual(l.id.startsWith('s9-') && l.id.endsWith('-all') ? 12 : 8);
       expect(g, l.id).toBeGreaterThanOrEqual(p);
       expect(g, l.id).toBeLessThanOrEqual(12);
     }
@@ -235,7 +243,7 @@ describe('planLesson', () => {
     expect(plan.length).toBe(exercisesFor(l, level).length);
     plan.forEach((e, i) => {
       expect(e.id).toBe(`${l.id}.${i}`);
-      if (['discover', 'trace', 'discover-forms', 'assemble', 'discover-opening', 'discover-vowel'].includes(e.kind) || GAME_KINDS.has(e.kind)) {
+      if (['discover', 'trace', 'discover-forms', 'assemble', 'discover-opening', 'discover-vowel', 'read-verse', 'order-verse'].includes(e.kind) || GAME_KINDS.has(e.kind)) {
         expect(e.choices).toEqual([]);
         return;
       }

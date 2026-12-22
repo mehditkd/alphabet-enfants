@@ -49,6 +49,8 @@ export const SUPPORTED_KINDS: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>(
   'discover-vowel',
   'listen-syllable',
   'read-syllable',
+  'read-verse',
+  'order-verse',
   ...GAME_KINDS,
 ]);
 
@@ -226,6 +228,34 @@ export function assembleDone(run: LessonRun, missed: readonly string[], now: num
 }
 
 /**
+ * A41: the child has read (or put in order) the whole verse. `missed` = how many words were
+ * touched out of order first (verses.ts). The guided first reading records nothing (no skill):
+ * Nour showed every word. Otherwise the verse skill is known only without any wrong touch. Like a
+ * chain, it is not asked again at the end: the child already went through the whole verse.
+ */
+export function verseDone(run: LessonRun, missed: number, now: number): LessonRun {
+  const step = currentStep(run);
+  if (!step || run.phase !== 'answer' || !isVerseWork(step.kind)) return run;
+  const alone = missed === 0;
+  let learner = run.learner;
+  for (const sk of step.skills) learner = record(learner, sk, alone, now);
+  if (step.skills.length === 0) {
+    // Guided reading: like a discovery, nothing is counted (no attempt, no stars lost).
+    return { ...run, phase: 'feedback', lastCorrect: true, resolved: addOnce(run.resolved, step.origin) };
+  }
+  return {
+    ...run,
+    phase: 'feedback',
+    lastCorrect: alone,
+    learner,
+    resolved: addOnce(run.resolved, step.origin),
+    attempts: [...run.attempts, { origin: step.origin, retry: step.retry, given: alone ? step.target : ASSEMBLE_MISSED, expected: step.target, correct: alone, at: now }],
+    correctStreak: alone ? run.correctStreak + 1 : 0,
+    touched: [...new Set([...run.touched, ...step.skills])],
+  };
+}
+
+/**
  * A61: the child has finished a game (games.ts). `missed` = letters the child got wrong at least
  * once (empty = right the first time). A game is never asked again: the child played it to the
  * end. `scored: false` (speaking without an adult checking): nothing is recorded, it is practice.
@@ -280,6 +310,7 @@ export function next(run: LessonRun): LessonRun {
   if (run.phase === 'answer' && hasChoices(step)) return run; // must answer first
   if (run.phase === 'answer' && step.kind === 'trace') return run; // must write the letter first
   if (run.phase === 'answer' && step.kind === 'assemble') return run; // must build the chain first
+  if (run.phase === 'answer' && isVerseWork(step.kind)) return run; // must read (or order) the verse first
   if (run.phase === 'answer' && isGame(step.kind)) return run; // must play the game first
   const resolved = hasChoices(step) ? run.resolved : addOnce(run.resolved, step.origin);
   const index = run.index + 1;
@@ -407,6 +438,11 @@ export function instructionFor(step: Step): Utterance[] {
       return [phrase('instr.match')];
     case 'name-choice':
       return [phrase('instr.name_choice')];
+    // A41: nothing in Arabic — the verse is read by the child (no recitation audio yet).
+    case 'read-verse':
+      return [phrase(step.guided ? 'instr.read_verse_guided' : 'instr.read_verse')];
+    case 'order-verse':
+      return [phrase('instr.order_verse')];
   }
 }
 
@@ -449,7 +485,12 @@ export function answerSound(run: LessonRun): AnswerSound | undefined {
 
 /** Exercises the child finishes whatever happens (no wrong answer at the end): tracing, assembling. */
 export function isFinishedWork(kind: ExerciseKind | undefined): boolean {
-  return kind === 'trace' || kind === 'assemble' || (kind !== undefined && isGame(kind));
+  return kind === 'trace' || kind === 'assemble' || isVerseWork(kind) || (kind !== undefined && isGame(kind));
+}
+
+/** A41: reading a verse word by word, or putting its words in order (finished like a chain). */
+export function isVerseWork(kind: ExerciseKind | undefined): boolean {
+  return kind === 'read-verse' || kind === 'order-verse';
 }
 
 /** A61: a speaking exercise (the child says the sound into the microphone). */
@@ -462,7 +503,7 @@ export function afterAnswerSpeech(run: LessonRun): Utterance[] {
   const step = currentStep(run);
   if (!step || run.phase !== 'feedback' || run.lastCorrect) return [];
   // A40a2: each letter was said when placed; the finished chain needs no correction.
-  if (step.kind === 'assemble' || isGame(step.kind)) return [];
+  if (step.kind === 'assemble' || isVerseWork(step.kind) || isGame(step.kind)) return [];
   return answerSpeechAll(step);
 }
 
@@ -485,6 +526,8 @@ export function feedbackSpeech(run: LessonRun, rnd: () => number = Math.random, 
   const step = currentStep(run);
   if (!step || run.phase !== 'feedback') return [];
   if (isGame(step.kind)) return [randomPraise(rnd, lastId)]; // A61: the game was played to the end
+  // A41: a verse has no « right answer » to say (no recitation yet): a calm word only.
+  if (isVerseWork(step.kind) && !run.lastCorrect) return [randomGentle(rnd, lastId)];
   if (run.lastCorrect) {
     if (run.correctStreak > 0 && run.correctStreak % STREAK_CHEER === 0) return [phrase('praise.streak')];
     return [randomPraise(rnd, lastId)];

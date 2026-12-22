@@ -15,6 +15,7 @@ import type { LessonStatus } from '../core/curriculum';
 import { getLetter } from '../core/letters';
 import { getOpening, openingText } from '../core/openings';
 import { syllableText } from '../core/syllables';
+import { parseVerseId, verseWords } from '../core/verses';
 import type { NodeGlyph } from '../core/path';
 import { Icon } from './Icon';
 import { colors, motion, PATH_TINTS, radius, touch } from './theme';
@@ -82,6 +83,13 @@ function Glyph({ glyph, color, size }: { glyph: NodeGlyph; color: string; size: 
         </QuranText>
       );
     }
+    case 'verse':
+      // A41: the end-of-verse mark of the official text (its number), in the mushaf font.
+      return (
+        <QuranText size={size * 0.42} color={color} style={{ lineHeight: size * 0.9 }} numberOfLines={1}>
+          {verseWords(glyph.verseId).end ?? String(parseVerseId(glyph.verseId).ayah)}
+        </QuranText>
+      );
     case 'syllable':
       // A40c: the letter with its vowel, all in the node colour (the mark is not coloured here).
       return (
