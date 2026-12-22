@@ -82,4 +82,4 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A64 | Évolutions du 22/12 : mémory lettres seules, Relie au doigt, Mon alphabet, nom de la lettre (name-choice), lettres jumelles, écrire de mémoire, Nour grandit ; guides ENREGISTRER et TESTER-SUR-TELEPHONE | A63 | DONE (PR #42) |
 | A65 | Animation de démarrage avec le nom de l'app (lanterne, « Alif » lettre par lettre, toucher pour passer) | A50 | DONE (PR #43) |
 | A66 | Menu des parties (choisir sans défiler) + réglage parent « Ouvrir toutes les leçons » | A64 | DONE (PR #44) |
-| A67 | Bug signalé au journal (17/12 07:40) : une carte `AnswerCard` qui repasse à « idle » après « notYet » peut devenir invisible sur le web (animation d'entrée rejouée) ; reproduire, corriger la cause (le contournement actuel reste), test | — | TODO |
+| A67 | Bug signalé au journal (17/12 07:40) : une carte `AnswerCard` qui repasse à « idle » après « notYet » peut devenir invisible sur le web (animation d'entrée rejouée) ; reproduire, corriger la cause (le contournement actuel reste), test | — | DOING (dev, 2026-12-22) |
