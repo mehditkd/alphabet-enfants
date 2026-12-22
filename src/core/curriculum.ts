@@ -804,10 +804,11 @@ export function planLesson(lesson: Lesson, level: Level, rnd: () => number = Mat
     const choices = shuffle([spec.target, ...distractors], rnd);
     // Mehdi's feedback: « quelle lettre fait ce son ? » must not always have the same answer.
     // Every 2nd listening exercise of a kind asks for another letter shown on the cards
-    // (a known one if possible; otherwise the child finds it by elimination).
+    // Only a letter already taught can be asked (Mehdi 17/12: « on me demande Waw dès la leçon
+    // d'Alif ») — unseen letters may stay on the cards as wrong answers, never as the answer.
     const k = (seen[spec.kind] = (seen[spec.kind] ?? 0) + 1);
-    if (SWITCHABLE.has(spec.kind) && k % 2 === 0 && distractors.length > 0) {
-      const other = distractors.find((d) => lesson.known.includes(d)) ?? distractors[0];
+    const other = distractors.find((d) => lesson.known.includes(d));
+    if (SWITCHABLE.has(spec.kind) && k % 2 === 0 && other) {
       const skills = spec.skills.map((sk) => sk.replace(`${spec.target}:`, `${other}:`) as SkillId);
       return { ...spec, id, target: other, skills, choices };
     }
