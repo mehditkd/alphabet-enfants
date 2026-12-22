@@ -2,6 +2,21 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-23 00:20 — développeur — A67
+- Fait : correction des cartes réponses (`AnswerCard`) qui pouvaient rester invisibles sur le web.
+  - Cause mesurée dans Chromium : Reanimated garde la première image de l'entrée (`opacity: 0`, `scale(0.6)`) comme propriétés React de la carte pour toute sa vie ; seule son écriture directe dans le DOM la rend visible.
+  - Correction : le style d'entrée est séparé et retiré quand l'entrée est finie (< 1 s) ou dès que la carte est touchée. L'appui, le rebond et la secousse passent sur une vue intérieure, dont la première image est la carte au repos.
+  - Tests : +4 dans `tests/motion.test.ts` (1182 au total).
+  - Vérifications : export web OK ; leçon « Découvre Alif » jouée dans Chromium à 390 et 360 px (bonne et mauvaise réponse), sans erreur console. Capture : `docs/answercard-a67.png`.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/47
+- Décisions :
+  - Aucune PR avec corrections demandées. A67 était la première tâche libre ; A53 dépend d'elle.
+  - Contournement d'A61 gardé : pas d'entrée animée sur la chasse, le mémory et les points, comme le demande le backlog.
+- Reste / problèmes :
+  - Le bug d'origine ne se reproduit pas tel quel avec les versions actuelles. Essais : export de production et de développement, les 3 jeux avec l'entrée remise, appuis de 0 à 400 ms, processeur ralenti ×6 et ×20.
+  - Remettre l'entrée animée sur ces jeux pourra se faire après un essai sur téléphone.
+  - Relecteur → #47. Ensuite, A53 (recette) devient libre.
+
 ## 2026-12-22 23:25 — relecteur — relecture #45 et #46
 - Fait : 2 PR relues dans l'ordre, les 2 fusionnées (squash). Pour chacune : `npm ci`, `npm run check` et export web OK. Intégrité vérifiée par script : aucune lettre arabe ajoutée dans `src/`, `tests/` ni `docs/`, aucun fichier protégé touché.
   - #45 (A41, lire le Coran) : texte venant seulement de `getVerse()`/`getSurah()`, aucun son sur le tableau du verset, première lecture guidée par la lumière. 1163 tests.
