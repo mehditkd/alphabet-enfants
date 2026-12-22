@@ -1,3 +1,4 @@
+import { GAME_KINDS } from '../src/core/games';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -234,7 +235,7 @@ describe('planLesson', () => {
     expect(plan.length).toBe(exercisesFor(l, level).length);
     plan.forEach((e, i) => {
       expect(e.id).toBe(`${l.id}.${i}`);
-      if (['discover', 'trace', 'discover-forms', 'assemble', 'discover-opening', 'discover-vowel'].includes(e.kind)) {
+      if (['discover', 'trace', 'discover-forms', 'assemble', 'discover-opening', 'discover-vowel'].includes(e.kind) || GAME_KINDS.has(e.kind)) {
         expect(e.choices).toEqual([]);
         return;
       }

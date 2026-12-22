@@ -283,3 +283,12 @@ Où regarder : `docs/shadda-a40g.png` et `docs/CURRICULUM.md` (partie 8). Sur le
 - [ ] **Nom et phrases** : écrit « La chadda avec « a » » ; aide écrite « Une petite dent sur la lettre : on la lit deux fois, « ab-ba » ». Nour dit : « La chadda, la petite dent sur la lettre : on lit la lettre deux fois. D'abord on s'arrête dessus, puis on la lit avec sa fatha. Écoute : » puis la syllabe en arabe. « Petite dent » (forme du signe) adapté à un enfant de 4 ans ?
 - [ ] **Transcription latine** des cartes des Grands : « abba, ibbi, oubbou », « anna, amma » ; trait d'union quand la lettre s'écrit avec deux lettres latines (« ash-sha », « akh-kha »). D'accord ?
 - [ ] **Verrou** : chaque chadda s'ouvre quand la précédente est maîtrisée ; les trois pour finir la partie (puis la partie 9, encore en squelette).
+
+## Jeux et prononciation (A61, retour de Mehdi du 17/12)
+
+- **Rythme d'une leçon de lettre** : découvrir → répéter (micro) → retrouver → oui/non → son → écrire → chasse → dire le son seul. Grands : + lettre précédente, points ou intrus, pareil/différent, 2e écriture.
+- **Jeux** : chasse (Petits 6 cases dont 2 bonnes, Grands 9 dont 3), oui/non (5 / 6 lettres), mémory lettre ↔ son (3 / 4 paires, lettres déjà apprises), intrus (4 cartes), pareil/différent à l'oreille, placer les points (famille de la lettre), défi éclair 30 s (réussi à partir de 5 / 8 lettres).
+- **Règle A60** gardée : la lettre demandée est toujours déjà apprise ; une lettre inconnue peut être une mauvaise réponse, jamais un sosie inconnu.
+- **Prononciation** : pas de note automatique (voir docs/RECOGNITION.md). Sans adulte, c'est de l'entraînement (rien d'enregistré) ; avec « Je vérifie la prononciation », l'adulte note « Bien dit / À refaire » (3 essais au plus).
+- **Histoire de Nour** : une phrase par unité (la maison s'allume pièce par pièce) — textes à relire.
+- Questions pour l'enseignant : le modèle à imiter est la syllabe avec fatha (أَ بَ تَ…) — faut-il plutôt faire répéter le **nom** de la lettre au début ?
