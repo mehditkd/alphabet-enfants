@@ -6,9 +6,10 @@
 // and positive; mistakes are never called "wrong" (docs/SPEC.md, intuitivité).
 // Wording is « à valider » with Mehdi's teacher.
 
-/** A short vowel (A40c), a tanwin (A40d), a madd (A40e) or a sukun (A40f): same keys as core/syllables.ts `Mark`. */
+/** A short vowel (A40c), a tanwin (A40d), a madd (A40e), a sukun (A40f) or a shadda (A40g): same keys as core/syllables.ts `Mark`. */
 type Mark = 'fatha' | 'kasra' | 'damma' | 'fathatan' | 'kasratan' | 'dammatan' | 'madd-alif' | 'madd-ya' | 'madd-waw'
-  | 'sukun-fatha' | 'sukun-kasra' | 'sukun-damma'; // A40f — closed syllables
+  | 'sukun-fatha' | 'sukun-kasra' | 'sukun-damma' // A40f — closed syllables
+  | 'shadda-fatha' | 'shadda-kasra' | 'shadda-damma'; // A40g — doubled letters
 
 export const fr = {
   common: {
@@ -124,6 +125,7 @@ export const fr = {
       'discover-tanwin': 'Écoute le tanwin', // A40d
       'discover-madd': 'Écoute le son long', // A40e
       'discover-sukun': 'Écoute le soukoun', // A40f
+      'discover-shadda': 'Écoute la chadda', // A40g
       'listen-syllable': 'Touche ce que tu entends',
       'read-syllable': 'Comment ça se lit ?',
     } as Record<string, string>,
@@ -136,6 +138,8 @@ export const fr = {
       'madd-alif': 'Le madd avec alif', 'madd-ya': 'Le madd avec ya', 'madd-waw': 'Le madd avec waw',
       // A40f — sukun (closed syllables)
       'sukun-fatha': 'Le soukoun après «\u00A0a\u00A0»', 'sukun-kasra': 'Le soukoun après «\u00A0i\u00A0»', 'sukun-damma': 'Le soukoun après «\u00A0ou\u00A0»',
+      // A40g — shadda (doubled letters)
+      'shadda-fatha': 'La chadda avec «\u00A0a\u00A0»', 'shadda-kasra': 'La chadda avec «\u00A0i\u00A0»', 'shadda-damma': 'La chadda avec «\u00A0ou\u00A0»',
     } as Record<Mark, string>,
     vowelHint: {
       fatha: 'Un petit trait au-dessus : « a »',
@@ -150,6 +154,9 @@ export const fr = {
       'sukun-fatha': 'Un petit rond sur la lettre : « a », puis la lettre sans voyelle',
       'sukun-kasra': 'Un petit rond sur la lettre : « i », puis la lettre sans voyelle',
       'sukun-damma': 'Un petit rond sur la lettre : « ou », puis la lettre sans voyelle',
+      'shadda-fatha': 'Une petite dent sur la lettre : on la lit deux fois, « ab-ba »',
+      'shadda-kasra': 'Une petite dent sur la lettre : on la lit deux fois, « ib-bi »',
+      'shadda-damma': 'Une petite dent sur la lettre : on la lit deux fois, « oub-bou »',
     } as Record<Mark, string>,
     touchSyllable: 'Touche une lettre pour l’entendre',
     syllable: (latin: string) => `Syllabe ${latin}`,
@@ -264,6 +271,7 @@ export const fr = {
     kickerTanwin: 'Le tanwin',
     kickerMadd: 'Les sons longs', // A40e
     kickerSukun: 'Le soukoun', // A40f
+    kickerShadda: 'La chadda', // A40g
     tutorial: 'Ta toute première leçon',
     // A16 — Nour's light that shows the gesture in the tutorial (accessibility label)
     guide: 'La lumière de Nour te montre où toucher',
@@ -620,6 +628,8 @@ export const fr = {
       'madd-alif': 'aa', 'madd-ya': 'ii', 'madd-waw': 'ouu',
       // A40f: the vowel BEFORE the letter (« ab, ib, oub », core/syllables.ts syllableLatin).
       'sukun-fatha': 'a', 'sukun-kasra': 'i', 'sukun-damma': 'ou',
+      // A40g: the letter doubled between two vowels (« abba, ibbi, oubbou »).
+      'shadda-fatha': 'a', 'shadda-kasra': 'i', 'shadda-damma': 'ou',
     } as Record<Mark, string>,
     consonants: {
       alif: '', ba: 'b', ta: 't', tha: 'th', jim: 'j', ha: 'ḥ', kha: 'kh', dal: 'd', dhal: 'dh', ra: 'r',
@@ -665,8 +675,11 @@ export const fr = {
       sukunKasra: 'Le soukoun après «\u00A0i\u00A0»',
       sukunDamma: 'Le soukoun après «\u00A0ou\u00A0»',
       sukunMix: 'Les syllabes fermées ensemble',
-      shadda: 'La chadda',
-      shaddaMix: 'Chadda et voyelles',
+      // A40g: « abba », « ibbi », « oubbou »
+      shaddaFatha: 'La chadda avec «\u00A0a\u00A0»',
+      shaddaKasra: 'La chadda avec «\u00A0i\u00A0»',
+      shaddaDamma: 'La chadda avec «\u00A0ou\u00A0»',
+      shaddaMix: 'Les lettres doublées ensemble',
     },
 
     /** Unit title built from letter names: « Alif · Ba ». */
@@ -691,6 +704,8 @@ export const fr = {
       maddMix: (from: string, to: string) => `Les 3 sons longs · ${from} à ${to}`,
       // A40f: « Syllabes fermées · Ba à Sad »
       sukunMix: (from: string, to: string) => `Syllabes fermées · ${from} à ${to}`,
+      // A40g: « Lettres doublées · Ba à Sad »
+      shaddaMix: (from: string, to: string) => `Lettres doublées · ${from} à ${to}`,
     },
 
     /** Review screen for Mehdi (src/app/programme.tsx), not shown to children. */
@@ -837,6 +852,10 @@ export const fr = {
     'vowel.sukun-fatha': 'Le soukoun, le petit rond sur la lettre : elle n’a pas de voyelle, on s’arrête dessus. Écoute :',
     'vowel.sukun-kasra': 'Le soukoun, avec une kasra au début. On s’arrête sur la lettre. Écoute :',
     'vowel.sukun-damma': 'Le soukoun, avec une damma au début. On s’arrête sur la lettre. Écoute :',
+    // A40g — shadda, said when a shadda lesson introduces it, just before the Arabic syllable.
+    'vowel.shadda-fatha': 'La chadda, la petite dent sur la lettre : on lit la lettre deux fois. D’abord on s’arrête dessus, puis on la lit avec sa fatha. Écoute :',
+    'vowel.shadda-kasra': 'La chadda, avec une kasra. On lit la lettre deux fois. Écoute :',
+    'vowel.shadda-damma': 'La chadda, avec une damma. On lit la lettre deux fois. Écoute :',
   },
 } as const;
 
