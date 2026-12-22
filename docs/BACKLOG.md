@@ -72,9 +72,10 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 |---|---|---|---|
 | A50 | Icône, écran de démarrage, nom de l'app (3 propositions pour Mehdi) | A02 | DONE (PR #29) |
 | A51 | Accessibilité, performance, test de chaque écran « sans adulte » (checklist dans le journal) | A14, A20 | DONE (PR #30) |
-| A52 | Configuration EAS et conformité Kids/Familles (sans build payant sans accord de Mehdi) | A50 | DOING (dev, 2026-12-14) |
+| A52 | Configuration EAS et conformité Kids/Familles (sans build payant sans accord de Mehdi) | A50 | TODO (reprise : la session du 14/12 s'est arrêtée, limite d'usage) |
 | A53 | Recette complète V1 | toutes | TODO |
-| A60 | Progression crescendo (retour de Mehdi 17/12) : la lettre demandée est toujours une lettre déjà apprise (cartes-pièges inconnues autorisées) | — | REVIEW (PR #38) |
-| A61 | Jeux et prononciation (retour de Mehdi 17/12) : répète après moi, dis le son (micro), mode parent, chasse, oui/non, mémory, intrus, pareil/différent, points, défi éclair, rythme des leçons, histoire de Nour, étude reconnaissance | A60 | REVIEW (PR #39) |
-| A62 | Vrais sons des lettres (les 28 enregistrements sont des noms ; sons découpés + 5 assemblés, à valider à l'oreille), exercice parlé honnête (« c'était pareil ? »), gerbe de lumières | A61 | REVIEW (PR #40) |
-| A63 | Nom des lettres au lieu du son (LETTER_VOICE) + jeu « Relie » (entendre → relier à la lettre) | A62 | REVIEW (PR #41) |
+| A60 | Progression crescendo (retour de Mehdi 17/12) : la lettre demandée est toujours une lettre déjà apprise (cartes-pièges inconnues autorisées) | — | DONE (PR #38) |
+| A61 | Jeux et prononciation (retour de Mehdi 17/12) : répète après moi, dis le son (micro), mode parent, chasse, oui/non, mémory, intrus, pareil/différent, points, défi éclair, rythme des leçons, histoire de Nour, étude reconnaissance | A60 | DONE (PR #39) |
+| A62 | Vrais sons des lettres (les 28 enregistrements sont des noms ; sons découpés + 5 assemblés, à valider à l'oreille), exercice parlé honnête (« c'était pareil ? »), gerbe de lumières | A61 | DONE (PR #40) |
+| A63 | Nom des lettres au lieu du son (LETTER_VOICE) + jeu « Relie » (entendre → relier à la lettre) | A62 | DONE (PR #41) |
+| A64 | Évolutions du 22/12 : mémory lettres seules, Relie au doigt, Mon alphabet, nom de la lettre (name-choice), lettres jumelles, écrire de mémoire, Nour grandit ; guides ENREGISTRER et TESTER-SUR-TELEPHONE | A63 | DONE (PR #42) |

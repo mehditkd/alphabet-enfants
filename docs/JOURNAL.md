@@ -2,6 +2,11 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-22 13:20 — direct (Claude avec Mehdi) — fusions + A64
+- Fait : relu et fusionné #37 (chadda), #38, #39, #40, #41 (#40 et #41 rejouées sur main après les fusions squash). A64 livrée et fusionnée (#42) : mémory lettres seules, Relie tracé au doigt, Mon alphabet, « Comment s'appelle cette lettre ? », lettres jumelles dans la révision, écrire de mémoire (Grands), Nour grandit + rubans en fin de leçon ; docs/ENREGISTRER.md, docs/TESTER-SUR-TELEPHONE.md. Aperçu Claude et gh-pages mis à jour.
+- Agents relancés à un rythme doux (développeur toutes les 4 h, relecteur 2×/jour, chef de projet le soir). Reste : A41 (récitateur : décision de Mehdi), A52, A53.
+- Question pour Mehdi : récitateur pour A41 ; enregistrer les 3 séances courtes (docs/ENREGISTRER.md).
+
 ## 2026-12-17 18:40 — direct (Claude avec Mehdi) — A63 noms + « Relie »
 - Fait : Mehdi : « on oublie le système de son, mets directement le nom de la lettre » + « relier selon le son à la bonne lettre ». Les leçons de lettres disent le nom (phrases.ts LETTER_VOICE='name', letterHeard) ; textes sans « son ». Jeu « Relie » (haut-parleurs ↔ lettres, trait vert). Testé dans le navigateur. Aperçu Claude + gh-pages mis à jour.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/41 (après #38, #39, #40)
