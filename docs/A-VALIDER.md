@@ -304,3 +304,14 @@ Où regarder : `docs/verses-a41.png` et `docs/CURRICULUM.md` (partie 9). Sur le 
 - **Prononciation** : pas de note automatique (voir docs/RECOGNITION.md). Sans adulte, c'est de l'entraînement (rien d'enregistré) ; avec « Je vérifie la prononciation », l'adulte note « Bien dit / À refaire » (3 essais au plus).
 - **Histoire de Nour** : une phrase par unité (la maison s'allume pièce par pièce) — textes à relire.
 - Questions pour l'enseignant : le modèle à imiter est la syllabe avec fatha (أَ بَ تَ…) — faut-il plutôt faire répéter le **nom** de la lettre au début ?
+
+## Publication dans les stores (A52)
+
+Où regarder : `docs/STORES.md` (étapes et règles), `docs/CONFIDENTIALITE.md` ; sur le téléphone : espace parents → « Confidentialité ».
+
+- [ ] **Identifiant de l'app** `com.mehditkd.alif` (iOS et Android) : il ne pourra plus changer après la première publication. À adapter au nom définitif ?
+- [ ] **Tranche d'âge Apple** (une seule) : proposition 6–8 ans. Google : 5 ans et moins, 6–8 ans, 9–12 ans.
+- [ ] **Sauvegarde Android dans le cloud désactivée** : rien ne quitte le téléphone, mais la progression est perdue en changeant de téléphone. D'accord ?
+- [ ] **Autorisation du micro** : le message du système s'affiche à l'enfant au premier exercice parlé. Faut-il la demander plutôt depuis l'espace parents (réglage « Exercices parlés ») ?
+- [ ] **Texte de la politique de confidentialité** (relire, adresse de contact à mettre sur les fiches).
+- [ ] **Conditions d'usage du texte coranique KFGQPC** à confirmer avant publication (déjà noté dans `DATA-SOURCES.md`).
