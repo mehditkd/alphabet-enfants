@@ -63,8 +63,8 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A40d | Section 5 — tanwin | A40c | DONE (PR #33) |
 | A40e | Section 6 — voyelles longues (madd naturel seulement) | A40c | DONE (PR #34) |
 | A40f | Section 7 — soukoun | A40c | DONE (PR #35) |
-| A40g | Section 8 — chadda | A40f | REVIEW (PR #37) |
-| A41 | Section 9 : lire Al-Fatiha et les courtes sourates depuis les données officielles, avec audio d'un récitateur verset par verset (source et licence documentées) | A40a → A40g | TODO |
+| A40g | Section 8 — chadda | A40f | DONE (PR #37) |
+| A41 | Section 9 : lire Al-Fatiha et les courtes sourates depuis les données officielles, avec audio d'un récitateur verset par verset (source et licence documentées) | A40a → A40g | DOING (dev, 22/12 — sans audio de récitateur en attendant le choix de Mehdi) |
 
 ## Finitions
 
