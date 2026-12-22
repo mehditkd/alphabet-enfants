@@ -54,6 +54,8 @@ export function SpeakGame(p: Props) {
         if (!alive) return;
         setPlaying(null);
         setStage('judge');
+        // The app cannot judge the pronunciation (docs/RECOGNITION.md): the child compares.
+        if (!p.adultChecks) void voice.say([phrase('instr.same_prompt')]);
       })();
       return () => {
         alive = false;
@@ -63,6 +65,7 @@ export function SpeakGame(p: Props) {
       setSilentCount((n) => n + 1);
       void voice.say([phrase('instr.not_heard')]);
     }
+    if (mic.state === 'tooLong') void voice.say([phrase('instr.too_long')]);
     return undefined;
   }, [mic.state]);
 
@@ -85,7 +88,7 @@ export function SpeakGame(p: Props) {
   };
 
   const letterCard = (
-    <AnswerCard arabic={getLetter(target).char} size={side} state={stage === 'judge' ? 'correct' : 'idle'} accessibilityLabel={getLetter(target).nameFr} />
+    <AnswerCard arabic={getLetter(target).char} size={side} state="idle" accessibilityLabel={getLetter(target).nameFr} />
   );
 
   // Without a microphone the exercise still works: say it aloud, then hear the right sound.
@@ -134,7 +137,7 @@ export function SpeakGame(p: Props) {
             <Icon name="mic" size={56} color={colors.onColor} />
           </Pressable>
           <AppText variant="body" center color={colors.inkSoft}>
-            {mic.state === 'listening' ? gameText.micListening : mic.state === 'silent' ? gameText.notHeard : ''}
+            {mic.state === 'listening' ? gameText.micListening : mic.state === 'silent' ? gameText.notHeard : mic.state === 'tooLong' ? gameText.tooLong : ''}
           </AppText>
         </View>
       )}
@@ -147,9 +150,12 @@ export function SpeakGame(p: Props) {
       )}
 
       {stage === 'judge' && !p.adultChecks && (
-        <View style={styles.row}>
-          <BigButton label={gameText.again} variant="secondary" onPress={again} />
-          <BigButton label={gameText.good} variant="success" onPress={() => p.onDone({ missed: [], scored: false })} />
+        <View style={styles.col}>
+          <AppText variant="body" bold center>{gameText.samePrompt}</AppText>
+          <View style={styles.row}>
+            <BigButton label={gameText.again} variant="secondary" onPress={again} />
+            <BigButton label={gameText.sameAsModel} variant="success" onPress={() => p.onDone({ missed: [], scored: false })} />
+          </View>
         </View>
       )}
       {stage === 'judge' && p.adultChecks && (

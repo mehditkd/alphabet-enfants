@@ -366,15 +366,18 @@ export const fr = {
     micDenied: 'Dis le son à voix haute, puis touche le haut-parleur pour écouter la bonne réponse.',
     micDeniedParent: 'Pour les parents : le micro n’est pas disponible ici (autorisation refusée ou aperçu web).',
     notHeard: 'Je ne t’ai pas entendu. Parle plus fort !',
+    tooLong: 'Dis juste le son, tout court !',
+    samePrompt: 'Écoute bien : c’était pareil ?',
     yourVoice: 'Ta voix',
     model: 'Le modèle',
     hearAnswer: 'Écouter la réponse',
-    again: 'Encore',
+    again: 'Pas encore',
     good: 'C’est bon !',
+    sameAsModel: 'Pareil !',
     parentCheck: 'Pour l’adulte : c’était bien dit ?',
     parentGood: 'Bien dit',
     parentAgain: 'À refaire',
-    spoke: 'Bravo, tu l’as dit !',
+    spoke: 'Bravo, continue de t’entraîner !',
   },
   // A40a2 — « J'assemble » (written, never spoken: Nour only names the letters).
   assemble: {
@@ -853,6 +856,8 @@ export const fr = {
     'instr.say_sound': 'Quel son fait cette lettre ? Dis-le à voix haute !',
     'instr.mic': 'Appuie sur le micro et parle.',
     'instr.not_heard': 'Je ne t’ai pas entendu. Appuie sur le micro et parle fort.',
+    'instr.too_long': 'Dis juste le son, tout court.',
+    'instr.same_prompt': 'C’était pareil ?',
 
     // Tracing hints (from src/core/trace.ts results).
     'hint.start_right': 'Commence par la droite.',
