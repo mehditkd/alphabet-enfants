@@ -1,5 +1,5 @@
-import { useEffect, type ReactNode } from 'react';
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { useEffect, useState, type ReactNode } from 'react';
+import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -15,6 +15,8 @@ import {
   BOUNCE_SCALE,
   CARD_START_SCALE,
   cardDelay,
+  cardEntranceEndsAt,
+  entranceCutShort,
   MOTION,
   POP_SPRING,
   shakeOffsets,
@@ -60,12 +62,27 @@ export function AnswerCard({ arabic, children, state = 'idle', onPress, accessib
   const enter = useSharedValue(entering ? 0 : 1);
   const badgePop = useSharedValue(1);
 
+  // A67: whether the entrance is over. Reanimated hands React the first frame of an animated
+  // style (here: transparent and small) and keeps it as the element's props for the whole life
+  // of the card; only its own frame updates make the card visible. On the web, the card could
+  // therefore stay hidden when those updates did not run or were overwritten (seen when a card
+  // went back to idle after « pas encore »). Once the entrance is over, the entrance style is
+  // removed altogether: the card's own props then say « fully there » and nothing can hide it.
+  const [entered, setEntered] = useState(!entering);
+
   // Entrance: the cards pop in one after the other when the exercise appears.
   useEffect(() => {
     if (!entering) return;
     enter.value = withDelay(cardDelay(enterIndex), withSpring(1, POP_SPRING));
+    const t = setTimeout(() => setEntered(true), cardEntranceEndsAt(enterIndex));
+    return () => clearTimeout(t);
     // Only when the card is created.
   }, []);
+
+  // A card the child has already touched never waits for its entrance.
+  useEffect(() => {
+    if (!entered && entranceCutShort(state)) setEntered(true);
+  }, [state, entered]);
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -87,13 +104,13 @@ export function AnswerCard({ arabic, children, state = 'idle', onPress, accessib
     }
   }, [state, reduceMotion, scale, shiftX, lift, badgePop]);
 
+  const entrance = useAnimatedStyle(() => ({
+    opacity: Math.min(1, enter.value * 1.6),
+    transform: [{ scale: CARD_START_SCALE + (1 - CARD_START_SCALE) * enter.value }],
+  }));
+  // Reactions (press, bounce, soft shake): their first frame is the resting card.
   const animated = useAnimatedStyle(() => ({
-    opacity: enter.value < 1 ? Math.min(1, enter.value * 1.6) : 1,
-    transform: [
-      { translateX: shiftX.value },
-      { translateY: lift.value },
-      { scale: scale.value * (CARD_START_SCALE + (1 - CARD_START_SCALE) * enter.value) },
-    ],
+    transform: [{ translateX: shiftX.value }, { translateY: lift.value }, { scale: scale.value }],
   }));
   const badgeAnim = useAnimatedStyle(() => ({ transform: [{ scale: badgePop.value }] }));
 
@@ -105,8 +122,8 @@ export function AnswerCard({ arabic, children, state = 'idle', onPress, accessib
     : undefined;
 
   return (
-    <Animated.View style={[{ width: width ?? side, height: side + touch.edge }, animated, style]}>
-      <View style={{ flex: 1, opacity: a.opacity }}>
+    <Animated.View style={[{ width: width ?? side, height: side + touch.edge }, entered ? null : entrance, style]}>
+      <Animated.View style={[styles.fill, animated, { opacity: a.opacity }]}>
         <Sink
           accessibilityLabel={stateLabel ? `${accessibilityLabel}, ${stateLabel}` : accessibilityLabel}
           accessibilityState={{ selected: state === 'selected', disabled: !pressable }}
@@ -131,12 +148,13 @@ export function AnswerCard({ arabic, children, state = 'idle', onPress, accessib
             </Animated.View>
           )}
         </Sink>
-      </View>
+      </Animated.View>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
+  fill: { flex: 1 },
   face: {
     borderWidth: 3,
     alignItems: 'center',

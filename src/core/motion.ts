@@ -71,6 +71,28 @@ export function cardsSettledAt(count: number, reduceMotion = false): number {
   return cardDelay(count - 1) + MOTION.cardIn;
 }
 
+/** Time left to the pop spring to settle (its small overshoot) after `MOTION.cardIn`. */
+export const CARD_SETTLE = 260;
+
+/**
+ * A67: when the entrance of the card at `index` is over for good (ms after it appears). From
+ * then on the card no longer depends on the entrance animation at all: it is drawn fully there
+ * even if the animation never ran (paused frames in a hidden tab or preview, a cancelled
+ * animation) or if the first frame of the entrance is applied again by the renderer (web).
+ */
+export function cardEntranceEndsAt(index: number, reduceMotion = false): number {
+  if (reduceMotion) return 0;
+  return cardDelay(index) + MOTION.cardIn + CARD_SETTLE;
+}
+
+/**
+ * A67: a card the child has already touched (any state but idle) is always fully there: its
+ * entrance ends at once instead of waiting for the animation.
+ */
+export function entranceCutShort(state: string): boolean {
+  return state !== 'idle';
+}
+
 /**
  * Distance (dp) an exercise slides when it comes in or goes out: a fraction of the screen,
  * enough to read as "next" without crossing the whole screen (which would feel slow).
