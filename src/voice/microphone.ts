@@ -11,9 +11,9 @@ import {
   type AudioPlayer,
 } from 'expo-audio';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { analyse, meterLevel, shouldStop, type LevelSample } from '../core/speech';
+import { meterLevel, shouldStop, verdict, type LevelSample } from '../core/speech';
 
-export type MicState = 'idle' | 'asking' | 'denied' | 'listening' | 'heard' | 'silent';
+export type MicState = 'idle' | 'asking' | 'denied' | 'listening' | 'heard' | 'silent' | 'tooLong';
 
 const POLL_MS = 50;
 
@@ -47,9 +47,9 @@ export function useMicrophone() {
     }
     if (!alive.current) return;
     setLevel(0);
-    const heard = decision === 'done' && analyse(samples.current).spoke;
-    setUri(heard ? recorder.uri : null);
-    setState(heard ? 'heard' : 'silent');
+    const v = decision === 'done' ? verdict(samples.current) : 'silent';
+    setUri(v === 'ok' ? recorder.uri : null);
+    setState(v === 'ok' ? 'heard' : v);
   }, [recorder]);
 
   const start = useCallback(async () => {

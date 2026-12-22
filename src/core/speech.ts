@@ -23,6 +23,8 @@ export const SPEECH = {
   maxMs: 4000,
   /** Nothing heard after this long: stop and say « je ne t'ai pas entendu ». */
   noVoiceMs: 3000,
+  /** A62: a letter sound is short; more voice than this = a word or a sentence (« dis juste le son »). */
+  maxVoiceMs: 1500,
   /** Samples used to measure the room noise at the start. */
   noiseWindowMs: 250,
 } as const;
@@ -71,6 +73,13 @@ export function shouldStop(samples: readonly LevelSample[], now: number): StopDe
   if (now - start >= SPEECH.maxMs) return a.spoke ? 'done' : 'silent';
   if (!a.spoke && a.firstVoiceAt === undefined && now - start >= SPEECH.noVoiceMs) return 'silent';
   return 'continue';
+}
+
+/** A62: what the recording sounds like, before any comparison: nothing, too long, or a short sound. */
+export function verdict(samples: readonly LevelSample[]): 'silent' | 'tooLong' | 'ok' {
+  const a = analyse(samples);
+  if (!a.spoke) return 'silent';
+  return a.voiceMs > SPEECH.maxVoiceMs ? 'tooLong' : 'ok';
 }
 
 /** A 0–1 level for the microphone animation. */

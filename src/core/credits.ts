@@ -65,7 +65,7 @@ export const CREDIT_SECTIONS: readonly CreditSection[] = [
   {
     id: 'voice',
     entries: [
-      { id: 'voiceRecorded', status: 'validate', files: [{ path: 'assets/voice/ar/', count: 28 }] },
+      { id: 'voiceRecorded', status: 'validate', files: [{ path: 'assets/voice/ar/name/', count: 28 }, { path: 'assets/voice/ar/sound/', count: 28 }] },
       { id: 'voiceSynth', status: 'ok', files: [] },
     ],
   },
