@@ -55,7 +55,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 
 | ID | Tâche | Dépend de | Statut |
 |---|---|---|---|
-| A40 | Sections 2–8 (découpée par le chef de projet le 13/12 en A40a → A40g, une section par PR ; détailler dans `curriculum.ts` les sections en squelette, tout marqué `à valider`, sans inventer de règle de tajwid) | A12, A05 | TODO (voir sous-tâches) |
+| A40 | Sections 2–8 (découpée par le chef de projet le 13/12 en A40a → A40g, une section par PR ; détailler dans `curriculum.ts` les sections en squelette, tout marqué `à valider`, sans inventer de règle de tajwid) | A12, A05 | DONE (A40a → A40g fusionnées) |
 | A40a | Section 2 — lettres attachées : exercices de formes début/milieu/fin (reconnaître la lettre dans un mot de lettres, tracer avec les modèles d'A13b) | A12, A14, A13b | DONE (PR #28) |
 | A40a2 | Section 2 — exercice « J'assemble » jouable (suivi du relecteur, 14/12) : remettre dans l'ordre, de droite à gauche, les lettres d'une courte chaîne (`S2_COMBOS`, type `assemble` déjà prévu dans `curriculum.ts`), retour immédiat, Petits sans lecture ; tout marqué `à valider` | A40a | DONE (PR #36) |
 | A40b | Section 3 — lettres détachées qui ouvrent certaines sourates (ex. début d'Al-Baqarah) : texte pris uniquement par `getVerse()`, jamais tapé | A40a | DONE (PR #31) |
@@ -64,7 +64,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A40e | Section 6 — voyelles longues (madd naturel seulement) | A40c | DONE (PR #34) |
 | A40f | Section 7 — soukoun | A40c | DONE (PR #35) |
 | A40g | Section 8 — chadda | A40f | DONE (PR #37) |
-| A41 | Section 9 : lire Al-Fatiha et les courtes sourates depuis les données officielles, avec audio d'un récitateur verset par verset (source et licence documentées) | A40a → A40g | DOING (dev, 22/12 — sans audio de récitateur en attendant le choix de Mehdi) |
+| A41 | Section 9 : lire Al-Fatiha et les courtes sourates depuis les données officielles, avec audio d'un récitateur verset par verset (source et licence documentées) | A40a → A40g | REVIEW (PR #45 — sans audio de récitateur, en attente du choix de Mehdi) |
 
 ## Finitions
 

@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-22 16:15 — développeur — A41
+- Fait : partie 9 jouable (15 sourates : Al-Fâtiha puis An-Nâs → Al-Qâri'a). `src/core/verses.ts` coupe le texte officiel (`getVerse`) à ses espaces, numéro de fin de verset gardé à part, nom arabe pris dans `surahs.json` — rien de tapé (testé : les mots recollés = texte officiel ; aucune lettre arabe dans le code A41). Exercices `read-verse` (lire à voix haute en touchant chaque mot de droite à gauche ; 1re fois guidé par la lumière de Nour, non compté) et `order-verse` (remettre 2 à 4 mots dans l'ordre, un long verset en morceaux). Leçons de 2 versets (12 mots) au plus + « Toute la sourate » ; verrou = chaque verset lu seul (`verse:s-a`). Écran de début (nom de la sourate, ornements), nœud du chemin (ornement du verset), fête « Tu as lu toute la sourate ! » (« Ta première sourate ! » pour Al-Fâtiha). 21 tests (1163 au total), export web OK ; leçons jouées dans Chromium à 390 et 360 px sans erreur console. Capture `docs/verses-a41.png`.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/45
+- Décisions : aucune PR avec corrections demandées ; A41 première tâche libre (A40g fusionnée : passée `DONE`, A40 parent aussi). Pas de récitateur (décision de Mehdi en attente, aucune source sous licence joignable) : l'enfant lit lui-même, l'étape « Écoute » viendra devant `read-verse`. Pas de synthèse vocale pour le Coran. « Toute la sourate » garde tous les versets même pour les Petits (jusqu'à 11 très courts). Rien d'arabe n'est dit après une erreur sur un verset (seulement un mot doux en français).
+- Reste / problèmes : relecteur → #45. Restent A52 et A53. Le menu des parties montre « 9 » comme icône de la partie 9 (comme « 3 »).
+- Question pour Mehdi : quel récitateur (et sa licence) pour l'audio verset par verset ? Valider `docs/A-VALIDER.md`, section « Partie 9 ».
+
 ## 2026-12-22 14:40 — direct (Claude avec Mehdi) — A65 démarrage + A66 menu
 - Fait : animation de démarrage avec le nom (fr.app.name = « Alif », à changer quand le nom sera choisi) ; menu « Que veux-tu faire ? » (9 parties + Mon alphabet + Ma maison) qui amène le chemin à la leçon de la partie ; réglage parent « Ouvrir toutes les leçons ». Testés dans Chromium. Aperçu + gh-pages mis à jour.
 - PR : #43, #44 (fusionnées).
