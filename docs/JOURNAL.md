@@ -2,6 +2,32 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-22 20:05 — développeur — A52
+- Fait : configuration stores sans rien lancer. `app.json` :
+  - identifiant `com.mehditkd.alif` ;
+  - déclaration de confidentialité Apple (aucun suivi, aucune donnée ; raisons d'API reprises des `PrivacyInfo.xcprivacy` installés) ;
+  - `usesNonExemptEncryption: false` ;
+  - permissions Android bloquées (`AD_ID`, stockage, fenêtres flottantes, médias) ;
+  - `allowBackup: false` ;
+  - expo-audio sans arrière-plan (retire le service de premier plan Android et le mode audio d'arrière-plan iOS).
+
+  `eas.json` : `preview` (APK interne), `production`. Écran parents « Confidentialité » (texte dans `fr.ts`, copié dans `docs/CONFIDENTIALITE.md`). `docs/STORES.md` : étapes pour Mehdi + règles Apple Kids / Google Familles. `tests/store-compliance.test.ts` (15 tests, 1157 au total). Manifeste vérifié par `expo prebuild` dans un dossier temporaire. Export web OK ; écran joué dans Chromium à 390 et 360 px sans erreur. Capture : `docs/privacy-a52.png`.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/46
+- Décisions :
+  - PR #45 sans corrections demandées, donc A52 était la première tâche libre.
+  - Pas de profil `development` dans `eas.json` : il demanderait d'ajouter expo-dev-client.
+  - `INTERNET` gardée : nécessaire en développement, et le test garantit qu'aucun code n'ouvre de connexion.
+  - Sauvegarde Android dans le cloud coupée, conformément au cahier des charges (« aucune donnée envoyée »).
+- Reste / problèmes : la documentation Expo et celle des stores n'étaient pas joignables (récupération web refusée). Les clés sont vérifiées avec `@expo/config-types` et `prebuild`, mais `eas.json` et les règles des stores sont à revérifier avant la soumission. Relecteur → #45 puis #46. Reste A53 (recette), qui dépend de tout.
+- Question pour Mehdi : voir `docs/A-VALIDER.md`, section A52 :
+  - identifiant de l'app ;
+  - tranche d'âge Apple ;
+  - sauvegarde coupée ;
+  - autorisation du micro demandée à l'enfant ;
+  - adresse de contact et hébergement de la politique de confidentialité.
+
+  Les comptes Apple et Google sont payants : rien n'est fait sans son accord.
+
 ## 2026-12-22 16:15 — développeur — A41
 - Fait : partie 9 jouable (15 sourates : Al-Fâtiha puis An-Nâs → Al-Qâri'a). `src/core/verses.ts` coupe le texte officiel (`getVerse`) à ses espaces, numéro de fin de verset gardé à part, nom arabe pris dans `surahs.json` — rien de tapé (testé : les mots recollés = texte officiel ; aucune lettre arabe dans le code A41). Exercices `read-verse` (lire à voix haute en touchant chaque mot de droite à gauche ; 1re fois guidé par la lumière de Nour, non compté) et `order-verse` (remettre 2 à 4 mots dans l'ordre, un long verset en morceaux). Leçons de 2 versets (12 mots) au plus + « Toute la sourate » ; verrou = chaque verset lu seul (`verse:s-a`). Écran de début (nom de la sourate, ornements), nœud du chemin (ornement du verset), fête « Tu as lu toute la sourate ! » (« Ta première sourate ! » pour Al-Fâtiha). 21 tests (1163 au total), export web OK ; leçons jouées dans Chromium à 390 et 360 px sans erreur console. Capture `docs/verses-a41.png`.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/45

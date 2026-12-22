@@ -72,7 +72,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 |---|---|---|---|
 | A50 | Icône, écran de démarrage, nom de l'app (3 propositions pour Mehdi) | A02 | DONE (PR #29) |
 | A51 | Accessibilité, performance, test de chaque écran « sans adulte » (checklist dans le journal) | A14, A20 | DONE (PR #30) |
-| A52 | Configuration EAS et conformité Kids/Familles (sans build payant sans accord de Mehdi) | A50 | DOING (dev, 2026-12-22) |
+| A52 | Configuration EAS et conformité Kids/Familles (sans build payant sans accord de Mehdi) | A50 | REVIEW (PR #46) |
 | A53 | Recette complète V1 | toutes | TODO |
 | A60 | Progression crescendo (retour de Mehdi 17/12) : la lettre demandée est toujours une lettre déjà apprise (cartes-pièges inconnues autorisées) | — | DONE (PR #38) |
 | A61 | Jeux et prononciation (retour de Mehdi 17/12) : répète après moi, dis le son (micro), mode parent, chasse, oui/non, mémory, intrus, pareil/différent, points, défi éclair, rythme des leçons, histoire de Nour, étude reconnaissance | A60 | DONE (PR #39) |
