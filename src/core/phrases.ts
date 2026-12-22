@@ -39,6 +39,18 @@ export function letterName(letterId: string): Utterance {
   return { id: `ar.name.${l.id}`, text: l.nameAr, lang: 'ar', rate: 0.8 };
 }
 
+/**
+ * A63 (Mehdi, 17/12: « on oublie le système de son, mets directement le nom de la lettre ») —
+ * what the child HEARS for a letter in the letter lessons: its name for now. Switch to 'sound'
+ * when the 28 short sounds (أَ بَ تَ …) are recorded and validated.
+ */
+export const LETTER_VOICE: 'name' | 'sound' = 'name';
+
+/** The letter as heard in the letter lessons (name for now, see LETTER_VOICE). */
+export function letterHeard(letterId: string): Utterance {
+  return LETTER_VOICE === 'name' ? letterName(letterId) : letterSound(letterId);
+}
+
 /** The letter's sound, with fatha, as said in the first lessons (same recording as the fatha syllable). */
 export function letterSound(letterId: string): Utterance {
   const l = getLetter(letterId);

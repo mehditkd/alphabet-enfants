@@ -244,11 +244,11 @@ describe('lesson engine: what Nour says', () => {
   it('instructions name the letter or play its sound, never a hand-typed text', () => {
     const run = start();
     const discover = currentStep(run)!;
-    expect(ids(instructionFor(discover))).toEqual(['fr.instr.discover', 'ar.name.ba', 'fr.instr.repeat_after', 'ar.syl.ba.fatha']);
+    expect(ids(instructionFor(discover))).toEqual(['fr.instr.discover', 'ar.name.ba', 'fr.instr.repeat_after', 'ar.name.ba']); // A63: the name
     for (const s of run.steps) {
       const said = ids(instructionFor(s));
       if (s.kind === 'listen-tap' || s.kind === 'find-by-dots') expect(said).toEqual(['fr.instr.touch_letter', `ar.name.${s.target}`]);
-      if (s.kind === 'sound-pair') expect(said).toEqual(['fr.instr.match_sound', `ar.syl.${s.target}.fatha`]);
+      if (s.kind === 'sound-pair') expect(said).toEqual(['fr.instr.match_sound', `ar.name.${s.target}`]); // A63
     }
     const forms = startLesson(getLesson('s2-forms-ba'), 'petits', emptyLearner(), T0, { rnd: seededRandom(2) });
     expect(ids(instructionFor(forms.steps[0]))).toEqual(['fr.instr.forms', 'ar.name.ba']);
@@ -299,7 +299,7 @@ describe('lesson engine: what Nour says', () => {
     expect(said[0]).toMatch(/^fr\.gentle\.\d$/);
     expect(said[1]).toBe(answerSpeech(step).id);
     const sp = { ...step, kind: 'sound-pair' as const };
-    expect(answerSpeech(sp).id).toBe(`ar.syl.${step.target}.fatha`);
+    expect(answerSpeech(sp).id).toBe(`ar.name.${step.target}`); // A63: the name for now
     expect(answerSpeech(step, 'alif').id).toBe('ar.name.alif');
   });
 
