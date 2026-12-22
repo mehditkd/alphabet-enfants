@@ -178,6 +178,7 @@ function Hub() {
       <Card title={t.hub.settings}>
         <ToggleRow label={t.hub.sounds} hint={t.hub.soundsHint} value={settings.sounds} onChange={(v) => void patch('sounds', v)} />
         <ToggleRow label={t.hub.haptics} hint={t.hub.hapticsHint} value={settings.haptics} onChange={(v) => void patch('haptics', v)} />
+        <ToggleRow label={t.hub.openAll} hint={t.hub.openAllHint} value={settings.openAll} onChange={(v) => void patch('openAll', v)} />
         <ToggleRow label={t.hub.speakingCheck} hint={t.hub.speakingCheckHint} value={settings.speakingCheck} onChange={(v) => void patch('speakingCheck', v)} />
         <View style={styles.block}>
           <AppText variant="body">{t.hub.voiceSpeed}</AppText>

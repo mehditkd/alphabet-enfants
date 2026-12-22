@@ -152,9 +152,11 @@ export function unitStatus(unit: Unit, state: PathState, learner: Learner): Unit
  * Builds the rows of the path. `stars` = best stars per finished lesson (repo.lessonStars);
  * its keys are also the set of finished lessons.
  */
-export function buildPath(stars: ReadonlyMap<string, number>, learner: Learner, c: readonly Section[] = CURRICULUM): PathView {
+export function buildPath(
+  stars: ReadonlyMap<string, number>, learner: Learner, c: readonly Section[] = CURRICULUM, opts: { openAll?: boolean } = {},
+): PathView {
   const done = new Set(stars.keys());
-  const state = pathState(done, learner, c);
+  const state = pathState(done, learner, c, opts);
   const rows: PathRow[] = [];
   let tint = 0;
   let decorCount = 0;

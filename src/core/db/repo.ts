@@ -293,6 +293,8 @@ export type Settings = {
   spokenInstructions: Record<string, number>;
   /** A61: an adult checks the pronunciation in speaking exercises (« Bien dit / À refaire »). */
   speakingCheck: boolean;
+  /** A66: every lesson is open (teacher mode, parent setting). */
+  openAll: boolean;
   /** A61: best flash challenge score of each child (key: child id). */
   flashBest: Record<string, number>;
 };
@@ -306,6 +308,7 @@ export const DEFAULT_SETTINGS: Settings = {
   sounds: true,
   spokenInstructions: {},
   speakingCheck: false,
+  openAll: false,
   flashBest: {},
 };
 
@@ -320,6 +323,7 @@ const VALID: Validators = {
   sounds: (v): v is boolean => typeof v === 'boolean',
   spokenInstructions: (v): v is Record<string, number> => isCounts(v),
   speakingCheck: (v): v is boolean => typeof v === 'boolean',
+  openAll: (v): v is boolean => typeof v === 'boolean',
   flashBest: (v): v is Record<string, number> => isCounts(v),
 };
 
