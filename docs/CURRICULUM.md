@@ -684,66 +684,237 @@ Verrou : shadda-fatha, shadda-kasra, shadda-damma
 - **Entraînement** `s8-u4-practice` — P 8 · G 12
   Syllabe entendue → syllabe إِتِّ (voyelles) ; Syllabe entendue → syllabe أَجَّ (voyelles) ; Lire la syllabe → son أَخَّ (voyelles) *(G)* ; Syllabe entendue → syllabe أُرُّ (voyelles) ; Syllabe entendue → syllabe إِسِّ (lettres) ; Lire la syllabe → son إِصِّ (voyelles) *(G)* ; Syllabe entendue → syllabe أَعَّ (voyelles) ; Syllabe entendue → syllabe أُفُّ (voyelles) ; Lire la syllabe → son أَضَّ (voyelles) *(G)* ; Syllabe entendue → syllabe إِهِّ (lettres) ; Syllabe entendue → syllabe أُلُّ (voyelles) ; Lire la syllabe → son أُنُّ (voyelles) *(G)*
 
-## Section 9 — Lire le Coran (squelette, à valider)
+## Section 9 — Lire le Coran (détaillée, à valider)
 
 Lire Al-Fâtiha puis les courtes sourates du juz ʿAmma, verset par verset, avec un récitateur.
 
-### s9-u1 — Sourate 1
+### s9-u1 — Sourate Al-Fātiḥah
+
+Verrou : lire seul chaque verset (7 versets)
 
 - Sourate 1 (Al-Fātiḥah), 7 versets
 
-### s9-u2 — Sourate 114
+- **Versets 1 et 2** `s9-u1-l1` — P 6 · G 6
+  Lire le verset, mot après mot 1:1 (guidé) ; Lire le verset, mot après mot 1:2 (guidé) ; Remettre les mots du verset dans l’ordre 1:1 mots 1–4 ; Remettre les mots du verset dans l’ordre 1:2 mots 1–4 ; Lire le verset, mot après mot 1:1 ; Lire le verset, mot après mot 1:2
+- **Versets 3 et 4** `s9-u1-l2` — P 6 · G 6
+  Lire le verset, mot après mot 1:3 (guidé) ; Lire le verset, mot après mot 1:4 (guidé) ; Remettre les mots du verset dans l’ordre 1:3 mots 1–2 ; Remettre les mots du verset dans l’ordre 1:4 mots 1–3 ; Lire le verset, mot après mot 1:3 ; Lire le verset, mot après mot 1:4
+- **Versets 5 et 6** `s9-u1-l3` — P 6 · G 6
+  Lire le verset, mot après mot 1:5 (guidé) ; Lire le verset, mot après mot 1:6 (guidé) ; Remettre les mots du verset dans l’ordre 1:5 mots 1–4 ; Remettre les mots du verset dans l’ordre 1:6 mots 1–3 ; Lire le verset, mot après mot 1:5 ; Lire le verset, mot après mot 1:6
+- **Verset 7** `s9-u1-l4` — P 5 · G 5
+  Lire le verset, mot après mot 1:7 (guidé) ; Remettre les mots du verset dans l’ordre 1:7 mots 1–3 ; Remettre les mots du verset dans l’ordre 1:7 mots 4–6 ; Remettre les mots du verset dans l’ordre 1:7 mots 7–9 ; Lire le verset, mot après mot 1:7
+- **Toute la sourate** `s9-u1-all` — P 7 · G 7
+  Lire le verset, mot après mot 1:1 ; Lire le verset, mot après mot 1:2 ; Lire le verset, mot après mot 1:3 ; Lire le verset, mot après mot 1:4 ; Lire le verset, mot après mot 1:5 ; Lire le verset, mot après mot 1:6 ; Lire le verset, mot après mot 1:7
+
+### s9-u2 — Sourate An-Nās
+
+Verrou : lire seul chaque verset (6 versets)
 
 - Sourate 114 (An-Nās), 6 versets
 
-### s9-u3 — Sourate 113
+- **Versets 1 et 2** `s9-u2-l1` — P 6 · G 6
+  Lire le verset, mot après mot 114:1 (guidé) ; Lire le verset, mot après mot 114:2 (guidé) ; Remettre les mots du verset dans l’ordre 114:1 mots 1–4 ; Remettre les mots du verset dans l’ordre 114:2 mots 1–2 ; Lire le verset, mot après mot 114:1 ; Lire le verset, mot après mot 114:2
+- **Versets 3 et 4** `s9-u2-l2` — P 6 · G 6
+  Lire le verset, mot après mot 114:3 (guidé) ; Lire le verset, mot après mot 114:4 (guidé) ; Remettre les mots du verset dans l’ordre 114:3 mots 1–2 ; Remettre les mots du verset dans l’ordre 114:4 mots 1–4 ; Lire le verset, mot après mot 114:3 ; Lire le verset, mot après mot 114:4
+- **Versets 5 et 6** `s9-u2-l3` — P 7 · G 7
+  Lire le verset, mot après mot 114:5 (guidé) ; Lire le verset, mot après mot 114:6 (guidé) ; Remettre les mots du verset dans l’ordre 114:5 mots 1–3 ; Remettre les mots du verset dans l’ordre 114:5 mots 4–5 ; Remettre les mots du verset dans l’ordre 114:6 mots 1–3 ; Lire le verset, mot après mot 114:5 ; Lire le verset, mot après mot 114:6
+- **Toute la sourate** `s9-u2-all` — P 6 · G 6
+  Lire le verset, mot après mot 114:1 ; Lire le verset, mot après mot 114:2 ; Lire le verset, mot après mot 114:3 ; Lire le verset, mot après mot 114:4 ; Lire le verset, mot après mot 114:5 ; Lire le verset, mot après mot 114:6
+
+### s9-u3 — Sourate Al-Falaq
+
+Verrou : lire seul chaque verset (5 versets)
 
 - Sourate 113 (Al-Falaq), 5 versets
 
-### s9-u4 — Sourate 112
+- **Versets 1 et 2** `s9-u3-l1` — P 6 · G 6
+  Lire le verset, mot après mot 113:1 (guidé) ; Lire le verset, mot après mot 113:2 (guidé) ; Remettre les mots du verset dans l’ordre 113:1 mots 1–4 ; Remettre les mots du verset dans l’ordre 113:2 mots 1–4 ; Lire le verset, mot après mot 113:1 ; Lire le verset, mot après mot 113:2
+- **Versets 3 et 4** `s9-u3-l2` — P 8 · G 8
+  Lire le verset, mot après mot 113:3 (guidé) ; Lire le verset, mot après mot 113:4 (guidé) ; Remettre les mots du verset dans l’ordre 113:3 mots 1–3 ; Remettre les mots du verset dans l’ordre 113:3 mots 4–5 ; Remettre les mots du verset dans l’ordre 113:4 mots 1–3 ; Remettre les mots du verset dans l’ordre 113:4 mots 4–5 ; Lire le verset, mot après mot 113:3 ; Lire le verset, mot après mot 113:4
+- **Verset 5** `s9-u3-l3` — P 4 · G 4
+  Lire le verset, mot après mot 113:5 (guidé) ; Remettre les mots du verset dans l’ordre 113:5 mots 1–3 ; Remettre les mots du verset dans l’ordre 113:5 mots 4–5 ; Lire le verset, mot après mot 113:5
+- **Toute la sourate** `s9-u3-all` — P 5 · G 5
+  Lire le verset, mot après mot 113:1 ; Lire le verset, mot après mot 113:2 ; Lire le verset, mot après mot 113:3 ; Lire le verset, mot après mot 113:4 ; Lire le verset, mot après mot 113:5
+
+### s9-u4 — Sourate Al-Ikhlāṣ
+
+Verrou : lire seul chaque verset (4 versets)
 
 - Sourate 112 (Al-Ikhlāṣ), 4 versets
 
-### s9-u5 — Sourate 111
+- **Versets 1 et 2** `s9-u4-l1` — P 6 · G 6
+  Lire le verset, mot après mot 112:1 (guidé) ; Lire le verset, mot après mot 112:2 (guidé) ; Remettre les mots du verset dans l’ordre 112:1 mots 1–4 ; Remettre les mots du verset dans l’ordre 112:2 mots 1–2 ; Lire le verset, mot après mot 112:1 ; Lire le verset, mot après mot 112:2
+- **Versets 3 et 4** `s9-u4-l2` — P 7 · G 7
+  Lire le verset, mot après mot 112:3 (guidé) ; Lire le verset, mot après mot 112:4 (guidé) ; Remettre les mots du verset dans l’ordre 112:3 mots 1–4 ; Remettre les mots du verset dans l’ordre 112:4 mots 1–3 ; Remettre les mots du verset dans l’ordre 112:4 mots 4–5 ; Lire le verset, mot après mot 112:3 ; Lire le verset, mot après mot 112:4
+- **Toute la sourate** `s9-u4-all` — P 4 · G 4
+  Lire le verset, mot après mot 112:1 ; Lire le verset, mot après mot 112:2 ; Lire le verset, mot après mot 112:3 ; Lire le verset, mot après mot 112:4
+
+### s9-u5 — Sourate Al-Masad
+
+Verrou : lire seul chaque verset (5 versets)
 
 - Sourate 111 (Al-Masad), 5 versets
 
-### s9-u6 — Sourate 110
+- **Versets 1 et 2** `s9-u5-l1` — P 8 · G 8
+  Lire le verset, mot après mot 111:1 (guidé) ; Lire le verset, mot après mot 111:2 (guidé) ; Remettre les mots du verset dans l’ordre 111:1 mots 1–3 ; Remettre les mots du verset dans l’ordre 111:1 mots 4–5 ; Remettre les mots du verset dans l’ordre 111:2 mots 1–3 ; Remettre les mots du verset dans l’ordre 111:2 mots 4–6 ; Lire le verset, mot après mot 111:1 ; Lire le verset, mot après mot 111:2
+- **Versets 3 et 4** `s9-u5-l2` — P 6 · G 6
+  Lire le verset, mot après mot 111:3 (guidé) ; Lire le verset, mot après mot 111:4 (guidé) ; Remettre les mots du verset dans l’ordre 111:3 mots 1–4 ; Remettre les mots du verset dans l’ordre 111:4 mots 1–3 ; Lire le verset, mot après mot 111:3 ; Lire le verset, mot après mot 111:4
+- **Verset 5** `s9-u5-l3` — P 4 · G 4
+  Lire le verset, mot après mot 111:5 (guidé) ; Remettre les mots du verset dans l’ordre 111:5 mots 1–3 ; Remettre les mots du verset dans l’ordre 111:5 mots 4–5 ; Lire le verset, mot après mot 111:5
+- **Toute la sourate** `s9-u5-all` — P 5 · G 5
+  Lire le verset, mot après mot 111:1 ; Lire le verset, mot après mot 111:2 ; Lire le verset, mot après mot 111:3 ; Lire le verset, mot après mot 111:4 ; Lire le verset, mot après mot 111:5
+
+### s9-u6 — Sourate An-Naṣr
+
+Verrou : lire seul chaque verset (3 versets)
 
 - Sourate 110 (An-Naṣr), 3 versets
 
-### s9-u7 — Sourate 109
+- **Versets 1 et 2** `s9-u6-l1` — P 8 · G 8
+  Lire le verset, mot après mot 110:1 (guidé) ; Lire le verset, mot après mot 110:2 (guidé) ; Remettre les mots du verset dans l’ordre 110:1 mots 1–3 ; Remettre les mots du verset dans l’ordre 110:1 mots 4–5 ; Remettre les mots du verset dans l’ordre 110:2 mots 1–4 ; Remettre les mots du verset dans l’ordre 110:2 mots 5–7 ; Lire le verset, mot après mot 110:1 ; Lire le verset, mot après mot 110:2
+- **Verset 3** `s9-u6-l2` — P 4 · G 4
+  Lire le verset, mot après mot 110:3 (guidé) ; Remettre les mots du verset dans l’ordre 110:3 mots 1–4 ; Remettre les mots du verset dans l’ordre 110:3 mots 5–7 ; Lire le verset, mot après mot 110:3
+- **Toute la sourate** `s9-u6-all` — P 4 · G 4
+  Remettre les mots du verset dans l’ordre 110:1 mots 1–3 ; Lire le verset, mot après mot 110:1 ; Lire le verset, mot après mot 110:2 ; Lire le verset, mot après mot 110:3
+
+### s9-u7 — Sourate Al-Kāfirūn
+
+Verrou : lire seul chaque verset (6 versets)
 
 - Sourate 109 (Al-Kāfirūn), 6 versets
 
-### s9-u8 — Sourate 108
+- **Versets 1 et 2** `s9-u7-l1` — P 6 · G 6
+  Lire le verset, mot après mot 109:1 (guidé) ; Lire le verset, mot après mot 109:2 (guidé) ; Remettre les mots du verset dans l’ordre 109:1 mots 1–3 ; Remettre les mots du verset dans l’ordre 109:2 mots 1–4 ; Lire le verset, mot après mot 109:1 ; Lire le verset, mot après mot 109:2
+- **Versets 3 et 4** `s9-u7-l2` — P 8 · G 8
+  Lire le verset, mot après mot 109:3 (guidé) ; Lire le verset, mot après mot 109:4 (guidé) ; Remettre les mots du verset dans l’ordre 109:3 mots 1–3 ; Remettre les mots du verset dans l’ordre 109:3 mots 4–5 ; Remettre les mots du verset dans l’ordre 109:4 mots 1–3 ; Remettre les mots du verset dans l’ordre 109:4 mots 4–5 ; Lire le verset, mot après mot 109:3 ; Lire le verset, mot après mot 109:4
+- **Versets 5 et 6** `s9-u7-l3` — P 7 · G 7
+  Lire le verset, mot après mot 109:5 (guidé) ; Lire le verset, mot après mot 109:6 (guidé) ; Remettre les mots du verset dans l’ordre 109:5 mots 1–3 ; Remettre les mots du verset dans l’ordre 109:5 mots 4–5 ; Remettre les mots du verset dans l’ordre 109:6 mots 1–4 ; Lire le verset, mot après mot 109:5 ; Lire le verset, mot après mot 109:6
+- **Toute la sourate** `s9-u7-all` — P 6 · G 6
+  Lire le verset, mot après mot 109:1 ; Lire le verset, mot après mot 109:2 ; Lire le verset, mot après mot 109:3 ; Lire le verset, mot après mot 109:4 ; Lire le verset, mot après mot 109:5 ; Lire le verset, mot après mot 109:6
+
+### s9-u8 — Sourate Al-Kauthar
+
+Verrou : lire seul chaque verset (3 versets)
 
 - Sourate 108 (Al-Kauthar), 3 versets
 
-### s9-u9 — Sourate 107
+- **Versets 1 et 2** `s9-u8-l1` — P 6 · G 6
+  Lire le verset, mot après mot 108:1 (guidé) ; Lire le verset, mot après mot 108:2 (guidé) ; Remettre les mots du verset dans l’ordre 108:1 mots 1–3 ; Remettre les mots du verset dans l’ordre 108:2 mots 1–3 ; Lire le verset, mot après mot 108:1 ; Lire le verset, mot après mot 108:2
+- **Verset 3** `s9-u8-l2` — P 4 · G 4
+  Lire le verset, mot après mot 108:3 (guidé) ; Remettre les mots du verset dans l’ordre 108:3 mots 1–4 ; Lire le verset, mot après mot 108:3 ; Lire le verset, mot après mot 108:3
+- **Toute la sourate** `s9-u8-all` — P 4 · G 4
+  Remettre les mots du verset dans l’ordre 108:1 mots 1–3 ; Lire le verset, mot après mot 108:1 ; Lire le verset, mot après mot 108:2 ; Lire le verset, mot après mot 108:3
+
+### s9-u9 — Sourate Al-Mā‘ūn
+
+Verrou : lire seul chaque verset (7 versets)
 
 - Sourate 107 (Al-Mā‘ūn), 7 versets
 
-### s9-u10 — Sourate 106
+- **Versets 1 et 2** `s9-u9-l1` — P 6 · G 6
+  Lire le verset, mot après mot 107:1 (guidé) ; Lire le verset, mot après mot 107:2 (guidé) ; Remettre les mots du verset dans l’ordre 107:1 mots 1–4 ; Remettre les mots du verset dans l’ordre 107:2 mots 1–4 ; Lire le verset, mot après mot 107:1 ; Lire le verset, mot après mot 107:2
+- **Versets 3 et 4** `s9-u9-l2` — P 7 · G 7
+  Lire le verset, mot après mot 107:3 (guidé) ; Lire le verset, mot après mot 107:4 (guidé) ; Remettre les mots du verset dans l’ordre 107:3 mots 1–3 ; Remettre les mots du verset dans l’ordre 107:3 mots 4–5 ; Remettre les mots du verset dans l’ordre 107:4 mots 1–2 ; Lire le verset, mot après mot 107:3 ; Lire le verset, mot après mot 107:4
+- **Versets 5 et 6** `s9-u9-l3` — P 7 · G 7
+  Lire le verset, mot après mot 107:5 (guidé) ; Lire le verset, mot après mot 107:6 (guidé) ; Remettre les mots du verset dans l’ordre 107:5 mots 1–3 ; Remettre les mots du verset dans l’ordre 107:5 mots 4–5 ; Remettre les mots du verset dans l’ordre 107:6 mots 1–3 ; Lire le verset, mot après mot 107:5 ; Lire le verset, mot après mot 107:6
+- **Verset 7** `s9-u9-l4` — P 4 · G 4
+  Lire le verset, mot après mot 107:7 (guidé) ; Remettre les mots du verset dans l’ordre 107:7 mots 1–2 ; Lire le verset, mot après mot 107:7 ; Lire le verset, mot après mot 107:7
+- **Toute la sourate** `s9-u9-all` — P 7 · G 7
+  Lire le verset, mot après mot 107:1 ; Lire le verset, mot après mot 107:2 ; Lire le verset, mot après mot 107:3 ; Lire le verset, mot après mot 107:4 ; Lire le verset, mot après mot 107:5 ; Lire le verset, mot après mot 107:6 ; Lire le verset, mot après mot 107:7
+
+### s9-u10 — Sourate Quraish
+
+Verrou : lire seul chaque verset (4 versets)
 
 - Sourate 106 (Quraish), 4 versets
 
-### s9-u11 — Sourate 105
+- **Versets 1 et 2** `s9-u10-l1` — P 6 · G 6
+  Lire le verset, mot après mot 106:1 (guidé) ; Lire le verset, mot après mot 106:2 (guidé) ; Remettre les mots du verset dans l’ordre 106:1 mots 1–2 ; Remettre les mots du verset dans l’ordre 106:2 mots 1–4 ; Lire le verset, mot après mot 106:1 ; Lire le verset, mot après mot 106:2
+- **Versets 3 et 4** `s9-u10-l2` — P 7 · G 7
+  Lire le verset, mot après mot 106:3 (guidé) ; Lire le verset, mot après mot 106:4 (guidé) ; Remettre les mots du verset dans l’ordre 106:3 mots 1–4 ; Remettre les mots du verset dans l’ordre 106:4 mots 1–4 ; Remettre les mots du verset dans l’ordre 106:4 mots 5–7 ; Lire le verset, mot après mot 106:3 ; Lire le verset, mot après mot 106:4
+- **Toute la sourate** `s9-u10-all` — P 4 · G 4
+  Lire le verset, mot après mot 106:1 ; Lire le verset, mot après mot 106:2 ; Lire le verset, mot après mot 106:3 ; Lire le verset, mot après mot 106:4
+
+### s9-u11 — Sourate Al-Fīl
+
+Verrou : lire seul chaque verset (5 versets)
 
 - Sourate 105 (Al-Fīl), 5 versets
 
-### s9-u12 — Sourate 104
+- **Versets 1 et 2** `s9-u11-l1` — P 8 · G 8
+  Lire le verset, mot après mot 105:1 (guidé) ; Lire le verset, mot après mot 105:2 (guidé) ; Remettre les mots du verset dans l’ordre 105:1 mots 1–4 ; Remettre les mots du verset dans l’ordre 105:1 mots 5–7 ; Remettre les mots du verset dans l’ordre 105:2 mots 1–3 ; Remettre les mots du verset dans l’ordre 105:2 mots 4–5 ; Lire le verset, mot après mot 105:1 ; Lire le verset, mot après mot 105:2
+- **Versets 3 et 4** `s9-u11-l2` — P 6 · G 6
+  Lire le verset, mot après mot 105:3 (guidé) ; Lire le verset, mot après mot 105:4 (guidé) ; Remettre les mots du verset dans l’ordre 105:3 mots 1–4 ; Remettre les mots du verset dans l’ordre 105:4 mots 1–4 ; Lire le verset, mot après mot 105:3 ; Lire le verset, mot après mot 105:4
+- **Verset 5** `s9-u11-l3` — P 4 · G 4
+  Lire le verset, mot après mot 105:5 (guidé) ; Remettre les mots du verset dans l’ordre 105:5 mots 1–3 ; Lire le verset, mot après mot 105:5 ; Lire le verset, mot après mot 105:5
+- **Toute la sourate** `s9-u11-all` — P 5 · G 5
+  Lire le verset, mot après mot 105:1 ; Lire le verset, mot après mot 105:2 ; Lire le verset, mot après mot 105:3 ; Lire le verset, mot après mot 105:4 ; Lire le verset, mot après mot 105:5
+
+### s9-u12 — Sourate Al-Humazah
+
+Verrou : lire seul chaque verset (9 versets)
 
 - Sourate 104 (Al-Humazah), 9 versets
 
-### s9-u13 — Sourate 103
+- **Versets 1 et 2** `s9-u12-l1` — P 6 · G 6
+  Lire le verset, mot après mot 104:1 (guidé) ; Lire le verset, mot après mot 104:2 (guidé) ; Remettre les mots du verset dans l’ordre 104:1 mots 1–4 ; Remettre les mots du verset dans l’ordre 104:2 mots 1–4 ; Lire le verset, mot après mot 104:1 ; Lire le verset, mot après mot 104:2
+- **Versets 3 et 4** `s9-u12-l2` — P 6 · G 6
+  Lire le verset, mot après mot 104:3 (guidé) ; Lire le verset, mot après mot 104:4 (guidé) ; Remettre les mots du verset dans l’ordre 104:3 mots 1–4 ; Remettre les mots du verset dans l’ordre 104:4 mots 1–4 ; Lire le verset, mot après mot 104:3 ; Lire le verset, mot après mot 104:4
+- **Versets 5 et 6** `s9-u12-l3` — P 6 · G 6
+  Lire le verset, mot après mot 104:5 (guidé) ; Lire le verset, mot après mot 104:6 (guidé) ; Remettre les mots du verset dans l’ordre 104:5 mots 1–4 ; Remettre les mots du verset dans l’ordre 104:6 mots 1–3 ; Lire le verset, mot après mot 104:5 ; Lire le verset, mot après mot 104:6
+- **Versets 7 et 8** `s9-u12-l4` — P 6 · G 6
+  Lire le verset, mot après mot 104:7 (guidé) ; Lire le verset, mot après mot 104:8 (guidé) ; Remettre les mots du verset dans l’ordre 104:7 mots 1–4 ; Remettre les mots du verset dans l’ordre 104:8 mots 1–3 ; Lire le verset, mot après mot 104:7 ; Lire le verset, mot après mot 104:8
+- **Verset 9** `s9-u12-l5` — P 4 · G 4
+  Lire le verset, mot après mot 104:9 (guidé) ; Remettre les mots du verset dans l’ordre 104:9 mots 1–3 ; Lire le verset, mot après mot 104:9 ; Lire le verset, mot après mot 104:9
+- **Toute la sourate** `s9-u12-all` — P 9 · G 9
+  Lire le verset, mot après mot 104:1 ; Lire le verset, mot après mot 104:2 ; Lire le verset, mot après mot 104:3 ; Lire le verset, mot après mot 104:4 ; Lire le verset, mot après mot 104:5 ; Lire le verset, mot après mot 104:6 ; Lire le verset, mot après mot 104:7 ; Lire le verset, mot après mot 104:8 ; Lire le verset, mot après mot 104:9
+
+### s9-u13 — Sourate Al-‘Aṣr
+
+Verrou : lire seul chaque verset (3 versets)
 
 - Sourate 103 (Al-‘Aṣr), 3 versets
 
-### s9-u14 — Sourate 102
+- **Versets 1 et 2** `s9-u13-l1` — P 6 · G 6
+  Lire le verset, mot après mot 103:1 (guidé) ; Lire le verset, mot après mot 103:2 (guidé) ; Lire le verset, mot après mot 103:1 ; Remettre les mots du verset dans l’ordre 103:2 mots 1–4 ; Lire le verset, mot après mot 103:1 ; Lire le verset, mot après mot 103:2
+- **Verset 3** `s9-u13-l2` — P 5 · G 5
+  Lire le verset, mot après mot 103:3 (guidé) ; Remettre les mots du verset dans l’ordre 103:3 mots 1–3 ; Remettre les mots du verset dans l’ordre 103:3 mots 4–6 ; Remettre les mots du verset dans l’ordre 103:3 mots 7–9 ; Lire le verset, mot après mot 103:3
+- **Toute la sourate** `s9-u13-all` — P 4 · G 4
+  Remettre les mots du verset dans l’ordre 103:2 mots 1–4 ; Lire le verset, mot après mot 103:1 ; Lire le verset, mot après mot 103:2 ; Lire le verset, mot après mot 103:3
+
+### s9-u14 — Sourate At-Takāthur
+
+Verrou : lire seul chaque verset (8 versets)
 
 - Sourate 102 (At-Takāthur), 8 versets
 
-### s9-u15 — Sourate 101
+- **Versets 1 et 2** `s9-u14-l1` — P 6 · G 6
+  Lire le verset, mot après mot 102:1 (guidé) ; Lire le verset, mot après mot 102:2 (guidé) ; Remettre les mots du verset dans l’ordre 102:1 mots 1–2 ; Remettre les mots du verset dans l’ordre 102:2 mots 1–3 ; Lire le verset, mot après mot 102:1 ; Lire le verset, mot après mot 102:2
+- **Versets 3 et 4** `s9-u14-l2` — P 6 · G 6
+  Lire le verset, mot après mot 102:3 (guidé) ; Lire le verset, mot après mot 102:4 (guidé) ; Remettre les mots du verset dans l’ordre 102:3 mots 1–3 ; Remettre les mots du verset dans l’ordre 102:4 mots 1–4 ; Lire le verset, mot après mot 102:3 ; Lire le verset, mot après mot 102:4
+- **Versets 5 et 6** `s9-u14-l3` — P 7 · G 7
+  Lire le verset, mot après mot 102:5 (guidé) ; Lire le verset, mot après mot 102:6 (guidé) ; Remettre les mots du verset dans l’ordre 102:5 mots 1–3 ; Remettre les mots du verset dans l’ordre 102:5 mots 4–5 ; Remettre les mots du verset dans l’ordre 102:6 mots 1–2 ; Lire le verset, mot après mot 102:5 ; Lire le verset, mot après mot 102:6
+- **Versets 7 et 8** `s9-u14-l4` — P 7 · G 7
+  Lire le verset, mot après mot 102:7 (guidé) ; Lire le verset, mot après mot 102:8 (guidé) ; Remettre les mots du verset dans l’ordre 102:7 mots 1–4 ; Remettre les mots du verset dans l’ordre 102:8 mots 1–3 ; Remettre les mots du verset dans l’ordre 102:8 mots 4–5 ; Lire le verset, mot après mot 102:7 ; Lire le verset, mot après mot 102:8
+- **Toute la sourate** `s9-u14-all` — P 8 · G 8
+  Lire le verset, mot après mot 102:1 ; Lire le verset, mot après mot 102:2 ; Lire le verset, mot après mot 102:3 ; Lire le verset, mot après mot 102:4 ; Lire le verset, mot après mot 102:5 ; Lire le verset, mot après mot 102:6 ; Lire le verset, mot après mot 102:7 ; Lire le verset, mot après mot 102:8
+
+### s9-u15 — Sourate Al-Qāri‘ah
+
+Verrou : lire seul chaque verset (11 versets)
 
 - Sourate 101 (Al-Qāri‘ah), 11 versets
+
+- **Versets 1 et 2** `s9-u15-l1` — P 6 · G 6
+  Lire le verset, mot après mot 101:1 (guidé) ; Lire le verset, mot après mot 101:2 (guidé) ; Lire le verset, mot après mot 101:1 ; Remettre les mots du verset dans l’ordre 101:2 mots 1–2 ; Lire le verset, mot après mot 101:1 ; Lire le verset, mot après mot 101:2
+- **Versets 3 et 4** `s9-u15-l2` — P 7 · G 7
+  Lire le verset, mot après mot 101:3 (guidé) ; Lire le verset, mot après mot 101:4 (guidé) ; Remettre les mots du verset dans l’ordre 101:3 mots 1–4 ; Remettre les mots du verset dans l’ordre 101:4 mots 1–3 ; Remettre les mots du verset dans l’ordre 101:4 mots 4–5 ; Lire le verset, mot après mot 101:3 ; Lire le verset, mot après mot 101:4
+- **Versets 5 et 6** `s9-u15-l3` — P 6 · G 6
+  Lire le verset, mot après mot 101:5 (guidé) ; Lire le verset, mot après mot 101:6 (guidé) ; Remettre les mots du verset dans l’ordre 101:5 mots 1–4 ; Remettre les mots du verset dans l’ordre 101:6 mots 1–4 ; Lire le verset, mot après mot 101:5 ; Lire le verset, mot après mot 101:6
+- **Versets 7 et 8** `s9-u15-l4` — P 6 · G 6
+  Lire le verset, mot après mot 101:7 (guidé) ; Lire le verset, mot après mot 101:8 (guidé) ; Remettre les mots du verset dans l’ordre 101:7 mots 1–4 ; Remettre les mots du verset dans l’ordre 101:8 mots 1–4 ; Lire le verset, mot après mot 101:7 ; Lire le verset, mot après mot 101:8
+- **Versets 9 et 10** `s9-u15-l5` — P 6 · G 6
+  Lire le verset, mot après mot 101:9 (guidé) ; Lire le verset, mot après mot 101:10 (guidé) ; Remettre les mots du verset dans l’ordre 101:9 mots 1–2 ; Remettre les mots du verset dans l’ordre 101:10 mots 1–4 ; Lire le verset, mot après mot 101:9 ; Lire le verset, mot après mot 101:10
+- **Verset 11** `s9-u15-l6` — P 4 · G 4
+  Lire le verset, mot après mot 101:11 (guidé) ; Remettre les mots du verset dans l’ordre 101:11 mots 1–2 ; Lire le verset, mot après mot 101:11 ; Lire le verset, mot après mot 101:11
+- **Toute la sourate** `s9-u15-all` — P 11 · G 11
+  Lire le verset, mot après mot 101:1 ; Lire le verset, mot après mot 101:2 ; Lire le verset, mot après mot 101:3 ; Lire le verset, mot après mot 101:4 ; Lire le verset, mot après mot 101:5 ; Lire le verset, mot après mot 101:6 ; Lire le verset, mot après mot 101:7 ; Lire le verset, mot après mot 101:8 ; Lire le verset, mot après mot 101:9 ; Lire le verset, mot après mot 101:10 ; Lire le verset, mot après mot 101:11

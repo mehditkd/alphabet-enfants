@@ -36,6 +36,9 @@ export type LessonIntro = {
   openings?: readonly string[];
   /** Section 4 (A40c): the syllables of the lesson (ids "ba.kasra"), shown instead of letter tiles. */
   syllables?: readonly string[];
+  /** Section 9 (A41): the surah and the verses read (ids "1:2"), shown instead of letter tiles. */
+  surah?: number;
+  verses?: readonly string[];
 };
 
 /** At most this many letter tiles on the start screen (more would be too small for a child). */
@@ -65,6 +68,7 @@ export function lessonIntro(lesson: Lesson, exercises: number, c: readonly Secti
     ...(lesson.formsOf ? { letters: [lesson.formsOf], forms: formsStrip(lesson.formsOf, 'isolated').map((f) => f.text) } : {}),
     ...(lesson.openings?.length ? { openings: lesson.openings.slice(0, INTRO_MAX_LETTERS) } : {}),
     ...(lesson.syllables?.length ? { syllables: lesson.syllables.slice(0, INTRO_MAX_LETTERS), isNew: lesson.kind === 'learn' } : {}),
+    ...(lesson.verses?.length && unit?.surah ? { letters: [], verses: lesson.verses, surah: unit.surah, isNew: lesson.kind === 'learn' } : {}),
   };
 }
 

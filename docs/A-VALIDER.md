@@ -282,7 +282,19 @@ Où regarder : `docs/shadda-a40g.png` et `docs/CURRICULUM.md` (partie 8). Sur le
 - [ ] **Couleur** : la voyelle de la hamza, la chadda et sa voyelle sont en violet, les lettres en noir.
 - [ ] **Nom et phrases** : écrit « La chadda avec « a » » ; aide écrite « Une petite dent sur la lettre : on la lit deux fois, « ab-ba » ». Nour dit : « La chadda, la petite dent sur la lettre : on lit la lettre deux fois. D'abord on s'arrête dessus, puis on la lit avec sa fatha. Écoute : » puis la syllabe en arabe. « Petite dent » (forme du signe) adapté à un enfant de 4 ans ?
 - [ ] **Transcription latine** des cartes des Grands : « abba, ibbi, oubbou », « anna, amma » ; trait d'union quand la lettre s'écrit avec deux lettres latines (« ash-sha », « akh-kha »). D'accord ?
-- [ ] **Verrou** : chaque chadda s'ouvre quand la précédente est maîtrisée ; les trois pour finir la partie (puis la partie 9, encore en squelette).
+- [ ] **Verrou** : chaque chadda s'ouvre quand la précédente est maîtrisée ; les trois pour finir la partie (puis la partie 9).
+
+## Partie 9 — lire le Coran (A41)
+
+Où regarder : `docs/verses-a41.png` et `docs/CURRICULUM.md` (partie 9). Sur le téléphone : leçons de la partie 9, ouvertes quand les trois chaddas de la partie 8 sont maîtrisées (ou avec « Ouvrir toutes les leçons »). Le texte est uniquement celui des données officielles (`getVerse`, KFGQPC Hafs) coupé à ses espaces ; le nom des sourates vient de la liste officielle. Rien n'est tapé à la main.
+
+- [ ] **Sans récitateur pour l'instant** : l'enfant lit le verset à voix haute lui-même, en touchant chaque mot (de droite à gauche). Il n'entend pas encore le verset récité : le récitateur (source et licence) attend la décision de Mehdi. Quand il sera choisi, une étape « Écoute » sera ajoutée avant la lecture. D'accord pour commencer ainsi ?
+- [ ] **Ordre des sourates** : Al-Fâtiha, puis An-Nâs, Al-Falaq, Al-Ikhlâs… jusqu'à Al-Qâri'a (15 sourates, de la fin du juz 'Amma). Bon ordre ?
+- [ ] **Leçons** : 2 versets par leçon au plus (12 mots au plus). Chaque verset : 1) lu avec la lumière de Nour sur le mot suivant (rien n'est compté), 2) ses mots remis dans l'ordre (4 mots au plus à la fois ; un long verset en plusieurs morceaux, le reste du verset visible en pâle), 3) lu tout seul. Dernière leçon de chaque sourate : « Toute la sourate », verset après verset (jusqu'à 11 versets pour Al-Qâri'a, même pour les Petits).
+- [ ] **Ce qui est compté** : « lu tout seul » = tous les mots touchés dans l'ordre sans erreur. L'application ne peut pas entendre si la lecture est juste (pas de reconnaissance de la voix hors ligne, voir `docs/RECOGNITION.md`) : un adulte reste utile pour écouter.
+- [ ] **Verrou** : la sourate suivante s'ouvre quand chaque verset est maîtrisé (lu seul sans erreur plusieurs fois).
+- [ ] **Fête** : en finissant une sourate, « Tu as lu toute la sourate ! » avec son nom en arabe ; pour Al-Fâtiha « Ta première sourate ! » et une gerbe de lumières plus grande. Sans musique ni son.
+- [ ] **Phrases de Nour** (dites en français) : « Lis le verset à voix haute. Touche chaque mot quand tu le lis, en suivant la lumière. » / « … en commençant par la droite. » / « Remets les mots du verset dans l'ordre, en commençant par la droite. »
 
 ## Jeux et prononciation (A61, retour de Mehdi du 17/12)
 

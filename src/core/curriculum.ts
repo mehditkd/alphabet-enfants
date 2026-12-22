@@ -1,5 +1,5 @@
 // The curriculum as data: sections → units → lessons → exercises, following the order of the
-// Qaida Nourania (docs/SPEC.md). Sections 1–8 are detailed, 9 is a skeleton (units only).
+// Qaida Nourania (docs/SPEC.md). All 9 sections are detailed (section 9: A41).
 //
 // EVERYTHING HERE IS PEDAGOGICAL CONTENT « À VALIDER » (order, grouping, gates, exercise mix)
 // until Mehdi validates it: see docs/CURRICULUM.md (generated) and docs/A-VALIDER.md.
@@ -18,6 +18,7 @@ import { positionIn, wordFor, type JoinedPosition } from './joinedWords';
 import { LETTERS, confusables, getLetter, type Position } from './letters';
 import { isMastered, topConfusions, type Learner } from './mastery';
 import { getOpening, openingDistractors, openingId, openingSkill, registerOpenings, type Opening } from './openings';
+import { orderParts, surahNames, surahVerseIds, verseChunks, verseSkill, verseWords, type VerseId } from './verses';
 import { MADDS, S4_GROUPS, S6_GROUPS, S7_GROUPS, S8_GROUPS, SHADDAS, SHORT_VOWELS, SUKUNS, syllableChoices, syllableId, TANWINS, vowelSkill, type Contrast, type Mark } from './syllables';
 
 export type Level = 'petits' | 'grands';
@@ -56,6 +57,9 @@ export type ExerciseKind =
   | 'repeat' // « répète après moi »: the child records the sound, hears it next to the model
   | 'say-sound' // see the letter, say its sound, then hear the right one
   | 'match' // A63 « Relie »: hear a letter, link it to the right letter (lines)
+  // A41 — section 9, reading the Quran (official text, verses.ts):
+  | 'read-verse' // read a verse aloud, touching its words in reading order (guided the first time)
+  | 'order-verse' // put the words of a short verse back in reading order
   | 'name-choice'; // A64: see a letter, find its name among three names heard
 // A40d: section 5 (tanwin) uses the same three syllable exercises, with a tanwin as the mark.
 // A40e: section 6 (long vowels) too, with a madd as the mark.
@@ -63,7 +67,7 @@ export type ExerciseKind =
 // A40g: section 8 (shadda) too, with a doubled letter (« abba ») as the mark.
 
 /** Exercises without answer choices. */
-const NO_CHOICES: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>(['discover', 'trace', 'discover-forms', 'assemble', 'discover-opening', 'discover-vowel', ...GAME_KINDS]);
+const NO_CHOICES: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>(['discover', 'trace', 'discover-forms', 'assemble', 'discover-opening', 'discover-vowel', 'read-verse', 'order-verse', ...GAME_KINDS]);
 
 /** A40b: exercises whose target and choices are openings ("2-1"), not letters. */
 export const OPENING_KINDS: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>(['discover-opening', 'read-opening', 'find-opening']);
@@ -85,7 +89,13 @@ export type ExerciseSpec = {
   contrast?: Contrast; // listen/read-syllable: tell apart the vowels on one letter, or the letters
   vowels?: readonly Mark[]; // vowels (or tanwins, A40d) told apart in the unit (choices of a vowel contrast)
   pool?: readonly string[]; // letters of the lesson (choices of a letter contrast); discover-vowel: syllables shown
+  // A41 — verses
+  guided?: boolean; // read-verse: Nour's light shows each word (first reading, nothing recorded)
+  part?: readonly [number, number]; // order-verse: the words [from, to) of the verse to put in order
 };
+
+/** A41: exercises whose target is a verse ("1:2", verses.ts), not a letter. */
+export const VERSE_KINDS: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>(['read-verse', 'order-verse']);
 
 export type LessonKind = 'learn' | 'practice' | 'review';
 
@@ -103,6 +113,7 @@ export type Lesson = {
   formsOf?: string; // section 2 (A40a): the letter whose joined forms this lesson teaches
   openings?: readonly string[]; // section 3 (A40b): the openings of this lesson (start screen)
   syllables?: readonly string[]; // sections 4–7 (A40c → A40f): syllables shown on the start screen and the path
+  verses?: readonly string[]; // section 9 (A41): the verses read in this lesson (ids "1:2")
 };
 
 export type VerseRef = { surah: number; ayah: number };
@@ -679,26 +690,57 @@ function buildSection8(): Section {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Section 9 — skeleton: units, goals and references only. Lessons come with A41.
-
-function skeletonUnit(sectionId: number, n: number, title: string, extra: Partial<Unit> = {}): Unit {
-  return { id: `s${sectionId}-u${n}`, sectionId, title, letters: [], lessons: [], gate: [], ...extra };
-}
-
-function skeleton(id: number, units: Unit[]): Section {
-  return { id, ...t.sections[id], detail: 'skeleton', pedagogy: PEDAGOGY_STATUS, units };
-}
+// Section 9 (A41) — reading the Quran: Al-Fatiha, then the short surahs at the end of juz ʿAmma,
+// one unit per surah. The text is only the official one (verses.ts, getVerse): nothing is typed
+// here, only surah numbers. Each learn lesson takes a few verses (verseChunks): first read each
+// verse with Nour's light on the next word (guided, nothing recorded), then put the words of the
+// short verses in order, then read each verse alone. The last lesson reads the whole surah, verse
+// after verse. A surah is finished when every verse is read alone (gate: its verse skills).
+// No recitation audio yet (reciter: Mehdi's decision). All « à valider ».
 
 /** Juz ʿAmma order used for reading, after Al-Fatiha: from the shortest surahs at the end. */
 export const READING_SURAHS: readonly number[] = [1, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104, 103, 102, 101];
 
-function buildSkeletons(): Section[] {
-  return [
-    skeleton(9, READING_SURAHS.map((s, i) => skeletonUnit(9, i + 1, t.surahUnit(s), { surah: s }))),
-  ];
+const readVerse = (id: VerseId, guided = false): ExerciseSpec =>
+  guided ? ex('read-verse', id, [], { guided: true }) : ex('read-verse', id, [verseSkill(id)]);
+
+/** Putting the words in order, a few at a time: a long verse comes in parts (verses.ts orderParts). */
+function orderVerse(id: VerseId): ExerciseSpec[] {
+  return orderParts(verseWords(id).words.length).map((part) => ex('order-verse', id, [verseSkill(id)], { part }));
 }
 
-export const CURRICULUM: readonly Section[] = [buildSection1(), buildSection2(), buildSection3(), buildSection4(), buildSection5(), buildSection6(), buildSection7(), buildSection8(), ...buildSkeletons()];
+/** At least this many exercises in a lesson (a short verse is read once more alone). */
+const VERSE_LESSON_MIN = 4;
+
+function padVerses(exercises: ExerciseSpec[], verses: readonly VerseId[]): ExerciseSpec[] {
+  const out = [...exercises];
+  for (let i = 0; out.length < VERSE_LESSON_MIN; i++) out.push(readVerse(verses[i % verses.length]));
+  return out;
+}
+
+function buildSection9(): Section {
+  const units = READING_SURAHS.map((surah, u): Unit => {
+    const unitId = `s9-u${u + 1}`;
+    const ids = surahVerseIds(surah);
+    const ayah = (id: VerseId) => Number(id.split(':')[1]);
+    const lessons: Lesson[] = verseChunks(surah).map((chunk, k) => ({
+      ...lesson(unitId, `${unitId}-l${k + 1}`, 'learn', t.lessons.verses(ayah(chunk[0]), ayah(chunk[chunk.length - 1])), [], ALL_IDS, padVerses([
+        ...chunk.map((id) => readVerse(id, true)),
+        // A one-word verse has nothing to put in order: it is read once more instead.
+        ...chunk.flatMap((id) => (orderVerse(id).length > 0 ? orderVerse(id) : [readVerse(id)])),
+        ...chunk.map((id) => readVerse(id)),
+      ], chunk)),
+      verses: chunk,
+    }));
+    // The whole surah, verse after verse; a very short surah first puts some words in order.
+    const warmUp = ids.flatMap(orderVerse).slice(0, Math.max(0, VERSE_LESSON_MIN - ids.length));
+    lessons.push({ ...lesson(unitId, `${unitId}-all`, 'review', t.lessons.wholeSurah, [], ALL_IDS, [...warmUp, ...ids.map((id) => readVerse(id))]), verses: ids });
+    return { id: unitId, sectionId: 9, title: t.surahUnit(surahNames(surah).latin), letters: [], lessons, gate: ids.map(verseSkill), surah };
+  });
+  return { id: 9, ...t.sections[9], detail: 'detailed', pedagogy: PEDAGOGY_STATUS, units };
+}
+
+export const CURRICULUM: readonly Section[] = [buildSection1(), buildSection2(), buildSection3(), buildSection4(), buildSection5(), buildSection6(), buildSection7(), buildSection8(), buildSection9()];
 
 // ---------------------------------------------------------------------------------------------
 // Queries

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { CURRICULUM, planLesson, seededRandom, type Lesson, type Level } from '../core/curriculum';
 import { getLetter } from '../core/letters';
+import { isVerseId } from '../core/verses';
 import { isSyllableId, syllableText } from '../core/syllables';
 import { getSurah } from '../core/quran';
 import { fr } from '../i18n/fr';
@@ -13,7 +14,8 @@ import { useParentGuard } from '../parents/useParentGuard';
 const r = fr.curriculum.review;
 
 /** A letter, or a syllable of section 4 (A40c). */
-const glyph = (id: string) => (isSyllableId(id) ? syllableText(id) : getLetter(id).char);
+// A41: a verse is shown by its reference (« 1:2 »), its text is on the lesson screen.
+const glyph = (id: string) => (isVerseId(id) ? id : isSyllableId(id) ? syllableText(id) : getLetter(id).char);
 const chars = (ids: readonly string[]) => ids.map(glyph).join(' ');
 
 function LessonDetail({ lesson, level }: { lesson: Lesson; level: Level }) {

@@ -10,9 +10,9 @@ Tout ce que l’enseignant devra enregistrer pour remplacer la voix de synthèse
 - 0,2 s de silence au début et à la fin, aucun fond sonore ni musique ;
 - même voix et même distance du micro pour toute une section.
 
-Total : **533 enregistrements**. La lecture de mots sera ajoutée avec le curriculum. Les versets de la section 9 viennent d’un récitateur (A41).
+Total : **537 enregistrements**. La lecture de mots sera ajoutée avec le curriculum. Les versets de la section 9 viennent d’un récitateur (A41).
 
-## Consignes et encouragements (français) (106)
+## Consignes et encouragements (français) (110)
 
 Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phrase par fichier.
 
@@ -40,6 +40,9 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.instr.touch_syllable` | Touche ce que tu entends : |
 | `fr.instr.read_syllable` | Regarde bien la voyelle. Comment ça se lit ? Touche le bon son. |
 | `fr.instr.assemble` | Touche les lettres dans l’ordre, en commençant par la droite : |
+| `fr.instr.read_verse_guided` | Lis le verset à voix haute. Touche chaque mot quand tu le lis, en suivant la lumière. |
+| `fr.instr.read_verse` | Lis le verset à voix haute. Touche chaque mot quand tu le lis, en commençant par la droite. |
+| `fr.instr.order_verse` | Remets les mots du verset dans l’ordre, en commençant par la droite. |
 | `fr.instr.hunt` | Touche toutes les lettres |
 | `fr.instr.yes_no` | Est-ce que c’est |
 | `fr.instr.memory` | Retourne les cartes. Trouve les deux lettres pareilles. |
@@ -102,6 +105,7 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.path.assemble` | On assemble des lettres ! Touche le bouton pour commencer. |
 | `fr.path.opening` | Le début d’une sourate : |
 | `fr.path.syllables` | On lit les lettres avec leur voyelle ! Touche le bouton pour commencer. |
+| `fr.path.verses` | On lit le Coran ! Touche le bouton pour commencer. |
 | `fr.path.start` | Touche le bouton pour commencer. |
 | `fr.path.parents` | Ce bouton est pour les grandes personnes. |
 | `fr.tuto.hello` | As-salâmou ʿalaykoum ! Je suis Nour, la lanterne. Je vais t’apprendre à lire. |
