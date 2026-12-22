@@ -16,7 +16,7 @@
 import type { ExerciseKind } from './curriculum';
 import { form, getLetter, type DotPosition, type Position } from './letters';
 import { skill, type Learner } from './mastery';
-import { isMadd, isSukun, isSyllableId, isTanwin, parseSyllable } from './syllables';
+import { isMadd, isShadda, isSukun, isSyllableId, isTanwin, parseSyllable } from './syllables';
 
 /**
  * The body of a letter without its dots, as the Unicode "dotless" letter of the same shape.
@@ -94,6 +94,8 @@ export function headingKey(step: StepLike, clue: boolean): string {
   if (step.kind === 'discover-vowel' && isSyllableId(step.target) && isMadd(parseSyllable(step.target).vowel)) return 'discover-madd';
   // A40f: « Écoute le soukoun ».
   if (step.kind === 'discover-vowel' && isSyllableId(step.target) && isSukun(parseSyllable(step.target).vowel)) return 'discover-sukun';
+  // A40g: « Écoute la chadda ».
+  if (step.kind === 'discover-vowel' && isSyllableId(step.target) && isShadda(parseSyllable(step.target).vowel)) return 'discover-shadda';
   return step.kind;
 }
 

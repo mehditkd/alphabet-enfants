@@ -16,7 +16,7 @@ import type { LanternColor } from '../../core/db/repo';
 import { introTileSize, type LessonIntro as Intro } from '../../core/lessonScreens';
 import { getLetter } from '../../core/letters';
 import { getOpening, letterNamesFr, openingText } from '../../core/openings';
-import { isMadd, isSukun, isTanwin, parseSyllable, type Mark } from '../../core/syllables';
+import { isMadd, isShadda, isSukun, isTanwin, parseSyllable, type Mark } from '../../core/syllables';
 import { CARD_START_SCALE, POP_SPRING } from '../../core/motion';
 import { fr } from '../../i18n/fr';
 import { BigButton } from '../BigButton';
@@ -173,11 +173,12 @@ function Breathing({ children }: { children: React.ReactNode }) {
  * Nothing is said automatically: the first touch ("C'est parti !") also unlocks the sound on
  * phones and browsers that need a gesture before playing audio.
  */
-/** Label of a new syllable lesson: « Voyelles courtes », « Le tanwin » (A40d), « Les sons longs » (A40e), « Le soukoun » (A40f). */
+/** Label of a new syllable lesson: « Voyelles courtes », « Le tanwin » (A40d), « Les sons longs » (A40e), « Le soukoun » (A40f), « La chadda » (A40g). */
 function markKicker(m: Mark): string {
   if (isTanwin(m)) return t.kickerTanwin;
   if (isMadd(m)) return t.kickerMadd;
   if (isSukun(m)) return t.kickerSukun;
+  if (isShadda(m)) return t.kickerShadda;
   return t.kickerVowel;
 }
 

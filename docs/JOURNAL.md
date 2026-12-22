@@ -2,6 +2,32 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-17 18:40 — direct (Claude avec Mehdi) — A63 noms + « Relie »
+- Fait : Mehdi : « on oublie le système de son, mets directement le nom de la lettre » + « relier selon le son à la bonne lettre ». Les leçons de lettres disent le nom (phrases.ts LETTER_VOICE='name', letterHeard) ; textes sans « son ». Jeu « Relie » (haut-parleurs ↔ lettres, trait vert). Testé dans le navigateur. Aperçu Claude + gh-pages mis à jour.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/41 (après #38, #39, #40)
+- Reste : repasser LETTER_VOICE à 'sound' quand Mehdi aura enregistré les 28 sons courts.
+
+## 2026-12-17 08:40 — direct (Claude avec Mehdi) — A62 sons des lettres
+- Fait : Mehdi : « il dit alif et non le vrai son a », « la voix valide n'importe quoi ». Analyse : ses 28 enregistrements sont les NOMS des lettres (formants : أَلِف finit sur i, دَال sur l…). Noms et sons séparés ; sons découpés par scripts/derive-letter-sounds.py ; جيم سين شين ميم نون assemblés (consonne + « a » d'un autre nom). Exercice parlé : l'enfant compare (« c'était pareil ? »), pas de faux « bravo » ; phrase trop longue refusée. Gerbe de lumières après une bonne réponse. Aperçu Claude et branche gh-pages mis à jour.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/40 (après #38, #39)
+- Reste / problèmes : aucune banque de sons sous licence n'est joignable depuis la session (réseau limité à npm/pip/GitHub ; la voix arabe Piper « kareem » n'a pas de licence claire). Le mieux : que Mehdi enregistre les 28 sons courts (أَ بَ تَ …) — 1 minute.
+- Question pour Mehdi : enregistrer les 28 sons ? Valider à l'oreille les 5 sons assemblés.
+
+## 2026-12-17 08:15 — direct (Claude avec Mehdi) — aperçu web avec micro
+- Fait : le micro est bloqué dans l'aperçu Claude (iframe). Écran sans micro rendu utile (dire à voix haute puis écouter la réponse) — commit sur la PR #39. Aperçu poussé sur la branche `gh-pages` (build web + shim sql.js, toutes les leçons ouvertes, aucune donnée envoyée) pour tester le micro dans Safari.
+- Reste : Mehdi doit activer GitHub Pages (Settings → Pages → branche gh-pages, dossier /) : l'API Pages n'est pas accessible depuis la session. Lien : https://mehditkd.github.io/alphabet-enfants/
+
+## 2026-12-17 07:40 — direct (Claude avec Mehdi) — A61 jeux et prononciation
+- Fait : toutes les propositions validées par Mehdi (« c'est toujours la même chose »). Exercices parlés avec le micro (répète après moi, dis le son) : arrêt auto, réécoute voix + modèle, détection « je ne t'ai pas entendu » hors ligne ; mode parent « Je vérifie la prononciation ». 7 jeux (chasse, oui/non, mémory, intrus, pareil/différent, points, défi éclair + record). Nouveau rythme des leçons, jeux dans entraînements/révisions, histoire de Nour. Étude reconnaissance open source : docs/RECOGNITION.md (rien d'embarquable hors ligne pour une lettre isolée d'enfant). Parcours testé dans le navigateur (micro simulé).
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/39 (après #38)
+- Reste / problèmes : reviewer → relire #38 puis #39. Sur le web, le micro peut être bloqué par l'aperçu : l'exercice propose alors « C'est bon ! » pour continuer. Bug web vu et contourné : une carte AnswerCard qui repasse à « idle » après « notYet » pouvait devenir invisible (animation d'entrée) — à creuser dans AnswerCard.
+- Question pour Mehdi : faire répéter la syllabe (أَ بَ) ou le nom de la lettre (أَلِف) ? (A-VALIDER). V2 : collecter des enregistrements d'enfants pour un petit modèle sur téléphone ?
+
+## 2026-12-17 06:25 — direct (Claude avec Mehdi) — A60 corrigée
+- Fait : Mehdi précise : des lettres inconnues parmi les choix, c’est bien ; le problème, c’est qu’on lui demandait de toucher Waw dans la leçon d’Alif. Première approche abandonnée (pas de cartes inconnues, 1re leçon Alif + Ba). Désormais seule la lettre demandée est contrainte : toujours une lettre déjà apprise ; la leçon d’Alif ne demande que Alif. Test d’invariant sur la partie 1.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/38 (mise à jour)
+- Reste / problèmes : reviewer → relire et fusionner #38.
+
 ## 2026-12-17 03:15 — direct (Claude avec Mehdi) — A60 crescendo
 - Fait : retour de Mehdi « ça ne monte pas crescendo, dès la leçon d’Alif on parle de Waw ». Cause : les cartes-pièges étaient tirées parmi des lettres pas encore apprises. Désormais seules les lettres déjà apprises apparaissent (les plus récentes d’abord). La 1re leçon fait découvrir Alif puis Ba avant de les faire distinguer et écrire. Test d’invariant sur toute la partie 1.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/38

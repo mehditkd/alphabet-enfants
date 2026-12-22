@@ -10,9 +10,9 @@ Tout ce que l’enseignant devra enregistrer pour remplacer la voix de synthèse
 - 0,2 s de silence au début et à la fin, aucun fond sonore ni musique ;
 - même voix et même distance du micro pour toute une section.
 
-Total : **450 enregistrements**. La section 8 (chadda) et la lecture de mots seront ajoutées avec le curriculum (A05, A40). Les versets de la section 9 viennent d’un récitateur (A41).
+Total : **528 enregistrements**. La lecture de mots sera ajoutée avec le curriculum. Les versets de la section 9 viennent d’un récitateur (A41).
 
-## Consignes et encouragements (français) (98)
+## Consignes et encouragements (français) (101)
 
 Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phrase par fichier.
 
@@ -116,6 +116,9 @@ Voix calme et chaleureuse, articulée lentement pour un enfant de 4 ans. Une phr
 | `fr.vowel.sukun-fatha` | Le soukoun, le petit rond sur la lettre : elle n’a pas de voyelle, on s’arrête dessus. Écoute : |
 | `fr.vowel.sukun-kasra` | Le soukoun, avec une kasra au début. On s’arrête sur la lettre. Écoute : |
 | `fr.vowel.sukun-damma` | Le soukoun, avec une damma au début. On s’arrête sur la lettre. Écoute : |
+| `fr.vowel.shadda-fatha` | La chadda, la petite dent sur la lettre : on lit la lettre deux fois. D’abord on s’arrête dessus, puis on la lit avec sa fatha. Écoute : |
+| `fr.vowel.shadda-kasra` | La chadda, avec une kasra. On lit la lettre deux fois. Écoute : |
+| `fr.vowel.shadda-damma` | La chadda, avec une damma. On lit la lettre deux fois. Écoute : |
 
 ## Noms des lettres (arabe) (28)
 
@@ -503,3 +506,85 @@ Alif avec hamza et une voyelle courte, puis la lettre avec soukoun : « ab, ib, 
 | `ar.sukun.haa.fatha` | أَهْ |
 | `ar.sukun.haa.kasra` | إِهْ |
 | `ar.sukun.haa.damma` | أُهْ |
+
+## Chadda (arabe) (75)
+
+Alif avec hamza et une voyelle courte, puis la lettre avec chadda et la même voyelle : « abba, ibbi, oubbou » (section 8). La lettre doublée s’entend deux fois : on s’appuie dessus, puis on lit sa voyelle.
+
+| Identifiant | Texte |
+|---|---|
+| `ar.shadda.ba.fatha` | أَبَّ |
+| `ar.shadda.ba.kasra` | إِبِّ |
+| `ar.shadda.ba.damma` | أُبُّ |
+| `ar.shadda.ta.fatha` | أَتَّ |
+| `ar.shadda.ta.kasra` | إِتِّ |
+| `ar.shadda.ta.damma` | أُتُّ |
+| `ar.shadda.tha.fatha` | أَثَّ |
+| `ar.shadda.tha.kasra` | إِثِّ |
+| `ar.shadda.tha.damma` | أُثُّ |
+| `ar.shadda.jim.fatha` | أَجَّ |
+| `ar.shadda.jim.kasra` | إِجِّ |
+| `ar.shadda.jim.damma` | أُجُّ |
+| `ar.shadda.ha.fatha` | أَحَّ |
+| `ar.shadda.ha.kasra` | إِحِّ |
+| `ar.shadda.ha.damma` | أُحُّ |
+| `ar.shadda.kha.fatha` | أَخَّ |
+| `ar.shadda.kha.kasra` | إِخِّ |
+| `ar.shadda.kha.damma` | أُخُّ |
+| `ar.shadda.dal.fatha` | أَدَّ |
+| `ar.shadda.dal.kasra` | إِدِّ |
+| `ar.shadda.dal.damma` | أُدُّ |
+| `ar.shadda.dhal.fatha` | أَذَّ |
+| `ar.shadda.dhal.kasra` | إِذِّ |
+| `ar.shadda.dhal.damma` | أُذُّ |
+| `ar.shadda.ra.fatha` | أَرَّ |
+| `ar.shadda.ra.kasra` | إِرِّ |
+| `ar.shadda.ra.damma` | أُرُّ |
+| `ar.shadda.zay.fatha` | أَزَّ |
+| `ar.shadda.zay.kasra` | إِزِّ |
+| `ar.shadda.zay.damma` | أُزُّ |
+| `ar.shadda.sin.fatha` | أَسَّ |
+| `ar.shadda.sin.kasra` | إِسِّ |
+| `ar.shadda.sin.damma` | أُسُّ |
+| `ar.shadda.shin.fatha` | أَشَّ |
+| `ar.shadda.shin.kasra` | إِشِّ |
+| `ar.shadda.shin.damma` | أُشُّ |
+| `ar.shadda.sad.fatha` | أَصَّ |
+| `ar.shadda.sad.kasra` | إِصِّ |
+| `ar.shadda.sad.damma` | أُصُّ |
+| `ar.shadda.dad.fatha` | أَضَّ |
+| `ar.shadda.dad.kasra` | إِضِّ |
+| `ar.shadda.dad.damma` | أُضُّ |
+| `ar.shadda.taa.fatha` | أَطَّ |
+| `ar.shadda.taa.kasra` | إِطِّ |
+| `ar.shadda.taa.damma` | أُطُّ |
+| `ar.shadda.zaa.fatha` | أَظَّ |
+| `ar.shadda.zaa.kasra` | إِظِّ |
+| `ar.shadda.zaa.damma` | أُظُّ |
+| `ar.shadda.ayn.fatha` | أَعَّ |
+| `ar.shadda.ayn.kasra` | إِعِّ |
+| `ar.shadda.ayn.damma` | أُعُّ |
+| `ar.shadda.ghayn.fatha` | أَغَّ |
+| `ar.shadda.ghayn.kasra` | إِغِّ |
+| `ar.shadda.ghayn.damma` | أُغُّ |
+| `ar.shadda.fa.fatha` | أَفَّ |
+| `ar.shadda.fa.kasra` | إِفِّ |
+| `ar.shadda.fa.damma` | أُفُّ |
+| `ar.shadda.qaf.fatha` | أَقَّ |
+| `ar.shadda.qaf.kasra` | إِقِّ |
+| `ar.shadda.qaf.damma` | أُقُّ |
+| `ar.shadda.kaf.fatha` | أَكَّ |
+| `ar.shadda.kaf.kasra` | إِكِّ |
+| `ar.shadda.kaf.damma` | أُكُّ |
+| `ar.shadda.lam.fatha` | أَلَّ |
+| `ar.shadda.lam.kasra` | إِلِّ |
+| `ar.shadda.lam.damma` | أُلُّ |
+| `ar.shadda.mim.fatha` | أَمَّ |
+| `ar.shadda.mim.kasra` | إِمِّ |
+| `ar.shadda.mim.damma` | أُمُّ |
+| `ar.shadda.nun.fatha` | أَنَّ |
+| `ar.shadda.nun.kasra` | إِنِّ |
+| `ar.shadda.nun.damma` | أُنُّ |
+| `ar.shadda.haa.fatha` | أَهَّ |
+| `ar.shadda.haa.kasra` | إِهِّ |
+| `ar.shadda.haa.damma` | أُهُّ |

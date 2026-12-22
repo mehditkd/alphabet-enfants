@@ -74,4 +74,7 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A51 | Accessibilité, performance, test de chaque écran « sans adulte » (checklist dans le journal) | A14, A20 | DONE (PR #30) |
 | A52 | Configuration EAS et conformité Kids/Familles (sans build payant sans accord de Mehdi) | A50 | DOING (dev, 2026-12-14) |
 | A53 | Recette complète V1 | toutes | TODO |
-| A60 | Progression crescendo (retour de Mehdi 17/12) : jamais une lettre montrée avant d’être apprise ; 1re leçon Alif + Ba | — | REVIEW (PR #38) |
+| A60 | Progression crescendo (retour de Mehdi 17/12) : la lettre demandée est toujours une lettre déjà apprise (cartes-pièges inconnues autorisées) | — | REVIEW (PR #38) |
+| A61 | Jeux et prononciation (retour de Mehdi 17/12) : répète après moi, dis le son (micro), mode parent, chasse, oui/non, mémory, intrus, pareil/différent, points, défi éclair, rythme des leçons, histoire de Nour, étude reconnaissance | A60 | REVIEW (PR #39) |
+| A62 | Vrais sons des lettres (les 28 enregistrements sont des noms ; sons découpés + 5 assemblés, à valider à l'oreille), exercice parlé honnête (« c'était pareil ? »), gerbe de lumières | A61 | REVIEW (PR #40) |
+| A63 | Nom des lettres au lieu du son (LETTER_VOICE) + jeu « Relie » (entendre → relier à la lettre) | A62 | REVIEW (PR #41) |
