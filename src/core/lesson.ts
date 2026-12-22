@@ -25,7 +25,7 @@ import { GAME_KINDS, SPEAKING_KINDS, isGame } from './games';
 import { getLetter } from './letters';
 import { getOpening } from './openings';
 import { record, type Learner } from './mastery';
-import { letterName, letterSound, phrase, randomGentle, randomPraise, withLetter } from './phrases';
+import { letterHeard, letterName, phrase, randomGentle, randomPraise, withLetter } from './phrases';
 import { parseSyllable, syllableSpeech } from './syllables';
 import type { Utterance } from './voice';
 
@@ -241,7 +241,7 @@ export function gameDone(run: LessonRun, outcome: { missed: readonly string[]; s
   let learner = run.learner;
   for (const s of step.skills) learner = record(learner, s, alone, now, outcome.missed[0], step.target);
   // Memory / same-diff: each letter met is recorded too (its sound skill).
-  if (step.kind === 'memory' || step.kind === 'same-diff') {
+  if (step.kind === 'memory' || step.kind === 'same-diff' || step.kind === 'match') {
     for (const id of new Set(step.letters ?? [])) {
       if (id === step.target) continue;
       learner = record(learner, `${id}:sound`, !outcome.missed.includes(id), now);
@@ -350,14 +350,14 @@ export function instructionFor(step: Step): Utterance[] {
   const t = step.target;
   switch (step.kind) {
     case 'discover':
-      return [phrase('instr.discover'), letterName(t), phrase('instr.repeat_after'), letterSound(t)];
+      return [phrase('instr.discover'), letterName(t), phrase('instr.repeat_after'), letterHeard(t)];
     case 'discover-forms':
       return [phrase('instr.forms'), letterName(t)];
     case 'listen-tap':
     case 'find-by-dots':
       return withLetter('instr.touch_letter', t);
     case 'sound-pair':
-      return [phrase('instr.match_sound'), letterSound(t)];
+      return [phrase('instr.match_sound'), letterHeard(t)];
     case 'match-forms':
       return [phrase('instr.which_letter')];
     case 'find-in-word':
@@ -393,15 +393,17 @@ export function instructionFor(step: Step): Utterance[] {
     case 'odd-one-out':
       return [phrase('instr.odd')];
     case 'same-diff':
-      return [phrase('instr.same_diff'), ...(step.letters ?? [t, t]).map((id) => letterSound(id))];
+      return [phrase('instr.same_diff'), ...(step.letters ?? [t, t]).map((id) => letterHeard(id))];
     case 'dots':
       return withLetter('instr.dots', t);
     case 'flash':
       return [phrase('instr.flash')];
     case 'repeat':
-      return [phrase('instr.repeat'), letterSound(t)];
+      return [phrase('instr.repeat'), letterHeard(t)];
     case 'say-sound':
       return [phrase('instr.say_sound')];
+    case 'match':
+      return [phrase('instr.match')];
   }
 }
 
@@ -469,7 +471,7 @@ export function answerSpeechAll(step: Step): Utterance[] {
 /** What the right answer sounds like (said after a mistake, and when a card is touched). */
 export function answerSpeech(step: Step, letterId = step.target): Utterance {
   if (step.kind === 'listen-syllable' || step.kind === 'read-syllable' || step.kind === 'discover-vowel') return syllableSpeech(letterId);
-  return step.kind === 'sound-pair' ? letterSound(letterId) : letterName(letterId);
+  return step.kind === 'sound-pair' ? letterHeard(letterId) : letterName(letterId);
 }
 
 /**

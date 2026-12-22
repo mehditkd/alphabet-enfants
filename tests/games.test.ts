@@ -79,6 +79,12 @@ describe('A61 — games in the lessons (Mehdi: « plus interactif »)', () => {
               case 'dots':
                 expect(e.letters, id).toContain(e.target);
                 break;
+              case 'match':
+                // A63 « Relie »: every letter heard is taught; both columns hold the same letters.
+                for (const x of e.letters!) expect(lesson.known, id).toContain(x);
+                expect([...e.deck!].sort(), id).toEqual([...e.letters!].sort());
+                if (e.letters!.length > 1) expect(e.deck, id).not.toEqual(e.letters);
+                break;
             }
           }
         }
@@ -178,5 +184,20 @@ describe('A61 — engine', () => {
     const y = toKind(run(), 'yes-no');
     // « Est-ce que c'est » + the letter to look for (the target), never the letter shown.
     expect(instructionFor(currentStep(y)!).filter((u) => u.lang === 'ar').map((u) => u.id)).toEqual(['ar.name.ba']);
+  });
+});
+
+describe('A63 — names instead of sounds, « Relie »', () => {
+  it('the letter lessons say the letter name (Mehdi: « mets directement le nom »)', async () => {
+    const { letterHeard, LETTER_VOICE } = await import('../src/core/phrases');
+    expect(LETTER_VOICE).toBe('name');
+    expect(letterHeard('alif').id).toBe('ar.name.alif');
+    const r = toKind(startLesson(getLesson('s1-learn-ba'), 'petits', emptyLearner(), T0, { rnd: seededRandom(5) }), 'sound-pair');
+    expect(instructionFor(currentStep(r)!).filter((u) => u.lang === 'ar').map((u) => u.id)).toEqual(['ar.name.ba']);
+  });
+
+  it('practice lessons and reviews have a « Relie » game', () => {
+    for (const l of s1().filter((x) => x.kind === 'practice' || x.id.endsWith('-review')))
+      expect(exercisesFor(l, 'petits').map((e) => e.kind), l.id).toContain('match');
   });
 });

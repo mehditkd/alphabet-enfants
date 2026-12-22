@@ -24,7 +24,7 @@ import { form, getLetter } from '../core/letters';
 import { GLOW_THRESHOLDS, type NourMood } from '../core/nour';
 import { fr } from '../i18n/fr';
 import { useParentGuard } from '../parents/useParentGuard';
-import { letterName, letterSound, useSpeaking, voice } from '../voice';
+import { letterHeard, letterName, useSpeaking, voice } from '../voice';
 
 // Living style guide: every base component in one place, playable as a mini exercise,
 // so reviewers (and Mehdi) can check the charter on a real phone.
@@ -54,7 +54,7 @@ function CharterContent() {
   }, []);
 
   // Through the app's single voice (A03): the letter itself, as in a lesson (A08: voice = Arabic content).
-  const speak = () => voice.say([letterName(ANSWER), letterSound(ANSWER)]);
+  const speak = () => voice.say([letterName(ANSWER), letterHeard(ANSWER)]);
 
   const stateOf = (id: string): AnswerState => {
     if (!checked) return selected === id ? 'selected' : 'idle';
