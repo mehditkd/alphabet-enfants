@@ -309,6 +309,7 @@ export function MatchGame(p: GameProps) {
 
   const pickSpeaker = (i: number) => {
     if (done.current || live.current.linked[i] !== undefined) return;
+    live.current.picked = i;
     setPicked(i);
     if (p.haptics) tapHaptic();
     p.say([letterHeard(speakers[i])]);
@@ -318,6 +319,8 @@ export function MatchGame(p: GameProps) {
     if (done.current || l0[from] !== undefined || Object.values(l0).includes(j)) return;
     if (column[j] === speakers[from]) {
       const l = { ...l0, [from]: j };
+      live.current.linked = l;
+      live.current.picked = null;
       setLinked(l);
       setPicked(null);
       if (p.haptics) tapHaptic();
@@ -346,33 +349,59 @@ export function MatchGame(p: GameProps) {
 
   // Where the board is on the screen (measured again at each touch: the page may have moved).
   const measure = () => board.current?.measureInWindow((x: number, yy: number) => (origin.current = { x, y: yy }));
+  const measureThen = (f: () => void) => {
+    if (!board.current) return f();
+    board.current.measureInWindow((x: number, yy: number) => {
+      origin.current = { x, y: yy };
+      f();
+    });
+  };
   const local = (pageX: number, pageY: number) => ({ x: pageX - origin.current.x, y: pageY - origin.current.y });
+  // The board takes every touch itself (on the web, the buttons inside would keep it otherwise):
+  // a touch that does not move is a tap on the speaker or letter under it; a move draws a line.
+  const startHit = useRef<ReturnType<typeof matchHit>>(null);
   const pan = useMemo(
     () =>
       PanResponder.create({
-        // Take over only when the finger moves (a simple touch stays a tap on the button).
-        onMoveShouldSetPanResponderCapture: (_, g) => Math.abs(g.dx) + Math.abs(g.dy) > 8,
-        onPanResponderGrant: (_, g) => {
-          const start = local(g.x0, g.y0);
-          const hit = matchHit(start.x, start.y, layout);
-          dragFrom.current = hit?.side === 'speaker' && live.current.linked[hit.index] === undefined ? hit.index : null;
-          if (dragFrom.current !== null && live.current.picked !== dragFrom.current) pickSpeaker(dragFrom.current);
-          setFinger(dragFrom.current === null ? null : local(g.moveX, g.moveY));
+        onStartShouldSetPanResponderCapture: () => true,
+        onMoveShouldSetPanResponderCapture: () => true,
+        // The board may have moved (screen sliding in, scrolling): measure it at each touch, then decide.
+        onPanResponderGrant: (e) => {
+          const { pageX, pageY } = e.nativeEvent;
+          measureThen(() => {
+            const start = local(pageX, pageY);
+            const hit = matchHit(start.x, start.y, layout);
+            startHit.current = hit;
+            dragFrom.current = hit?.side === 'speaker' && live.current.linked[hit.index] === undefined ? hit.index : null;
+            if (dragFrom.current !== null) pickSpeaker(dragFrom.current);
+          });
         },
         onPanResponderMove: (_, g) => {
-          if (dragFrom.current !== null) setFinger(local(g.moveX, g.moveY));
+          if (dragFrom.current !== null && Math.abs(g.dx) + Math.abs(g.dy) > 8) setFinger(local(g.moveX, g.moveY));
         },
         onPanResponderRelease: (_, g) => {
-          const from = dragFrom.current;
-          dragFrom.current = null;
+          const moved = Math.abs(g.dx) + Math.abs(g.dy) > 8;
+          const { x0, y0, moveX, moveY } = g;
           setFinger(null);
-          if (from === null) return;
-          const end = local(g.moveX, g.moveY);
-          const hit = matchHit(end.x, end.y, layout);
-          if (hit?.side === 'letter') link(from, hit.index);
+          measureThen(() => {
+            const hit0 = startHit.current ?? matchHit(local(x0, y0).x, local(x0, y0).y, layout);
+            const from = dragFrom.current ?? (hit0?.side === 'speaker' && live.current.linked[hit0.index] === undefined ? hit0.index : null);
+            dragFrom.current = null;
+            startHit.current = null;
+            if (!moved) {
+              if (hit0?.side === 'letter') pickLetter(hit0.index);
+              return;
+            }
+            if (from === null) return;
+            const end = local(moveX, moveY);
+            const hit = matchHit(end.x, end.y, layout);
+            if (hit?.side === 'letter') link(from, hit.index);
+          });
         },
+        onPanResponderTerminationRequest: () => false,
         onPanResponderTerminate: () => {
           dragFrom.current = null;
+          startHit.current = null;
           setFinger(null);
         },
       }),
