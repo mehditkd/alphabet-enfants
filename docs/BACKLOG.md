@@ -79,3 +79,5 @@ Règles : prendre la **première tâche `TODO`** dont les dépendances sont `DON
 | A62 | Vrais sons des lettres (les 28 enregistrements sont des noms ; sons découpés + 5 assemblés, à valider à l'oreille), exercice parlé honnête (« c'était pareil ? »), gerbe de lumières | A61 | DONE (PR #40) |
 | A63 | Nom des lettres au lieu du son (LETTER_VOICE) + jeu « Relie » (entendre → relier à la lettre) | A62 | DONE (PR #41) |
 | A64 | Évolutions du 22/12 : mémory lettres seules, Relie au doigt, Mon alphabet, nom de la lettre (name-choice), lettres jumelles, écrire de mémoire, Nour grandit ; guides ENREGISTRER et TESTER-SUR-TELEPHONE | A63 | DONE (PR #42) |
+| A65 | Animation de démarrage avec le nom de l'app (lanterne, « Alif » lettre par lettre, toucher pour passer) | A50 | DONE (PR #43) |
+| A66 | Menu des parties (choisir sans défiler) + réglage parent « Ouvrir toutes les leçons » | A64 | DONE (PR #44) |

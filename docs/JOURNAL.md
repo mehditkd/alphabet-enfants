@@ -2,6 +2,10 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-22 14:40 — direct (Claude avec Mehdi) — A65 démarrage + A66 menu
+- Fait : animation de démarrage avec le nom (fr.app.name = « Alif », à changer quand le nom sera choisi) ; menu « Que veux-tu faire ? » (9 parties + Mon alphabet + Ma maison) qui amène le chemin à la leçon de la partie ; réglage parent « Ouvrir toutes les leçons ». Testés dans Chromium. Aperçu + gh-pages mis à jour.
+- PR : #43, #44 (fusionnées).
+
 ## 2026-12-22 13:20 — direct (Claude avec Mehdi) — fusions + A64
 - Fait : relu et fusionné #37 (chadda), #38, #39, #40, #41 (#40 et #41 rejouées sur main après les fusions squash). A64 livrée et fusionnée (#42) : mémory lettres seules, Relie tracé au doigt, Mon alphabet, « Comment s'appelle cette lettre ? », lettres jumelles dans la révision, écrire de mémoire (Grands), Nour grandit + rubans en fin de leçon ; docs/ENREGISTRER.md, docs/TESTER-SUR-TELEPHONE.md. Aperçu Claude et gh-pages mis à jour.
 - Agents relancés à un rythme doux (développeur toutes les 4 h, relecteur 2×/jour, chef de projet le soir). Reste : A41 (récitateur : décision de Mehdi), A52, A53.
