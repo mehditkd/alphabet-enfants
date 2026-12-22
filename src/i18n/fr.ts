@@ -234,6 +234,17 @@ export const fr = {
     tagline: 'J’apprends à lire l’arabe',
     skip: 'Toucher pour commencer',
   },
+  // A66 — the menu of the parts (written, never spoken).
+  menu: {
+    button: 'Menu : choisir ce que je fais',
+    title: 'Que veux-tu faire ?',
+    close: 'Fermer le menu',
+    part: (n: number) => `Partie ${n}`,
+    progress: (done: number, total: number) => `${done} leçon${done > 1 ? 's' : ''} sur ${total}`,
+    locked: 'Pas encore ouverte',
+    lockedWhy: 'Termine d’abord les parties d’avant (ou un parent peut tout ouvrir dans l’espace parents).',
+    soon: 'Bientôt',
+  },
   // A64 — « Mon alphabet »: the 28 letters, lit as the child learns them (written, never spoken).
   alphabet: {
     title: 'Mon alphabet',
@@ -451,6 +462,8 @@ export const fr = {
       soundsHint: 'Petits sons doux, sans musique, après chaque réponse.',
       haptics: 'Vibrations',
       hapticsHint: 'Vibration légère après chaque réponse.',
+      openAll: 'Ouvrir toutes les leçons',
+      openAllHint: 'Mode enseignant : l’enfant peut choisir n’importe quelle partie dans le menu (par exemple les lettres début, milieu, fin) sans finir les précédentes.',
       speakingCheck: 'Je vérifie la prononciation',
       speakingCheckHint: 'Pendant les exercices où l’enfant parle, deux boutons « Bien dit / À refaire » s’affichent pour l’adulte. Rien n’est enregistré ni envoyé : la voix est effacée après l’exercice.',
       voiceSpeed: 'Vitesse de la voix',

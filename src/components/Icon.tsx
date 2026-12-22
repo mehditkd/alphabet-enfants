@@ -3,7 +3,7 @@ import { colors } from './theme';
 
 // Simple geometric icons drawn in SVG: no living being, no face (SPEC, manhaj rule).
 
-export type IconName = 'speaker' | 'check' | 'star' | 'lock' | 'arrow' | 'dot' | 'review' | 'assemble' | 'moon' | 'house' | 'sun' | 'mic' | 'cross' | 'bolt';
+export type IconName = 'speaker' | 'check' | 'star' | 'lock' | 'arrow' | 'dot' | 'review' | 'assemble' | 'moon' | 'house' | 'sun' | 'mic' | 'cross' | 'bolt' | 'menu';
 
 type Props = {
   name: IconName;
@@ -107,6 +107,15 @@ export function Icon({ name, size = 28, color = colors.ink, waves = 2 }: Props) 
         <Svg {...common}>
           <Rect x={8.5} y={2.5} width={7} height={12} rx={3.5} fill={color} />
           <Path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7" fill="none" stroke={color} strokeWidth={2.2} strokeLinecap="round" />
+        </Svg>
+      );
+    case 'menu':
+      return (
+        <Svg {...common}>
+          <Rect x={3} y={3} width={8} height={8} rx={2} fill={color} />
+          <Rect x={13} y={3} width={8} height={8} rx={2} fill={color} />
+          <Rect x={3} y={13} width={8} height={8} rx={2} fill={color} />
+          <Rect x={13} y={13} width={8} height={8} rx={2} fill={color} />
         </Svg>
       );
     case 'cross':

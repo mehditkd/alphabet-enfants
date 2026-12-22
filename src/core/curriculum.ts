@@ -750,7 +750,9 @@ export function isGateMastered(unit: Unit, learner: Learner): boolean {
  * are mastered. Inside a unlocked unit, lessons open one after the other. Done lessons can
  * always be replayed. Skeleton units (no lessons) are skipped.
  */
-export function pathState(done: ReadonlySet<string>, learner: Learner, c: readonly Section[] = CURRICULUM): PathState {
+export function pathState(
+  done: ReadonlySet<string>, learner: Learner, c: readonly Section[] = CURRICULUM, opts: { openAll?: boolean } = {},
+): PathState {
   const status = new Map<string, LessonStatus>();
   let unlocked = true;
   let current: string | undefined;
@@ -759,7 +761,8 @@ export function pathState(done: ReadonlySet<string>, learner: Learner, c: readon
   for (const unit of allUnits(c).filter((x) => x.lessons.length > 0)) {
     let previousDone = true;
     for (const l of unit.lessons) {
-      const s: LessonStatus = done.has(l.id) ? 'done' : unlocked && previousDone ? 'available' : 'locked';
+      // A66: « Ouvrir toutes les leçons » (parent setting, teacher mode): nothing is locked.
+      const s: LessonStatus = done.has(l.id) ? 'done' : opts.openAll || (unlocked && previousDone) ? 'available' : 'locked';
       status.set(l.id, s);
       if (s === 'available' && current === undefined) current = l.id;
       previousDone = s === 'done';

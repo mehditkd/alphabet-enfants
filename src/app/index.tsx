@@ -1,4 +1,6 @@
 import { router, useFocusEffect } from 'expo-router';
+import { PartsMenu } from '../components/path/PartsMenu';
+import { menuParts, type MenuPart } from '../core/menu';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Pressable,
@@ -42,7 +44,7 @@ import {
 } from '../components';
 import { ReviewButton, ReviewSheet } from '../components/DailyReview';
 import { Sink } from '../components/Sink';
-import { getLesson, getUnit } from '../core/curriculum';
+import { CURRICULUM, getLesson, getUnit } from '../core/curriculum';
 import { DAILY_REVIEW_ID, dailyReviewState, previewLetters, REVIEW_SHEET_KIND, reviewSheetSpeech, type DailyReviewState } from '../core/dailyReview';
 import {
   ensureActiveProfile,
@@ -67,6 +69,7 @@ import {
   jumpDirection,
   ringProgress,
   type LessonRow,
+  type NodeGlyph,
   type PathView,
   type SectionRow,
   type UnitRow,
@@ -114,7 +117,7 @@ type Review = { state: DailyReviewState; letters: readonly string[] };
 
 /** `reviewHeard`: how many times this child already heard the review sheet explained (A51).
  * `newTreasures` (A21): treasures the child owns but never saw (gold dot on the house button). */
-type Data = { profile: Profile; view: PathView; daily: DailyStatus; review: Review; reviewHeard: number; newTreasures: number };
+type Data = { profile: Profile; view: PathView; daily: DailyStatus; review: Review; reviewHeard: number; newTreasures: number; parts: MenuPart[] };
 
 /** Loads the active child's progress each time the path comes back on screen. */
 function usePathData() {
@@ -143,7 +146,9 @@ function usePathData() {
         const done = new Set(stars.keys());
         const state = dailyReviewState(learner, done, now, todays.some((r) => r.lessonId === DAILY_REVIEW_ID));
         const review: Review = { state, letters: state === 'ready' ? previewLetters(learner, done, profile.level, now) : [] };
-        if (alive) setData({ profile, view: buildPath(stars, learner), daily, review, reviewHeard, newTreasures });
+        const opts = { openAll: settings.openAll };
+        const parts = menuParts(done, learner, CURRICULUM, opts);
+        if (alive) setData({ profile, view: buildPath(stars, learner, CURRICULUM, opts), daily, review, reviewHeard, newTreasures, parts });
       })().catch((e) => console.warn('path: load failed', e));
       return () => {
         alive = false;
@@ -253,7 +258,7 @@ function StartBubble({ row, speaking, onReplay, onStart }: { row: LessonRow; spe
   );
 }
 
-function TopBar({ data, speaking, onSpeaker, onReview }: { data: Data; speaking: boolean; onSpeaker: () => void; onReview: () => void }) {
+function TopBar({ data, speaking, onSpeaker, onReview, onMenu }: { data: Data; speaking: boolean; onSpeaker: () => void; onReview: () => void; onMenu: () => void }) {
   const { goal, streak } = data.daily;
   const review = data.review.state;
   return (
@@ -274,6 +279,9 @@ function TopBar({ data, speaking, onSpeaker, onReview }: { data: Data; speaking:
       </View>
       <View style={styles.topRight}>
         {review !== 'none' && <ReviewButton state={review} onPress={onReview} />}
+        <Sink accessibilityLabel={fr.menu.button} onPress={onMenu} edgeColor={colors.primaryDark} height={touch.min} borderRadius={radius.round} style={{ width: touch.min }} faceStyle={styles.menuFace}>
+          <Icon name="menu" size={26} color={colors.onColor} />
+        </Sink>
         <SpeakerButton size={touch.min} speaking={speaking} invite={false} onPress={onSpeaker} />
       </View>
     </View>
@@ -317,26 +325,15 @@ function HouseButton({ fresh, bottom }: { fresh: boolean; bottom: number }) {
   );
 }
 
-/** A64 — « Mon alphabet »: a round button above the house, to see the letters lit so far. */
-function AlphabetButton({ bottom }: { bottom: number }) {
-  return (
-    <View style={[styles.house, { bottom }]}>
-      <Sink
-        accessibilityLabel={fr.alphabet.button}
-        onPress={() => {
-          voice.stop();
-          router.push('/alphabet');
-        }}
-        edgeColor={colors.goldDark}
-        height={68}
-        borderRadius={radius.round}
-        style={{ width: 68 }}
-        faceStyle={styles.houseFace}
-      >
-        <ArabicText size={34} color={colors.goldInk}>أ ب</ArabicText>
-      </Sink>
-    </View>
-  );
+/** A66: the glyph of each part's first lesson, for the menu cards. */
+function partGlyphs(view: PathView): Map<number, NodeGlyph> {
+  const out = new Map<number, NodeGlyph>();
+  let section = 0;
+  for (const row of view.rows) {
+    if (row.type === 'section') section = row.sectionId;
+    else if (row.type === 'lesson' && !out.has(section) && (row.glyph.kind === 'letter' || row.glyph.kind === 'syllable')) out.set(section, row.glyph);
+  }
+  return out;
 }
 
 export default function PathScreen() {
@@ -349,6 +346,8 @@ export default function PathScreen() {
   const [travel, setTravel] = useState<Travel | null>(null);
   const [jump, setJump] = useState<'up' | 'down' | null>(null);
   const [reviewOpen, setReviewOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [lockedSaid, setLockedSaid] = useState<number | null>(null);
   const arrivedFor = useRef<string | undefined>(undefined);
   /** Top of each lesson row in the scroll content (dp), filled by onLayout. */
   const rowY = useRef(new Map<string, number>());
@@ -508,7 +507,7 @@ export default function PathScreen() {
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
-      <TopBar data={data} speaking={speaking} onSpeaker={sayGreeting} onReview={openReview} />
+      <TopBar data={data} speaking={speaking} onSpeaker={sayGreeting} onReview={openReview} onMenu={() => { voice.stop(); setMenuOpen(true); setLockedSaid(null); }} />
       <ScrollView
         // A new child (switched in the parent area, A30) gets a fresh path, scrolled to their lesson.
         key={data.profile.id}
@@ -642,7 +641,29 @@ export default function PathScreen() {
         </Pressable>
       )}
       <HouseButton fresh={data.newTreasures > 0} bottom={insets.bottom + space.l} />
-      <AlphabetButton bottom={insets.bottom + space.l + 68 + space.m} />
+      {menuOpen && (
+        <PartsMenu
+          parts={data.parts}
+          glyphs={partGlyphs(view)}
+          lockedSaid={lockedSaid}
+          onLocked={setLockedSaid}
+          onClose={() => setMenuOpen(false)}
+          onAlphabet={() => {
+            setMenuOpen(false);
+            router.push('/alphabet');
+          }}
+          onHouse={() => {
+            setMenuOpen(false);
+            router.push('/maison');
+          }}
+          onPart={(part) => {
+            setMenuOpen(false);
+            if (!part.target) return;
+            setSelected(part.target);
+            requestAnimationFrame(() => scrollToLesson(part.target!));
+          }}
+        />
+      )}
       {reviewOpen && data.review.state !== 'none' && (
         <ReviewSheet
           state={data.review.state}
@@ -682,6 +703,7 @@ const styles = StyleSheet.create({
   },
   topStreak: { flexDirection: 'row', alignItems: 'center', gap: 2, minWidth: 96 },
   topRight: { flexDirection: 'row', alignItems: 'center', gap: space.s },
+  menuFace: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: radius.round, borderWidth: 2, borderColor: colors.primaryDark, backgroundColor: colors.primary },
   goal: { flexDirection: 'row', gap: space.s },
   goalPill: {
     flexDirection: 'row', alignItems: 'center', gap: space.xs, paddingHorizontal: space.m, paddingVertical: space.xs,
