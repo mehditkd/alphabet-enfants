@@ -1,7 +1,7 @@
 // A61 — shows the game of a step (games.ts) and reports its result to the lesson screen.
 
 import { DotsGame, HuntGame, OddGame, YesNoGame } from './TapGames';
-import { FlashGame, MatchGame, MemoryGame, SameDiffGame } from './ListenGames';
+import { FlashGame, MatchGame, MemoryGame, NameChoiceGame, SameDiffGame } from './ListenGames';
 import { SpeakGame } from './SpeakGame';
 import type { GameProps } from './shared';
 
@@ -31,6 +31,8 @@ export function GameBoard(p: Props) {
       return <MemoryGame {...p} />;
     case 'same-diff':
       return <SameDiffGame {...p} />;
+    case 'name-choice':
+      return <NameChoiceGame {...p} />;
     case 'match':
       return <MatchGame {...p} />;
     case 'flash':

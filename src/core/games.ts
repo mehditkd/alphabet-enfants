@@ -12,7 +12,7 @@ import { LETTERS, confusables, getLetter } from './letters';
 
 /** Games: the child plays the whole exercise, then the screen reports one result (gameDone). */
 export const GAME_KINDS: ReadonlySet<ExerciseKind> = new Set<ExerciseKind>([
-  'hunt', 'yes-no', 'memory', 'odd-one-out', 'same-diff', 'dots', 'flash', 'repeat', 'say-sound', 'match',
+  'hunt', 'yes-no', 'memory', 'odd-one-out', 'same-diff', 'dots', 'flash', 'repeat', 'say-sound', 'match', 'name-choice',
 ]);
 
 /** Speaking exercises: the child says the sound; not graded unless an adult checks (A61 « mode parent »). */
@@ -98,7 +98,9 @@ export function planGame(p: GamePlanInput): GamePlan {
     }
     case 'memory': {
       const pairs = memoryLetters(target, known, MEMORY_PAIRS[level]);
-      return { letters: pairs, deck: shuffled(pairs.flatMap((id) => [card(id, 'letter'), card(id, 'sound')]), rnd) };
+      // A64 (Mehdi, 22/12: « le son n'est pas nécessaire, laisse seulement les lettres »): a classic
+      // memory, two identical letters per pair, no sound.
+      return { letters: pairs, deck: shuffled(pairs.flatMap((id) => [card(id, 'letter'), card(id, 'letter')]), rnd) };
     }
     case 'dots':
       return { letters: shuffled(dotsOptions(target, level === 'petits' ? 3 : 4), rnd) };
@@ -113,6 +115,9 @@ export function planGame(p: GamePlanInput): GamePlan {
     }
     case 'flash':
       return { letters: flashTargets(known, rnd) };
+    case 'name-choice':
+      // The letter is shown, never named: the child listens to three names and picks.
+      return { letters: shuffled([target, ...fillers(target, known, level === 'petits' ? 2 : 3, rnd)], rnd) };
     default:
       return {};
   }
@@ -130,9 +135,9 @@ export function parseCard(c: string): { id: string; face: CardFace } {
 export function memoryLetters(target: string, known: readonly string[], n: number): string[] {
   return [target, ...[...known].reverse().filter((x) => x !== target)].slice(0, n);
 }
+/** Two different cards showing the same letter (A64: letters only). */
 export function isPair(a: string, b: string): boolean {
-  const x = parseCard(a), y = parseCard(b);
-  return x.id === y.id && x.face !== y.face;
+  return parseCard(a).id === parseCard(b).id;
 }
 
 // --- dots -----------------------------------------------------------------------------------
@@ -186,4 +191,20 @@ export function yesNoAnswer(shown: string, target: string): boolean {
 /** Same/different: the expected answer. */
 export function sameDiffAnswer(letters: readonly string[]): 'same' | 'diff' {
   return letters[0] === letters[1] ? 'same' : 'diff';
+}
+
+// --- Relie: drawing with the finger (A64) ---------------------------------------------------
+
+export type MatchLayout = { rows: number; rowH: number; gap: number; width: number; speakerW: number };
+
+/** Which cell is under a point of the « Relie » board (coordinates inside the board). */
+export function matchHit(x: number, y: number, l: MatchLayout): { side: 'speaker' | 'letter'; index: number } | null {
+  const slack = 10; // a child's finger is not precise
+  const row = Math.floor((y + l.gap / 2) / (l.rowH + l.gap));
+  if (row < 0 || row >= l.rows) return null;
+  const top = row * (l.rowH + l.gap);
+  if (y < top - slack || y > top + l.rowH + slack) return null;
+  if (x >= -slack && x <= l.speakerW + slack) return { side: 'speaker', index: row };
+  if (x >= l.width - l.rowH - slack && x <= l.width + slack) return { side: 'letter', index: row };
+  return null;
 }

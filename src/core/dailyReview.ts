@@ -20,6 +20,7 @@
 
 import { allLessons, confusablesKnown, type ExerciseSpec, type Lesson, type Level, type Section, CURRICULUM, skillId } from './curriculum';
 import { SPOKEN_INSTRUCTION_TIMES } from './lesson';
+import { hasDotsGame } from './games';
 import { pickPractice, skill, topConfusions, type Learner } from './mastery';
 
 /** Id of the daily review in the child's progress (lessons_done). Never rename it. */
@@ -204,6 +205,39 @@ export function reviewLetters(exercises: readonly ExerciseSpec[]): string[] {
  * Today's review for this child, as a lesson the lesson engine can play. Undefined when the
  * child does not know enough letters or has nothing practised yet.
  */
+/**
+ * A64 « lettres jumelles » (Mehdi, 22/12): the two taught letters the child mixes up most
+ * (answered one for the other at least TWIN_MIN times, either way), or undefined.
+ */
+export const TWIN_MIN = 2;
+export function twinPair(learner: Learner, known: readonly string[]): [string, string] | undefined {
+  let best: [string, string] | undefined;
+  let bestN = TWIN_MIN - 1;
+  for (const [k, n] of Object.entries(learner.confusions)) {
+    const [a, b] = k.split('>');
+    if (!known.includes(a) || !known.includes(b) || a === b) continue;
+    const both = n + (learner.confusions[`${b}>${a}`] ?? 0);
+    if (both > bestN) {
+      bestN = both;
+      best = [a, b];
+    }
+  }
+  return best;
+}
+
+/** The games that train two twin letters (dots when they differ by their dots, else odd one out). */
+export function twinExercises(pair: readonly [string, string]): ExerciseSpec[] {
+  const [a, b] = pair;
+  const look = (id: string): ExerciseSpec =>
+    hasDotsGame(id) ? { kind: 'dots', target: id, skills: [skillId(id, 'recognize')] } : { kind: 'odd-one-out', target: id, skills: [skillId(id, 'recognize')] };
+  return [
+    look(a),
+    { kind: 'listen-tap', target: b, skills: [skillId(b, 'recognize')] },
+    look(b),
+    { kind: 'sound-pair', target: a, skills: [skillId(a, 'sound')] },
+  ];
+}
+
 export function buildDailyReview(
   learner: Learner, done: ReadonlySet<string>, level: Level, now: number, title: string, c: readonly Section[] = CURRICULUM,
 ): Lesson | undefined {
@@ -211,7 +245,10 @@ export function buildDailyReview(
   if (known.length < REVIEW_MIN_LETTERS) return undefined;
   const candidates = reviewCandidates(learner, done, c);
   if (candidates.length === 0) return undefined;
-  const exercises = reviewExercises(learner, pickReviewSkills(learner, candidates, level, now), known, level);
+  const twins = twinPair(learner, known);
+  const base = reviewExercises(learner, pickReviewSkills(learner, candidates, level, now), known, level);
+  // A64: when two letters are mixed up, the review starts with games on these twins.
+  const exercises = twins ? [...twinExercises(twins), ...base].slice(0, Math.max(base.length, 6)) : base;
   if (exercises.length === 0) return undefined;
   return {
     id: DAILY_REVIEW_ID,
@@ -222,6 +259,7 @@ export function buildDailyReview(
     known,
     exercises,
     focus: reviewLetters(exercises),
+    ...(twins ? { twins } : {}),
   };
 }
 

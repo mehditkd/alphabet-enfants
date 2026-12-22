@@ -45,6 +45,29 @@ export function daysToNextLevel(days: number): number | null {
   return GLOW_THRESHOLDS[level + 1] - safe;
 }
 
+/**
+ * A64 (Mehdi, 22/12: « fin de leçon plus festive »): Nour grows with the lessons finished
+ * (the glow, above, follows the streak). Index = stage; « à valider ».
+ */
+export const GROWTH_THRESHOLDS: readonly number[] = [0, 3, 8, 15, 25, 40, 60];
+
+/** Growth stage (0..6) after `lessonsDone` lessons. */
+export function nourStage(lessonsDone: number): number {
+  let stage = 0;
+  for (let i = 0; i < GROWTH_THRESHOLDS.length; i++) if (lessonsDone >= GROWTH_THRESHOLDS[i]) stage = i;
+  return stage;
+}
+
+/** True when the lesson just finished made Nour grow. */
+export function grewWith(lessonsDone: number): boolean {
+  return lessonsDone > 0 && nourStage(lessonsDone) > nourStage(lessonsDone - 1);
+}
+
+/** Size factor of Nour at the end of a lesson (stage 0: 0.85, stage 6: 1.15). */
+export function stageScale(stage: number): number {
+  return 0.85 + 0.05 * Math.max(0, Math.min(6, stage));
+}
+
 export type GlowParams = {
   /** Opacity of the halo around the lantern (0..1). */
   haloOpacity: number;

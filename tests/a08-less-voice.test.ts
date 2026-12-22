@@ -55,7 +55,7 @@ describe('A08 — less voice', () => {
   });
 
   it('a streak of right answers gets the streak sound', () => {
-    let r = run('petits', 's1-u1-practice');
+    let r = run('grands', 's1-u1-practice');
     let last: ReturnType<typeof answerSound>;
     let rights = 0;
     for (let i = 0; i < 40 && rights < STREAK_CHEER; i++) {

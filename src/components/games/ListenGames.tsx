@@ -1,10 +1,10 @@
 // A61 — the listening games: memory (letter ↔ sound), same or different, flash challenge.
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
+import { PanResponder, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Svg, { Line } from 'react-native-svg';
 import { seededRandom } from '../../core/curriculum';
-import { FLASH_GOOD, FLASH_SECONDS, flashCards, isPair, parseCard, sameDiffAnswer } from '../../core/games';
+import { FLASH_GOOD, FLASH_SECONDS, flashCards, isPair, matchHit, parseCard, sameDiffAnswer, type MatchLayout } from '../../core/games';
 import { getLetter } from '../../core/letters';
 import { letterHeard, letterName } from '../../core/phrases';
 import { playSound } from '../../sound';
@@ -39,8 +39,6 @@ export function MemoryGame(p: GameProps) {
 
   const press = (i: number) => {
     if (wrongPair || matched.has(i) || open.includes(i) || open.length >= 2) return;
-    const c = parseCard(deck[i]);
-    if (c.face === 'sound') p.say([letterHeard(c.id)]);
     if (p.haptics) tapHaptic();
     const now = [...open, i];
     setOpen(now);
@@ -268,43 +266,61 @@ const styles = StyleSheet.create({
   listen: { alignItems: 'center', gap: space.xs },
   bolt: { width: 150, height: 150, borderRadius: radius.round, backgroundColor: colors.goldSoft, alignItems: 'center', justifyContent: 'center' },
   timer: { width: '100%', maxWidth: 420, height: 16, borderRadius: radius.round, backgroundColor: colors.surfaceSunk, overflow: 'hidden' },
+  wrapRow: { flexWrap: 'wrap', gap: space.m },
+  nameOpt: { alignItems: 'center', gap: space.xs, padding: space.xs, borderRadius: radius.l, borderWidth: 3, borderColor: 'transparent' },
+  nameOptOn: { borderColor: colors.primary },
+  nameOptOk: { borderColor: colors.success, backgroundColor: colors.successSoft },
+  nameOptNo: { borderColor: colors.gentle },
   matchCell: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
   matchDone: { position: 'absolute', bottom: 2, width: 14, height: 14, borderRadius: 7, backgroundColor: colors.success },
   timerFill: { height: '100%', backgroundColor: colors.gold, borderRadius: radius.round },
 });
 
-// --- Relie (A63) ----------------------------------------------------------------------------
+// --- Relie (A63, A64: drawn with the finger) ------------------------------------------------
 
 const MATCH_GAP = 14;
 
-/** Hear a letter (speaker on the left), link it to the right letter (right column) with a line. */
+/**
+ * Hear a letter (speaker on the left), link it to the right letter (right column).
+ * A64 (Mehdi: « qu'on puisse tracer à la main directement »): the child draws the line with the
+ * finger from a speaker to a letter. Touching a speaker then a letter still works too.
+ */
 export function MatchGame(p: GameProps) {
   const speakers = p.step.letters ?? [];
   const column = p.step.deck ?? [];
   const { width } = useWindowDimensions();
   const rowH = Math.min(p.compact ? 84 : 104, Math.floor(((p.compact ? 360 : 460) - MATCH_GAP * (speakers.length - 1)) / speakers.length));
   const boxW = Math.min(width - space.m * 2, 420);
+  const speakerW = rowH + 8;
+  const layout: MatchLayout = { rows: speakers.length, rowH, gap: MATCH_GAP, width: boxW, speakerW };
   const [picked, setPicked] = useState<number | null>(null);
   const [linked, setLinked] = useState<Record<number, number>>({});
   const [wrong, setWrong] = useState<number | null>(null);
+  const [finger, setFinger] = useState<{ x: number; y: number } | null>(null);
   const missed = useRef<string[]>([]);
   const later = useLater();
   const done = useRef(false);
+  const board = useRef<ComponentRef<typeof View>>(null);
+  const origin = useRef({ x: 0, y: 0 });
+  const dragFrom = useRef<number | null>(null);
+  // The latest state for the gesture handlers (created once).
+  const live = useRef({ linked, picked, wrong });
+  live.current = { linked, picked, wrong };
 
   const pickSpeaker = (i: number) => {
-    if (done.current || linked[i] !== undefined) return;
+    if (done.current || live.current.linked[i] !== undefined) return;
+    live.current.picked = i;
     setPicked(i);
     if (p.haptics) tapHaptic();
     p.say([letterHeard(speakers[i])]);
   };
-  const pickLetter = (j: number) => {
-    if (done.current || Object.values(linked).includes(j) || wrong !== null) return;
-    if (picked === null) {
-      p.say([letterName(column[j])]);
-      return;
-    }
-    if (column[j] === speakers[picked]) {
-      const l = { ...linked, [picked]: j };
+  const link = (from: number, j: number) => {
+    const { linked: l0 } = live.current;
+    if (done.current || l0[from] !== undefined || Object.values(l0).includes(j)) return;
+    if (column[j] === speakers[from]) {
+      const l = { ...l0, [from]: j };
+      live.current.linked = l;
+      live.current.picked = null;
       setLinked(l);
       setPicked(null);
       if (p.haptics) tapHaptic();
@@ -314,27 +330,107 @@ export function MatchGame(p: GameProps) {
       } else playSound('correct');
     } else {
       setWrong(j);
-      if (!missed.current.includes(speakers[picked])) missed.current.push(speakers[picked]);
+      setPicked(null);
+      if (!missed.current.includes(speakers[from])) missed.current.push(speakers[from]);
       playSound('wrong');
       if (p.haptics) gentleHaptic();
       later(650, () => setWrong(null));
     }
   };
+  const pickLetter = (j: number) => {
+    if (done.current || live.current.wrong !== null) return;
+    const from = live.current.picked;
+    if (from === null) {
+      p.say([letterName(column[j])]);
+      return;
+    }
+    link(from, j);
+  };
+
+  // Where the board is on the screen (measured again at each touch: the page may have moved).
+  const measure = () => board.current?.measureInWindow((x: number, yy: number) => (origin.current = { x, y: yy }));
+  const measureThen = (f: () => void) => {
+    if (!board.current) return f();
+    board.current.measureInWindow((x: number, yy: number) => {
+      origin.current = { x, y: yy };
+      f();
+    });
+  };
+  const local = (pageX: number, pageY: number) => ({ x: pageX - origin.current.x, y: pageY - origin.current.y });
+  // The board takes every touch itself (on the web, the buttons inside would keep it otherwise):
+  // a touch that does not move is a tap on the speaker or letter under it; a move draws a line.
+  const startHit = useRef<ReturnType<typeof matchHit>>(null);
+  const pan = useMemo(
+    () =>
+      PanResponder.create({
+        onStartShouldSetPanResponderCapture: () => true,
+        onMoveShouldSetPanResponderCapture: () => true,
+        // The board may have moved (screen sliding in, scrolling): measure it at each touch, then decide.
+        onPanResponderGrant: (e) => {
+          const { pageX, pageY } = e.nativeEvent;
+          measureThen(() => {
+            const start = local(pageX, pageY);
+            const hit = matchHit(start.x, start.y, layout);
+            startHit.current = hit;
+            dragFrom.current = hit?.side === 'speaker' && live.current.linked[hit.index] === undefined ? hit.index : null;
+            if (dragFrom.current !== null) pickSpeaker(dragFrom.current);
+          });
+        },
+        onPanResponderMove: (_, g) => {
+          if (dragFrom.current !== null && Math.abs(g.dx) + Math.abs(g.dy) > 8) setFinger(local(g.moveX, g.moveY));
+        },
+        onPanResponderRelease: (_, g) => {
+          const moved = Math.abs(g.dx) + Math.abs(g.dy) > 8;
+          const { x0, y0, moveX, moveY } = g;
+          setFinger(null);
+          measureThen(() => {
+            const hit0 = startHit.current ?? matchHit(local(x0, y0).x, local(x0, y0).y, layout);
+            const from = dragFrom.current ?? (hit0?.side === 'speaker' && live.current.linked[hit0.index] === undefined ? hit0.index : null);
+            dragFrom.current = null;
+            startHit.current = null;
+            if (!moved) {
+              if (hit0?.side === 'letter') pickLetter(hit0.index);
+              return;
+            }
+            if (from === null) return;
+            const end = local(moveX, moveY);
+            const hit = matchHit(end.x, end.y, layout);
+            if (hit?.side === 'letter') link(from, hit.index);
+          });
+        },
+        onPanResponderTerminationRequest: () => false,
+        onPanResponderTerminate: () => {
+          dragFrom.current = null;
+          startHit.current = null;
+          setFinger(null);
+        },
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [rowH, boxW, speakers.length],
+  );
 
   const y = (i: number) => i * (rowH + MATCH_GAP) + rowH / 2;
-  const leftX = rowH / 2 + 4;
-  const rightX = boxW - rowH / 2 - 4;
+  const leftX = speakerW / 2 + rowH / 2;
+  const rightX = boxW - rowH;
   const height = speakers.length * rowH + (speakers.length - 1) * MATCH_GAP;
+  const drawing = finger !== null && picked !== null;
   return (
     <View style={styles.col}>
-      <View style={{ width: boxW, height }}>
+      <View
+        ref={board}
+        onLayout={measure}
+        onTouchStart={measure}
+        style={{ width: boxW, height, touchAction: 'none' } as object}
+        {...pan.panHandlers}
+      >
         <Svg width={boxW} height={height} style={StyleSheet.absoluteFill} pointerEvents="none">
           {Object.entries(linked).map(([i, j]) => (
-            <Line key={i} x1={leftX + rowH / 2} y1={y(Number(i))} x2={rightX - rowH / 2} y2={y(j)} stroke={colors.success} strokeWidth={8} strokeLinecap="round" />
+            <Line key={i} x1={leftX} y1={y(Number(i))} x2={rightX} y2={y(j)} stroke={colors.success} strokeWidth={8} strokeLinecap="round" />
           ))}
+          {drawing && <Line x1={leftX} y1={y(picked)} x2={finger.x} y2={finger.y} stroke={colors.primary} strokeWidth={8} strokeLinecap="round" strokeDasharray="2 14" />}
         </Svg>
         {speakers.map((id, i) => (
-          <View key={`s${i}`} style={[styles.matchCell, { top: i * (rowH + MATCH_GAP), left: 0, width: rowH + 8, height: rowH }]}>
+          <View key={`s${i}`} style={[styles.matchCell, { top: i * (rowH + MATCH_GAP), left: 0, width: speakerW, height: rowH }]}>
             <SpeakerButton
               onPress={() => pickSpeaker(i)}
               accessibilityLabel={gameText.matchSpeaker(i + 1)}
@@ -359,7 +455,59 @@ export function MatchGame(p: GameProps) {
           );
         })}
       </View>
-      <Counter text={picked === null && Object.keys(linked).length === 0 ? gameText.matchPickSpeaker : gameText.found(Object.keys(linked).length, speakers.length)} />
+      <Counter text={Object.keys(linked).length === 0 ? gameText.matchHow : gameText.found(Object.keys(linked).length, speakers.length)} />
+    </View>
+  );
+}
+
+// --- Comment s'appelle cette lettre ? (A64) -------------------------------------------------
+
+/**
+ * The letter is shown, never named. Three (Grands: four) speakers each say a name: the child
+ * listens, touches one (it says its name again and is chosen), then « Vérifier ».
+ * Reading before hearing (Mehdi's choice, 22/12).
+ */
+export function NameChoiceGame(p: GameProps) {
+  const options = p.step.letters ?? [];
+  const target = p.step.target;
+  const side = useCellSide(1, p.compact ? 150 : 190);
+  const [chosen, setChosen] = useState<number | null>(null);
+  const [result, setResult] = useState<'ok' | 'no' | null>(null);
+  const later = useLater();
+  const right = options.indexOf(target);
+
+  const listen = (i: number) => {
+    if (result) return;
+    setChosen(i);
+    if (p.haptics) tapHaptic();
+    p.say([letterName(options[i])]);
+  };
+  const check = () => {
+    if (chosen === null || result) return;
+    const ok = chosen === right;
+    setResult(ok ? 'ok' : 'no');
+    playSound(ok ? 'correct' : 'wrong');
+    if (p.haptics) (ok ? tapHaptic : gentleHaptic)();
+    if (!ok) later(500, () => p.say([letterName(target)]));
+    later(ok ? 700 : 2000, () => p.onDone({ missed: ok ? [] : [options[chosen]] }));
+  };
+  const tone = (i: number): 'correct' | 'notYet' | undefined =>
+    !result ? undefined : i === right ? 'correct' : i === chosen ? 'notYet' : undefined;
+  return (
+    <View style={styles.col}>
+      <AnswerCard arabic={getLetter(target).char} size={side} state={result === 'ok' ? 'correct' : 'idle'} accessibilityLabel={gameText.cardLetter('?')} />
+      <View style={[styles.pairRow, styles.wrapRow]}>
+        {options.map((id, i) => {
+          const t = tone(i);
+          return (
+            <View key={id} style={[styles.nameOpt, chosen === i && !result && styles.nameOptOn, t === 'correct' && styles.nameOptOk, t === 'notYet' && styles.nameOptNo]}>
+              <SpeakerButton onPress={() => listen(i)} accessibilityLabel={gameText.nameOption(i + 1)} speaking={chosen === i && !result} invite={chosen === null && i === 0 && p.invite} />
+              <AppText variant="caption" bold color={colors.inkSoft}>{i + 1}</AppText>
+            </View>
+          );
+        })}
+      </View>
+      <BigButton size="big" variant="success" label={gameText.check} onPress={check} disabled={chosen === null || !!result} />
     </View>
   );
 }

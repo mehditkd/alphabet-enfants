@@ -232,3 +232,16 @@ describe('A15 daily review: the lesson', () => {
     expect(getLesson('s1-learn-alif').id).toBe('s1-learn-alif');
   });
 });
+
+describe('A64 — lettres jumelles', () => {
+  it('the two taught letters mixed up most, from 2 mix-ups (either way)', async () => {
+    const { twinPair, twinExercises } = await import('../src/core/dailyReview');
+    const { emptyLearner } = await import('../src/core/mastery');
+    const l = { ...emptyLearner(), confusions: { 'ba>ta': 1, 'ta>ba': 1, 'alif>lam': 5 } };
+    expect(twinPair(l, ['alif', 'ba', 'ta'])).toEqual(['ba', 'ta']); // lam not taught
+    expect(twinPair({ ...emptyLearner(), confusions: { 'ba>ta': 1 } }, ['ba', 'ta'])).toBeUndefined();
+    const ex = twinExercises(['ba', 'ta']);
+    expect(ex[0].kind).toBe('dots');
+    expect(ex.map((e) => e.target)).toEqual(['ba', 'ta', 'ta', 'ba']);
+  });
+});

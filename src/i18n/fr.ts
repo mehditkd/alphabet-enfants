@@ -85,6 +85,8 @@ export const fr = {
   },
   // Lesson screen (A11).
   lessonScreen: {
+    perfectRibbon: 'Sans faute !', // A64
+    nourGrew: 'Nour a grandi !', // A64
     back: 'Revenir au chemin',
     quit: 'Arrêter la leçon',
     quitTitle: 'On s’arrête ?',
@@ -139,6 +141,8 @@ export const fr = {
       repeat: 'Répète après moi',
       'say-sound': 'Comment s’appelle cette lettre ?',
       match: 'Écoute et relie à la bonne lettre',
+      'name-choice': 'Comment s’appelle cette lettre ?',
+      'trace-memory': 'Écris-la de mémoire',
     } as Record<string, string>,
     // A40c — short vowels (written, never spoken)
     vowelName: {
@@ -224,6 +228,18 @@ export const fr = {
     continue: 'Continuer',
   },
   // A21 — treasures and the house of letters (written; only `voice['house.touch']` is spoken).
+  // A64 — « Mon alphabet »: the 28 letters, lit as the child learns them (written, never spoken).
+  alphabet: {
+    title: 'Mon alphabet',
+    button: 'Mon alphabet',
+    back: 'Revenir au chemin',
+    count: (n: number, total: number) => `${n} lettre${n > 1 ? 's' : ''} sur ${total}`,
+    hint: 'Touche une lettre allumée pour entendre son nom.',
+    empty: 'Les lettres s’allument quand tu les apprends.',
+    all: 'Tout ton alphabet brille, bravo !',
+    locked: 'Lettre pas encore apprise',
+    legend: 'Lettre allumée : apprise. Étoile : tu la connais très bien.',
+  },
   house: {
     title: 'Ma maison',
     a11yTitle: 'Ma maison des lettres',
@@ -337,6 +353,8 @@ export const fr = {
       'Mim, Nun, Ha, Waw et Ya allument la terrasse !',
       'Toute la maison brille ! On revoit les lettres qui se ressemblent.',
     ] as readonly string[],
+    // A64: the daily review starts with the two letters the child mixes up.
+    twins: (a: string, b: string) => `Les lettres jumelles : ${a} et ${b}. On joue pour bien les reconnaître !`,
   },
   // A61 — games and speaking (written, never spoken)
   games: {
@@ -353,6 +371,9 @@ export const fr = {
     cardSound: 'Carte à écouter',
     matchSpeaker: (n: number) => `Haut-parleur ${n}`,
     matchPickSpeaker: 'Touche d’abord un haut-parleur',
+    nameOption: (n: number) => `Nom ${n}`,
+    check: 'Vérifier',
+    matchHow: 'Trace un trait avec ton doigt, du haut-parleur à la lettre',
     hidden: 'Carte cachée',
     dotsOption: (n: number) => `Option de points ${n}`,
     flashScore: (n: number) => `${n} lettre${n > 1 ? 's' : ''} !`,
@@ -808,7 +829,7 @@ export const fr = {
         'read-syllable': 'Lire la syllabe → son',
         hunt: 'Chasse à la lettre',
         'yes-no': 'Oui ou non',
-        memory: 'Mémory lettre ↔ nom entendu',
+        memory: 'Mémory (paires de lettres)',
         'odd-one-out': 'L’intrus',
         'same-diff': 'Pareil ou différent (oreille)',
         dots: 'Placer les points',
@@ -816,6 +837,7 @@ export const fr = {
         repeat: 'Répète après moi (micro)',
         'say-sound': 'Dire le nom de la lettre (micro)',
         match: 'Relier ce qu’on entend à la lettre',
+        'name-choice': 'Voir la lettre → choisir son nom',
       },
       contrast: { vowel: 'voyelles', letter: 'lettres' },
       positions: { initial: 'début', medial: 'milieu', final: 'fin' },
@@ -851,14 +873,16 @@ export const fr = {
     // A61 — games and speaking
     'instr.hunt': 'Touche toutes les lettres', // + letter name
     'instr.yes_no': 'Est-ce que c’est', // + letter name
-    'instr.memory': 'Retourne les cartes. Trouve chaque lettre et la carte qui la dit.',
+    'instr.memory': 'Retourne les cartes. Trouve les deux lettres pareilles.',
     'instr.odd': 'Une lettre n’est pas comme les autres. Touche-la.',
     'instr.same_diff': 'Écoute bien. C’est pareil, ou différent ?', // + two sounds
     'instr.dots': 'Mets les points de la lettre', // + letter name
     'instr.flash': 'Défi éclair ! Touche vite la lettre que tu entends.',
     'instr.repeat': 'Répète après moi.', // + sound
     'instr.say_sound': 'Comment s’appelle cette lettre ? Dis son nom à voix haute !',
-    'instr.match': 'Touche un haut-parleur, écoute, puis touche la bonne lettre pour les relier.',
+    'instr.name_choice': 'Regarde la lettre. Écoute les noms, puis choisis le bon.',
+    'instr.trace_memory': 'Sans modèle ! Écris de mémoire la lettre', // + letter name
+    'instr.match': 'Touche un haut-parleur et écoute. Puis trace un trait avec ton doigt jusqu’à la bonne lettre.',
     'instr.mic': 'Appuie sur le micro et parle.',
     'instr.not_heard': 'Je ne t’ai pas entendu. Appuie sur le micro et parle fort.',
     'instr.too_long': 'Dis juste le nom de la lettre.',

@@ -142,6 +142,8 @@ type Ctx = {
   /** A61: an adult checks pronunciation; best flash score of the child. */
   speakingCheck: boolean;
   flashBest: number;
+  /** A64: lessons finished before this one (Nour grows with them). */
+  lessonsDone: number;
   /** A16: this lesson is the tutorial and the child has never finished it. */
   tutorial: boolean;
   /** A20: lessons per day and paused days, for the day screen after the lesson. */
@@ -215,6 +217,7 @@ function useLessonData(id: string | undefined) {
           spoken: settings.spokenInstructions,
           speakingCheck: settings.speakingCheck,
           flashBest: settings.flashBest[profile.id] ?? 0,
+          lessonsDone: stars.size,
           tutorial: tutorialActive(lesson, stars),
           history,
           pathBefore: { stars, learner },
@@ -646,6 +649,7 @@ export default function LessonScreen() {
           color={ctx.profile.lanternColor}
           learned={lesson.newLetters}
           haptics={ctx.haptics}
+          lessonsDone={ctx.lessonsDone + (ctx.pathBefore.stars.has(lesson.id) ? 0 : 1)}
           onContinue={() => (day?.celebration.show ? setShowDay(true) : afterDay())}
         />
       </>
@@ -717,7 +721,7 @@ export default function LessonScreen() {
 
       <ScrollView
         contentContainerStyle={[styles.body, { paddingBottom: 200 + insets.bottom }]}
-        scrollEnabled={compact && step.kind !== 'trace'}
+        scrollEnabled={compact && step.kind !== 'trace' && step.kind !== 'match'} // A64: the finger draws in « Relie »
         key={step.key}
       >
         <StepTransition leaving={leaving}>
@@ -754,6 +758,7 @@ export default function LessonScreen() {
               onSpeaker={() => sayInstruction(run)}
               onDone={onTraced}
               guided={guide.at === 'board'}
+              fromMemory={!!step.fromMemory}
             />
           ) : assembling ? (
             <AssembleBoard

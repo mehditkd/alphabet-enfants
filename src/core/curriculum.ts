@@ -55,7 +55,8 @@ export type ExerciseKind =
   | 'flash' // flash challenge: as many letters as possible in 30 s
   | 'repeat' // « répète après moi »: the child records the sound, hears it next to the model
   | 'say-sound' // see the letter, say its sound, then hear the right one
-  | 'match'; // A63 « Relie »: hear a letter, link it to the right letter (lines)
+  | 'match' // A63 « Relie »: hear a letter, link it to the right letter (lines)
+  | 'name-choice'; // A64: see a letter, find its name among three names heard
 // A40d: section 5 (tanwin) uses the same three syllable exercises, with a tanwin as the mark.
 // A40e: section 6 (long vowels) too, with a madd as the mark.
 // A40f: section 7 (sukun) too, with a closed syllable (« ab ») as the mark.
@@ -79,6 +80,7 @@ export type ExerciseSpec = {
   index?: number; // find-in-word: place of the coloured letter (the target) in `letters`; odd-one-out: the odd cell
   deck?: readonly string[]; // memory: the cards, in order (games.ts card())
   grandsOnly?: boolean; // skipped for Petits (shorter lessons)
+  fromMemory?: boolean; // trace (A64): write without the model, only the start point
   // A40c — syllables
   contrast?: Contrast; // listen/read-syllable: tell apart the vowels on one letter, or the letters
   vowels?: readonly Mark[]; // vowels (or tanwins, A40d) told apart in the unit (choices of a vowel contrast)
@@ -97,6 +99,7 @@ export type Lesson = {
   exercises: readonly ExerciseSpec[];
   tutorial?: boolean; // first lesson of the app: the animated hand shows each gesture (A16)
   focus?: readonly string[]; // daily review (A15): the letters reviewed, shown on the start screen
+  twins?: readonly [string, string]; // daily review (A64): the two letters the child mixes up, trained first
   formsOf?: string; // section 2 (A40a): the letter whose joined forms this lesson teaches
   openings?: readonly string[]; // section 3 (A40b): the openings of this lesson (start screen)
   syllables?: readonly string[]; // sections 4–7 (A40c → A40f): syllables shown on the start screen and the path
@@ -169,11 +172,15 @@ const yesNo = (id: string) => ex('yes-no', id, [skillId(id, 'recognize')]);
 const odd = (id: string) => ex('odd-one-out', id, [skillId(id, 'recognize')]);
 const dots = (id: string) => ex('dots', id, [skillId(id, 'recognize')]);
 const sameDiff = (id: string) => ex('same-diff', id, [skillId(id, 'sound')]);
-const memory = (id: string) => ex('memory', id, [skillId(id, 'sound')]);
+const memory = (id: string) => ex('memory', id, [skillId(id, 'recognize')]); // A64: letters only
 const flash = (id: string) => ex('flash', id, [skillId(id, 'recognize')]);
 const repeat = (id: string) => ex('repeat', id, [skillId(id, 'say')]);
 const saySound = (id: string) => ex('say-sound', id, [skillId(id, 'say')]);
 const matchGame = (id: string) => ex('match', id, [skillId(id, 'sound')]);
+// A64 (Mehdi, 22/12): see the letter, find its name among names heard (reading before hearing).
+const nameChoice = (id: string) => ex('name-choice', id, [skillId(id, 'sound')]);
+// A64: write the letter without its model (Grands), after writing it with the model.
+const traceMemory = (id: string) => ex('trace', id, [skillId(id, 'trace')], { fromMemory: true });
 
 /** Known look-alikes of a letter (same base shape), the ones we can interleave with. */
 export function confusablesKnown(id: string, known: readonly string[]): string[] {
@@ -211,7 +218,7 @@ function learnLetterExercises(id: string, known: readonly string[], previous: st
     ex('discover', id, []),
     repeat(id),
     lookalikes ? recog(id, 'find-by-dots') : recog(id),
-    yesNo(id),
+    nameChoice(id),
     sound(id),
     trace(id),
     hunt(id),
@@ -219,7 +226,7 @@ function learnLetterExercises(id: string, known: readonly string[], previous: st
     grands(previous ? recog(previous) : odd(id)),
     grands(lookalikes && hasDotsGame(id) ? dots(id) : odd(id)),
     grands(previous ? matchGame(id) : sound(id)),
-    grands(trace(id)),
+    grands(traceMemory(id)),
   ];
 }
 
@@ -233,8 +240,8 @@ function practiceExercises(ids: readonly string[], known: readonly string[]): Ex
     knownConfusables(id, known).length ? recog(id, 'find-by-dots') : odd(id),
   ]));
   const petits: ExerciseSpec[] = [
-    core[0], matchGame(last), core[1], trace(last), known.length >= 3 ? memory(first) : hunt(first), core[2],
-    saySound(first), flash(last),
+    core[0], matchGame(last), core[1], trace(last), known.length >= 3 ? memory(first) : hunt(first), yesNo(last),
+    nameChoice(first), flash(last),
   ];
   const extra = [...core.slice(3), sameDiff(first), trace(first)].slice(0, 4).map(grands);
   return [...petits, ...extra];
