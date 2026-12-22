@@ -243,13 +243,39 @@ export function brandSvg(art: BrandArt): string {
  * same place, grows a little as if it lit up, then the night fades away to the path. Short:
  * a child should never wait for an animation.
  */
-export type LaunchPlan = { holdMs: number; growMs: number; fadeMs: number; scaleTo: number };
+/**
+ * A65 (Mehdi, 22/12: « une animation au démarrage avec le nom de l'app »): the lantern lights up
+ * and rises, the name appears letter by letter in gold, little lights spark, then the night fades
+ * to reveal the app. A touch skips it. With « Réduire les animations »: the name is simply shown.
+ */
+export type LaunchPlan = {
+  holdMs: number; // the native splash picture, still
+  growMs: number; // the lantern lights up and rises
+  scaleTo: number;
+  liftPx: number; // how far the lantern rises to make room for the name
+  letterMs: number; // delay between two letters of the name
+  nameMs: number; // each letter rises in
+  readMs: number; // the whole name stays, to be read
+  fadeMs: number; // the night fades away
+};
 
 export function launchPlan(reduceMotion: boolean): LaunchPlan {
-  return reduceMotion ? { holdMs: 0, growMs: 0, fadeMs: 200, scaleTo: 1 } : { holdMs: 120, growMs: 380, fadeMs: 320, scaleTo: 1.14 };
+  return reduceMotion
+    ? { holdMs: 0, growMs: 0, scaleTo: 1, liftPx: 40, letterMs: 0, nameMs: 0, readMs: 700, fadeMs: 200 }
+    : { holdMs: 150, growMs: 450, scaleTo: 1.12, liftPx: 40, letterMs: 110, nameMs: 320, readMs: 750, fadeMs: 350 };
 }
 
-/** Total time the hand-over covers the app (ms). */
-export function launchDuration(plan: LaunchPlan): number {
-  return plan.holdMs + Math.max(plan.growMs, 0) + plan.fadeMs;
+/** When the name starts to appear (ms). */
+export function nameStart(plan: LaunchPlan): number {
+  return plan.holdMs + plan.growMs * 0.6;
+}
+
+/** When the night starts fading (ms), for a name of `letters` letters. */
+export function fadeStart(plan: LaunchPlan, letters: number): number {
+  return nameStart(plan) + plan.letterMs * Math.max(0, letters - 1) + plan.nameMs + plan.readMs;
+}
+
+/** Total time the animation covers the app (ms). */
+export function launchDuration(plan: LaunchPlan, letters = 4): number {
+  return fadeStart(plan, letters) + plan.fadeMs;
 }

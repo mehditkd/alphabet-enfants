@@ -125,13 +125,17 @@ describe('app icon and splash (A50)', () => {
 });
 
 describe('launch hand-over (A50)', () => {
-  it('is short, and only fades when animations are reduced', async () => {
-    const { launchPlan, launchDuration } = await import('../src/core/brand');
+  it('A65: shows the name, stays short, and does not move when animations are reduced', async () => {
+    const { launchPlan, launchDuration, nameStart, fadeStart } = await import('../src/core/brand');
+    const { fr } = await import('../src/i18n/fr');
     const full = launchPlan(false);
-    expect(launchDuration(full)).toBeLessThanOrEqual(900);
+    const n = [...fr.app.name].length;
+    expect(launchDuration(full, n)).toBeLessThanOrEqual(2600); // short: a child wants to play
+    expect(launchDuration(full, n)).toBeGreaterThanOrEqual(1500); // long enough to read the name
     expect(full.scaleTo).toBeGreaterThan(1);
+    expect(nameStart(full)).toBeLessThan(fadeStart(full, n));
     const calm = launchPlan(true);
-    expect(calm).toMatchObject({ holdMs: 0, growMs: 0, scaleTo: 1 });
-    expect(launchDuration(calm)).toBeLessThanOrEqual(250);
+    expect(calm).toMatchObject({ holdMs: 0, growMs: 0, scaleTo: 1, letterMs: 0, nameMs: 0 });
+    expect(launchDuration(calm, n)).toBeLessThanOrEqual(1000);
   });
 });

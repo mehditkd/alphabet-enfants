@@ -228,6 +228,12 @@ export const fr = {
     continue: 'Continuer',
   },
   // A21 — treasures and the house of letters (written; only `voice['house.touch']` is spoken).
+  // A65 — the app's name, shown by the start animation (change it here when the name is chosen).
+  app: {
+    name: 'Alif',
+    tagline: 'J’apprends à lire l’arabe',
+    skip: 'Toucher pour commencer',
+  },
   // A64 — « Mon alphabet »: the 28 letters, lit as the child learns them (written, never spoken).
   alphabet: {
     title: 'Mon alphabet',
