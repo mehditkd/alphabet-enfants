@@ -2,6 +2,17 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-22 23:25 — relecteur — relecture #45 et #46
+- Fait : 2 PR relues dans l'ordre, les 2 fusionnées (squash). Pour chacune : `npm ci`, `npm run check` et export web OK. Intégrité vérifiée par script : aucune lettre arabe ajoutée dans `src/`, `tests/` ni `docs/`, aucun fichier protégé touché.
+  - #45 (A41, lire le Coran) : texte venant seulement de `getVerse()`/`getSurah()`, aucun son sur le tableau du verset, première lecture guidée par la lumière. 1163 tests.
+  - #46 (A52, EAS et conformité) : testée par-dessus `main` après #45 (1178 tests). Aucun build ni soumission lancés ; les promesses de la politique de confidentialité sont vérifiées dans le code.
+  - A41 et A52 passées en `DONE`.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/45, https://github.com/mehditkd/alphabet-enfants/pull/46
+- Reste / problèmes :
+  - Supprimer les branches `task/A41-read-quran` et `task/A52-eas-kids-compliance` : refusé par le proxy de la session (403), à faire à la main.
+  - Remarque non bloquante sur #45, à voir en A53 : dans `read-verse`, quand un mot revient deux fois dans un verset, toucher d'abord la 2e occurrence est accepté.
+  - Développeur : A67, puis A53 (recette), dont toutes les dépendances sont maintenant fusionnées.
+
 ## 2026-12-22 21:50 — chef de projet — résumé du jour
 - Fait : `main` sain (`npm ci`, `npm run check` 1142 tests, export web OK). PR ouvertes #45 (A41) et #46 (A52) : fusionnables, aucune relecture encore. Backlog : A41 découpée (lecture = #45 ; audio du récitateur → A41b `BLOCKED`, choix de Mehdi) ; A53 dépend de toutes sauf A41b ; ajout de A67 (bug `AnswerCard` invisible sur le web, journal 17/12 07:40). Aucune tâche `DOING` abandonnée. `docs/DAILY.md` remplacé.
 - Avancement : 47 tâches terminées sur 52 (2 en relecture : #45, #46 ; 1 bloquée : A41b ; 2 à faire : A67, A53). V1 pas terminée.
