@@ -2,11 +2,14 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   BOUNCE_SCALE,
+  CARD_SETTLE,
   cardDelay,
+  cardEntranceEndsAt,
   cardsSettledAt,
   createOnceGate,
   createTimerBag,
   duration,
+  entranceCutShort,
   MOTION,
   pressOffset,
   shakeOffsets,
@@ -151,4 +154,37 @@ describe('every animated component respects "réduire les animations"', () => {
       expect(src).toMatch(/useReducedMotion/);
     });
   }
+});
+
+// A67: a card that came back to idle after « pas encore » could stay invisible on the web.
+describe('answer card entrance never leaves a card hidden (A67)', () => {
+  it('ends the entrance once the card has popped in and settled, well under a second', () => {
+    for (const i of [0, 1, 2, 3, 6]) {
+      expect(cardEntranceEndsAt(i)).toBeGreaterThanOrEqual(cardDelay(i) + MOTION.cardIn);
+      expect(cardEntranceEndsAt(i)).toBe(cardDelay(i) + MOTION.cardIn + CARD_SETTLE);
+      expect(cardEntranceEndsAt(i)).toBeLessThan(1000);
+    }
+    expect(cardEntranceEndsAt(3)).toBeGreaterThanOrEqual(cardsSettledAt(4));
+    expect(cardEntranceEndsAt(2, true)).toBe(0);
+  });
+
+  it('ends it at once when the child has touched the card', () => {
+    expect(entranceCutShort('idle')).toBe(false);
+    for (const s of ['selected', 'correct', 'notYet', 'revealed', 'dimmed']) expect(entranceCutShort(s)).toBe(true);
+  });
+
+  const src = readFileSync(new URL('../src/components/AnswerCard.tsx', import.meta.url), 'utf8');
+  it('drops the entrance style when it is over, so the card props say « fully there »', () => {
+    expect(src).toMatch(/entered \? null : entrance/);
+    expect(src).toMatch(/setTimeout\(\(\) => setEntered\(true\), cardEntranceEndsAt\(enterIndex\)\)/);
+    expect(src).toMatch(/entranceCutShort\(state\)/);
+  });
+
+  it('keeps the press, bounce and shake out of the entrance style (their first frame is the resting card)', () => {
+    const entrance = src.slice(src.indexOf('const entrance = useAnimatedStyle'), src.indexOf('const animated = useAnimatedStyle'));
+    expect(entrance).toMatch(/enter\.value/);
+    expect(entrance).not.toMatch(/shiftX|lift|scale\.value/);
+    const reactions = src.slice(src.indexOf('const animated = useAnimatedStyle'), src.indexOf('const badgeAnim'));
+    expect(reactions).not.toMatch(/enter\.value/);
+  });
 });
