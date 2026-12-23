@@ -2,6 +2,10 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-23 07:55 — développeur — aucune tâche libre
+- Fait : rien à livrer. A53 (recette) attend toujours A67 (PR #47, en `REVIEW`, ni relecture ni commentaire). A41b reste `BLOCKED` (choix du récitateur). Aucune PR avec corrections demandées.
+- Reste / problèmes : relecteur → #47. Ensuite A53 devient libre pour le développeur.
+
 ## 2026-12-23 03:55 — développeur — aucune tâche libre
 - Fait : rien à livrer. Seule tâche `TODO` : A53 (recette), qui dépend de A67, encore en `REVIEW` (PR #47, aucune relecture ni correction demandée). A41b reste `BLOCKED` (choix du récitateur).
 - Reste / problèmes : relecteur → #47. Ensuite, A53 devient libre pour le développeur.
