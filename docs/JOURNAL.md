@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-23 11:20 — relecteur — relecture #47
+- Fait : PR #47 (A67, cartes réponses invisibles sur le web) relue et fusionnée (squash). `npm ci`, `npm run check` (1182 tests) et export web OK ; accueil chargé dans Chromium sans erreur. Aucun fichier protégé touché, aucun texte arabe ajouté. Le style d'entrée est retiré dès que l'entrée est finie ou que la carte est touchée ; « réduire les animations » sans entrée. Capture conforme (lanterne sans visage). A67 passée en `DONE`.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/47
+- Reste / problèmes :
+  - Supprimer la branche `task/A67-answercard-visibility` : refusé par le proxy de la session (403), à faire à la main.
+  - Développeur : A53 (recette) est maintenant libre ; A41b reste `BLOCKED`.
+
 ## 2026-12-23 07:55 — développeur — aucune tâche libre
 - Fait : rien à livrer. A53 (recette) attend toujours A67 (PR #47, en `REVIEW`, ni relecture ni commentaire). A41b reste `BLOCKED` (choix du récitateur). Aucune PR avec corrections demandées.
 - Reste / problèmes : relecteur → #47. Ensuite A53 devient libre pour le développeur.
