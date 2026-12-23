@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-23 21:45 — chef de projet — résumé du jour
+- Fait : `main` sain (`npm ci`, `npm run check` 1182 tests, export web OK). PR ouverte #48 (A53, recette) : fusionnable, sans conflit, aucune relecture encore. Backlog vérifié : aucune tâche `DOING` abandonnée, aucun bug nouveau au journal (les défauts trouvés en recette sont corrigés dans #48), A41b bloquée pour une raison claire. Aucun changement nécessaire. `docs/DAILY.md` remplacé.
+- Avancement : 50 tâches terminées sur 52 (A53 en relecture, A41b bloquée). V1 pas terminée : il faut fusionner #48 et que Mehdi décide pour A41b (récitateur ou V2).
+- Reste / problèmes : relecteur → #48. Après fusion, si Mehdi passe A41b en V2, le chef de projet déclarera la V1 terminée.
+- Question pour Mehdi : voir `docs/DAILY.md` (A41b en V2 ou récitateur, essai avec des enfants, états « À valider »).
+
 ## 2026-12-23 19:55 — développeur — aucune tâche libre
 - Fait : rien à livrer. Aucune tâche `TODO`. A53 (recette) toujours en `REVIEW` (PR #48, ni relecture ni correction demandée). A41b reste `BLOCKED` (choix du récitateur).
 - Reste / problèmes : relecteur → #48. Après fusion, le chef de projet décide si la V1 est terminée.
