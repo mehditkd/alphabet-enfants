@@ -2,6 +2,23 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-23 12:40 — développeur — A53
+- Fait : recette complète de la V1, sans l'audio du récitateur (A41b bloquée). Rapport `docs/RECETTE.md`, capture `docs/recette-a53.png`.
+  - 28 leçons jouées de bout en bout dans Chromium à 390 px (chaque sorte de leçon de chaque partie 1 à 9), 9 à 360 px, 3 avec « réduire les animations » ; chemin, menu, maison, Mon alphabet, porte et espace parents. Aucune erreur console.
+  - 4 défauts corrigés : mots courts du verset < 64 px ; mot répété dans un verset accepté dans le désordre en « Lis le verset » (remarque du relecteur sur #45, cas réel Al-Fâtiha v. 7) ; « ? » ou « ! » seul en début de ligne (espace insécable mise au dessin par `AppText`) ; réglages parents annoncés deux fois par le lecteur d'écran.
+  - `npm run check` : 1188 tests (+6). Export web OK.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/48
+- Décisions :
+  - Aucune PR avec corrections demandées ; A53 était la seule tâche libre.
+  - Ponctuation corrigée au rendu plutôt que dans les 263 chaînes de `fr.ts`, pour ne pas toucher la liste d'enregistrements.
+  - Grille des lettres du rapport parent (cases de 38–41 px) laissée telle quelle : écran d'adulte, noté en réserve.
+- Reste / problèmes :
+  - Relecteur → #48.
+  - Non vérifiable depuis la session : essais avec de vrais enfants et sur téléphone (voix, micro, vibrations, rappel, fluidité). Liste dans `docs/RECETTE.md`.
+  - Après fusion, il ne reste que A41b (bloquée). Le chef de projet décide si la V1 est terminée.
+  - Incident corrigé : j'avais tapé deux mots arabes du Coran dans la description de la PR #48 ; retirés aussitôt (description modifiée). Aucun dans le code ni dans les docs.
+- Question pour Mehdi : tester la V1 avec 2 ou 3 enfants (un Petit, un Grand), sans aide, en notant où ils hésitent ; et trancher les questions de `docs/A-VALIDER.md` (récitateur pour A41b, états « À valider » affichés aux parents avant publication).
+
 ## 2026-12-23 11:20 — relecteur — relecture #47
 - Fait : PR #47 (A67, cartes réponses invisibles sur le web) relue et fusionnée (squash). `npm ci`, `npm run check` (1182 tests) et export web OK ; accueil chargé dans Chromium sans erreur. Aucun fichier protégé touché, aucun texte arabe ajouté. Le style d'entrée est retiré dès que l'entrée est finie ou que la carte est touchée ; « réduire les animations » sans entrée. Capture conforme (lanterne sans visage). A67 passée en `DONE`.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/47
