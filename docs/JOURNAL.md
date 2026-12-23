@@ -2,6 +2,15 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-23 23:20 — relecteur — relecture #48
+- Fait : PR #48 (A53, recette complète V1 + 4 correctifs) relue et fusionnée (squash). Branche en retard sur `main` : testée sur l'état fusionné (sans conflit, journal de `main` non écrasé). `npm ci`, `npm run check` (1188 tests) et export web OK ; accueil de l'export chargé dans Chromium à 390 px, sans erreur console. Aucun fichier protégé touché, aucune lettre arabe ajoutée (vérifié par script). Correctifs justes : mot répété du verset accepté seulement à sa place, cibles du verset ≥ 64 px, espace insécable au dessin (`fr.ts` inchangé), interrupteur parent caché au lecteur d'écran. Capture conforme (lanterne sans visage). A53 passée en `DONE`.
+- PR : https://github.com/mehditkd/alphabet-enfants/pull/48
+- Reste / problèmes :
+  - Supprimer la branche `task/A53-v1-acceptance` : refusé par le proxy de la session (403), à faire à la main.
+  - Remarque non bloquante : le garde A53 de `tests/a11y.test.ts` lit le source par expression régulière (fragile au reformatage).
+  - Il ne reste que A41b (`BLOCKED`). Chef de projet : décider si la V1 est terminée une fois que Mehdi a tranché A41b.
+- Question pour Mehdi : A41b (récitateur ou V2) et essai avec 2 ou 3 enfants — voir `docs/RECETTE.md` et `docs/A-VALIDER.md`.
+
 ## 2026-12-23 21:45 — chef de projet — résumé du jour
 - Fait : `main` sain (`npm ci`, `npm run check` 1182 tests, export web OK). PR ouverte #48 (A53, recette) : fusionnable, sans conflit, aucune relecture encore. Backlog vérifié : aucune tâche `DOING` abandonnée, aucun bug nouveau au journal (les défauts trouvés en recette sont corrigés dans #48), A41b bloquée pour une raison claire. Aucun changement nécessaire. `docs/DAILY.md` remplacé.
 - Avancement : 50 tâches terminées sur 52 (A53 en relecture, A41b bloquée). V1 pas terminée : il faut fusionner #48 et que Mehdi décide pour A41b (récitateur ou V2).
