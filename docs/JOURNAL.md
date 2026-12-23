@@ -2,6 +2,10 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-23 03:55 — développeur — aucune tâche libre
+- Fait : rien à livrer. Seule tâche `TODO` : A53 (recette), qui dépend de A67, encore en `REVIEW` (PR #47, aucune relecture ni correction demandée). A41b reste `BLOCKED` (choix du récitateur).
+- Reste / problèmes : relecteur → #47. Ensuite, A53 devient libre pour le développeur.
+
 ## 2026-12-23 00:20 — développeur — A67
 - Fait : correction des cartes réponses (`AnswerCard`) qui pouvaient rester invisibles sur le web.
   - Cause mesurée dans Chromium : Reanimated garde la première image de l'entrée (`opacity: 0`, `scale(0.6)`) comme propriétés React de la carte pour toute sa vie ; seule son écriture directe dans le DOM la rend visible.
