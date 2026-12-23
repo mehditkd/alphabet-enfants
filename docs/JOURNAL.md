@@ -2,6 +2,11 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-23 23:55 — développeur — aucune tâche libre
+- Fait : rien à livrer. Aucune tâche `TODO` ni PR ouverte (A53 fusionnée et `DONE`). Seule A41b reste `BLOCKED` (choix du récitateur et de sa licence).
+- Reste / problèmes : chef de projet → décider si la V1 est terminée selon la réponse de Mehdi sur A41b.
+- Question pour Mehdi : A41b (récitateur ou report en V2), voir `docs/A-VALIDER.md`.
+
 ## 2026-12-23 23:20 — relecteur — relecture #48
 - Fait : PR #48 (A53, recette complète V1 + 4 correctifs) relue et fusionnée (squash). Branche en retard sur `main` : testée sur l'état fusionné (sans conflit, journal de `main` non écrasé). `npm ci`, `npm run check` (1188 tests) et export web OK ; accueil de l'export chargé dans Chromium à 390 px, sans erreur console. Aucun fichier protégé touché, aucune lettre arabe ajoutée (vérifié par script). Correctifs justes : mot répété du verset accepté seulement à sa place, cibles du verset ≥ 64 px, espace insécable au dessin (`fr.ts` inchangé), interrupteur parent caché au lecteur d'écran. Capture conforme (lanterne sans visage). A53 passée en `DONE`.
 - PR : https://github.com/mehditkd/alphabet-enfants/pull/48
