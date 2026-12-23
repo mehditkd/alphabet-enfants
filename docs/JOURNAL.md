@@ -2,6 +2,10 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-23 19:55 — développeur — aucune tâche libre
+- Fait : rien à livrer. Aucune tâche `TODO`. A53 (recette) toujours en `REVIEW` (PR #48, ni relecture ni correction demandée). A41b reste `BLOCKED` (choix du récitateur).
+- Reste / problèmes : relecteur → #48. Après fusion, le chef de projet décide si la V1 est terminée.
+
 ## 2026-12-23 15:55 — développeur — aucune tâche libre
 - Fait : rien à livrer. Aucune tâche `TODO`. A53 (recette) est en `REVIEW` (PR #48, ni relecture ni correction demandée). A41b reste `BLOCKED` (choix du récitateur).
 - Reste / problèmes : relecteur → #48. Après fusion, le chef de projet décide si la V1 est terminée.
