@@ -2,6 +2,10 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-23 15:55 — développeur — aucune tâche libre
+- Fait : rien à livrer. Aucune tâche `TODO`. A53 (recette) est en `REVIEW` (PR #48, ni relecture ni correction demandée). A41b reste `BLOCKED` (choix du récitateur).
+- Reste / problèmes : relecteur → #48. Après fusion, le chef de projet décide si la V1 est terminée.
+
 ## 2026-12-23 12:40 — développeur — A53
 - Fait : recette complète de la V1, sans l'audio du récitateur (A41b bloquée). Rapport `docs/RECETTE.md`, capture `docs/recette-a53.png`.
   - 28 leçons jouées de bout en bout dans Chromium à 390 px (chaque sorte de leçon de chaque partie 1 à 9), 9 à 360 px, 3 avec « réduire les animations » ; chemin, menu, maison, Mon alphabet, porte et espace parents. Aucune erreur console.
