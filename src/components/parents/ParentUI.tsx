@@ -47,14 +47,17 @@ export function ToggleRow({ label, hint, value, onChange }: { label: string; hin
           </AppText>
         ) : null}
       </View>
-      <Switch
-        value={value}
-        onValueChange={onChange}
-        trackColor={{ false: colors.borderStrong, true: colors.success }}
-        thumbColor={colors.surface}
-        accessibilityElementsHidden
-        importantForAccessibility="no"
-      />
+      {/* The row is the switch for screen readers; the drawn one is hidden (also on the web, A53). */}
+      <View aria-hidden importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+        <Switch
+          value={value}
+          onValueChange={onChange}
+          trackColor={{ false: colors.borderStrong, true: colors.success }}
+          thumbColor={colors.surface}
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+        />
+      </View>
     </Pressable>
   );
 }

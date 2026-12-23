@@ -24,6 +24,8 @@ Légende : ✅ conforme · 🟡 conforme avec réserve · ⬜ à vérifier sur t
 
 Non vérifié ici (PR encore en relecture, pas sur `main`) : maison des lettres et écran trésor (#26), fête d'unité (#27), lettre dans un mot (#28), écran de démarrage (#29). À repasser avec cette grille après leur fusion.
 
+Recette A53 (2026-12-23) : ces écrans, toutes les parties 1 à 9 et l'espace parents repassés à 390 et 360 px — voir `docs/RECETTE.md`. Corrigés : mots courts du verset < 64 px, ponctuation seule en début de ligne, interrupteurs parents annoncés deux fois.
+
 ## Performance
 
 - ✅ Écriture au doigt : les calques fixes (ligne, routes, traits déjà écrits, pointillés) sont construits une fois par trait au lieu de 30 fois par seconde (horloges d'animation) et à chaque mouvement du doigt.

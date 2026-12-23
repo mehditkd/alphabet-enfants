@@ -130,6 +130,31 @@ describe('reading a verse word by word', () => {
   });
 });
 
+describe('reading a verse where a word comes back (A53)', () => {
+  // Found in the data, never typed.
+  const id = allReadIds.find((v) => {
+    const w = verseWords(v).words;
+    return new Set(w).size < w.length;
+  });
+
+  it('exists in section 9', () => {
+    expect(id).toBeDefined();
+  });
+
+  it('only accepts the next word in place, not its twin further on', () => {
+    const words = verseWords(id!).words;
+    const first = words.findIndex((w, i) => words.indexOf(w, i + 1) > i);
+    const twin = words.indexOf(words[first], first + 1);
+    let s = startReading(words);
+    for (let i = 0; i < first; i++) s = touchWord(s, `w${i}`).state;
+    const r = touchWord(s, `w${twin}`);
+    expect(r.result).toBe('wrong');
+    expect(r.state.used).not.toContain(`w${twin}`);
+    expect(touchWord(s, `w${first}`).result).toBe('placed');
+    expect(verseHint(r.state, true)).toBe(`w${first}`);
+  });
+});
+
 describe('putting the words in order', () => {
   it('never starts already in order', () => {
     for (const id of allReadIds) {

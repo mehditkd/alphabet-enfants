@@ -1,4 +1,6 @@
+import { Children, type ReactNode } from 'react';
 import { StyleSheet, Text, type TextProps } from 'react-native';
+import { frenchSpacing } from '../core/frenchSpacing';
 import { arabicLineHeight, colors, fonts, type } from './theme';
 
 type Variant = 'caption' | 'body' | 'title' | 'display';
@@ -6,11 +8,19 @@ type Variant = 'caption' | 'body' | 'title' | 'display';
 type AppTextProps = TextProps & { variant?: Variant; bold?: boolean; color?: string; center?: boolean };
 
 /** Latin (French) text in Andika, the font made for beginning readers. */
-export function AppText({ variant = 'body', bold, color = colors.ink, center, style, ...rest }: AppTextProps) {
+/** French text: keeps "?", "!", ":" and "»" on the line of their word (A53). */
+function spaced(children: ReactNode): ReactNode {
+  if (typeof children === 'string') return frenchSpacing(children);
+  if (Array.isArray(children)) return Children.map(children, (c) => (typeof c === 'string' ? frenchSpacing(c) : c));
+  return children;
+}
+
+export function AppText({ variant = 'body', bold, color = colors.ink, center, style, children, ...rest }: AppTextProps) {
   const isHeading = variant === 'title' || variant === 'display';
   return (
     <Text
       {...rest}
+      children={spaced(children)}
       style={[
         {
           fontFamily: bold || isHeading ? fonts.latinBold : fonts.latin,
