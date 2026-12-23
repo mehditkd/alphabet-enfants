@@ -127,6 +127,8 @@ export type WordTile = { key: string; index: number };
 
 export type VerseState = {
   words: readonly string[];
+  /** read-verse: the words stay in place, so the child reads them one after the other (A53). */
+  inPlace: boolean;
   /** order-verse: the cards, out of order. read-verse: the words in place (in order). */
   tiles: readonly WordTile[];
   /** How many words are read (or placed): the next one is words[placed]. */
@@ -150,7 +152,7 @@ function shuffle<T>(xs: readonly T[], rnd: () => number): T[] {
 /** read-verse: the words stay where they are in the verse. */
 export function startReading(words: readonly string[]): VerseState {
   if (words.length < 1) throw new RangeError('A verse has at least one word');
-  return { words, tiles: words.map((_, i) => ({ key: `w${i}`, index: i })), placed: 0, used: [], missed: [], wrongHere: 0 };
+  return { words, inPlace: true, tiles: words.map((_, i) => ({ key: `w${i}`, index: i })), placed: 0, used: [], missed: [], wrongHere: 0 };
 }
 
 /** order-verse: the words on cards, never already in reading order. */
@@ -162,19 +164,21 @@ export function startOrdering(words: readonly string[], rnd: () => number): Vers
   for (let tries = 0; tries < 8 && inOrder(out); tries++) out = shuffle(tiles, rnd);
   // Words all the same (never in the data, but safe): any order is right.
   if (inOrder(out) && new Set(words).size > 1) out = [...out.slice(1), out[0]];
-  return { words, tiles: out, placed: 0, used: [], missed: [], wrongHere: 0 };
+  return { words, inPlace: false, tiles: out, placed: 0, used: [], missed: [], wrongHere: 0 };
 }
 
 export type TouchResult = 'placed' | 'wrong' | 'ignored';
 
 /**
- * The child touches a word. It is right when it is the next word to read — or the same word
- * written the same way elsewhere in the verse (the same word twice: either card is right).
+ * The child touches a word. It is right when it is the next word to read. On the cards of
+ * order-verse, the same word written the same way twice: either card is right. In read-verse
+ * the words are in place, so only the next one counts, even when it comes back later (A53).
  */
 export function touchWord(state: VerseState, key: string): { state: VerseState; result: TouchResult } {
   const tile = state.tiles.find((x) => x.key === key);
   if (!tile || state.used.includes(key) || isVerseDone(state)) return { state, result: 'ignored' };
-  if (state.words[tile.index] === state.words[state.placed]) {
+  const right = state.inPlace ? tile.index === state.placed : state.words[tile.index] === state.words[state.placed];
+  if (right) {
     return { state: { ...state, placed: state.placed + 1, used: [...state.used, key], wrongHere: 0 }, result: 'placed' };
   }
   const missed = state.missed.includes(state.placed) ? state.missed : [...state.missed, state.placed];
@@ -188,6 +192,7 @@ export function isVerseDone(state: VerseState): boolean {
 /** The tile Nour's light shows: always when guided, otherwise after HINT_AFTER wrong touches. */
 export function verseHint(state: VerseState, guided: boolean): string | undefined {
   if (isVerseDone(state) || (!guided && state.wrongHere < HINT_AFTER)) return undefined;
+  if (state.inPlace) return state.tiles.find((x) => x.index === state.placed)?.key;
   const want = state.words[state.placed];
   return state.tiles.find((x) => !state.used.includes(x.key) && state.words[x.index] === want)?.key;
 }

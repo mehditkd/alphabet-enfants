@@ -95,3 +95,11 @@ describe('A51 — the daily review sheet without an adult', () => {
     expect(REVIEW_SHEET_KIND).not.toMatch(/^(discover|listen|trace|find|match)/);
   });
 });
+
+describe('A53 — verse words are full-size targets', () => {
+  it('a short verse word (or order card) is never narrower than touch.min', () => {
+    const src = readFileSync('src/components/lesson/VerseBoard.tsx', 'utf8');
+    expect(src).toMatch(/face: \{ minWidth: touch\.min,/);
+    expect(src).toMatch(/slot: \{ minWidth: touch\.min,/);
+  });
+});

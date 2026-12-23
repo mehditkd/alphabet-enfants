@@ -27,7 +27,7 @@ import { fr } from '../../i18n/fr';
 import { gentleHaptic, tapHaptic } from '../haptics';
 import { Sink } from '../Sink';
 import { SpeakerButton } from '../SpeakerButton';
-import { colors, radius, space } from '../theme';
+import { colors, radius, space, touch } from '../theme';
 import { AppText, QuranText } from '../Typography';
 import { Guided } from './GuideLight';
 
@@ -255,11 +255,12 @@ const styles = StyleSheet.create({
   // Right to left, like the verse: the first word is on the right.
   flow: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', columnGap: 6, rowGap: 18 },
   outside: { opacity: 0.55, paddingHorizontal: 4 },
-  slot: { minWidth: 64, borderRadius: radius.m, borderWidth: 3, borderStyle: 'dashed', borderColor: colors.borderStrong, backgroundColor: colors.surface },
+  slot: { minWidth: touch.min, borderRadius: radius.m, borderWidth: 3, borderStyle: 'dashed', borderColor: colors.borderStrong, backgroundColor: colors.surface },
   slotNow: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
   slotFilled: { paddingHorizontal: 6 },
   cards: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', gap: space.s, maxWidth: 560 },
-  face: { paddingHorizontal: 12, alignItems: 'center', justifyContent: 'center', borderWidth: 2 },
+  // A53: a short word (one or two letters) is still a full-size target for a small finger.
+  face: { minWidth: touch.min, paddingHorizontal: 12, alignItems: 'center', justifyContent: 'center', borderWidth: 2 },
   faceIdle: { backgroundColor: colors.surface, borderColor: colors.border },
   faceCard: { backgroundColor: colors.surface, borderColor: colors.borderStrong },
   faceNext: { backgroundColor: colors.primarySoft, borderColor: colors.primary },
