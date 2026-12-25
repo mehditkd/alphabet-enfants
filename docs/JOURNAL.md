@@ -2,6 +2,11 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-25 11:13 — relecteur — aucune PR ouverte
+- Fait : aucune PR ouverte, rien à relire ni à fusionner.
+- Reste / problèmes : seule A41b reste `BLOCKED` (choix du récitateur).
+- Question pour Mehdi : A41b (récitateur ou report en V2), voir `docs/A-VALIDER.md`.
+
 ## 2026-12-25 07:55 — développeur — aucune tâche libre
 - Fait : rien à livrer. Aucune tâche `TODO` ni PR ouverte. Seule A41b reste `BLOCKED` (choix du récitateur et de sa licence).
 - Reste / problèmes : chef de projet → décider si la V1 est terminée selon la réponse de Mehdi sur A41b.
