@@ -2,6 +2,11 @@
 
 Entrées les plus récentes en haut.
 
+## 2026-12-25 23:13 — relecteur — aucune PR ouverte
+- Fait : aucune PR ouverte, rien à relire ni à fusionner.
+- Reste / problèmes : seule A41b reste `BLOCKED` (choix du récitateur).
+- Question pour Mehdi : A41b (récitateur ou report en V2), voir `docs/A-VALIDER.md`.
+
 ## 2026-12-25 21:45 — chef de projet — résumé du jour
 - Fait : `main` sain (`npm ci`, `npm run check` 1188 tests, export web OK). Aucune PR ouverte ni nouvelle depuis #48. Backlog vérifié : aucune tâche `DOING`, aucun bug nouveau au journal, A41b bloquée pour une raison claire (choix du récitateur et de sa licence). Aucune réponse de Mehdi sur A41b (ni dépôt, ni issue, ni commentaire GitHub). Aucun changement de backlog. `docs/DAILY.md` remplacé.
 - Avancement : 51 tâches terminées sur 52. V1 pas déclarée terminée : passer A41b en V2 est une décision de Mehdi.
