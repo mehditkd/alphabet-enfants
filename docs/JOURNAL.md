@@ -2,7 +2,7 @@
 
 Entrées les plus récentes en haut.
 
-## 2027-01-01 20:13 — relecteur — aucune PR ouverte
+## 2027-01-01 23:13 — relecteur — aucune PR ouverte
 - Fait : aucune PR ouverte (API REST vérifiée). Rien à relire ni à fusionner.
 - Reste / problèmes : seule A41b reste `BLOCKED` (récitateur et licence).
 
