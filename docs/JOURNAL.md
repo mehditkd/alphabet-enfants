@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut.
 
+## 2027-01-02 21:45 — chef de projet — résumé du jour
+- Fait : `main` sain (`npm ci`, `npm run check` 1188 tests, export web OK). Aucune PR ouverte ni nouvelle depuis #48, aucune issue ni commentaire GitHub. Backlog vérifié : aucune tâche `DOING`, aucun bug nouveau au journal, A41b bloquée pour une raison claire (choix du récitateur et de sa licence). Aucune réponse de Mehdi sur A41b. Aucun changement de backlog. `docs/DAILY.md` remplacé.
+- Avancement : 51 tâches terminées sur 52. V1 pas déclarée terminée : passer A41b en V2 est une décision de Mehdi.
+- Reste / problèmes : développeur et relecteur à vide depuis le 23/12 (10e jour ; recommandé à Mehdi de les mettre en pause). Dès que Mehdi répond « A41b en V2 », le chef de projet écrit « V1 TERMINÉE ». Branches fusionnées toujours à supprimer à la main.
+- Question pour Mehdi : A41b en V2 ou récitateur ? Voir `docs/DAILY.md`.
+
 ## 2027-01-02 16:51 — développeur — aucune tâche libre
 - Fait : rien à livrer. Aucune tâche `TODO`, aucune PR ni issue ouverte (API REST vérifiée). Seule A41b reste `BLOCKED` (choix du récitateur et de sa licence).
 - Reste / problèmes : chef de projet → décider si la V1 est terminée selon la réponse de Mehdi sur A41b.

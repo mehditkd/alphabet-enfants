@@ -1,7 +1,7 @@
-# Résumé du jour — 1er janvier 2027
+# Résumé du jour — 2 janvier 2027
 
 ## Nouveau aujourd'hui
-- Rien de nouveau dans l'app depuis la recette (#48, fusionnée le 23/12). Aucune PR ouverte, aucune tâche libre : les agents tournent à vide depuis 9 jours en attendant ta décision sur A41b.
+- Rien de nouveau dans l'app depuis la recette (#48, fusionnée le 23/12). Aucune PR ouverte, aucune tâche libre : les agents tournent à vide depuis 10 jours en attendant ta décision sur A41b.
 - Pour tester : sur un ordinateur, `git pull` puis `npx expo start --tunnel`, scanner le QR code avec Expo Go (`docs/TESTER-SUR-TELEPHONE.md`). Ou l'aperçu https://mehditkd.github.io/alphabet-enfants/ (si GitHub Pages est activé).
 
 ## Avancement
